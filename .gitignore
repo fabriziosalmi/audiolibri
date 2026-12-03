@@ -11,6 +11,8 @@ package.json
 README.md
 # ...but the fonts folder's README is licence attribution and must be tracked.
 !fonts/README.md
+# ...and the root README is the repository's public front page.
+!/README.md
 augmented.json.backup_*
 synopsis_checkpoint_*
 augment_checkpoint_*
