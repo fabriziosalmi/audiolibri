@@ -1,4 +1,4 @@
-const CACHE_NAME = 'audiolibri-cache-v10';
+const CACHE_NAME = 'audiolibri-cache-v11';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',

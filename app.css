@@ -175,7 +175,7 @@
     background-color: var(--card-background);
     color: var(--text-color);
 }
-.tw-input:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.15); }
+.tw-input:focus { border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.15); }
 
 /* pill nav (genre-style pills built by app.js) */
 .tw-pill {
@@ -586,7 +586,6 @@ h1 {
 }
 
 #search:focus {
-    outline: none;
     border-color: var(--primary-color);
     box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.15);
 }
@@ -705,7 +704,7 @@ button:disabled {
     transition: height var(--dur) var(--ease-out);
 }
 .progress-container:hover,
-.progress-container:focus-visible { height: 8px; outline: none; }
+.progress-container:focus-visible { height: 8px; }
 
 .progress-bar {
     height: 100%;
@@ -2529,7 +2528,9 @@ body:has(#genre-books-grid-card) .home-rows { display: none; }
 .nf-card:hover { transform: translateY(-4px); z-index: 2; background: none; box-shadow: none; }
 .nf-card:hover .nf-card-cover { box-shadow: var(--shadow-lg); }
 .nf-card:hover .nf-card-img { transform: scale(1.06); }
-.nf-card:focus-visible { outline: none; }
+/* The ring is drawn on the cover below; the transparent outline is what
+   forced-colors mode (Windows high contrast) paints, since it drops box-shadow. */
+.nf-card:focus-visible { outline: 3px solid transparent; outline-offset: 2px; }
 .nf-card:focus-visible .nf-card-cover { box-shadow: 0 0 0 3px var(--focus-ring), var(--shadow-lg); }
 
 .nf-card-play {
