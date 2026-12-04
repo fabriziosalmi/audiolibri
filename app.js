@@ -34,9 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
      * @returns {string} Sanitized text
      */
     function sanitizeText(text) {
-        const div = document.createElement('div');
-        div.textContent = text;
-        return div.innerHTML;
+        return escapeHtml(text);
     }
     
     // WCAG: Create aria-live region for announcements
@@ -69,6 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <small>Attendi mentre prepariamo la tua collezione</small>
         </div>
     `;
+    // slopless-disable-next-line VBC-070 -- constant markup, no interpolation
     document.getElementById('current-audiobook').innerHTML = loadingContent;
     
     // Theme toggle functionality
@@ -386,6 +385,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Update UI
         const libraryStatsContainer = document.getElementById('library-stats');
         if (libraryStatsContainer) {
+            // slopless-disable-next-line VBC-070 -- only numbers and a duration string formatted locally
             libraryStatsContainer.innerHTML = `
                 <div class="stat-item">
                     <div class="stat-value">${totalBooks.toLocaleString()}</div>
@@ -492,10 +492,11 @@ document.addEventListener('DOMContentLoaded', () => {
             }))
         ].filter(r => r && r.books.length >= (r.title === 'Continua ad ascoltare' ? 1 : 4));
 
-        const esc = (s) => sanitizeText(String(s == null ? '' : s));
+        const esc = escapeHtml;
         const playOverlay = '<span class="nf-card-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>';
 
         const chevron = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+        // slopless-disable-next-line VBC-070 -- all values escaped with escapeHtml, rest is constant
         mount.innerHTML = rows.map((row) => `
             <section class="nf-row" aria-label="${esc(row.title)}">
                 <h3 class="nf-row-title">${esc(row.title)}</h3>
@@ -509,7 +510,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             return `
                             <button type="button" class="nf-card" data-id="${esc(b.id)}" aria-label="${esc(b.title)} di ${esc(b.author)}">
                                 <span class="nf-card-cover" style="--cover-hue:${hue}" data-initial="${initial}">
-                                    <img class="nf-card-img" loading="lazy" alt="" src="${thumb}">
+                                    <img class="nf-card-img" loading="lazy" alt="" src="${esc(thumb)}">
                                     ${playOverlay}
                                     <span class="nf-card-duration">${esc(b.formattedDuration)}</span>
                                 </span>
@@ -664,6 +665,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Genre strip mirrors the home rows: a scroller flanked by edge arrows
         // that appear on hover/when there's more to scroll (see wireScrollAffordance).
         const chevron = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+        // slopless-disable-next-line VBC-070 -- constant markup and constant SVG icons
         genreNavContainer.innerHTML = `
             <div class="nf-row-viewport genre-viewport">
                 <button type="button" class="nf-row-arrow nf-row-arrow--left" aria-label="Scorri indietro" tabindex="-1">${chevron('m15 18-6-6 6-6')}</button>
@@ -680,7 +682,10 @@ document.addEventListener('DOMContentLoaded', () => {
             genrePill.className = 'genre-pill tw-pill snap-start tap-highlight-none';
             genrePill.dataset.genre = genre;
             genrePill.setAttribute('role', 'listitem');
-            genrePill.innerHTML = `<span class="genre-name">${capitalizeCategory(genre)}</span>`;
+            const genreName = document.createElement('span');
+            genreName.className = 'genre-name';
+            genreName.textContent = capitalizeCategory(genre);
+            genrePill.appendChild(genreName);
             
             // Add click event listener
             genrePill.addEventListener('click', function() {
@@ -731,10 +736,11 @@ document.addEventListener('DOMContentLoaded', () => {
         );
         
         // Show loading state
+        // slopless-disable-next-line VBC-070 -- genre is escaped with escapeHtml
         document.getElementById('current-audiobook').innerHTML = `
             <div class="loading-container slide-up">
                 <div class="loading-spinner"></div>
-                <p>Loading "${capitalizeCategory(genre)}" audiobooks...</p>
+                <p>Loading "${escapeHtml(capitalizeCategory(genre))}" audiobooks...</p>
                 <small>Preparing your filtered collection</small>
             </div>
         `;
@@ -756,11 +762,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Then display genre books grid in a separate card
                 displayGenreBooksGrid(genre, filteredBooks);
             } else {
+                // slopless-disable-next-line VBC-070 -- genre is escaped with escapeHtml
                 document.getElementById('current-audiobook').innerHTML = `
                     <div class="no-results fade-in">
                         <i class="search-icon"></i>
                         <h3>Nessun audiolibro trovato</h3>
-                        <p>Nessun audiolibro trovato nella categoria "${genre}"</p>
+                        <p>Nessun audiolibro trovato nella categoria "${escapeHtml(genre)}"</p>
                         <button class="back-button" id="empty-back-button">Torna alla ricerca</button>
                     </div>`;
                 
@@ -786,10 +793,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const card = document.createElement('div');
         card.id = 'genre-books-grid-card';
         card.className = 'search-results-card fade-in';
+        // slopless-disable-next-line VBC-070 -- genre name is escaped with escapeHtml; the count is a number
         card.innerHTML = `
             <div class="search-results-header">
                 <div class="search-info">
-                    <h2 class="search-title">${sanitizeText(capitalizeCategory(genre))}</h2>
+                    <h2 class="search-title">${escapeHtml(capitalizeCategory(genre))}</h2>
                     <span class="results-count">${genreBooks.length} audiolibri</span>
                 </div>
                 <button class="ghost-btn" id="genre-back-button" type="button">
@@ -816,11 +824,13 @@ document.addEventListener('DOMContentLoaded', () => {
         function renderGenrePage(p) {
             const slice = genreBooks.slice((p - 1) * perPage, (p - 1) * perPage + perPage);
             const container = document.getElementById('genre-results');
+            // slopless-disable-next-line VBC-070 -- nfCardHTML escapes every catalogue field
             container.innerHTML = `<div class="search-grid">${slice.map(nfCardHTML).join('')}</div>`;
             wireResultCards(container);
 
             const pag = document.getElementById('genre-pagination');
             if (totalPages > 1) {
+                // slopless-disable-next-line VBC-070 -- page numbers only
                 pag.innerHTML = `
                     <button class="pagination-button" ${p === 1 ? 'disabled' : ''} id="genre-prev-button"><span class="prev-icon"></span> Precedente</button>
                     <span class="page-indicator">Pagina ${p} di ${totalPages}</span>
@@ -863,7 +873,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const bookCard = document.getElementById('current-audiobook');
         
         // Escape user-derived (scraped) text before injecting into innerHTML.
-        const sanitize = (s) => sanitizeText(String(s == null ? '' : s));
+        const sanitize = escapeHtml;
 
         const trimmedDescription = book.description && book.description.length > 320
             ? book.description.substring(0, 320).trim() + '…'
@@ -885,13 +895,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const views = book.viewCount ? book.viewCount.toLocaleString('it-IT') : null;
         const metaHtml = [
-            `<span class="hero-meta-item">${ICON.clock}${book.formattedDuration}</span>`,
+            `<span class="hero-meta-item">${ICON.clock}${sanitize(book.formattedDuration)}</span>`,
             views ? `<span class="hero-meta-item">${ICON.eye}${views} visualizzazioni</span>` : '',
             book.channel ? `<span class="hero-meta-item">${ICON.mic}${sanitize(book.channel)}</span>` : ''
         ].filter(Boolean).join('<span class="hero-meta-sep">·</span>');
 
+        // safeUrl admits only http(s) and relative URLs, so no javascript: or data: href.
+        // slopless-disable-next-line VBC-944 -- the value is safeUrl output, escaped for the attribute
+        const channelHref = `href="${escapeHtml(safeUrl(book.channelUrl))}"`;
         const channelCta = book.channelUrl
-            ? `<a class="hero-cta hero-cta-secondary" href="${encodeURI(book.channelUrl)}" target="_blank" rel="noopener noreferrer">${ICON.mic} Canale</a>`
+            ? `<a class="hero-cta hero-cta-secondary" ${channelHref} target="_blank" rel="noopener noreferrer">${ICON.mic} Canale</a>`
             : '';
         
         // Define different player layouts based on embedType
@@ -908,12 +921,9 @@ document.addEventListener('DOMContentLoaded', () => {
          * and there is nothing left to ask permission for.
          */
         function facadeHtml(target, provider) {
-            // sanitizeText escapes for text nodes and leaves quotes intact, which
-            // is not safe inside an attribute — a title containing " would break
-            // out of it. Titles here come from a third-party catalogue.
-            const attr = (s) => String(s == null ? '' : s)
-                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+            // Titles here come from a third-party catalogue: escapeHtml also
+            // escapes quotes, which a title inside an attribute needs.
+            const attr = escapeHtml;
             return `<div class="bp-facade" data-provider="${attr(provider)}">
                 <button type="button" class="bp-facade-play" aria-label="Riproduci: ${attr(target.title || '')}">
                     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>
@@ -936,10 +946,12 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (book.embedType === 'link_out') {
             const btnLabel = book.source === 'spotify' ? 'Ascolta su Spotify' : (book.source === 'facebook' ? 'Ascolta su Facebook' : 'Ascolta sul sito originale');
             const btnColor = book.source === 'spotify' ? '#1DB954' : (book.source === 'facebook' ? '#1877F2' : 'var(--primary-color)');
+            // slopless-disable-next-line VBC-944 -- the value is safeUrl output, escaped for the attribute
+            const sourceHref = `href="${escapeHtml(safeUrl(book.url))}"`;
             mediaHtml = `
                 <div class="link-out-player" style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:180px; background:rgba(255,255,255,0.05); border:1px dashed rgba(255,255,255,0.15); border-radius:var(--radius-md); padding:1.5rem; text-align:center; width:100%;">
                     <p style="margin:0 0 1rem; font-size:var(--text-sm); color:rgba(255,255,255,0.7);">Questo audiolibro è disponibile esternamente.</p>
-                    <a class="ios-button" href="${encodeURI(book.url)}" target="_blank" rel="noopener noreferrer" style="background-color:${btnColor}; text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; color:white; font-weight:600;">
+                    <a class="ios-button" ${sourceHref} target="_blank" rel="noopener noreferrer" style="background-color:${btnColor}; text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; color:white; font-weight:600;">
                         <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9v-2h2v2zm0-4H9V7h2v5zm4 4h-2v-5h2v5zm0-7h-2V7h2v2z"/></svg>
                         ${btnLabel}
                     </a>
@@ -947,6 +959,8 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
         } else { // 'audio'
             let selectorHtml = '';
+            // slopless-disable-next-line VBC-944 -- the value is safeUrl output, escaped for the attribute
+            const sourceHref = `href="${escapeHtml(safeUrl(book.url))}"`;
             if (book.audioChapters && book.audioChapters.length > 1) {
                 const options = book.audioChapters.map((ch, idx) => 
                     `<option value="${idx}">${sanitize(ch.title)}</option>`
@@ -966,7 +980,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <p style="margin:0 0 0.75rem; font-size:var(--text-xs); color:#d9534f;">⚠️ Errore di caricamento audio streaming.</p>
                     <div style="display:flex; gap:0.5rem; justify-content:center;">
                         <button id="btn-iframe-fallback" class="tw-button" style="font-size:var(--text-xs); padding:4px 8px;">Usa player alternativo</button>
-                        <a href="${encodeURI(book.url)}" target="_blank" class="tw-button" style="font-size:var(--text-xs); padding:4px 8px; text-decoration:none;">Apri sorgente</a>
+                        <a ${sourceHref} target="_blank" class="tw-button" style="font-size:var(--text-xs); padding:4px 8px; text-decoration:none;">Apri sorgente</a>
                     </div>
                 </div>
             `;
@@ -1002,6 +1016,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
         ` : '';
 
+        // slopless-disable-next-line VBC-070 -- catalogue fields escaped via sanitize and safeUrl
         bookCard.innerHTML = `
             <div class="hero">
                 <div class="hero-backdrop" aria-hidden="true"></div>
@@ -1187,8 +1202,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         iframeFallbackBtn.onclick = () => {
                             const heroMedia = document.querySelector('.hero-media');
                             if (heroMedia) {
+                                // slopless-disable-next-line VBC-070 -- embedUrl goes through safeUrl and escapeHtml
                                 heroMedia.innerHTML = `
-                                    <iframe class="bp-player" src="${encodeURI(book.embedUrl)}" 
+                                    <iframe class="bp-player" src="${escapeHtml(safeUrl(book.embedUrl))}" 
                                       style="width:100%; height:180px; border:0; border-radius:var(--radius-md);" 
                                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope"
                                       allowfullscreen title="Lettore alternativo"></iframe>
@@ -1474,6 +1490,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function showYouTubeError(message) {
         const playerContainer = document.getElementById('youtube-player');
         if (playerContainer) {
+            // slopless-disable-next-line VBC-070 -- message is escaped with escapeHtml
             playerContainer.innerHTML = `
                 <div style="
                     display: flex;
@@ -1487,7 +1504,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     text-align: center;
                 ">
                     <span style="font-size: 2rem; margin-bottom: 0.5rem;">⚠️</span>
-                    <p style="margin: 0; color: var(--text-color); font-size: 0.9rem;">${message}</p>
+                    <p style="margin: 0; color: var(--text-color); font-size: 0.9rem;">${escapeHtml(message)}</p>
                 </div>
             `;
         }
@@ -1524,10 +1541,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const loadingContent = `
             <div class="loading-container slide-up" role="status" aria-live="polite">
                 <div class="loading-spinner" aria-hidden="true"></div>
-                <p>Ricerca in corso per "${searchTerm}"...</p>
+                <p>Ricerca in corso per "${escapeHtml(searchTerm)}"...</p>
                 <small>Ricerca audiolibri corrispondenti</small>
             </div>
         `;
+        // slopless-disable-next-line VBC-070 -- the search term is escaped with escapeHtml in loadingContent
         document.getElementById('current-audiobook').innerHTML = loadingContent;
         
         // Clear previous player interval if exists
@@ -1547,11 +1565,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="no-results fade-in" role="status" aria-live="polite">
                         <i class="search-icon" aria-hidden="true"></i>
                         <h3>Nessun audiolibro trovato</h3>
-                        <p>Non sono stati trovati audiolibri per "${searchTerm}"</p>
+                        <p>Non sono stati trovati audiolibri per "${escapeHtml(searchTerm)}"</p>
                         <button class="back-button" id="empty-back-button" type="button" aria-label="Torna alla ricerca principale">
                             Torna alla ricerca
                         </button>
                     </div>`;
+                // slopless-disable-next-line VBC-070 -- the search term is escaped with escapeHtml in noResultsContent
                 document.getElementById('current-audiobook').innerHTML = noResultsContent;
                 
                 const backButton = document.getElementById('empty-back-button');
@@ -1589,14 +1608,14 @@ document.addEventListener('DOMContentLoaded', () => {
      * @returns {string} HTML string for one .nf-card button
      */
     function nfCardHTML(book) {
-        const esc = (s) => sanitizeText(String(s == null ? '' : s));
+        const esc = escapeHtml;
         const hue = [...String(book.id)].reduce((h, c) => h + c.charCodeAt(0), 0) % 360;
         const thumb = book.thumb || book.coverImage;
         const initial = esc((book.title || '?').trim().charAt(0).toUpperCase());
         return `
             <button type="button" class="nf-card" data-id="${esc(book.id)}" aria-label="${esc(book.title)} di ${esc(book.author)}">
                 <span class="nf-card-cover" style="--cover-hue:${hue}" data-initial="${initial}">
-                    <img class="nf-card-img" loading="lazy" alt="" src="${thumb}">
+                    <img class="nf-card-img" loading="lazy" alt="" src="${esc(thumb)}">
                     <span class="nf-card-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
                     <span class="nf-card-duration">${esc(book.formattedDuration)}</span>
                 </span>
@@ -1668,9 +1687,10 @@ document.addEventListener('DOMContentLoaded', () => {
         searchResultsCard.className = 'search-results-card fade-in';
         
         // Sanitize search term for display
-        const sanitizedSearchTerm = sanitizeText(searchTerm);
+        const sanitizedSearchTerm = escapeHtml(searchTerm);
         
         // Create header with search info
+        // slopless-disable-next-line VBC-070 -- the search term is escaped with escapeHtml
         searchResultsCard.innerHTML = `
             <div class="search-results-header">
                 <div class="search-info">
@@ -1715,12 +1735,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const resultsContainer = document.getElementById('search-results');
             
             // Grid of result cards (shared markup + wiring with the genre view).
+            // slopless-disable-next-line VBC-070 -- nfCardHTML escapes every catalogue field
             resultsContainer.innerHTML = `<div class="search-grid">${booksToDisplay.map(nfCardHTML).join('')}</div>`;
             wireResultCards(resultsContainer);
 
             // Update pagination controls
             const paginationControls = document.getElementById('pagination-controls');
             if (totalPages > 1) {
+                // slopless-disable-next-line VBC-070 -- page numbers only
                 paginationControls.innerHTML = `
                     <button class="pagination-button" ${page === 1 ? 'disabled' : ''} id="prev-page-button">
                         <span class="prev-icon"></span> Precedente
@@ -1849,9 +1871,10 @@ document.addEventListener('DOMContentLoaded', () => {
         })
         .catch(error => {
             console.error('Error loading changelog:', error);
+            // slopless-disable-next-line VBC-070 -- the error message is escaped with escapeHtml
             document.getElementById('changelog-content').innerHTML = `
                 <div class="error-message small">
-                    <p>Impossibile caricare gli aggiornamenti: ${error.message || 'Unknown error'}</p>
+                    <p>Impossibile caricare gli aggiornamenti: ${escapeHtml(error.message || 'Unknown error')}</p>
                     <button id="retry-changelog" class="control-button small">Riprova</button>
                 </div>
             `;
@@ -1887,14 +1910,15 @@ document.addEventListener('DOMContentLoaded', () => {
             
             html += `
                 <div class="changelog-entry">
-                    <div class="changelog-date">${formattedDate}</div>
-                    <h3 class="changelog-title">${entry.title}</h3>
-                    <p class="changelog-description">${entry.description || ''}</p>
+                    <div class="changelog-date">${escapeHtml(formattedDate)}</div>
+                    <h3 class="changelog-title">${escapeHtml(entry.title)}</h3>
+                    <p class="changelog-description">${escapeHtml(entry.description || '')}</p>
                     ${renderChangelogItems(entry.changes)}
                 </div>
             `;
         });
         
+        // slopless-disable-next-line VBC-070 -- changelog fields are escaped with escapeHtml
         changelogContent.innerHTML = html;
     }
     
@@ -1944,16 +1968,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 html += `
                     <li>
                         <span class="change-icon">•</span>
-                        <span class="change-content">${item}</span>
+                        <span class="change-content">${escapeHtml(item)}</span>
                     </li>
                 `;
             } else if (item && typeof item === 'object') {
                 const type = item.type || 'other';
                 const content = item.text || item.content || '';
                 html += `
-                    <li class="change-type-${type.toLowerCase()}">
+                    <li class="change-type-${escapeHtml(type.toLowerCase())}">
                         ${getChangeTypeIcon(type)}
-                        <span class="change-content">${content}</span>
+                        <span class="change-content">${escapeHtml(content)}</span>
                     </li>
                 `;
             }

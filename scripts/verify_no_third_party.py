@@ -33,7 +33,7 @@ URL_HOST = re.compile(r'https?://([a-z0-9.\-]+)', re.IGNORECASE)
 JS_HOST = re.compile(r'https?://([a-z0-9.\-]+)', re.IGNORECASE)
 
 HTML_GLOBS = ("*.html",)
-JS_FILES = ("app.js", "mobile-enhancements.js", "tailwind-mobile.js", "service-worker.js")
+JS_FILES = ("sanitize.js", "app.js", "mobile-enhancements.js", "tailwind-mobile.js", "service-worker.js")
 
 
 def host_of(url):
