@@ -271,10 +271,11 @@ function showAccessibleErrorMessage(title, message) {
     errorDialog.setAttribute('role', 'alertdialog');
     errorDialog.setAttribute('aria-labelledby', 'error-title');
     errorDialog.setAttribute('aria-describedby', 'error-message');
+    // slopless-disable-next-line VBC-070 -- title and message are escaped with escapeHtml
     errorDialog.innerHTML = `
         <div class="error-dialog-content">
-            <h2 id="error-title">${title}</h2>
-            <p id="error-message">${message}</p>
+            <h2 id="error-title">${escapeHtml(title)}</h2>
+            <p id="error-message">${escapeHtml(message)}</p>
             <div class="error-actions">
                 <button onclick="location.reload()" class="primary-action">
                     Ricarica Pagina

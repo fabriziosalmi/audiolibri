@@ -1,8 +1,9 @@
-const CACHE_NAME = 'audiolibri-cache-v9';
+const CACHE_NAME = 'audiolibri-cache-v10';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
   '/app.css',
+  '/sanitize.js',
   '/app.js',
   '/mobile-enhancements.js',
   '/tailwind-mobile.js',
