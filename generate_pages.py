@@ -142,6 +142,21 @@ def book_slug(b) -> str:
     return f"{slugify(title_of(b))}-{vid}" if vid else f"{slugify(title_of(b))}-{b.get('id', '')}"
 
 
+# Synopses quote source URLs as plain text (music credits, "notes from
+# Wikipedia"). Hosts that serve a valid https certificate get https; for any
+# other host (www.ivangenesio.org no longer resolves, www.onclassical.com has
+# a certificate for another name) the scheme is dropped so the page never
+# carries an http:// URL a reader or a crawler could follow. Checked 2026-12-04.
+HTTPS_HOSTS = frozenset({"it.wikipedia.org", "www.archive.org", "archive.org",
+                         "www.gutenberg.org", "www.pgdp.net"})
+_HTTP_URL = re.compile(r"\bhttp://([A-Za-z0-9.-]+)", re.IGNORECASE)
+
+
+def secure_urls(text: str) -> str:
+    return _HTTP_URL.sub(
+        lambda m: ("https://" if m.group(1).lower() in HTTPS_HOSTS else "") + m.group(1), text)
+
+
 def meta_description(text: str, limit: int = 155) -> str:
     text = " ".join((text or "").split())
     return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0] + "…"
@@ -376,6 +391,7 @@ def build_book_page(b: dict, related=(), in_series=False, series_name=None, auth
     synopsis_is_generated = bool(synopsis)
     if not synopsis:
         synopsis = (b.get("description") or "").strip()
+    synopsis = secure_urls(synopsis)
     channel = (b.get("channel") or "").strip()
     dur, views, likes = b.get("duration") or 0, b.get("view_count") or 0, b.get("like_count") or 0
     published = iso_date(b.get("upload_date", ""))
