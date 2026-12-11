@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+type: software
+message: "If you use audiolibri in research, benchmarks, or production documentation, please cite it as below."
+title: "audiolibri"
+abstract: "https://audiolibri.org - Raccolta di audiolibri gratis in Italiano"
+authors:
+  - family-names: "Salmi"
+    given-names: "Fabrizio"
+    alias: "fabriziosalmi"
+repository-code: "https://github.com/fabriziosalmi/audiolibri"
+url: "https://github.com/fabriziosalmi/audiolibri"
+license: "CC0-1.0"
+version: "1.6.1"
+date-released: "2026-07-21"
+keywords:
+  - "audiobooks"
+  - "audiolibri"
+  - "audio"
+  - "culture"
+  - "italian"
+  - "open-source"
+  - "html"
+  - "nlp"
+  - "audio-dsp"
+  - "music-technology"
