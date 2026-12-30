@@ -129,6 +129,24 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
 .bp-fact dt { font-size:var(--text-xs); text-transform:uppercase; letter-spacing:.06em; color:var(--secondary-text); }
 .bp-fact dd { margin:.15rem 0 0; font-weight:600; color:var(--text-color); }
 .bp-fact dd a { color:var(--primary-color); text-decoration:none; }
+/* Player notices and the chapter list: these were inline style attributes on
+   every page; the values are unchanged, and the selectors that meet an
+   .ios-button or .index-item rule carry two classes so they still win, as the
+   inline style did (including :hover and :active). */
+.bp-notice { display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.03); border:1px dashed var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; text-align:center; margin-bottom:2rem; width:100%; }
+.bp-notice-text { margin:0 0 1.25rem; font-size:var(--text-lg); color:var(--secondary-text); }
+.bp-notice-text:last-child { margin:0; }
+.ios-button.bp-notice-cta, .ios-button.bp-notice-cta:active { text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; color:white; font-weight:600; background-color:var(--cta); }
+audio.bp-player { height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem; }
+.bp-chapters { margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem; }
+.bp-chapters-title { font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem; }
+.chapters-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem; }
+.bp-ch { display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem; }
+.bp-ch-title { font-weight:600; font-size:var(--text-sm); }
+.bp-ch-actions { display:flex; gap:0.5rem; align-items:center; }
+.bp-ch-dur { font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem; }
+.index-item.bp-ch-btn, .index-item.bp-ch-btn:hover { padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color); }
+button.index-item.bp-ch-btn { cursor:pointer; }
 .bp-authorbio { font-size:var(--text-lg); line-height:1.7; color:var(--secondary-text); max-width:72ch; margin:.2rem 0 1.8rem; }
 </style>
 </head>
@@ -156,7 +174,7 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
     <p class="bp-author">di <b><a href="/autore/dante-alighieri/">Dante Alighieri</a></b></p>
     <div class="bp-chips"><a class="bp-chip" href="/genere/romanzo/">Romanzo</a><span class="bp-chip">2 h 12 min</span></div>
     
-        <audio id="audio-player-static" class="bp-player" style="height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem;" controls preload="none">
+        <audio id="audio-player-static" class="bp-player" controls preload="none">
             <source src="https://archive.org/download/vitanuova_1405_librivox/vitanuova_01_alighieri_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
@@ -176,88 +194,88 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
             </script>
             
         
-            <div class="bp-chapters" style="margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem;">
-                <h2 style="font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem;" id="active-chapter-title">Capitoli</h2>
-                <ul class="chapters-list" style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem;">
+            <div class="bp-chapters">
+                <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
+                <ul class="chapters-list">
                     
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">01 - Cap. 1-7</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://archive.org/download/vitanuova_1405_librivox/vitanuova_01_alighieri_64kb.mp3', '01 - Cap. 1-7')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/vitanuova_1405_librivox/vitanuova_01_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">01 - Cap. 1-7</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button onclick="playChapter('https://archive.org/download/vitanuova_1405_librivox/vitanuova_01_alighieri_64kb.mp3', '01 - Cap. 1-7')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/vitanuova_1405_librivox/vitanuova_01_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">02 - Cap. 8-12</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">16 min</span>
-                        <button onclick="playChapter('https://archive.org/download/vitanuova_1405_librivox/vitanuova_02_alighieri_64kb.mp3', '02 - Cap. 8-12')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/vitanuova_1405_librivox/vitanuova_02_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">02 - Cap. 8-12</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">16 min</span>
+                        <button onclick="playChapter('https://archive.org/download/vitanuova_1405_librivox/vitanuova_02_alighieri_64kb.mp3', '02 - Cap. 8-12')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/vitanuova_1405_librivox/vitanuova_02_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">03 - Cap. 13-16</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">14 min</span>
-                        <button onclick="playChapter('https://archive.org/download/vitanuova_1405_librivox/vitanuova_03_alighieri_64kb.mp3', '03 - Cap. 13-16')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/vitanuova_1405_librivox/vitanuova_03_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">03 - Cap. 13-16</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">14 min</span>
+                        <button onclick="playChapter('https://archive.org/download/vitanuova_1405_librivox/vitanuova_03_alighieri_64kb.mp3', '03 - Cap. 13-16')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/vitanuova_1405_librivox/vitanuova_03_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">04 - Cap. 17-20</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">13 min</span>
-                        <button onclick="playChapter('https://archive.org/download/vitanuova_1405_librivox/vitanuova_04_alighieri_64kb.mp3', '04 - Cap. 17-20')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/vitanuova_1405_librivox/vitanuova_04_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">04 - Cap. 17-20</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">13 min</span>
+                        <button onclick="playChapter('https://archive.org/download/vitanuova_1405_librivox/vitanuova_04_alighieri_64kb.mp3', '04 - Cap. 17-20')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/vitanuova_1405_librivox/vitanuova_04_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">05 - Cap. 21-23</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">18 min</span>
-                        <button onclick="playChapter('https://archive.org/download/vitanuova_1405_librivox/vitanuova_05_alighieri_64kb.mp3', '05 - Cap. 21-23')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/vitanuova_1405_librivox/vitanuova_05_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">05 - Cap. 21-23</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">18 min</span>
+                        <button onclick="playChapter('https://archive.org/download/vitanuova_1405_librivox/vitanuova_05_alighieri_64kb.mp3', '05 - Cap. 21-23')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/vitanuova_1405_librivox/vitanuova_05_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">06 - Cap. 24-27</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://archive.org/download/vitanuova_1405_librivox/vitanuova_06_alighieri_64kb.mp3', '06 - Cap. 24-27')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/vitanuova_1405_librivox/vitanuova_06_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">06 - Cap. 24-27</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button onclick="playChapter('https://archive.org/download/vitanuova_1405_librivox/vitanuova_06_alighieri_64kb.mp3', '06 - Cap. 24-27')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/vitanuova_1405_librivox/vitanuova_06_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">07 - Cap. 28-33</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://archive.org/download/vitanuova_1405_librivox/vitanuova_07_alighieri_64kb.mp3', '07 - Cap. 28-33')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/vitanuova_1405_librivox/vitanuova_07_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">07 - Cap. 28-33</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button onclick="playChapter('https://archive.org/download/vitanuova_1405_librivox/vitanuova_07_alighieri_64kb.mp3', '07 - Cap. 28-33')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/vitanuova_1405_librivox/vitanuova_07_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">08 - Cap. 34-39</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://archive.org/download/vitanuova_1405_librivox/vitanuova_08_alighieri_64kb.mp3', '08 - Cap. 34-39')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/vitanuova_1405_librivox/vitanuova_08_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">08 - Cap. 34-39</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button onclick="playChapter('https://archive.org/download/vitanuova_1405_librivox/vitanuova_08_alighieri_64kb.mp3', '08 - Cap. 34-39')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/vitanuova_1405_librivox/vitanuova_08_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">09 - Cap. 40-42</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/vitanuova_1405_librivox/vitanuova_09_alighieri_64kb.mp3', '09 - Cap. 40-42')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/vitanuova_1405_librivox/vitanuova_09_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">09 - Cap. 40-42</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">7 min</span>
+                        <button onclick="playChapter('https://archive.org/download/vitanuova_1405_librivox/vitanuova_09_alighieri_64kb.mp3', '09 - Cap. 40-42')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/vitanuova_1405_librivox/vitanuova_09_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 

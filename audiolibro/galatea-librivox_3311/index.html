@@ -129,6 +129,24 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
 .bp-fact dt { font-size:var(--text-xs); text-transform:uppercase; letter-spacing:.06em; color:var(--secondary-text); }
 .bp-fact dd { margin:.15rem 0 0; font-weight:600; color:var(--text-color); }
 .bp-fact dd a { color:var(--primary-color); text-decoration:none; }
+/* Player notices and the chapter list: these were inline style attributes on
+   every page; the values are unchanged, and the selectors that meet an
+   .ios-button or .index-item rule carry two classes so they still win, as the
+   inline style did (including :hover and :active). */
+.bp-notice { display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.03); border:1px dashed var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; text-align:center; margin-bottom:2rem; width:100%; }
+.bp-notice-text { margin:0 0 1.25rem; font-size:var(--text-lg); color:var(--secondary-text); }
+.bp-notice-text:last-child { margin:0; }
+.ios-button.bp-notice-cta, .ios-button.bp-notice-cta:active { text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; color:white; font-weight:600; background-color:var(--cta); }
+audio.bp-player { height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem; }
+.bp-chapters { margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem; }
+.bp-chapters-title { font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem; }
+.chapters-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem; }
+.bp-ch { display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem; }
+.bp-ch-title { font-weight:600; font-size:var(--text-sm); }
+.bp-ch-actions { display:flex; gap:0.5rem; align-items:center; }
+.bp-ch-dur { font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem; }
+.index-item.bp-ch-btn, .index-item.bp-ch-btn:hover { padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color); }
+button.index-item.bp-ch-btn { cursor:pointer; }
 .bp-authorbio { font-size:var(--text-lg); line-height:1.7; color:var(--secondary-text); max-width:72ch; margin:.2rem 0 1.8rem; }
 </style>
 </head>
@@ -156,7 +174,7 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
     <p class="bp-author">di <b><a href="/autore/anton-giulio-barrili/">Anton Giulio Barrili</a></b></p>
     <div class="bp-chips"><a class="bp-chip" href="/genere/poesia/">Poesia</a><span class="bp-chip">6 h 32 min</span></div>
     
-        <audio id="audio-player-static" class="bp-player" style="height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem;" controls preload="none">
+        <audio id="audio-player-static" class="bp-player" controls preload="none">
             <source src="https://archive.org/download/galatea_0908_librivox/galatea_01_barrili_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
@@ -176,187 +194,187 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
             </script>
             
         
-            <div class="bp-chapters" style="margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem;">
-                <h2 style="font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem;" id="active-chapter-title">Capitoli</h2>
-                <ul class="chapters-list" style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem;">
+            <div class="bp-chapters">
+                <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
+                <ul class="chapters-list">
                     
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">01 - Rinaldo a Filippo</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">10 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_01_barrili_64kb.mp3', '01 - Rinaldo a Filippo')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_01_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">01 - Rinaldo a Filippo</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">10 min</span>
+                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_01_barrili_64kb.mp3', '01 - Rinaldo a Filippo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_01_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">02 - Sequitur Lamentatio</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">10 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_02_barrili_64kb.mp3', '02 - Sequitur Lamentatio')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_02_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">02 - Sequitur Lamentatio</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">10 min</span>
+                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_02_barrili_64kb.mp3', '02 - Sequitur Lamentatio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_02_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">03 - All\&#x27;Acqua Ascosa</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">13 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_03_barrili_64kb.mp3', '03 - All\&#x27;Acqua Ascosa')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_03_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">03 - All\&#x27;Acqua Ascosa</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">13 min</span>
+                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_03_barrili_64kb.mp3', '03 - All\&#x27;Acqua Ascosa')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_03_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">04 - Poscritto... rimasto a casa</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">11 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_04_barrili_64kb.mp3', '04 - Poscritto... rimasto a casa')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_04_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">04 - Poscritto... rimasto a casa</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">11 min</span>
+                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_04_barrili_64kb.mp3', '04 - Poscritto... rimasto a casa')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_04_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">05 - All\&#x27;altra bellissima ottava</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">21 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_05_barrili_64kb.mp3', '05 - All\&#x27;altra bellissima ottava')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_05_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">05 - All\&#x27;altra bellissima ottava</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">21 min</span>
+                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_05_barrili_64kb.mp3', '05 - All\&#x27;altra bellissima ottava')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_05_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">06 - In alto e in basso</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">21 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_06_barrili_64kb.mp3', '06 - In alto e in basso')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_06_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">06 - In alto e in basso</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">21 min</span>
+                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_06_barrili_64kb.mp3', '06 - In alto e in basso')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_06_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">07 - Rinaldo a Filippo</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">10 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_07_barrili_64kb.mp3', '07 - Rinaldo a Filippo')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_07_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">07 - Rinaldo a Filippo</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">10 min</span>
+                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_07_barrili_64kb.mp3', '07 - Rinaldo a Filippo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_07_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">08 - Si torna al memoriale</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">12 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_08_barrili_64kb.mp3', '08 - Si torna al memoriale')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_08_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">08 - Si torna al memoriale</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">12 min</span>
+                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_08_barrili_64kb.mp3', '08 - Si torna al memoriale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_08_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">09 - Il castello dei burattini</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">17 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_09_barrili_64kb.mp3', '09 - Il castello dei burattini')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_09_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">09 - Il castello dei burattini</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">17 min</span>
+                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_09_barrili_64kb.mp3', '09 - Il castello dei burattini')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_09_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">10 - Pelle di Spagna</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">28 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_10_barrili_64kb.mp3', '10 - Pelle di Spagna')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_10_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">10 - Pelle di Spagna</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">28 min</span>
+                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_10_barrili_64kb.mp3', '10 - Pelle di Spagna')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_10_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">11 - Marlborough s\&#x27;en va-t en guerre</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">21 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_11_barrili_64kb.mp3', '11 - Marlborough s\&#x27;en va-t en guerre')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_11_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">11 - Marlborough s\&#x27;en va-t en guerre</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">21 min</span>
+                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_11_barrili_64kb.mp3', '11 - Marlborough s\&#x27;en va-t en guerre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_11_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">12 - Violino di spalla</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">22 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_12_barrili_64kb.mp3', '12 - Violino di spalla')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_12_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">12 - Violino di spalla</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">22 min</span>
+                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_12_barrili_64kb.mp3', '12 - Violino di spalla')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_12_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">13 - Una giornata campale</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">39 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_13_barrili_64kb.mp3', '13 - Una giornata campale')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_13_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">13 - Una giornata campale</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">39 min</span>
+                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_13_barrili_64kb.mp3', '13 - Una giornata campale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_13_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">14 - Il prologo... e l\&#x27;epilogo</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">24 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_14_barrili_64kb.mp3', '14 - Il prologo... e l\&#x27;epilogo')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_14_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">14 - Il prologo... e l\&#x27;epilogo</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">24 min</span>
+                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_14_barrili_64kb.mp3', '14 - Il prologo... e l\&#x27;epilogo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_14_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">15 - Per quei cari bambini</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">23 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_15_barrili_64kb.mp3', '15 - Per quei cari bambini')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_15_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">15 - Per quei cari bambini</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">23 min</span>
+                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_15_barrili_64kb.mp3', '15 - Per quei cari bambini')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_15_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">16 - Mattina e sera</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">26 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_16_barrili_64kb.mp3', '16 - Mattina e sera')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_16_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">16 - Mattina e sera</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">26 min</span>
+                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_16_barrili_64kb.mp3', '16 - Mattina e sera')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_16_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">17 - A tu per tu</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">16 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_17_barrili_64kb.mp3', '17 - A tu per tu')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_17_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">17 - A tu per tu</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">16 min</span>
+                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_17_barrili_64kb.mp3', '17 - A tu per tu')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_17_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">18 - Teste rotte</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">25 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_18_barrili_64kb.mp3', '18 - Teste rotte')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_18_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">18 - Teste rotte</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">25 min</span>
+                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_18_barrili_64kb.mp3', '18 - Teste rotte')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_18_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">19 - Cavalier bagnato</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">29 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_19_barrili_64kb.mp3', '19 - Cavalier bagnato')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_19_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">19 - Cavalier bagnato</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">29 min</span>
+                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_19_barrili_64kb.mp3', '19 - Cavalier bagnato')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_19_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">20 - Galathea for ever</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_20_barrili_64kb.mp3', '20 - Galathea for ever')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_20_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">20 - Galathea for ever</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">4 min</span>
+                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_20_barrili_64kb.mp3', '20 - Galathea for ever')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/galatea_0908_librivox/galatea_20_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 

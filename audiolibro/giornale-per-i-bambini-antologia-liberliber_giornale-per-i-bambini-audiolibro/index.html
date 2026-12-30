@@ -129,6 +129,24 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
 .bp-fact dt { font-size:var(--text-xs); text-transform:uppercase; letter-spacing:.06em; color:var(--secondary-text); }
 .bp-fact dd { margin:.15rem 0 0; font-weight:600; color:var(--text-color); }
 .bp-fact dd a { color:var(--primary-color); text-decoration:none; }
+/* Player notices and the chapter list: these were inline style attributes on
+   every page; the values are unchanged, and the selectors that meet an
+   .ios-button or .index-item rule carry two classes so they still win, as the
+   inline style did (including :hover and :active). */
+.bp-notice { display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.03); border:1px dashed var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; text-align:center; margin-bottom:2rem; width:100%; }
+.bp-notice-text { margin:0 0 1.25rem; font-size:var(--text-lg); color:var(--secondary-text); }
+.bp-notice-text:last-child { margin:0; }
+.ios-button.bp-notice-cta, .ios-button.bp-notice-cta:active { text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; color:white; font-weight:600; background-color:var(--cta); }
+audio.bp-player { height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem; }
+.bp-chapters { margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem; }
+.bp-chapters-title { font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem; }
+.chapters-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem; }
+.bp-ch { display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem; }
+.bp-ch-title { font-weight:600; font-size:var(--text-sm); }
+.bp-ch-actions { display:flex; gap:0.5rem; align-items:center; }
+.bp-ch-dur { font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem; }
+.index-item.bp-ch-btn, .index-item.bp-ch-btn:hover { padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color); }
+button.index-item.bp-ch-btn { cursor:pointer; }
 .bp-authorbio { font-size:var(--text-lg); line-height:1.7; color:var(--secondary-text); max-width:72ch; margin:.2rem 0 1.8rem; }
 </style>
 </head>
@@ -156,7 +174,7 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
     <p class="bp-author">di <b>Giornale per i bambini</b></p>
     <div class="bp-chips"><a class="bp-chip" href="/genere/romanzo/">Romanzo</a><span class="bp-chip">12 h 55 min</span></div>
     
-        <audio id="audio-player-static" class="bp-player" style="height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem;" controls preload="none">
+        <audio id="audio-player-static" class="bp-player" controls preload="none">
             <source src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/001_giornale_per_i_b_sil_coper.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
@@ -176,340 +194,340 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
             </script>
             
         
-            <div class="bp-chapters" style="margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem;">
-                <h2 style="font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem;" id="active-chapter-title">Capitoli</h2>
-                <ul class="chapters-list" style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem;">
+            <div class="bp-chapters">
+                <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
+                <ul class="chapters-list">
                     
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Copertina</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/001_giornale_per_i_b_sil_coper.mp3', 'Copertina')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/001_giornale_per_i_b_sil_coper.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Copertina</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/001_giornale_per_i_b_sil_coper.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/001_giornale_per_i_b_sil_coper.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Come andò...</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/002_giornale_per_i_b_sil_come.mp3', 'Come andò...')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/002_giornale_per_i_b_sil_come.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Come andò...</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">9 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/002_giornale_per_i_b_sil_come.mp3', 'Come andò...')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/002_giornale_per_i_b_sil_come.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La principessa di Nénuphar</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/003_giornale_per_i_b_ser_nenuph.mp3', 'La principessa di Nénuphar')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/003_giornale_per_i_b_ser_nenuph.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La principessa di Nénuphar</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">11 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/003_giornale_per_i_b_ser_nenuph.mp3', 'La principessa di Nénuphar')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/003_giornale_per_i_b_ser_nenuph.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Stiaccia-noci</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/004_giornale_per_i_b_dan_stiac.mp3', 'Stiaccia-noci')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/004_giornale_per_i_b_dan_stiac.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Stiaccia-noci</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">24 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/004_giornale_per_i_b_dan_stiac.mp3', 'Stiaccia-noci')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/004_giornale_per_i_b_dan_stiac.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Le due bambole</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/005_giornale_per_i_b_sil_le_due_b.mp3', 'Le due bambole')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/005_giornale_per_i_b_sil_le_due_b.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Le due bambole</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">14 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/005_giornale_per_i_b_sil_le_due_b.mp3', 'Le due bambole')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/005_giornale_per_i_b_sil_le_due_b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La giunca degli uomini vecchi</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/006_giornale_per_i_b_ser_giunca.mp3', 'La giunca degli uomini vecchi')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/006_giornale_per_i_b_ser_giunca.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La giunca degli uomini vecchi</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">14 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/006_giornale_per_i_b_ser_giunca.mp3', 'La giunca degli uomini vecchi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/006_giornale_per_i_b_ser_giunca.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Il pesciolino d&#x27;oro</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/007_giornale_per_i_b_dan_pesc.mp3', 'Il pesciolino d&#x27;oro')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/007_giornale_per_i_b_dan_pesc.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Il pesciolino d&#x27;oro</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">7 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/007_giornale_per_i_b_dan_pesc.mp3', 'Il pesciolino d&#x27;oro')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/007_giornale_per_i_b_dan_pesc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La vita d&#x27;un passerotto raccontata da lui medesimo</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">32 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/008_giornale_per_i_b_sil_la_vita.mp3', 'La vita d&#x27;un passerotto raccontata da lui medesimo')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/008_giornale_per_i_b_sil_la_vita.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La vita d&#x27;un passerotto raccontata da lui medesimo</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">32 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/008_giornale_per_i_b_sil_la_vita.mp3', 'La vita d&#x27;un passerotto raccontata da lui medesimo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/008_giornale_per_i_b_sil_la_vita.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Bortolino</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/009_giornale_per_i_b_ser_bort.mp3', 'Bortolino')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/009_giornale_per_i_b_ser_bort.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Bortolino</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">14 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/009_giornale_per_i_b_ser_bort.mp3', 'Bortolino')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/009_giornale_per_i_b_ser_bort.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">I viaggi d&#x27;una lacrima di Bice raccontati da lei stessa</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">59 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/010_giornale_per_i_b_dan_viaggi.mp3', 'I viaggi d&#x27;una lacrima di Bice raccontati da lei stessa')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/010_giornale_per_i_b_dan_viaggi.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">I viaggi d&#x27;una lacrima di Bice raccontati da lei stessa</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">59 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/010_giornale_per_i_b_dan_viaggi.mp3', 'I viaggi d&#x27;una lacrima di Bice raccontati da lei stessa')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/010_giornale_per_i_b_dan_viaggi.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La Regina Bella</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">41 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/011_giornale_per_i_b_sil_la_regina.mp3', 'La Regina Bella')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/011_giornale_per_i_b_sil_la_regina.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La Regina Bella</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">41 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/011_giornale_per_i_b_sil_la_regina.mp3', 'La Regina Bella')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/011_giornale_per_i_b_sil_la_regina.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Provvidenza, buona speranza</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/012_giornale_per_i_b_ser_provv.mp3', 'Provvidenza, buona speranza')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/012_giornale_per_i_b_ser_provv.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Provvidenza, buona speranza</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">13 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/012_giornale_per_i_b_ser_provv.mp3', 'Provvidenza, buona speranza')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/012_giornale_per_i_b_ser_provv.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Un viaggio nel paese di Bengodi</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/013_giornale_per_i_b_dan_bengod.mp3', 'Un viaggio nel paese di Bengodi')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/013_giornale_per_i_b_dan_bengod.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Un viaggio nel paese di Bengodi</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">14 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/013_giornale_per_i_b_dan_bengod.mp3', 'Un viaggio nel paese di Bengodi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/013_giornale_per_i_b_dan_bengod.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">I quattro musicanti</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/014_giornale_per_i_b_sil_i_quattro.mp3', 'I quattro musicanti')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/014_giornale_per_i_b_sil_i_quattro.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">I quattro musicanti</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">14 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/014_giornale_per_i_b_sil_i_quattro.mp3', 'I quattro musicanti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/014_giornale_per_i_b_sil_i_quattro.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Il lavoro del giorno di Natale</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/015_giornale_per_i_b_ser_natal.mp3', 'Il lavoro del giorno di Natale')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/015_giornale_per_i_b_ser_natal.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Il lavoro del giorno di Natale</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">14 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/015_giornale_per_i_b_ser_natal.mp3', 'Il lavoro del giorno di Natale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/015_giornale_per_i_b_ser_natal.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Dovere</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/016_giornale_per_i_b_dan_dover.mp3', 'Dovere')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/016_giornale_per_i_b_dan_dover.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Dovere</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">24 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/016_giornale_per_i_b_dan_dover.mp3', 'Dovere')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/016_giornale_per_i_b_dan_dover.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Il primo premio. Racconto russo.</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/017_giornale_per_i_b_sil_il_primo.mp3', 'Il primo premio. Racconto russo.')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/017_giornale_per_i_b_sil_il_primo.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Il primo premio. Racconto russo.</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">11 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/017_giornale_per_i_b_sil_il_primo.mp3', 'Il primo premio. Racconto russo.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/017_giornale_per_i_b_sil_il_primo.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Novella Indiana</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/018_giornale_per_i_b_ser_india.mp3', 'Novella Indiana')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/018_giornale_per_i_b_ser_india.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Novella Indiana</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">6 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/018_giornale_per_i_b_ser_india.mp3', 'Novella Indiana')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/018_giornale_per_i_b_ser_india.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Nennella o le uova di Pasqua</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/019_giornale_per_i_b_dan_nenne.mp3', 'Nennella o le uova di Pasqua')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/019_giornale_per_i_b_dan_nenne.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Nennella o le uova di Pasqua</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">18 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/019_giornale_per_i_b_dan_nenne.mp3', 'Nennella o le uova di Pasqua')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/019_giornale_per_i_b_dan_nenne.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La principessa coi capelli d&#x27;oro</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">39 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/020_giornale_per_i_b_sil_la_princip.mp3', 'La principessa coi capelli d&#x27;oro')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/020_giornale_per_i_b_sil_la_princip.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La principessa coi capelli d&#x27;oro</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">39 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/020_giornale_per_i_b_sil_la_princip.mp3', 'La principessa coi capelli d&#x27;oro')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/020_giornale_per_i_b_sil_la_princip.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sarta delle bambole</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">56 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/021_giornale_per_i_b_ser_sarta.mp3', 'La sarta delle bambole')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/021_giornale_per_i_b_ser_sarta.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sarta delle bambole</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">56 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/021_giornale_per_i_b_ser_sarta.mp3', 'La sarta delle bambole')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/021_giornale_per_i_b_ser_sarta.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Belinda e il mostro</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">34 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/022_giornale_per_i_b_dan_belind.mp3', 'Belinda e il mostro')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/022_giornale_per_i_b_dan_belind.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Belinda e il mostro</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">34 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/022_giornale_per_i_b_dan_belind.mp3', 'Belinda e il mostro')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/022_giornale_per_i_b_dan_belind.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La vecchina</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/023_giornale_per_i_b_sil_la_vecchina.mp3', 'La vecchina')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/023_giornale_per_i_b_sil_la_vecchina.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La vecchina</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">13 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/023_giornale_per_i_b_sil_la_vecchina.mp3', 'La vecchina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/023_giornale_per_i_b_sil_la_vecchina.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La principessa e le noci</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/024_giornale_per_i_b_ser_noci.mp3', 'La principessa e le noci')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/024_giornale_per_i_b_ser_noci.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La principessa e le noci</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">9 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/024_giornale_per_i_b_ser_noci.mp3', 'La principessa e le noci')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/024_giornale_per_i_b_ser_noci.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Il cavallo di bronzo</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/025_giornale_per_i_b_dan_il_cav.mp3', 'Il cavallo di bronzo')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/025_giornale_per_i_b_dan_il_cav.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Il cavallo di bronzo</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">14 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/025_giornale_per_i_b_dan_il_cav.mp3', 'Il cavallo di bronzo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/025_giornale_per_i_b_dan_il_cav.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Il capo d&#x27;anno del gigante</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/026_giornale_per_i_b_sil_il_capo.mp3', 'Il capo d&#x27;anno del gigante')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/026_giornale_per_i_b_sil_il_capo.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Il capo d&#x27;anno del gigante</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">19 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/026_giornale_per_i_b_sil_il_capo.mp3', 'Il capo d&#x27;anno del gigante')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/026_giornale_per_i_b_sil_il_capo.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Il dittamo del buon cuore</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/027_giornale_per_i_b_ser_dittam.mp3', 'Il dittamo del buon cuore')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/027_giornale_per_i_b_ser_dittam.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Il dittamo del buon cuore</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">14 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/027_giornale_per_i_b_ser_dittam.mp3', 'Il dittamo del buon cuore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/027_giornale_per_i_b_ser_dittam.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La scuola dell&#x27;esperienza</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">33 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/028_giornale_per_i_b_dan_la_scu.mp3', 'La scuola dell&#x27;esperienza')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/028_giornale_per_i_b_dan_la_scu.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La scuola dell&#x27;esperienza</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">33 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/028_giornale_per_i_b_dan_la_scu.mp3', 'La scuola dell&#x27;esperienza')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/028_giornale_per_i_b_dan_la_scu.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Chioma d&#x27;argento</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/029_giornale_per_i_b_sil_chioma.mp3', 'Chioma d&#x27;argento')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/029_giornale_per_i_b_sil_chioma.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Chioma d&#x27;argento</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/029_giornale_per_i_b_sil_chioma.mp3', 'Chioma d&#x27;argento')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/029_giornale_per_i_b_sil_chioma.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Chi non ha coraggio non vada alla guerra</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">39 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/030_giornale_per_i_b_ser_guerra.mp3', 'Chi non ha coraggio non vada alla guerra')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/030_giornale_per_i_b_ser_guerra.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Chi non ha coraggio non vada alla guerra</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">39 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/030_giornale_per_i_b_ser_guerra.mp3', 'Chi non ha coraggio non vada alla guerra')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/030_giornale_per_i_b_ser_guerra.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La signorina delle api</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/031_giornale_per_i_b_dan_la_sig.mp3', 'La signorina delle api')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/031_giornale_per_i_b_dan_la_sig.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La signorina delle api</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">16 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/031_giornale_per_i_b_dan_la_sig.mp3', 'La signorina delle api')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/031_giornale_per_i_b_dan_la_sig.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Il manuale e la fata</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/032_giornale_per_i_b_sil_il_manuale.mp3', 'Il manuale e la fata')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/032_giornale_per_i_b_sil_il_manuale.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Il manuale e la fata</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">14 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/032_giornale_per_i_b_sil_il_manuale.mp3', 'Il manuale e la fata')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/032_giornale_per_i_b_sil_il_manuale.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La gita di piacere della famiglia Disgraziati</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/033_giornale_per_i_b_ser_disgra.mp3', 'La gita di piacere della famiglia Disgraziati')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/033_giornale_per_i_b_ser_disgra.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La gita di piacere della famiglia Disgraziati</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/033_giornale_per_i_b_ser_disgra.mp3', 'La gita di piacere della famiglia Disgraziati')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/033_giornale_per_i_b_ser_disgra.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Pipì o lo scimmiottino color di rosa</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">40 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/034_giornale_per_i_b_dan_pipi.mp3', 'Pipì o lo scimmiottino color di rosa')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/034_giornale_per_i_b_dan_pipi.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Pipì o lo scimmiottino color di rosa</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">40 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/034_giornale_per_i_b_dan_pipi.mp3', 'Pipì o lo scimmiottino color di rosa')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/034_giornale_per_i_b_dan_pipi.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Buon giorno Annuccia!</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">26 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/035_giornale_per_i_b_sil_buongio.mp3', 'Buon giorno Annuccia!')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/035_giornale_per_i_b_sil_buongio.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Buon giorno Annuccia!</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">26 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/035_giornale_per_i_b_sil_buongio.mp3', 'Buon giorno Annuccia!')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/035_giornale_per_i_b_sil_buongio.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Il cavaliere magico</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/036_giornale_per_i_b_ser_trott.mp3', 'Il cavaliere magico')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/036_giornale_per_i_b_ser_trott.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Il cavaliere magico</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">9 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/036_giornale_per_i_b_ser_trott.mp3', 'Il cavaliere magico')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/036_giornale_per_i_b_ser_trott.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Il soldo bucato</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">12 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/037_giornale_per_i_b_dan_il_sold.mp3', 'Il soldo bucato')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/037_giornale_per_i_b_dan_il_sold.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Il soldo bucato</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">12 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/037_giornale_per_i_b_dan_il_sold.mp3', 'Il soldo bucato')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/037_giornale_per_i_b_dan_il_sold.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 

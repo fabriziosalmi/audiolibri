@@ -129,6 +129,24 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
 .bp-fact dt { font-size:var(--text-xs); text-transform:uppercase; letter-spacing:.06em; color:var(--secondary-text); }
 .bp-fact dd { margin:.15rem 0 0; font-weight:600; color:var(--text-color); }
 .bp-fact dd a { color:var(--primary-color); text-decoration:none; }
+/* Player notices and the chapter list: these were inline style attributes on
+   every page; the values are unchanged, and the selectors that meet an
+   .ios-button or .index-item rule carry two classes so they still win, as the
+   inline style did (including :hover and :active). */
+.bp-notice { display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.03); border:1px dashed var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; text-align:center; margin-bottom:2rem; width:100%; }
+.bp-notice-text { margin:0 0 1.25rem; font-size:var(--text-lg); color:var(--secondary-text); }
+.bp-notice-text:last-child { margin:0; }
+.ios-button.bp-notice-cta, .ios-button.bp-notice-cta:active { text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; color:white; font-weight:600; background-color:var(--cta); }
+audio.bp-player { height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem; }
+.bp-chapters { margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem; }
+.bp-chapters-title { font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem; }
+.chapters-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem; }
+.bp-ch { display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem; }
+.bp-ch-title { font-weight:600; font-size:var(--text-sm); }
+.bp-ch-actions { display:flex; gap:0.5rem; align-items:center; }
+.bp-ch-dur { font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem; }
+.index-item.bp-ch-btn, .index-item.bp-ch-btn:hover { padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color); }
+button.index-item.bp-ch-btn { cursor:pointer; }
 .bp-authorbio { font-size:var(--text-lg); line-height:1.7; color:var(--secondary-text); max-width:72ch; margin:.2rem 0 1.8rem; }
 </style>
 </head>
@@ -156,7 +174,7 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
     <p class="bp-author">di <b><a href="/autore/luigi-pirandello/">Luigi Pirandello</a></b></p>
     <div class="bp-chips"><a class="bp-chip" href="/genere/racconto/">Racconto</a><span class="bp-chip">6 h 45 min</span></div>
     
-        <audio id="audio-player-static" class="bp-player" style="height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem;" controls preload="none">
+        <audio id="audio-player-static" class="bp-player" controls preload="none">
             <source src="https://archive.org/download/novelle_04_1111_librivox/novelle04_00_pirandello_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
@@ -176,169 +194,169 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
             </script>
             
         
-            <div class="bp-chapters" style="margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem;">
-                <h2 style="font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem;" id="active-chapter-title">Capitoli</h2>
-                <ul class="chapters-list" style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem;">
+            <div class="bp-chapters">
+                <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
+                <ul class="chapters-list">
                     
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">00 - Avvertenza</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_00_pirandello_64kb.mp3', '00 - Avvertenza')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_00_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">00 - Avvertenza</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">3 min</span>
+                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_00_pirandello_64kb.mp3', '00 - Avvertenza')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_00_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">01 - L&#x27;Uomo Solo</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">19 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_01_pirandello_64kb.mp3', '01 - L&#x27;Uomo Solo')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_01_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">01 - L&#x27;Uomo Solo</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">19 min</span>
+                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_01_pirandello_64kb.mp3', '01 - L&#x27;Uomo Solo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_01_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">02 - La Cassa Riposta</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">29 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_02_pirandello_64kb.mp3', '02 - La Cassa Riposta')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_02_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">02 - La Cassa Riposta</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">29 min</span>
+                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_02_pirandello_64kb.mp3', '02 - La Cassa Riposta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_02_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">03 - Il Treno ha Fischiato...</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">18 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_03_pirandello_64kb.mp3', '03 - Il Treno ha Fischiato...')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_03_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">03 - Il Treno ha Fischiato...</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">18 min</span>
+                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_03_pirandello_64kb.mp3', '03 - Il Treno ha Fischiato...')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_03_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">04 - Zia Michelina</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">27 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_04_pirandello_64kb.mp3', '04 - Zia Michelina')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_04_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">04 - Zia Michelina</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">27 min</span>
+                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_04_pirandello_64kb.mp3', '04 - Zia Michelina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_04_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">05 - Il Professor Terremoto</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">18 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_05_pirandello_64kb.mp3', '05 - Il Professor Terremoto')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_05_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">05 - Il Professor Terremoto</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">18 min</span>
+                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_05_pirandello_64kb.mp3', '05 - Il Professor Terremoto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_05_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">06 - La Veste Lunga</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">36 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_06_pirandello_64kb.mp3', '06 - La Veste Lunga')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_06_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">06 - La Veste Lunga</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">36 min</span>
+                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_06_pirandello_64kb.mp3', '06 - La Veste Lunga')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_06_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">07 - I Nostri Ricordi</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">24 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_07_pirandello_64kb.mp3', '07 - I Nostri Ricordi')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_07_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">07 - I Nostri Ricordi</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">24 min</span>
+                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_07_pirandello_64kb.mp3', '07 - I Nostri Ricordi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_07_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">08 - Di Guardia</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">27 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_08_pirandello_64kb.mp3', '08 - Di Guardia')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_08_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">08 - Di Guardia</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">27 min</span>
+                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_08_pirandello_64kb.mp3', '08 - Di Guardia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_08_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">09 - Dono della Vergine Maria</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">31 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_09_pirandello_64kb.mp3', '09 - Dono della Vergine Maria')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_09_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">09 - Dono della Vergine Maria</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">31 min</span>
+                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_09_pirandello_64kb.mp3', '09 - Dono della Vergine Maria')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_09_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">10 - La Verit</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">19 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_10_pirandello_64kb.mp3', '10 - La Verit')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_10_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">10 - La Verit</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">19 min</span>
+                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_10_pirandello_64kb.mp3', '10 - La Verit')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_10_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">11 - Volare</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">25 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_11_pirandello_64kb.mp3', '11 - Volare')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_11_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">11 - Volare</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">25 min</span>
+                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_11_pirandello_64kb.mp3', '11 - Volare')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_11_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">12 - Il Coppo</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">18 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_12_pirandello_64kb.mp3', '12 - Il Coppo')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_12_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">12 - Il Coppo</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">18 min</span>
+                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_12_pirandello_64kb.mp3', '12 - Il Coppo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_12_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">13 - La Trappola</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">22 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_13_pirandello_64kb.mp3', '13 - La Trappola')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_13_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">13 - La Trappola</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">22 min</span>
+                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_13_pirandello_64kb.mp3', '13 - La Trappola')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_13_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">14 - Notizie del Mondo (prima parte)</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">26 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_14_pirandello_64kb.mp3', '14 - Notizie del Mondo (prima parte)')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_14_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">14 - Notizie del Mondo (prima parte)</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">26 min</span>
+                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_14_pirandello_64kb.mp3', '14 - Notizie del Mondo (prima parte)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_14_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">15 - Notizie del Mondo (seconda parte)</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">14 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_15_pirandello_64kb.mp3', '15 - Notizie del Mondo (seconda parte)')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_15_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">15 - Notizie del Mondo (seconda parte)</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">14 min</span>
+                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_15_pirandello_64kb.mp3', '15 - Notizie del Mondo (seconda parte)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_15_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">16 - Notizie del Mondo (terza parte)</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">22 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_16_pirandello_64kb.mp3', '16 - Notizie del Mondo (terza parte)')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_16_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">16 - Notizie del Mondo (terza parte)</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">22 min</span>
+                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_16_pirandello_64kb.mp3', '16 - Notizie del Mondo (terza parte)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_16_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">17 - La Tragedia d&#x27;un Personaggio</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">19 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_17_pirandello_64kb.mp3', '17 - La Tragedia d&#x27;un Personaggio')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_17_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">17 - La Tragedia d&#x27;un Personaggio</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">19 min</span>
+                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_17_pirandello_64kb.mp3', '17 - La Tragedia d&#x27;un Personaggio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_17_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 

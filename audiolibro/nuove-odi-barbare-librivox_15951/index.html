@@ -129,6 +129,24 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
 .bp-fact dt { font-size:var(--text-xs); text-transform:uppercase; letter-spacing:.06em; color:var(--secondary-text); }
 .bp-fact dd { margin:.15rem 0 0; font-weight:600; color:var(--text-color); }
 .bp-fact dd a { color:var(--primary-color); text-decoration:none; }
+/* Player notices and the chapter list: these were inline style attributes on
+   every page; the values are unchanged, and the selectors that meet an
+   .ios-button or .index-item rule carry two classes so they still win, as the
+   inline style did (including :hover and :active). */
+.bp-notice { display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.03); border:1px dashed var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; text-align:center; margin-bottom:2rem; width:100%; }
+.bp-notice-text { margin:0 0 1.25rem; font-size:var(--text-lg); color:var(--secondary-text); }
+.bp-notice-text:last-child { margin:0; }
+.ios-button.bp-notice-cta, .ios-button.bp-notice-cta:active { text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; color:white; font-weight:600; background-color:var(--cta); }
+audio.bp-player { height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem; }
+.bp-chapters { margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem; }
+.bp-chapters-title { font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem; }
+.chapters-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem; }
+.bp-ch { display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem; }
+.bp-ch-title { font-weight:600; font-size:var(--text-sm); }
+.bp-ch-actions { display:flex; gap:0.5rem; align-items:center; }
+.bp-ch-dur { font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem; }
+.index-item.bp-ch-btn, .index-item.bp-ch-btn:hover { padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color); }
+button.index-item.bp-ch-btn { cursor:pointer; }
 .bp-authorbio { font-size:var(--text-lg); line-height:1.7; color:var(--secondary-text); max-width:72ch; margin:.2rem 0 1.8rem; }
 </style>
 </head>
@@ -156,7 +174,7 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
     <p class="bp-author">di <b><a href="/autore/giosue-carducci/">Giosuè Carducci</a></b></p>
     <div class="bp-chips"><a class="bp-chip" href="/genere/poesia/">Poesia</a><span class="bp-chip">1 h 15 min</span></div>
     
-        <audio id="audio-player-static" class="bp-player" style="height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem;" controls preload="none">
+        <audio id="audio-player-static" class="bp-player" controls preload="none">
             <source src="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_01_carducci_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
@@ -176,223 +194,223 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
             </script>
             
         
-            <div class="bp-chapters" style="margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem;">
-                <h2 style="font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem;" id="active-chapter-title">Capitoli</h2>
-                <ul class="chapters-list" style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem;">
+            <div class="bp-chapters">
+                <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
+                <ul class="chapters-list">
                     
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">01 - La lirica (Dalle Odi di A. v. Platen)</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_01_carducci_64kb.mp3', '01 - La lirica (Dalle Odi di A. v. Platen)')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_01_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">01 - La lirica (Dalle Odi di A. v. Platen)</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_01_carducci_64kb.mp3', '01 - La lirica (Dalle Odi di A. v. Platen)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_01_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">02 - All&#x27;aurora</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_02_carducci_64kb.mp3', '02 - All&#x27;aurora')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_02_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">02 - All&#x27;aurora</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">6 min</span>
+                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_02_carducci_64kb.mp3', '02 - All&#x27;aurora')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_02_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">03 - Sogno d&#x27;estate</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_03_carducci_64kb.mp3', '03 - Sogno d&#x27;estate')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_03_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">03 - Sogno d&#x27;estate</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">4 min</span>
+                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_03_carducci_64kb.mp3', '03 - Sogno d&#x27;estate')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_03_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">04 - Sirmione</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_04_carducci_64kb.mp3', '04 - Sirmione')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_04_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">04 - Sirmione</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">4 min</span>
+                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_04_carducci_64kb.mp3', '04 - Sirmione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_04_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">05 - Alla regina d&#x27;Italia XX nov. MDCCCLXXVIII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_05_carducci_64kb.mp3', '05 - Alla regina d&#x27;Italia XX nov. MDCCCLXXVIII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_05_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">05 - Alla regina d&#x27;Italia XX nov. MDCCCLXXVIII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">2 min</span>
+                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_05_carducci_64kb.mp3', '05 - Alla regina d&#x27;Italia XX nov. MDCCCLXXVIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_05_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">06 - Saluto italico</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_06_carducci_64kb.mp3', '06 - Saluto italico')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_06_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">06 - Saluto italico</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">2 min</span>
+                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_06_carducci_64kb.mp3', '06 - Saluto italico')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_06_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">07 - Pe&#x27;l Chiarone da Civitavecchia (leggendo il MARLOWE)</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_07_carducci_64kb.mp3', '07 - Pe&#x27;l Chiarone da Civitavecchia (leggendo il MARLOWE)')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_07_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">07 - Pe&#x27;l Chiarone da Civitavecchia (leggendo il MARLOWE)</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">5 min</span>
+                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_07_carducci_64kb.mp3', '07 - Pe&#x27;l Chiarone da Civitavecchia (leggendo il MARLOWE)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_07_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">08 - Per la morte di Napoleone Eugenio</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_08_carducci_64kb.mp3', '08 - Per la morte di Napoleone Eugenio')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_08_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">08 - Per la morte di Napoleone Eugenio</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">3 min</span>
+                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_08_carducci_64kb.mp3', '08 - Per la morte di Napoleone Eugenio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_08_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">09 - Fuori alla certosa di Bologna</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_09_carducci_64kb.mp3', '09 - Fuori alla certosa di Bologna')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_09_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">09 - Fuori alla certosa di Bologna</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">3 min</span>
+                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_09_carducci_64kb.mp3', '09 - Fuori alla certosa di Bologna')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_09_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">10 - Figurine Vecchie</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_10_carducci_64kb.mp3', '10 - Figurine Vecchie')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_10_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">10 - Figurine Vecchie</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_10_carducci_64kb.mp3', '10 - Figurine Vecchie')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_10_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">11 - Ragioni metriche</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_11_carducci_64kb.mp3', '11 - Ragioni metriche')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_11_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">11 - Ragioni metriche</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_11_carducci_64kb.mp3', '11 - Ragioni metriche')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_11_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">12 - La madre (gruppo di Adriano Cecioni)</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_12_carducci_64kb.mp3', '12 - La madre (gruppo di Adriano Cecioni)')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_12_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">12 - La madre (gruppo di Adriano Cecioni)</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">2 min</span>
+                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_12_carducci_64kb.mp3', '12 - La madre (gruppo di Adriano Cecioni)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_12_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">13 - Una sera di san Pietro</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_13_carducci_64kb.mp3', '13 - Una sera di san Pietro')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_13_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">13 - Una sera di san Pietro</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">3 min</span>
+                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_13_carducci_64kb.mp3', '13 - Una sera di san Pietro')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_13_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">14 - Per le nozze di mia figlia</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_14_carducci_64kb.mp3', '14 - Per le nozze di mia figlia')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_14_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">14 - Per le nozze di mia figlia</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">3 min</span>
+                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_14_carducci_64kb.mp3', '14 - Per le nozze di mia figlia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_14_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">15 - Ave (in morte di G. P.)</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_15_carducci_64kb.mp3', '15 - Ave (in morte di G. P.)')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_15_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">15 - Ave (in morte di G. P.)</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_15_carducci_64kb.mp3', '15 - Ave (in morte di G. P.)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_15_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">16 - A Giuseppe Garibaldi III nov. MDCCCLXXX</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_16_carducci_64kb.mp3', '16 - A Giuseppe Garibaldi III nov. MDCCCLXXX')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_16_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">16 - A Giuseppe Garibaldi III nov. MDCCCLXXX</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">2 min</span>
+                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_16_carducci_64kb.mp3', '16 - A Giuseppe Garibaldi III nov. MDCCCLXXX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_16_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">17 - Alla mensa dell&#x27;amico (Giuseppe Chiarini)</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_17_carducci_64kb.mp3', '17 - Alla mensa dell&#x27;amico (Giuseppe Chiarini)')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_17_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">17 - Alla mensa dell&#x27;amico (Giuseppe Chiarini)</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_17_carducci_64kb.mp3', '17 - Alla mensa dell&#x27;amico (Giuseppe Chiarini)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_17_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">18 - Nevicata</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_18_carducci_64kb.mp3', '18 - Nevicata')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_18_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">18 - Nevicata</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_18_carducci_64kb.mp3', '18 - Nevicata')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_18_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">19 - Notte d&#x27;estate (dalle Odi di Fr. G. Klopstock)</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_19_carducci_64kb.mp3', '19 - Notte d&#x27;estate (dalle Odi di Fr. G. Klopstock)')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_19_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">19 - Notte d&#x27;estate (dalle Odi di Fr. G. Klopstock)</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_19_carducci_64kb.mp3', '19 - Notte d&#x27;estate (dalle Odi di Fr. G. Klopstock)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_19_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">20 - Tombe precoci (dalle Odi di Fr. G. Klopstock)</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_20_carducci_64kb.mp3', '20 - Tombe precoci (dalle Odi di Fr. G. Klopstock)')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_20_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">20 - Tombe precoci (dalle Odi di Fr. G. Klopstock)</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_20_carducci_64kb.mp3', '20 - Tombe precoci (dalle Odi di Fr. G. Klopstock)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_20_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">21 - Sirmio (tradotto da Aloysius Alex Michelangeli )</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_21_carducci_64kb.mp3', '21 - Sirmio (tradotto da Aloysius Alex Michelangeli )')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_21_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">21 - Sirmio (tradotto da Aloysius Alex Michelangeli )</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">5 min</span>
+                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_21_carducci_64kb.mp3', '21 - Sirmio (tradotto da Aloysius Alex Michelangeli )')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_21_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">22 - An die Königin von Italien (tradotto da Julius Schanz)</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_22_carducci_64kb.mp3', '22 - An die Königin von Italien (tradotto da Julius Schanz)')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_22_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">22 - An die Königin von Italien (tradotto da Julius Schanz)</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">3 min</span>
+                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_22_carducci_64kb.mp3', '22 - An die Königin von Italien (tradotto da Julius Schanz)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_22_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">23 - Auf den Tod von Eugen Napoleon (tradotto da Nicolò Claus)</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_23_carducci_64kb.mp3', '23 - Auf den Tod von Eugen Napoleon (tradotto da Nicolò Claus)')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_23_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">23 - Auf den Tod von Eugen Napoleon (tradotto da Nicolò Claus)</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">4 min</span>
+                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_23_carducci_64kb.mp3', '23 - Auf den Tod von Eugen Napoleon (tradotto da Nicolò Claus)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_23_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">24 - Die Mutter (vor einer Marmorgruppe Adrian Cecionis) - (trad. da Woldemar Kaden)</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_24_carducci_64kb.mp3', '24 - Die Mutter (vor einer Marmorgruppe Adrian Cecionis) - (trad. da Woldemar Kaden)')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_24_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">24 - Die Mutter (vor einer Marmorgruppe Adrian Cecionis) - (trad. da Woldemar Kaden)</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">2 min</span>
+                        <button onclick="playChapter('https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_24_carducci_64kb.mp3', '24 - Die Mutter (vor einer Marmorgruppe Adrian Cecionis) - (trad. da Woldemar Kaden)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/nuove_odi_barbare_2102_librivox/nuoveodibarbare_24_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 

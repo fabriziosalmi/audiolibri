@@ -129,6 +129,24 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
 .bp-fact dt { font-size:var(--text-xs); text-transform:uppercase; letter-spacing:.06em; color:var(--secondary-text); }
 .bp-fact dd { margin:.15rem 0 0; font-weight:600; color:var(--text-color); }
 .bp-fact dd a { color:var(--primary-color); text-decoration:none; }
+/* Player notices and the chapter list: these were inline style attributes on
+   every page; the values are unchanged, and the selectors that meet an
+   .ios-button or .index-item rule carry two classes so they still win, as the
+   inline style did (including :hover and :active). */
+.bp-notice { display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.03); border:1px dashed var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; text-align:center; margin-bottom:2rem; width:100%; }
+.bp-notice-text { margin:0 0 1.25rem; font-size:var(--text-lg); color:var(--secondary-text); }
+.bp-notice-text:last-child { margin:0; }
+.ios-button.bp-notice-cta, .ios-button.bp-notice-cta:active { text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; color:white; font-weight:600; background-color:var(--cta); }
+audio.bp-player { height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem; }
+.bp-chapters { margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem; }
+.bp-chapters-title { font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem; }
+.chapters-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem; }
+.bp-ch { display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem; }
+.bp-ch-title { font-weight:600; font-size:var(--text-sm); }
+.bp-ch-actions { display:flex; gap:0.5rem; align-items:center; }
+.bp-ch-dur { font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem; }
+.index-item.bp-ch-btn, .index-item.bp-ch-btn:hover { padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color); }
+button.index-item.bp-ch-btn { cursor:pointer; }
 .bp-authorbio { font-size:var(--text-lg); line-height:1.7; color:var(--secondary-text); max-width:72ch; margin:.2rem 0 1.8rem; }
 </style>
 </head>
@@ -156,7 +174,7 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
     <p class="bp-author">di <b><a href="/autore/nathaniel-hawthorne/">Nathaniel Hawthorne</a></b></p>
     <div class="bp-chips"><a class="bp-chip" href="/genere/romanzo/">Romanzo</a><span class="bp-chip">10 h 28 min</span></div>
     
-        <audio id="audio-player-static" class="bp-player" style="height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem;" controls preload="none">
+        <audio id="audio-player-static" class="bp-player" controls preload="none">
             <source src="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/001_hawthorne_lettera_mc_coperti.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
@@ -176,250 +194,250 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
             </script>
             
         
-            <div class="bp-chapters" style="margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem;">
-                <h2 style="font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem;" id="active-chapter-title">Capitoli</h2>
-                <ul class="chapters-list" style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem;">
+            <div class="bp-chapters">
+                <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
+                <ul class="chapters-list">
                     
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Copertina</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/001_hawthorne_lettera_mc_coperti.mp3', 'Copertina')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/001_hawthorne_lettera_mc_coperti.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Copertina</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">—</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/001_hawthorne_lettera_mc_coperti.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/001_hawthorne_lettera_mc_coperti.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Preambolo alla seconda edizione</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">2 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/002_hawthorne_lettera_mc_preambo.mp3', 'Preambolo alla seconda edizione')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/002_hawthorne_lettera_mc_preambo.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Preambolo alla seconda edizione</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">2 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/002_hawthorne_lettera_mc_preambo.mp3', 'Preambolo alla seconda edizione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/002_hawthorne_lettera_mc_preambo.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La Dogana. Introduzione a &quot;La lettera scarlatta&quot;</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 h 50 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/003_hawthorne_lettera_mc_la_doga.mp3', 'La Dogana. Introduzione a &quot;La lettera scarlatta&quot;')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/003_hawthorne_lettera_mc_la_doga.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La Dogana. Introduzione a &quot;La lettera scarlatta&quot;</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 h 50 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/003_hawthorne_lettera_mc_la_doga.mp3', 'La Dogana. Introduzione a &quot;La lettera scarlatta&quot;')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/003_hawthorne_lettera_mc_la_doga.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">I. La porta della prigione</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">3 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/004_hawthorne_lettera_mc_capi_01.mp3', 'I. La porta della prigione')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/004_hawthorne_lettera_mc_capi_01.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">I. La porta della prigione</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">3 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/004_hawthorne_lettera_mc_capi_01.mp3', 'I. La porta della prigione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/004_hawthorne_lettera_mc_capi_01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">II. La piazza del mercato</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">25 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/005_hawthorne_lettera_mc_capi_02.mp3', 'II. La piazza del mercato')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/005_hawthorne_lettera_mc_capi_02.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">II. La piazza del mercato</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">25 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/005_hawthorne_lettera_mc_capi_02.mp3', 'II. La piazza del mercato')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/005_hawthorne_lettera_mc_capi_02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">III. Il riconoscimento</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">23 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/006_hawthorne_lettera_mc_capi_03.mp3', 'III. Il riconoscimento')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/006_hawthorne_lettera_mc_capi_03.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">III. Il riconoscimento</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">23 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/006_hawthorne_lettera_mc_capi_03.mp3', 'III. Il riconoscimento')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/006_hawthorne_lettera_mc_capi_03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">IV. L&#x27;incontro</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/007_hawthorne_lettera_mc_capi_04.mp3', 'IV. L&#x27;incontro')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/007_hawthorne_lettera_mc_capi_04.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">IV. L&#x27;incontro</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">17 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/007_hawthorne_lettera_mc_capi_04.mp3', 'IV. L&#x27;incontro')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/007_hawthorne_lettera_mc_capi_04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">V. Hester e il suo ago</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">26 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/008_hawthorne_lettera_mc_capi_05.mp3', 'V. Hester e il suo ago')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/008_hawthorne_lettera_mc_capi_05.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">V. Hester e il suo ago</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">26 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/008_hawthorne_lettera_mc_capi_05.mp3', 'V. Hester e il suo ago')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/008_hawthorne_lettera_mc_capi_05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">VI. Perla</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">26 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/009_hawthorne_lettera_mc_capi_06.mp3', 'VI. Perla')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/009_hawthorne_lettera_mc_capi_06.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">VI. Perla</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">26 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/009_hawthorne_lettera_mc_capi_06.mp3', 'VI. Perla')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/009_hawthorne_lettera_mc_capi_06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">VII. Il Palazzo del Governatore</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/010_hawthorne_lettera_mc_capi_07.mp3', 'VII. Il Palazzo del Governatore')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/010_hawthorne_lettera_mc_capi_07.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">VII. Il Palazzo del Governatore</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">18 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/010_hawthorne_lettera_mc_capi_07.mp3', 'VII. Il Palazzo del Governatore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/010_hawthorne_lettera_mc_capi_07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">VIII. Il piccolo elfo e il sacerdote</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">23 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/011_hawthorne_lettera_mc_capi_08.mp3', 'VIII. Il piccolo elfo e il sacerdote')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/011_hawthorne_lettera_mc_capi_08.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">VIII. Il piccolo elfo e il sacerdote</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">23 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/011_hawthorne_lettera_mc_capi_08.mp3', 'VIII. Il piccolo elfo e il sacerdote')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/011_hawthorne_lettera_mc_capi_08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">IX. Il medico</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/012_hawthorne_lettera_mc_capi_09.mp3', 'IX. Il medico')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/012_hawthorne_lettera_mc_capi_09.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">IX. Il medico</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">27 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/012_hawthorne_lettera_mc_capi_09.mp3', 'IX. Il medico')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/012_hawthorne_lettera_mc_capi_09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">X. Il medico e il paziente</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">25 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/013_hawthorne_lettera_mc_capi_10.mp3', 'X. Il medico e il paziente')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/013_hawthorne_lettera_mc_capi_10.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">X. Il medico e il paziente</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">25 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/013_hawthorne_lettera_mc_capi_10.mp3', 'X. Il medico e il paziente')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/013_hawthorne_lettera_mc_capi_10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XI. I recessi d&#x27;un cuore</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/014_hawthorne_lettera_mc_capi_11.mp3', 'XI. I recessi d&#x27;un cuore')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/014_hawthorne_lettera_mc_capi_11.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XI. I recessi d&#x27;un cuore</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">19 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/014_hawthorne_lettera_mc_capi_11.mp3', 'XI. I recessi d&#x27;un cuore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/014_hawthorne_lettera_mc_capi_11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XII. La veglia del pastore</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">29 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/015_hawthorne_lettera_mc_capi_12.mp3', 'XII. La veglia del pastore')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/015_hawthorne_lettera_mc_capi_12.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XII. La veglia del pastore</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">29 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/015_hawthorne_lettera_mc_capi_12.mp3', 'XII. La veglia del pastore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/015_hawthorne_lettera_mc_capi_12.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XIII. Un altro aspetto di Hester</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">23 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/016_hawthorne_lettera_mc_capi_13.mp3', 'XIII. Un altro aspetto di Hester')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/016_hawthorne_lettera_mc_capi_13.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XIII. Un altro aspetto di Hester</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">23 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/016_hawthorne_lettera_mc_capi_13.mp3', 'XIII. Un altro aspetto di Hester')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/016_hawthorne_lettera_mc_capi_13.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XIV. Hester e il medico</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/017_hawthorne_lettera_mc_capi_14.mp3', 'XIV. Hester e il medico')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/017_hawthorne_lettera_mc_capi_14.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XIV. Hester e il medico</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">16 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/017_hawthorne_lettera_mc_capi_14.mp3', 'XIV. Hester e il medico')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/017_hawthorne_lettera_mc_capi_14.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XV. Hester e Perla</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/018_hawthorne_lettera_mc_capi_15.mp3', 'XV. Hester e Perla')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/018_hawthorne_lettera_mc_capi_15.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XV. Hester e Perla</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">16 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/018_hawthorne_lettera_mc_capi_15.mp3', 'XV. Hester e Perla')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/018_hawthorne_lettera_mc_capi_15.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XVI. Una passeggiata nel bosco</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/019_hawthorne_lettera_mc_capi_16.mp3', 'XVI. Una passeggiata nel bosco')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/019_hawthorne_lettera_mc_capi_16.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XVI. Una passeggiata nel bosco</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/019_hawthorne_lettera_mc_capi_16.mp3', 'XVI. Una passeggiata nel bosco')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/019_hawthorne_lettera_mc_capi_16.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XVII. Il pastore e la sua parrocchiana</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/020_hawthorne_lettera_mc_capi_17.mp3', 'XVII. Il pastore e la sua parrocchiana')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/020_hawthorne_lettera_mc_capi_17.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XVII. Il pastore e la sua parrocchiana</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">24 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/020_hawthorne_lettera_mc_capi_17.mp3', 'XVII. Il pastore e la sua parrocchiana')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/020_hawthorne_lettera_mc_capi_17.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XVIII. Uno sprazzo di sole</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/021_hawthorne_lettera_mc_capi_18.mp3', 'XVIII. Uno sprazzo di sole')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/021_hawthorne_lettera_mc_capi_18.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XVIII. Uno sprazzo di sole</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">16 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/021_hawthorne_lettera_mc_capi_18.mp3', 'XVIII. Uno sprazzo di sole')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/021_hawthorne_lettera_mc_capi_18.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XIX. La bimba sulla sponda del rivo</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/022_hawthorne_lettera_mc_capi_19.mp3', 'XIX. La bimba sulla sponda del rivo')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/022_hawthorne_lettera_mc_capi_19.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XIX. La bimba sulla sponda del rivo</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">17 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/022_hawthorne_lettera_mc_capi_19.mp3', 'XIX. La bimba sulla sponda del rivo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/022_hawthorne_lettera_mc_capi_19.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XX. Il pastore in un labirinto</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">28 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/023_hawthorne_lettera_mc_capi_20.mp3', 'XX. Il pastore in un labirinto')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/023_hawthorne_lettera_mc_capi_20.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XX. Il pastore in un labirinto</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">28 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/023_hawthorne_lettera_mc_capi_20.mp3', 'XX. Il pastore in un labirinto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/023_hawthorne_lettera_mc_capi_20.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XXI. La festa della Nuova Inghilterra</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">23 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/024_hawthorne_lettera_mc_capi_21.mp3', 'XXI. La festa della Nuova Inghilterra')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/024_hawthorne_lettera_mc_capi_21.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XXI. La festa della Nuova Inghilterra</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">23 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/024_hawthorne_lettera_mc_capi_21.mp3', 'XXI. La festa della Nuova Inghilterra')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/024_hawthorne_lettera_mc_capi_21.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XXII. La processione</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/025_hawthorne_lettera_mc_capi_22.mp3', 'XXII. La processione')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/025_hawthorne_lettera_mc_capi_22.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XXII. La processione</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">27 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/025_hawthorne_lettera_mc_capi_22.mp3', 'XXII. La processione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/025_hawthorne_lettera_mc_capi_22.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XXIII. La rivelazione della lettera scarlatta</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">22 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/026_hawthorne_lettera_mc_capi_23.mp3', 'XXIII. La rivelazione della lettera scarlatta')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/026_hawthorne_lettera_mc_capi_23.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XXIII. La rivelazione della lettera scarlatta</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">22 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/026_hawthorne_lettera_mc_capi_23.mp3', 'XXIII. La rivelazione della lettera scarlatta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/026_hawthorne_lettera_mc_capi_23.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XXIV. Conclusione</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/027_hawthorne_lettera_mc_capi_24.mp3', 'XXIV. Conclusione')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/027_hawthorne_lettera_mc_capi_24.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XXIV. Conclusione</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/027_hawthorne_lettera_mc_capi_24.mp3', 'XXIV. Conclusione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/h/hawthorne/la_lettera_scarlatta/mp3/027_hawthorne_lettera_mc_capi_24.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 

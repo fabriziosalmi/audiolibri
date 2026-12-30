@@ -129,6 +129,24 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
 .bp-fact dt { font-size:var(--text-xs); text-transform:uppercase; letter-spacing:.06em; color:var(--secondary-text); }
 .bp-fact dd { margin:.15rem 0 0; font-weight:600; color:var(--text-color); }
 .bp-fact dd a { color:var(--primary-color); text-decoration:none; }
+/* Player notices and the chapter list: these were inline style attributes on
+   every page; the values are unchanged, and the selectors that meet an
+   .ios-button or .index-item rule carry two classes so they still win, as the
+   inline style did (including :hover and :active). */
+.bp-notice { display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.03); border:1px dashed var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; text-align:center; margin-bottom:2rem; width:100%; }
+.bp-notice-text { margin:0 0 1.25rem; font-size:var(--text-lg); color:var(--secondary-text); }
+.bp-notice-text:last-child { margin:0; }
+.ios-button.bp-notice-cta, .ios-button.bp-notice-cta:active { text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; color:white; font-weight:600; background-color:var(--cta); }
+audio.bp-player { height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem; }
+.bp-chapters { margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem; }
+.bp-chapters-title { font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem; }
+.chapters-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem; }
+.bp-ch { display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem; }
+.bp-ch-title { font-weight:600; font-size:var(--text-sm); }
+.bp-ch-actions { display:flex; gap:0.5rem; align-items:center; }
+.bp-ch-dur { font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem; }
+.index-item.bp-ch-btn, .index-item.bp-ch-btn:hover { padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color); }
+button.index-item.bp-ch-btn { cursor:pointer; }
 .bp-authorbio { font-size:var(--text-lg); line-height:1.7; color:var(--secondary-text); max-width:72ch; margin:.2rem 0 1.8rem; }
 </style>
 </head>
@@ -156,7 +174,7 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
     <p class="bp-author">di <b><a href="/autore/ferdinando-paolieri/">Ferdinando Paolieri</a></b></p>
     <div class="bp-chips"><a class="bp-chip" href="/genere/racconto/">Racconto</a><span class="bp-chip">5 h 41 min</span></div>
     
-        <audio id="audio-player-static" class="bp-player" style="height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem;" controls preload="none">
+        <audio id="audio-player-static" class="bp-player" controls preload="none">
             <source src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/001_paolieri_novelle_sil.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
@@ -176,205 +194,205 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
             </script>
             
         
-            <div class="bp-chapters" style="margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem;">
-                <h2 style="font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem;" id="active-chapter-title">Capitoli</h2>
-                <ul class="chapters-list" style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem;">
+            <div class="bp-chapters">
+                <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
+                <ul class="chapters-list">
                     
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Copertina</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/001_paolieri_novelle_sil.mp3', 'Copertina')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/001_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Copertina</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">—</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/001_paolieri_novelle_sil.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/001_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La villa degli spiriti</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">37 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/002_paolieri_novelle_sil.mp3', 'La villa degli spiriti')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/002_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La villa degli spiriti</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">37 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/002_paolieri_novelle_sil.mp3', 'La villa degli spiriti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/002_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">I forzaioli</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/003_paolieri_novelle_sil.mp3', 'I forzaioli')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/003_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">I forzaioli</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">14 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/003_paolieri_novelle_sil.mp3', 'I forzaioli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/003_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Il rimedio pei topi</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/004_paolieri_novelle_sil.mp3', 'Il rimedio pei topi')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/004_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Il rimedio pei topi</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">11 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/004_paolieri_novelle_sil.mp3', 'Il rimedio pei topi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/004_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Il fico</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/005_paolieri_novelle_sil.mp3', 'Il fico')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/005_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Il fico</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">16 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/005_paolieri_novelle_sil.mp3', 'Il fico')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/005_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Giannaccio</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/006_paolieri_novelle_sil.mp3', 'Giannaccio')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/006_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Giannaccio</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">18 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/006_paolieri_novelle_sil.mp3', 'Giannaccio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/006_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Il brigante malato</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/007_paolieri_novelle_sil.mp3', 'Il brigante malato')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/007_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Il brigante malato</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">16 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/007_paolieri_novelle_sil.mp3', 'Il brigante malato')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/007_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">L&#x27;aquila</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">12 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/008_paolieri_novelle_sil.mp3', 'L&#x27;aquila')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/008_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">L&#x27;aquila</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">12 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/008_paolieri_novelle_sil.mp3', 'L&#x27;aquila')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/008_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Stellino</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/009_paolieri_novelle_sil.mp3', 'Stellino')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/009_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Stellino</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">17 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/009_paolieri_novelle_sil.mp3', 'Stellino')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/009_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Il ritorno</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">12 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/010_paolieri_novelle_sil.mp3', 'Il ritorno')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/010_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Il ritorno</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">12 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/010_paolieri_novelle_sil.mp3', 'Il ritorno')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/010_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La galoppata</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/011_paolieri_novelle_sil.mp3', 'La galoppata')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/011_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La galoppata</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">14 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/011_paolieri_novelle_sil.mp3', 'La galoppata')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/011_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">L&#x27;occhio di Martino</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/012_paolieri_novelle_sil.mp3', 'L&#x27;occhio di Martino')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/012_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">L&#x27;occhio di Martino</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">14 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/012_paolieri_novelle_sil.mp3', 'L&#x27;occhio di Martino')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/012_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Il diritto del cane</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/013_paolieri_novelle_sil.mp3', 'Il diritto del cane')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/013_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Il diritto del cane</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">18 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/013_paolieri_novelle_sil.mp3', 'Il diritto del cane')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/013_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Il Natale di Granfialunga</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/014_paolieri_novelle_sil.mp3', 'Il Natale di Granfialunga')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/014_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Il Natale di Granfialunga</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">13 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/014_paolieri_novelle_sil.mp3', 'Il Natale di Granfialunga')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/014_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La morte della strega</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/015_paolieri_novelle_sil.mp3', 'La morte della strega')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/015_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La morte della strega</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/015_paolieri_novelle_sil.mp3', 'La morte della strega')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/015_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">L&#x27;ultima caccia dell&#x27;aquila</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/016_paolieri_novelle_sil.mp3', 'L&#x27;ultima caccia dell&#x27;aquila')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/016_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">L&#x27;ultima caccia dell&#x27;aquila</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">14 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/016_paolieri_novelle_sil.mp3', 'L&#x27;ultima caccia dell&#x27;aquila')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/016_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La quercia</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/017_paolieri_novelle_sil.mp3', 'La quercia')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/017_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La quercia</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">19 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/017_paolieri_novelle_sil.mp3', 'La quercia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/017_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La cornacchia</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/018_paolieri_novelle_sil.mp3', 'La cornacchia')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/018_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La cornacchia</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">17 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/018_paolieri_novelle_sil.mp3', 'La cornacchia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/018_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Il giogo</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/019_paolieri_novelle_sil.mp3', 'Il giogo')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/019_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Il giogo</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/019_paolieri_novelle_sil.mp3', 'Il giogo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/019_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Il Dodolo</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">10 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/020_paolieri_novelle_sil.mp3', 'Il Dodolo')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/020_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Il Dodolo</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">10 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/020_paolieri_novelle_sil.mp3', 'Il Dodolo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/020_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">I corvi impazziti</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/021_paolieri_novelle_sil.mp3', 'I corvi impazziti')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/021_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">I corvi impazziti</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">8 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/021_paolieri_novelle_sil.mp3', 'I corvi impazziti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/021_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Il concerto musicale</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/022_paolieri_novelle_sil.mp3', 'Il concerto musicale')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/022_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Il concerto musicale</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">17 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/022_paolieri_novelle_sil.mp3', 'Il concerto musicale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/022_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 

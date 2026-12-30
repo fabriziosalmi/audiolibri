@@ -129,6 +129,24 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
 .bp-fact dt { font-size:var(--text-xs); text-transform:uppercase; letter-spacing:.06em; color:var(--secondary-text); }
 .bp-fact dd { margin:.15rem 0 0; font-weight:600; color:var(--text-color); }
 .bp-fact dd a { color:var(--primary-color); text-decoration:none; }
+/* Player notices and the chapter list: these were inline style attributes on
+   every page; the values are unchanged, and the selectors that meet an
+   .ios-button or .index-item rule carry two classes so they still win, as the
+   inline style did (including :hover and :active). */
+.bp-notice { display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.03); border:1px dashed var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; text-align:center; margin-bottom:2rem; width:100%; }
+.bp-notice-text { margin:0 0 1.25rem; font-size:var(--text-lg); color:var(--secondary-text); }
+.bp-notice-text:last-child { margin:0; }
+.ios-button.bp-notice-cta, .ios-button.bp-notice-cta:active { text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; color:white; font-weight:600; background-color:var(--cta); }
+audio.bp-player { height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem; }
+.bp-chapters { margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem; }
+.bp-chapters-title { font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem; }
+.chapters-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem; }
+.bp-ch { display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem; }
+.bp-ch-title { font-weight:600; font-size:var(--text-sm); }
+.bp-ch-actions { display:flex; gap:0.5rem; align-items:center; }
+.bp-ch-dur { font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem; }
+.index-item.bp-ch-btn, .index-item.bp-ch-btn:hover { padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color); }
+button.index-item.bp-ch-btn { cursor:pointer; }
 .bp-authorbio { font-size:var(--text-lg); line-height:1.7; color:var(--secondary-text); max-width:72ch; margin:.2rem 0 1.8rem; }
 </style>
 </head>
@@ -156,7 +174,7 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
     <p class="bp-author">di <b><a href="/autore/giovanni-francesco-straparola/">Giovanni Francesco Straparola</a></b></p>
     <div class="bp-chips"><a class="bp-chip" href="/genere/poesia/">Poesia</a><span class="bp-chip">11 h 32 min</span></div>
     
-        <audio id="audio-player-static" class="bp-player" style="height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem;" controls preload="none">
+        <audio id="audio-player-static" class="bp-player" controls preload="none">
             <source src="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_00_straparola_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
@@ -176,529 +194,529 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
             </script>
             
         
-            <div class="bp-chapters" style="margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem;">
-                <h2 style="font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem;" id="active-chapter-title">Capitoli</h2>
-                <ul class="chapters-list" style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem;">
+            <div class="bp-chapters">
+                <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
+                <ul class="chapters-list">
                     
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">00 - Dedica e Introduzione alla Sesta Notte</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_00_straparola_64kb.mp3', '00 - Dedica e Introduzione alla Sesta Notte')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_00_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">00 - Dedica e Introduzione alla Sesta Notte</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">4 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_00_straparola_64kb.mp3', '00 - Dedica e Introduzione alla Sesta Notte')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_00_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">01 - Notte Sesta: FAVOLA I</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">30 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_01_straparola_64kb.mp3', '01 - Notte Sesta: FAVOLA I')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_01_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">01 - Notte Sesta: FAVOLA I</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">30 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_01_straparola_64kb.mp3', '01 - Notte Sesta: FAVOLA I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_01_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">02 - Notte Sesta: FAVOLA II</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_02_straparola_64kb.mp3', '02 - Notte Sesta: FAVOLA II')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_02_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">02 - Notte Sesta: FAVOLA II</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_02_straparola_64kb.mp3', '02 - Notte Sesta: FAVOLA II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_02_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">03 - Notte Sesta: FAVOLA III</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">19 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_03_straparola_64kb.mp3', '03 - Notte Sesta: FAVOLA III')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_03_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">03 - Notte Sesta: FAVOLA III</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">19 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_03_straparola_64kb.mp3', '03 - Notte Sesta: FAVOLA III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_03_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">04 - Notte Sesta: FAVOLA IV</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_04_straparola_64kb.mp3', '04 - Notte Sesta: FAVOLA IV')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_04_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">04 - Notte Sesta: FAVOLA IV</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_04_straparola_64kb.mp3', '04 - Notte Sesta: FAVOLA IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_04_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">05 - Notte Sesta: FAVOLA V</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_05_straparola_64kb.mp3', '05 - Notte Sesta: FAVOLA V')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_05_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">05 - Notte Sesta: FAVOLA V</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">5 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_05_straparola_64kb.mp3', '05 - Notte Sesta: FAVOLA V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_05_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">06 - Introduzione alla Settima Notte</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_06_straparola_64kb.mp3', '06 - Introduzione alla Settima Notte')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_06_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">06 - Introduzione alla Settima Notte</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">2 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_06_straparola_64kb.mp3', '06 - Introduzione alla Settima Notte')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_06_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">07 - Notte Settima: FAVOLA I</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">18 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_07_straparola_64kb.mp3', '07 - Notte Settima: FAVOLA I')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_07_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">07 - Notte Settima: FAVOLA I</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">18 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_07_straparola_64kb.mp3', '07 - Notte Settima: FAVOLA I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_07_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">08 - Notte Settima: FAVOLA II</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">18 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_08_straparola_64kb.mp3', '08 - Notte Settima: FAVOLA II')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_08_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">08 - Notte Settima: FAVOLA II</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">18 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_08_straparola_64kb.mp3', '08 - Notte Settima: FAVOLA II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_08_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">09 - Notte Settima: FAVOLA III</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">17 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_09_straparola_64kb.mp3', '09 - Notte Settima: FAVOLA III')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_09_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">09 - Notte Settima: FAVOLA III</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">17 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_09_straparola_64kb.mp3', '09 - Notte Settima: FAVOLA III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_09_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">10 - Notte Settima: FAVOLA IV</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_10_straparola_64kb.mp3', '10 - Notte Settima: FAVOLA IV')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_10_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">10 - Notte Settima: FAVOLA IV</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_10_straparola_64kb.mp3', '10 - Notte Settima: FAVOLA IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_10_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">11 - Notte Settima: FAVOLA V</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_11_straparola_64kb.mp3', '11 - Notte Settima: FAVOLA V')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_11_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">11 - Notte Settima: FAVOLA V</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">7 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_11_straparola_64kb.mp3', '11 - Notte Settima: FAVOLA V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_11_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">12 - Introduzione all&#x27;Ottava Notte</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_12_straparola_64kb.mp3', '12 - Introduzione all&#x27;Ottava Notte')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_12_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">12 - Introduzione all&#x27;Ottava Notte</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">3 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_12_straparola_64kb.mp3', '12 - Introduzione all&#x27;Ottava Notte')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_12_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">13 - Notte Ottava: FAVOLA I</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">17 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_13_straparola_64kb.mp3', '13 - Notte Ottava: FAVOLA I')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_13_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">13 - Notte Ottava: FAVOLA I</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">17 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_13_straparola_64kb.mp3', '13 - Notte Ottava: FAVOLA I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_13_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">14 - Notte Ottava: FAVOLA II</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">13 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_14_straparola_64kb.mp3', '14 - Notte Ottava: FAVOLA II')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_14_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">14 - Notte Ottava: FAVOLA II</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">13 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_14_straparola_64kb.mp3', '14 - Notte Ottava: FAVOLA II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_14_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">15 - Notte Ottava: FAVOLA III</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">19 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_15_straparola_64kb.mp3', '15 - Notte Ottava: FAVOLA III')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_15_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">15 - Notte Ottava: FAVOLA III</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">19 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_15_straparola_64kb.mp3', '15 - Notte Ottava: FAVOLA III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_15_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">16 - Notte Ottava: FAVOLA III postuma</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">17 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_16_straparola_64kb.mp3', '16 - Notte Ottava: FAVOLA III postuma')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_16_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">16 - Notte Ottava: FAVOLA III postuma</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">17 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_16_straparola_64kb.mp3', '16 - Notte Ottava: FAVOLA III postuma')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_16_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">17 - Notte Ottava: FAVOLA IV</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">22 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_17_straparola_64kb.mp3', '17 - Notte Ottava: FAVOLA IV')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_17_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">17 - Notte Ottava: FAVOLA IV</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">22 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_17_straparola_64kb.mp3', '17 - Notte Ottava: FAVOLA IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_17_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">18 - Notte Ottava: FAVOLA IV postuma</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_18_straparola_64kb.mp3', '18 - Notte Ottava: FAVOLA IV postuma')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_18_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">18 - Notte Ottava: FAVOLA IV postuma</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">6 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_18_straparola_64kb.mp3', '18 - Notte Ottava: FAVOLA IV postuma')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_18_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">19 - Notte Ottava: FAVOLA V</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_19_straparola_64kb.mp3', '19 - Notte Ottava: FAVOLA V')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_19_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">19 - Notte Ottava: FAVOLA V</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">5 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_19_straparola_64kb.mp3', '19 - Notte Ottava: FAVOLA V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_19_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">20 - Introduzione alla Nona Notte</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_20_straparola_64kb.mp3', '20 - Introduzione alla Nona Notte')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_20_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">20 - Introduzione alla Nona Notte</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">2 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_20_straparola_64kb.mp3', '20 - Introduzione alla Nona Notte')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_20_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">21 - Notte Nona: FAVOLA I</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">18 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_21_straparola_64kb.mp3', '21 - Notte Nona: FAVOLA I')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_21_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">21 - Notte Nona: FAVOLA I</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">18 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_21_straparola_64kb.mp3', '21 - Notte Nona: FAVOLA I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_21_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">22 - Notte Nona: FAVOLA II</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">16 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_22_straparola_64kb.mp3', '22 - Notte Nona: FAVOLA II')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_22_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">22 - Notte Nona: FAVOLA II</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">16 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_22_straparola_64kb.mp3', '22 - Notte Nona: FAVOLA II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_22_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">23 - Notte Nona: FAVOLA III</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">19 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_23_straparola_64kb.mp3', '23 - Notte Nona: FAVOLA III')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_23_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">23 - Notte Nona: FAVOLA III</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">19 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_23_straparola_64kb.mp3', '23 - Notte Nona: FAVOLA III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_23_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">24 - Notte Nona: FAVOLA IV</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">19 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_24_straparola_64kb.mp3', '24 - Notte Nona: FAVOLA IV')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_24_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">24 - Notte Nona: FAVOLA IV</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">19 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_24_straparola_64kb.mp3', '24 - Notte Nona: FAVOLA IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_24_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">25 - Notte Nona: FAVOLA V</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_25_straparola_64kb.mp3', '25 - Notte Nona: FAVOLA V')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_25_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">25 - Notte Nona: FAVOLA V</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_25_straparola_64kb.mp3', '25 - Notte Nona: FAVOLA V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_25_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">26 - Introduzione alla Decima Notte</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_26_straparola_64kb.mp3', '26 - Introduzione alla Decima Notte')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_26_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">26 - Introduzione alla Decima Notte</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">2 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_26_straparola_64kb.mp3', '26 - Introduzione alla Decima Notte')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_26_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">27 - Notte Decima: FAVOLA I</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">17 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_27_straparola_64kb.mp3', '27 - Notte Decima: FAVOLA I')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_27_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">27 - Notte Decima: FAVOLA I</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">17 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_27_straparola_64kb.mp3', '27 - Notte Decima: FAVOLA I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_27_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">28 - Notte Decima: FAVOLA II</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">22 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_28_straparola_64kb.mp3', '28 - Notte Decima: FAVOLA II')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_28_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">28 - Notte Decima: FAVOLA II</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">22 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_28_straparola_64kb.mp3', '28 - Notte Decima: FAVOLA II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_28_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">29 - Notte Decima: FAVOLA III</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">23 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_29_straparola_64kb.mp3', '29 - Notte Decima: FAVOLA III')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_29_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">29 - Notte Decima: FAVOLA III</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">23 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_29_straparola_64kb.mp3', '29 - Notte Decima: FAVOLA III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_29_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">30 - Notte Decima: FAVOLA IV</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">17 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_30_straparola_64kb.mp3', '30 - Notte Decima: FAVOLA IV')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_30_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">30 - Notte Decima: FAVOLA IV</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">17 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_30_straparola_64kb.mp3', '30 - Notte Decima: FAVOLA IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_30_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">31 - Notte Decima: FAVOLA V</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">14 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_31_straparola_64kb.mp3', '31 - Notte Decima: FAVOLA V')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_31_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">31 - Notte Decima: FAVOLA V</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">14 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_31_straparola_64kb.mp3', '31 - Notte Decima: FAVOLA V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_31_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">32 - Introduzione all&#x27;Undicesima Notte</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_32_straparola_64kb.mp3', '32 - Introduzione all&#x27;Undicesima Notte')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_32_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">32 - Introduzione all&#x27;Undicesima Notte</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">2 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_32_straparola_64kb.mp3', '32 - Introduzione all&#x27;Undicesima Notte')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_32_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">33 - Notte Undicesima: FAVOLA I</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">14 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_33_straparola_64kb.mp3', '33 - Notte Undicesima: FAVOLA I')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_33_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">33 - Notte Undicesima: FAVOLA I</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">14 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_33_straparola_64kb.mp3', '33 - Notte Undicesima: FAVOLA I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_33_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">34 - Notte Undicesima: FAVOLA II</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">18 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_34_straparola_64kb.mp3', '34 - Notte Undicesima: FAVOLA II')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_34_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">34 - Notte Undicesima: FAVOLA II</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">18 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_34_straparola_64kb.mp3', '34 - Notte Undicesima: FAVOLA II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_34_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">35 - Notte Undicesima: FAVOLA III</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">10 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_35_straparola_64kb.mp3', '35 - Notte Undicesima: FAVOLA III')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_35_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">35 - Notte Undicesima: FAVOLA III</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">10 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_35_straparola_64kb.mp3', '35 - Notte Undicesima: FAVOLA III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_35_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">36 - Notte Undicesima: FAVOLA IV</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_36_straparola_64kb.mp3', '36 - Notte Undicesima: FAVOLA IV')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_36_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">36 - Notte Undicesima: FAVOLA IV</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">7 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_36_straparola_64kb.mp3', '36 - Notte Undicesima: FAVOLA IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_36_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">37 - Notte Undicesima: FAVOLA V</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">10 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_37_straparola_64kb.mp3', '37 - Notte Undicesima: FAVOLA V')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_37_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">37 - Notte Undicesima: FAVOLA V</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">10 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_37_straparola_64kb.mp3', '37 - Notte Undicesima: FAVOLA V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_37_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">38 - Introduzione alla Dodicesima Notte</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_38_straparola_64kb.mp3', '38 - Introduzione alla Dodicesima Notte')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_38_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">38 - Introduzione alla Dodicesima Notte</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">3 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_38_straparola_64kb.mp3', '38 - Introduzione alla Dodicesima Notte')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_38_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">39 - Notte Dodicesima: FAVOLA I</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">11 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_39_straparola_64kb.mp3', '39 - Notte Dodicesima: FAVOLA I')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_39_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">39 - Notte Dodicesima: FAVOLA I</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">11 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_39_straparola_64kb.mp3', '39 - Notte Dodicesima: FAVOLA I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_39_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">40 - Notte Dodicesima: FAVOLA II</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_40_straparola_64kb.mp3', '40 - Notte Dodicesima: FAVOLA II')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_40_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">40 - Notte Dodicesima: FAVOLA II</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">8 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_40_straparola_64kb.mp3', '40 - Notte Dodicesima: FAVOLA II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_40_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">41 - Notte Dodicesima: FAVOLA III</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_41_straparola_64kb.mp3', '41 - Notte Dodicesima: FAVOLA III')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_41_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">41 - Notte Dodicesima: FAVOLA III</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">7 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_41_straparola_64kb.mp3', '41 - Notte Dodicesima: FAVOLA III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_41_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">42 - Notte Dodicesima: FAVOLA IV</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_42_straparola_64kb.mp3', '42 - Notte Dodicesima: FAVOLA IV')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_42_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">42 - Notte Dodicesima: FAVOLA IV</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">5 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_42_straparola_64kb.mp3', '42 - Notte Dodicesima: FAVOLA IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_42_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">43 - Notte Dodicesima: FAVOLA V</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">12 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_43_straparola_64kb.mp3', '43 - Notte Dodicesima: FAVOLA V')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_43_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">43 - Notte Dodicesima: FAVOLA V</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">12 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_43_straparola_64kb.mp3', '43 - Notte Dodicesima: FAVOLA V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_43_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">44 - Introduzione alla Tredicesima Notte</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_44_straparola_64kb.mp3', '44 - Introduzione alla Tredicesima Notte')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_44_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">44 - Introduzione alla Tredicesima Notte</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">3 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_44_straparola_64kb.mp3', '44 - Introduzione alla Tredicesima Notte')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_44_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">45 - Notte Tredicesima: FAVOLA I</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_45_straparola_64kb.mp3', '45 - Notte Tredicesima: FAVOLA I')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_45_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">45 - Notte Tredicesima: FAVOLA I</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">9 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_45_straparola_64kb.mp3', '45 - Notte Tredicesima: FAVOLA I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_45_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">46 - Notte Tredicesima: FAVOLA II</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_46_straparola_64kb.mp3', '46 - Notte Tredicesima: FAVOLA II')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_46_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">46 - Notte Tredicesima: FAVOLA II</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">8 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_46_straparola_64kb.mp3', '46 - Notte Tredicesima: FAVOLA II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_46_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">47 - Notte Tredicesima: FAVOLA III</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_47_straparola_64kb.mp3', '47 - Notte Tredicesima: FAVOLA III')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_47_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">47 - Notte Tredicesima: FAVOLA III</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">3 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_47_straparola_64kb.mp3', '47 - Notte Tredicesima: FAVOLA III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_47_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">48 - Notte Tredicesima: FAVOLA IV</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_48_straparola_64kb.mp3', '48 - Notte Tredicesima: FAVOLA IV')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_48_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">48 - Notte Tredicesima: FAVOLA IV</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">7 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_48_straparola_64kb.mp3', '48 - Notte Tredicesima: FAVOLA IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_48_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">49 - Notte Tredicesima: FAVOLA V</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_49_straparola_64kb.mp3', '49 - Notte Tredicesima: FAVOLA V')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_49_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">49 - Notte Tredicesima: FAVOLA V</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">7 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_49_straparola_64kb.mp3', '49 - Notte Tredicesima: FAVOLA V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_49_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">50 - Notte Tredicesima: FAVOLA VI</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_50_straparola_64kb.mp3', '50 - Notte Tredicesima: FAVOLA VI')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_50_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">50 - Notte Tredicesima: FAVOLA VI</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">7 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_50_straparola_64kb.mp3', '50 - Notte Tredicesima: FAVOLA VI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_50_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">51 - Notte Tredicesima: FAVOLA VII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">10 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_51_straparola_64kb.mp3', '51 - Notte Tredicesima: FAVOLA VII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_51_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">51 - Notte Tredicesima: FAVOLA VII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">10 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_51_straparola_64kb.mp3', '51 - Notte Tredicesima: FAVOLA VII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_51_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">52 - Notte Tredicesima: FAVOLA VIII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_52_straparola_64kb.mp3', '52 - Notte Tredicesima: FAVOLA VIII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_52_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">52 - Notte Tredicesima: FAVOLA VIII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">7 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_52_straparola_64kb.mp3', '52 - Notte Tredicesima: FAVOLA VIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_52_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">53 - Notte Tredicesima: FAVOLA IX</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_53_straparola_64kb.mp3', '53 - Notte Tredicesima: FAVOLA IX')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_53_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">53 - Notte Tredicesima: FAVOLA IX</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">7 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_53_straparola_64kb.mp3', '53 - Notte Tredicesima: FAVOLA IX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_53_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">54 - Notte Tredicesima: FAVOLA X</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_54_straparola_64kb.mp3', '54 - Notte Tredicesima: FAVOLA X')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_54_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">54 - Notte Tredicesima: FAVOLA X</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">8 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_54_straparola_64kb.mp3', '54 - Notte Tredicesima: FAVOLA X')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_54_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">55 - Notte Tredicesima: FAVOLA XI</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_55_straparola_64kb.mp3', '55 - Notte Tredicesima: FAVOLA XI')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_55_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">55 - Notte Tredicesima: FAVOLA XI</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">9 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_55_straparola_64kb.mp3', '55 - Notte Tredicesima: FAVOLA XI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_55_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">56 - Notte Tredicesima: FAVOLA XII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">11 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_56_straparola_64kb.mp3', '56 - Notte Tredicesima: FAVOLA XII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_56_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">56 - Notte Tredicesima: FAVOLA XII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">11 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_56_straparola_64kb.mp3', '56 - Notte Tredicesima: FAVOLA XII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_56_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">57 - Notte Tredicesima: FAVOLA XIII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_57_straparola_64kb.mp3', '57 - Notte Tredicesima: FAVOLA XIII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_57_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">57 - Notte Tredicesima: FAVOLA XIII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">9 min</span>
+                        <button onclick="playChapter('https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_57_straparola_64kb.mp3', '57 - Notte Tredicesima: FAVOLA XIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/piacevolinotti2_1906_librivox/piacevolinotti2_57_straparola_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 

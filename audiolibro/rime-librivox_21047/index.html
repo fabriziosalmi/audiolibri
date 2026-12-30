@@ -129,6 +129,24 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
 .bp-fact dt { font-size:var(--text-xs); text-transform:uppercase; letter-spacing:.06em; color:var(--secondary-text); }
 .bp-fact dd { margin:.15rem 0 0; font-weight:600; color:var(--text-color); }
 .bp-fact dd a { color:var(--primary-color); text-decoration:none; }
+/* Player notices and the chapter list: these were inline style attributes on
+   every page; the values are unchanged, and the selectors that meet an
+   .ios-button or .index-item rule carry two classes so they still win, as the
+   inline style did (including :hover and :active). */
+.bp-notice { display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.03); border:1px dashed var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; text-align:center; margin-bottom:2rem; width:100%; }
+.bp-notice-text { margin:0 0 1.25rem; font-size:var(--text-lg); color:var(--secondary-text); }
+.bp-notice-text:last-child { margin:0; }
+.ios-button.bp-notice-cta, .ios-button.bp-notice-cta:active { text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; color:white; font-weight:600; background-color:var(--cta); }
+audio.bp-player { height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem; }
+.bp-chapters { margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem; }
+.bp-chapters-title { font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem; }
+.chapters-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem; }
+.bp-ch { display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem; }
+.bp-ch-title { font-weight:600; font-size:var(--text-sm); }
+.bp-ch-actions { display:flex; gap:0.5rem; align-items:center; }
+.bp-ch-dur { font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem; }
+.index-item.bp-ch-btn, .index-item.bp-ch-btn:hover { padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color); }
+button.index-item.bp-ch-btn { cursor:pointer; }
 .bp-authorbio { font-size:var(--text-lg); line-height:1.7; color:var(--secondary-text); max-width:72ch; margin:.2rem 0 1.8rem; }
 </style>
 </head>
@@ -156,7 +174,7 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
     <p class="bp-author">di <b>Guido Guinizelli</b></p>
     <div class="bp-chips"><a class="bp-chip" href="/genere/romanzo/">Romanzo</a><span class="bp-chip">1 h 22 min</span></div>
     
-        <audio id="audio-player-static" class="bp-player" style="height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem;" controls preload="none">
+        <audio id="audio-player-static" class="bp-player" controls preload="none">
             <source src="https://archive.org/download/rime_2412_librivox/rime_01_guinizelli_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
@@ -176,322 +194,322 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
             </script>
             
         
-            <div class="bp-chapters" style="margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem;">
-                <h2 style="font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem;" id="active-chapter-title">Capitoli</h2>
-                <ul class="chapters-list" style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem;">
+            <div class="bp-chapters">
+                <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
+                <ul class="chapters-list">
                     
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">01 - Donna, l&#x27;amor me sforza</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_01_guinizelli_64kb.mp3', '01 - Donna, l&#x27;amor me sforza')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_01_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">01 - Donna, l&#x27;amor me sforza</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">3 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_01_guinizelli_64kb.mp3', '01 - Donna, l&#x27;amor me sforza')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_01_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">02 - Lo fin pregio avanzato</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_02_guinizelli_64kb.mp3', '02 - Lo fin pregio avanzato')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_02_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">02 - Lo fin pregio avanzato</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">3 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_02_guinizelli_64kb.mp3', '02 - Lo fin pregio avanzato')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_02_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">03 - In quanto la natura</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_03_guinizelli_64kb.mp3', '03 - In quanto la natura')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_03_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">03 - In quanto la natura</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">2 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_03_guinizelli_64kb.mp3', '03 - In quanto la natura')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_03_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">04 - Con gran disio pensando lungamente</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_04_guinizelli_64kb.mp3', '04 - Con gran disio pensando lungamente')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_04_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">04 - Con gran disio pensando lungamente</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">2 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_04_guinizelli_64kb.mp3', '04 - Con gran disio pensando lungamente')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_04_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">05 - Al cor gentil ripara sempre amore</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_05_guinizelli_64kb.mp3', '05 - Al cor gentil ripara sempre amore')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_05_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">05 - Al cor gentil ripara sempre amore</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">4 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_05_guinizelli_64kb.mp3', '05 - Al cor gentil ripara sempre amore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_05_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">06 - Madonna, il fino amore ch&#x27;eo ve porto</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_06_guinizelli_64kb.mp3', '06 - Madonna, il fino amore ch&#x27;eo ve porto')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_06_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">06 - Madonna, il fino amore ch&#x27;eo ve porto</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">5 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_06_guinizelli_64kb.mp3', '06 - Madonna, il fino amore ch&#x27;eo ve porto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_06_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">07 - Tegnol di folle impresa, a lo ver dire</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_07_guinizelli_64kb.mp3', '07 - Tegnol di folle impresa, a lo ver dire')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_07_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">07 - Tegnol di folle impresa, a lo ver dire</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">3 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_07_guinizelli_64kb.mp3', '07 - Tegnol di folle impresa, a lo ver dire')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_07_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">08 - Conoscer se, a voler esser grande</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_08_guinizelli_64kb.mp3', '08 - Conoscer se, a voler esser grande')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_08_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">08 - Conoscer se, a voler esser grande</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_08_guinizelli_64kb.mp3', '08 - Conoscer se, a voler esser grande')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_08_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">09 - Donna, il cantar soave</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">—</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_09_guinizelli_64kb.mp3', '09 - Donna, il cantar soave')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_09_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">09 - Donna, il cantar soave</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">—</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_09_guinizelli_64kb.mp3', '09 - Donna, il cantar soave')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_09_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">10 - C&#x27;eo core avesse me potea laudare</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_10_guinizelli_64kb.mp3', '10 - C&#x27;eo core avesse me potea laudare')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_10_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">10 - C&#x27;eo core avesse me potea laudare</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_10_guinizelli_64kb.mp3', '10 - C&#x27;eo core avesse me potea laudare')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_10_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">11 - Gentil donzella, di pregio nomate</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_11_guinizelli_64kb.mp3', '11 - Gentil donzella, di pregio nomate')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_11_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">11 - Gentil donzella, di pregio nomate</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_11_guinizelli_64kb.mp3', '11 - Gentil donzella, di pregio nomate')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_11_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">12 - Lamentomi di mia disavventura</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_12_guinizelli_64kb.mp3', '12 - Lamentomi di mia disavventura')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_12_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">12 - Lamentomi di mia disavventura</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_12_guinizelli_64kb.mp3', '12 - Lamentomi di mia disavventura')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_12_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">13 - Lo vostro bel saluto</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_13_guinizelli_64kb.mp3', '13 - Lo vostro bel saluto')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_13_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">13 - Lo vostro bel saluto</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_13_guinizelli_64kb.mp3', '13 - Lo vostro bel saluto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_13_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">14 - Vedut&#x27;ho la lucente stella diana</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_14_guinizelli_64kb.mp3', '14 - Vedut&#x27;ho la lucente stella diana')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_14_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">14 - Vedut&#x27;ho la lucente stella diana</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_14_guinizelli_64kb.mp3', '14 - Vedut&#x27;ho la lucente stella diana')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_14_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">15 - Dolente, lasso, già non m&#x27;assecuro</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_15_guinizelli_64kb.mp3', '15 - Dolente, lasso, già non m&#x27;assecuro')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_15_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">15 - Dolente, lasso, già non m&#x27;assecuro</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_15_guinizelli_64kb.mp3', '15 - Dolente, lasso, già non m&#x27;assecuro')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_15_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">16 - Voglio del ver la mia donna laudare</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_16_guinizelli_64kb.mp3', '16 - Voglio del ver la mia donna laudare')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_16_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">16 - Voglio del ver la mia donna laudare</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_16_guinizelli_64kb.mp3', '16 - Voglio del ver la mia donna laudare')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_16_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">17 - Sì sono angoscioso e pien di doglia</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_17_guinizelli_64kb.mp3', '17 - Sì sono angoscioso e pien di doglia')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_17_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">17 - Sì sono angoscioso e pien di doglia</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_17_guinizelli_64kb.mp3', '17 - Sì sono angoscioso e pien di doglia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_17_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">18 - Pur a pensar me par gran meraviglia</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_18_guinizelli_64kb.mp3', '18 - Pur a pensar me par gran meraviglia')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_18_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">18 - Pur a pensar me par gran meraviglia</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_18_guinizelli_64kb.mp3', '18 - Pur a pensar me par gran meraviglia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_18_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">19 - Fra l&#x27;altre pene maggior credo sia</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_19_guinizelli_64kb.mp3', '19 - Fra l&#x27;altre pene maggior credo sia')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_19_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">19 - Fra l&#x27;altre pene maggior credo sia</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_19_guinizelli_64kb.mp3', '19 - Fra l&#x27;altre pene maggior credo sia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_19_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">20 - A fra Guittone d&#x27;Arezzo - O caro padre meo di vostra laude</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_20_guinizelli_64kb.mp3', '20 - A fra Guittone d&#x27;Arezzo - O caro padre meo di vostra laude')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_20_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">20 - A fra Guittone d&#x27;Arezzo - O caro padre meo di vostra laude</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_20_guinizelli_64kb.mp3', '20 - A fra Guittone d&#x27;Arezzo - O caro padre meo di vostra laude')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_20_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">21 - A ser Bonagiunta Orbiciani da Lucca - Omo ch&#x27;è saggio non corre leggero</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_21_guinizelli_64kb.mp3', '21 - A ser Bonagiunta Orbiciani da Lucca - Omo ch&#x27;è saggio non corre leggero')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_21_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">21 - A ser Bonagiunta Orbiciani da Lucca - Omo ch&#x27;è saggio non corre leggero</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_21_guinizelli_64kb.mp3', '21 - A ser Bonagiunta Orbiciani da Lucca - Omo ch&#x27;è saggio non corre leggero')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_21_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">22 - Chi vedesse a Lucia un var cappuzzo</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_22_guinizelli_64kb.mp3', '22 - Chi vedesse a Lucia un var cappuzzo')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_22_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">22 - Chi vedesse a Lucia un var cappuzzo</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_22_guinizelli_64kb.mp3', '22 - Chi vedesse a Lucia un var cappuzzo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_22_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">23 - Diavol te levi, vecchia rabbiosa</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_23_guinizelli_64kb.mp3', '23 - Diavol te levi, vecchia rabbiosa')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_23_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">23 - Diavol te levi, vecchia rabbiosa</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_23_guinizelli_64kb.mp3', '23 - Diavol te levi, vecchia rabbiosa')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_23_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">24 - Spesso di gioia nasce et incomenza, attribuita a G. Guinizelli</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_24_guinizelli_64kb.mp3', '24 - Spesso di gioia nasce et incomenza, attribuita a G. Guinizelli')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_24_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">24 - Spesso di gioia nasce et incomenza, attribuita a G. Guinizelli</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">4 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_24_guinizelli_64kb.mp3', '24 - Spesso di gioia nasce et incomenza, attribuita a G. Guinizelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_24_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">25 - Contra lo meo volere, attribuita a G. Guinizelli</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_25_guinizelli_64kb.mp3', '25 - Contra lo meo volere, attribuita a G. Guinizelli')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_25_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">25 - Contra lo meo volere, attribuita a G. Guinizelli</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">4 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_25_guinizelli_64kb.mp3', '25 - Contra lo meo volere, attribuita a G. Guinizelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_25_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">26 - La bella stella, che il tempo misura, attribuita a G. Guinizelli</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_26_guinizelli_64kb.mp3', '26 - La bella stella, che il tempo misura, attribuita a G. Guinizelli')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_26_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">26 - La bella stella, che il tempo misura, attribuita a G. Guinizelli</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">5 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_26_guinizelli_64kb.mp3', '26 - La bella stella, che il tempo misura, attribuita a G. Guinizelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_26_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">27 - Madonna, dimostrare, attribuita a G. Guinizelli</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_27_guinizelli_64kb.mp3', '27 - Madonna, dimostrare, attribuita a G. Guinizelli')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_27_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">27 - Madonna, dimostrare, attribuita a G. Guinizelli</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">2 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_27_guinizelli_64kb.mp3', '27 - Madonna, dimostrare, attribuita a G. Guinizelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_27_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">28 - Avvegna i&#x27; m&#x27;abbia più volte per tempo, attribuita a G. Guinizelli</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_28_guinizelli_64kb.mp3', '28 - Avvegna i&#x27; m&#x27;abbia più volte per tempo, attribuita a G. Guinizelli')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_28_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">28 - Avvegna i&#x27; m&#x27;abbia più volte per tempo, attribuita a G. Guinizelli</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">5 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_28_guinizelli_64kb.mp3', '28 - Avvegna i&#x27; m&#x27;abbia più volte per tempo, attribuita a G. Guinizelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_28_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">29 - Tanta paura m&#x27;è giunta d&#x27;amore, attribuita a G. Guinizelli</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_29_guinizelli_64kb.mp3', '29 - Tanta paura m&#x27;è giunta d&#x27;amore, attribuita a G. Guinizelli')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_29_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">29 - Tanta paura m&#x27;è giunta d&#x27;amore, attribuita a G. Guinizelli</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">5 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_29_guinizelli_64kb.mp3', '29 - Tanta paura m&#x27;è giunta d&#x27;amore, attribuita a G. Guinizelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_29_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">30 - Donna, lo fino amore, attribuita a G. Guinizelli</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_30_guinizelli_64kb.mp3', '30 - Donna, lo fino amore, attribuita a G. Guinizelli')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_30_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">30 - Donna, lo fino amore, attribuita a G. Guinizelli</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">3 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_30_guinizelli_64kb.mp3', '30 - Donna, lo fino amore, attribuita a G. Guinizelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_30_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">31 - La divina potente maestate, attribuita a G. Guinizelli</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_31_guinizelli_64kb.mp3', '31 - La divina potente maestate, attribuita a G. Guinizelli')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_31_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">31 - La divina potente maestate, attribuita a G. Guinizelli</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_31_guinizelli_64kb.mp3', '31 - La divina potente maestate, attribuita a G. Guinizelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_31_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">32 - In un bel prato di fiori e d&#x27;erbetta, attribuita a G. Guinizelli</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_32_guinizelli_64kb.mp3', '32 - In un bel prato di fiori e d&#x27;erbetta, attribuita a G. Guinizelli')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_32_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">32 - In un bel prato di fiori e d&#x27;erbetta, attribuita a G. Guinizelli</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_32_guinizelli_64kb.mp3', '32 - In un bel prato di fiori e d&#x27;erbetta, attribuita a G. Guinizelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_32_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">33 - S&#x27;i&#x27; fosse in mia virtù, che i&#x27; potesse, attribuita a G. Guinizelli</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_33_guinizelli_64kb.mp3', '33 - S&#x27;i&#x27; fosse in mia virtù, che i&#x27; potesse, attribuita a G. Guinizelli')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_33_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">33 - S&#x27;i&#x27; fosse in mia virtù, che i&#x27; potesse, attribuita a G. Guinizelli</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_33_guinizelli_64kb.mp3', '33 - S&#x27;i&#x27; fosse in mia virtù, che i&#x27; potesse, attribuita a G. Guinizelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_33_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">34 - A fra Guittone d&#x27;Arezzo - Alquanto scusa l&#x27;omo dicer fermo, attribuita a G. Guinizelli</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_34_guinizelli_64kb.mp3', '34 - A fra Guittone d&#x27;Arezzo - Alquanto scusa l&#x27;omo dicer fermo, attribuita a G. Guinizelli')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_34_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">34 - A fra Guittone d&#x27;Arezzo - Alquanto scusa l&#x27;omo dicer fermo, attribuita a G. Guinizelli</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_34_guinizelli_64kb.mp3', '34 - A fra Guittone d&#x27;Arezzo - Alquanto scusa l&#x27;omo dicer fermo, attribuita a G. Guinizelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_34_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">35 - Madonna mia, quel dì ch&#x27;amor consente, attribuita a G. Guinizelli</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_35_guinizelli_64kb.mp3', '35 - Madonna mia, quel dì ch&#x27;amor consente, attribuita a G. Guinizelli')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/rime_2412_librivox/rime_35_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">35 - Madonna mia, quel dì ch&#x27;amor consente, attribuita a G. Guinizelli</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_35_guinizelli_64kb.mp3', '35 - Madonna mia, quel dì ch&#x27;amor consente, attribuita a G. Guinizelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://archive.org/download/rime_2412_librivox/rime_35_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 

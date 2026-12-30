@@ -129,6 +129,24 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
 .bp-fact dt { font-size:var(--text-xs); text-transform:uppercase; letter-spacing:.06em; color:var(--secondary-text); }
 .bp-fact dd { margin:.15rem 0 0; font-weight:600; color:var(--text-color); }
 .bp-fact dd a { color:var(--primary-color); text-decoration:none; }
+/* Player notices and the chapter list: these were inline style attributes on
+   every page; the values are unchanged, and the selectors that meet an
+   .ios-button or .index-item rule carry two classes so they still win, as the
+   inline style did (including :hover and :active). */
+.bp-notice { display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.03); border:1px dashed var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; text-align:center; margin-bottom:2rem; width:100%; }
+.bp-notice-text { margin:0 0 1.25rem; font-size:var(--text-lg); color:var(--secondary-text); }
+.bp-notice-text:last-child { margin:0; }
+.ios-button.bp-notice-cta, .ios-button.bp-notice-cta:active { text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; color:white; font-weight:600; background-color:var(--cta); }
+audio.bp-player { height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem; }
+.bp-chapters { margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem; }
+.bp-chapters-title { font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem; }
+.chapters-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem; }
+.bp-ch { display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem; }
+.bp-ch-title { font-weight:600; font-size:var(--text-sm); }
+.bp-ch-actions { display:flex; gap:0.5rem; align-items:center; }
+.bp-ch-dur { font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem; }
+.index-item.bp-ch-btn, .index-item.bp-ch-btn:hover { padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color); }
+button.index-item.bp-ch-btn { cursor:pointer; }
 .bp-authorbio { font-size:var(--text-lg); line-height:1.7; color:var(--secondary-text); max-width:72ch; margin:.2rem 0 1.8rem; }
 </style>
 </head>
@@ -156,7 +174,7 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
     <p class="bp-author">di <b><a href="/autore/lev-nikolaevic-tolstoj/">Lev Nikolaevič Tolstoj</a></b></p>
     <div class="bp-chips"><a class="bp-chip" href="/genere/racconto/">Racconto</a><span class="bp-chip">7 h 8 min</span></div>
     
-        <audio id="audio-player-static" class="bp-player" style="height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem;" controls preload="none">
+        <audio id="audio-player-static" class="bp-player" controls preload="none">
             <source src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/001_tolstoj_ilijc_kreutzer_01_co.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
@@ -176,385 +194,385 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
             </script>
             
         
-            <div class="bp-chapters" style="margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem;">
-                <h2 style="font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem;" id="active-chapter-title">Capitoli</h2>
-                <ul class="chapters-list" style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem;">
+            <div class="bp-chapters">
+                <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
+                <ul class="chapters-list">
                     
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Copertina</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">—</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/001_tolstoj_ilijc_kreutzer_01_co.mp3', 'Copertina')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/001_tolstoj_ilijc_kreutzer_01_co.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Copertina</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">—</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/001_tolstoj_ilijc_kreutzer_01_co.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/001_tolstoj_ilijc_kreutzer_01_co.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Introduzione</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/002_tolstoj_ilijc_kreutzer_02_in.mp3', 'Introduzione')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/002_tolstoj_ilijc_kreutzer_02_in.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Introduzione</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">7 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/002_tolstoj_ilijc_kreutzer_02_in.mp3', 'Introduzione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/002_tolstoj_ilijc_kreutzer_02_in.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La morte di Ivan Ilijc. I</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">26 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/003_tolstoj_ilijc_kreutzer_03_01.mp3', 'La morte di Ivan Ilijc. I')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/003_tolstoj_ilijc_kreutzer_03_01.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La morte di Ivan Ilijc. I</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">26 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/003_tolstoj_ilijc_kreutzer_03_01.mp3', 'La morte di Ivan Ilijc. I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/003_tolstoj_ilijc_kreutzer_03_01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La morte di Ivan Ilijc. II</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">23 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/004_tolstoj_ilijc_kreutzer_04_02.mp3', 'La morte di Ivan Ilijc. II')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/004_tolstoj_ilijc_kreutzer_04_02.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La morte di Ivan Ilijc. II</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">23 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/004_tolstoj_ilijc_kreutzer_04_02.mp3', 'La morte di Ivan Ilijc. II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/004_tolstoj_ilijc_kreutzer_04_02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La morte di Ivan Ilijc. III</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">22 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/005_tolstoj_ilijc_kreutzer_05_03.mp3', 'La morte di Ivan Ilijc. III')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/005_tolstoj_ilijc_kreutzer_05_03.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La morte di Ivan Ilijc. III</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">22 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/005_tolstoj_ilijc_kreutzer_05_03.mp3', 'La morte di Ivan Ilijc. III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/005_tolstoj_ilijc_kreutzer_05_03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La morte di Ivan Ilijc. IV</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">22 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/006_tolstoj_ilijc_kreutzer_06_04.mp3', 'La morte di Ivan Ilijc. IV')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/006_tolstoj_ilijc_kreutzer_06_04.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La morte di Ivan Ilijc. IV</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">22 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/006_tolstoj_ilijc_kreutzer_06_04.mp3', 'La morte di Ivan Ilijc. IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/006_tolstoj_ilijc_kreutzer_06_04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La morte di Ivan Ilijc. V</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">13 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/007_tolstoj_ilijc_kreutzer_07_05.mp3', 'La morte di Ivan Ilijc. V')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/007_tolstoj_ilijc_kreutzer_07_05.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La morte di Ivan Ilijc. V</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">13 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/007_tolstoj_ilijc_kreutzer_07_05.mp3', 'La morte di Ivan Ilijc. V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/007_tolstoj_ilijc_kreutzer_07_05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La morte di Ivan Ilijc. VI</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/008_tolstoj_ilijc_kreutzer_08_06.mp3', 'La morte di Ivan Ilijc. VI')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/008_tolstoj_ilijc_kreutzer_08_06.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La morte di Ivan Ilijc. VI</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">9 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/008_tolstoj_ilijc_kreutzer_08_06.mp3', 'La morte di Ivan Ilijc. VI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/008_tolstoj_ilijc_kreutzer_08_06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La morte di Ivan Ilijc. VII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">12 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/009_tolstoj_ilijc_kreutzer_09_07.mp3', 'La morte di Ivan Ilijc. VII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/009_tolstoj_ilijc_kreutzer_09_07.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La morte di Ivan Ilijc. VII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">12 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/009_tolstoj_ilijc_kreutzer_09_07.mp3', 'La morte di Ivan Ilijc. VII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/009_tolstoj_ilijc_kreutzer_09_07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La morte di Ivan Ilijc. VIII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">20 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/010_tolstoj_ilijc_kreutzer_10_08.mp3', 'La morte di Ivan Ilijc. VIII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/010_tolstoj_ilijc_kreutzer_10_08.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La morte di Ivan Ilijc. VIII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">20 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/010_tolstoj_ilijc_kreutzer_10_08.mp3', 'La morte di Ivan Ilijc. VIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/010_tolstoj_ilijc_kreutzer_10_08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La morte di Ivan Ilijc. IX</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/011_tolstoj_ilijc_kreutzer_11_09.mp3', 'La morte di Ivan Ilijc. IX')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/011_tolstoj_ilijc_kreutzer_11_09.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La morte di Ivan Ilijc. IX</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">8 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/011_tolstoj_ilijc_kreutzer_11_09.mp3', 'La morte di Ivan Ilijc. IX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/011_tolstoj_ilijc_kreutzer_11_09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La morte di Ivan Ilijc. X</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">6 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/012_tolstoj_ilijc_kreutzer_12_10.mp3', 'La morte di Ivan Ilijc. X')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/012_tolstoj_ilijc_kreutzer_12_10.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La morte di Ivan Ilijc. X</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">6 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/012_tolstoj_ilijc_kreutzer_12_10.mp3', 'La morte di Ivan Ilijc. X')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/012_tolstoj_ilijc_kreutzer_12_10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La morte di Ivan Ilijc. XI</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/013_tolstoj_ilijc_kreutzer_13_11.mp3', 'La morte di Ivan Ilijc. XI')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/013_tolstoj_ilijc_kreutzer_13_11.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La morte di Ivan Ilijc. XI</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">8 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/013_tolstoj_ilijc_kreutzer_13_11.mp3', 'La morte di Ivan Ilijc. XI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/013_tolstoj_ilijc_kreutzer_13_11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La morte di Ivan Ilijc. XII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">6 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/014_tolstoj_ilijc_kreutzer_14_12.mp3', 'La morte di Ivan Ilijc. XII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/014_tolstoj_ilijc_kreutzer_14_12.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La morte di Ivan Ilijc. XII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">6 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/014_tolstoj_ilijc_kreutzer_14_12.mp3', 'La morte di Ivan Ilijc. XII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/014_tolstoj_ilijc_kreutzer_14_12.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sonata a Kreutzer. I</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/015_tolstoj_ilijc_kreutzer_15_01.mp3', 'La sonata a Kreutzer. I')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/015_tolstoj_ilijc_kreutzer_15_01.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sonata a Kreutzer. I</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">16 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/015_tolstoj_ilijc_kreutzer_15_01.mp3', 'La sonata a Kreutzer. I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/015_tolstoj_ilijc_kreutzer_15_01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sonata a Kreutzer. II</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">12 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/016_tolstoj_ilijc_kreutzer_16_02.mp3', 'La sonata a Kreutzer. II')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/016_tolstoj_ilijc_kreutzer_16_02.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sonata a Kreutzer. II</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">12 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/016_tolstoj_ilijc_kreutzer_16_02.mp3', 'La sonata a Kreutzer. II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/016_tolstoj_ilijc_kreutzer_16_02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sonata a Kreutzer. III</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/017_tolstoj_ilijc_kreutzer_17_03.mp3', 'La sonata a Kreutzer. III')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/017_tolstoj_ilijc_kreutzer_17_03.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sonata a Kreutzer. III</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">3 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/017_tolstoj_ilijc_kreutzer_17_03.mp3', 'La sonata a Kreutzer. III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/017_tolstoj_ilijc_kreutzer_17_03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sonata a Kreutzer. IV</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/018_tolstoj_ilijc_kreutzer_18_04.mp3', 'La sonata a Kreutzer. IV')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/018_tolstoj_ilijc_kreutzer_18_04.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sonata a Kreutzer. IV</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">7 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/018_tolstoj_ilijc_kreutzer_18_04.mp3', 'La sonata a Kreutzer. IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/018_tolstoj_ilijc_kreutzer_18_04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sonata a Kreutzer. V</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/019_tolstoj_ilijc_kreutzer_19_05.mp3', 'La sonata a Kreutzer. V')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/019_tolstoj_ilijc_kreutzer_19_05.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sonata a Kreutzer. V</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">7 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/019_tolstoj_ilijc_kreutzer_19_05.mp3', 'La sonata a Kreutzer. V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/019_tolstoj_ilijc_kreutzer_19_05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sonata a Kreutzer. VI</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/020_tolstoj_ilijc_kreutzer_20_06.mp3', 'La sonata a Kreutzer. VI')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/020_tolstoj_ilijc_kreutzer_20_06.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sonata a Kreutzer. VI</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">4 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/020_tolstoj_ilijc_kreutzer_20_06.mp3', 'La sonata a Kreutzer. VI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/020_tolstoj_ilijc_kreutzer_20_06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sonata a Kreutzer. VII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">2 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/021_tolstoj_ilijc_kreutzer_21_07.mp3', 'La sonata a Kreutzer. VII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/021_tolstoj_ilijc_kreutzer_21_07.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sonata a Kreutzer. VII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">2 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/021_tolstoj_ilijc_kreutzer_21_07.mp3', 'La sonata a Kreutzer. VII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/021_tolstoj_ilijc_kreutzer_21_07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sonata a Kreutzer. VIII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/022_tolstoj_ilijc_kreutzer_22_08.mp3', 'La sonata a Kreutzer. VIII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/022_tolstoj_ilijc_kreutzer_22_08.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sonata a Kreutzer. VIII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">3 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/022_tolstoj_ilijc_kreutzer_22_08.mp3', 'La sonata a Kreutzer. VIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/022_tolstoj_ilijc_kreutzer_22_08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sonata a Kreutzer. IX</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/023_tolstoj_ilijc_kreutzer_23_09.mp3', 'La sonata a Kreutzer. IX')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/023_tolstoj_ilijc_kreutzer_23_09.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sonata a Kreutzer. IX</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">5 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/023_tolstoj_ilijc_kreutzer_23_09.mp3', 'La sonata a Kreutzer. IX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/023_tolstoj_ilijc_kreutzer_23_09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sonata a Kreutzer. X</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/024_tolstoj_ilijc_kreutzer_24_10.mp3', 'La sonata a Kreutzer. X')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/024_tolstoj_ilijc_kreutzer_24_10.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sonata a Kreutzer. X</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">4 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/024_tolstoj_ilijc_kreutzer_24_10.mp3', 'La sonata a Kreutzer. X')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/024_tolstoj_ilijc_kreutzer_24_10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sonata a Kreutzer. XI</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">11 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/025_tolstoj_ilijc_kreutzer_25_11.mp3', 'La sonata a Kreutzer. XI')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/025_tolstoj_ilijc_kreutzer_25_11.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sonata a Kreutzer. XI</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">11 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/025_tolstoj_ilijc_kreutzer_25_11.mp3', 'La sonata a Kreutzer. XI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/025_tolstoj_ilijc_kreutzer_25_11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sonata a Kreutzer. XII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/026_tolstoj_ilijc_kreutzer_26_12.mp3', 'La sonata a Kreutzer. XII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/026_tolstoj_ilijc_kreutzer_26_12.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sonata a Kreutzer. XII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">8 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/026_tolstoj_ilijc_kreutzer_26_12.mp3', 'La sonata a Kreutzer. XII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/026_tolstoj_ilijc_kreutzer_26_12.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sonata a Kreutzer. XIII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/027_tolstoj_ilijc_kreutzer_27_13.mp3', 'La sonata a Kreutzer. XIII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/027_tolstoj_ilijc_kreutzer_27_13.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sonata a Kreutzer. XIII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">9 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/027_tolstoj_ilijc_kreutzer_27_13.mp3', 'La sonata a Kreutzer. XIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/027_tolstoj_ilijc_kreutzer_27_13.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sonata a Kreutzer. XIV</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/028_tolstoj_ilijc_kreutzer_28_14.mp3', 'La sonata a Kreutzer. XIV')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/028_tolstoj_ilijc_kreutzer_28_14.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sonata a Kreutzer. XIV</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">7 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/028_tolstoj_ilijc_kreutzer_28_14.mp3', 'La sonata a Kreutzer. XIV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/028_tolstoj_ilijc_kreutzer_28_14.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sonata a Kreutzer. XV</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">6 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/029_tolstoj_ilijc_kreutzer_29_15.mp3', 'La sonata a Kreutzer. XV')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/029_tolstoj_ilijc_kreutzer_29_15.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sonata a Kreutzer. XV</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">6 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/029_tolstoj_ilijc_kreutzer_29_15.mp3', 'La sonata a Kreutzer. XV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/029_tolstoj_ilijc_kreutzer_29_15.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sonata a Kreutzer. XVI</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">11 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/030_tolstoj_ilijc_kreutzer_30_16.mp3', 'La sonata a Kreutzer. XVI')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/030_tolstoj_ilijc_kreutzer_30_16.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sonata a Kreutzer. XVI</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">11 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/030_tolstoj_ilijc_kreutzer_30_16.mp3', 'La sonata a Kreutzer. XVI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/030_tolstoj_ilijc_kreutzer_30_16.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sonata a Kreutzer. XVII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">6 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/031_tolstoj_ilijc_kreutzer_31_17.mp3', 'La sonata a Kreutzer. XVII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/031_tolstoj_ilijc_kreutzer_31_17.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sonata a Kreutzer. XVII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">6 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/031_tolstoj_ilijc_kreutzer_31_17.mp3', 'La sonata a Kreutzer. XVII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/031_tolstoj_ilijc_kreutzer_31_17.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sonata a Kreutzer. XVIII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/032_tolstoj_ilijc_kreutzer_32_18.mp3', 'La sonata a Kreutzer. XVIII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/032_tolstoj_ilijc_kreutzer_32_18.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sonata a Kreutzer. XVIII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">5 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/032_tolstoj_ilijc_kreutzer_32_18.mp3', 'La sonata a Kreutzer. XVIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/032_tolstoj_ilijc_kreutzer_32_18.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sonata a Kreutzer. XIX</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/033_tolstoj_ilijc_kreutzer_33_19.mp3', 'La sonata a Kreutzer. XIX')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/033_tolstoj_ilijc_kreutzer_33_19.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sonata a Kreutzer. XIX</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">8 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/033_tolstoj_ilijc_kreutzer_33_19.mp3', 'La sonata a Kreutzer. XIX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/033_tolstoj_ilijc_kreutzer_33_19.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sonata a Kreutzer. XX</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/034_tolstoj_ilijc_kreutzer_34_20.mp3', 'La sonata a Kreutzer. XX')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/034_tolstoj_ilijc_kreutzer_34_20.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sonata a Kreutzer. XX</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">9 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/034_tolstoj_ilijc_kreutzer_34_20.mp3', 'La sonata a Kreutzer. XX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/034_tolstoj_ilijc_kreutzer_34_20.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sonata a Kreutzer. XXI</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/035_tolstoj_ilijc_kreutzer_35_21.mp3', 'La sonata a Kreutzer. XXI')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/035_tolstoj_ilijc_kreutzer_35_21.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sonata a Kreutzer. XXI</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">16 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/035_tolstoj_ilijc_kreutzer_35_21.mp3', 'La sonata a Kreutzer. XXI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/035_tolstoj_ilijc_kreutzer_35_21.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sonata a Kreutzer. XXII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/036_tolstoj_ilijc_kreutzer_36_22.mp3', 'La sonata a Kreutzer. XXII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/036_tolstoj_ilijc_kreutzer_36_22.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sonata a Kreutzer. XXII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">7 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/036_tolstoj_ilijc_kreutzer_36_22.mp3', 'La sonata a Kreutzer. XXII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/036_tolstoj_ilijc_kreutzer_36_22.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sonata a Kreutzer. XXIII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">10 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/037_tolstoj_ilijc_kreutzer_37_23.mp3', 'La sonata a Kreutzer. XXIII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/037_tolstoj_ilijc_kreutzer_37_23.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sonata a Kreutzer. XXIII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">10 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/037_tolstoj_ilijc_kreutzer_37_23.mp3', 'La sonata a Kreutzer. XXIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/037_tolstoj_ilijc_kreutzer_37_23.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sonata a Kreutzer. XXIV</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">6 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/038_tolstoj_ilijc_kreutzer_38_24.mp3', 'La sonata a Kreutzer. XXIV')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/038_tolstoj_ilijc_kreutzer_38_24.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sonata a Kreutzer. XXIV</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">6 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/038_tolstoj_ilijc_kreutzer_38_24.mp3', 'La sonata a Kreutzer. XXIV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/038_tolstoj_ilijc_kreutzer_38_24.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sonata a Kreutzer. XXV</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">12 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/039_tolstoj_ilijc_kreutzer_39_25.mp3', 'La sonata a Kreutzer. XXV')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/039_tolstoj_ilijc_kreutzer_39_25.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sonata a Kreutzer. XXV</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">12 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/039_tolstoj_ilijc_kreutzer_39_25.mp3', 'La sonata a Kreutzer. XXV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/039_tolstoj_ilijc_kreutzer_39_25.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sonata a Kreutzer. XXVI</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">10 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/040_tolstoj_ilijc_kreutzer_40_26.mp3', 'La sonata a Kreutzer. XXVI')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/040_tolstoj_ilijc_kreutzer_40_26.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sonata a Kreutzer. XXVI</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">10 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/040_tolstoj_ilijc_kreutzer_40_26.mp3', 'La sonata a Kreutzer. XXVI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/040_tolstoj_ilijc_kreutzer_40_26.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sonata a Kreutzer. XXVII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/041_tolstoj_ilijc_kreutzer_41_27.mp3', 'La sonata a Kreutzer. XXVII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/041_tolstoj_ilijc_kreutzer_41_27.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sonata a Kreutzer. XXVII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/041_tolstoj_ilijc_kreutzer_41_27.mp3', 'La sonata a Kreutzer. XXVII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/041_tolstoj_ilijc_kreutzer_41_27.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La sonata a Kreutzer. XXVIII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/042_tolstoj_ilijc_kreutzer_42_28.mp3', 'La sonata a Kreutzer. XXVIII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/042_tolstoj_ilijc_kreutzer_42_28.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La sonata a Kreutzer. XXVIII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">7 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/042_tolstoj_ilijc_kreutzer_42_28.mp3', 'La sonata a Kreutzer. XXVIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/042_tolstoj_ilijc_kreutzer_42_28.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 

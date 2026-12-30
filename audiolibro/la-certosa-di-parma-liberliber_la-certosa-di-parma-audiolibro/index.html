@@ -129,6 +129,24 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
 .bp-fact dt { font-size:var(--text-xs); text-transform:uppercase; letter-spacing:.06em; color:var(--secondary-text); }
 .bp-fact dd { margin:.15rem 0 0; font-weight:600; color:var(--text-color); }
 .bp-fact dd a { color:var(--primary-color); text-decoration:none; }
+/* Player notices and the chapter list: these were inline style attributes on
+   every page; the values are unchanged, and the selectors that meet an
+   .ios-button or .index-item rule carry two classes so they still win, as the
+   inline style did (including :hover and :active). */
+.bp-notice { display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.03); border:1px dashed var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; text-align:center; margin-bottom:2rem; width:100%; }
+.bp-notice-text { margin:0 0 1.25rem; font-size:var(--text-lg); color:var(--secondary-text); }
+.bp-notice-text:last-child { margin:0; }
+.ios-button.bp-notice-cta, .ios-button.bp-notice-cta:active { text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; color:white; font-weight:600; background-color:var(--cta); }
+audio.bp-player { height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem; }
+.bp-chapters { margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem; }
+.bp-chapters-title { font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem; }
+.chapters-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem; }
+.bp-ch { display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem; }
+.bp-ch-title { font-weight:600; font-size:var(--text-sm); }
+.bp-ch-actions { display:flex; gap:0.5rem; align-items:center; }
+.bp-ch-dur { font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem; }
+.index-item.bp-ch-btn, .index-item.bp-ch-btn:hover { padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color); }
+button.index-item.bp-ch-btn { cursor:pointer; }
 .bp-authorbio { font-size:var(--text-lg); line-height:1.7; color:var(--secondary-text); max-width:72ch; margin:.2rem 0 1.8rem; }
 </style>
 </head>
@@ -156,7 +174,7 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
     <p class="bp-author">di <b>Stendhal (alias Marie-Henri Beyle)</b></p>
     <div class="bp-chips"><a class="bp-chip" href="/genere/romanzo/">Romanzo</a><span class="bp-chip">17 h 59 min</span></div>
     
-        <audio id="audio-player-static" class="bp-player" style="height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem;" controls preload="none">
+        <audio id="audio-player-static" class="bp-player" controls preload="none">
             <source src="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/001_stendhal_la_certo_sil_coper.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
@@ -176,277 +194,277 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
             </script>
             
         
-            <div class="bp-chapters" style="margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem;">
-                <h2 style="font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem;" id="active-chapter-title">Capitoli</h2>
-                <ul class="chapters-list" style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem;">
+            <div class="bp-chapters">
+                <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
+                <ul class="chapters-list">
                     
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Copertina</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/001_stendhal_la_certo_sil_coper.mp3', 'Copertina')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/001_stendhal_la_certo_sil_coper.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Copertina</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/001_stendhal_la_certo_sil_coper.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/001_stendhal_la_certo_sil_coper.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Avvertimento, e Capitolo I</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">35 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/002_stendhal_la_certo_sil_cap01.mp3', 'Avvertimento, e Capitolo I')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/002_stendhal_la_certo_sil_cap01.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Avvertimento, e Capitolo I</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">35 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/002_stendhal_la_certo_sil_cap01.mp3', 'Avvertimento, e Capitolo I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/002_stendhal_la_certo_sil_cap01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo II</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">44 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/003_stendhal_la_certo_sil_cap02.mp3', 'Capitolo II')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/003_stendhal_la_certo_sil_cap02.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo II</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">44 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/003_stendhal_la_certo_sil_cap02.mp3', 'Capitolo II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/003_stendhal_la_certo_sil_cap02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo III</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">32 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/004_stendhal_la_certo_sil_cap03.mp3', 'Capitolo III')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/004_stendhal_la_certo_sil_cap03.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo III</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">32 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/004_stendhal_la_certo_sil_cap03.mp3', 'Capitolo III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/004_stendhal_la_certo_sil_cap03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo IV</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">40 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/005_stendhal_la_certo_sil_cap04.mp3', 'Capitolo IV')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/005_stendhal_la_certo_sil_cap04.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo IV</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">40 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/005_stendhal_la_certo_sil_cap04.mp3', 'Capitolo IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/005_stendhal_la_certo_sil_cap04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo V</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">45 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/006_stendhal_la_certo_sil_cap05.mp3', 'Capitolo V')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/006_stendhal_la_certo_sil_cap05.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo V</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">45 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/006_stendhal_la_certo_sil_cap05.mp3', 'Capitolo V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/006_stendhal_la_certo_sil_cap05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo VI - a</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">48 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/007_stendhal_la_certo_sil_cap06a.mp3', 'Capitolo VI - a')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/007_stendhal_la_certo_sil_cap06a.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo VI - a</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">48 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/007_stendhal_la_certo_sil_cap06a.mp3', 'Capitolo VI - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/007_stendhal_la_certo_sil_cap06a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo VI - b</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">36 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/008_stendhal_la_certo_sil_cap06b.mp3', 'Capitolo VI - b')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/008_stendhal_la_certo_sil_cap06b.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo VI - b</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">36 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/008_stendhal_la_certo_sil_cap06b.mp3', 'Capitolo VI - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/008_stendhal_la_certo_sil_cap06b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo VII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">39 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/009_stendhal_la_certo_sil_cap07.mp3', 'Capitolo VII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/009_stendhal_la_certo_sil_cap07.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo VII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">39 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/009_stendhal_la_certo_sil_cap07.mp3', 'Capitolo VII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/009_stendhal_la_certo_sil_cap07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo VIII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">34 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/010_stendhal_la_certo_sil_cap08.mp3', 'Capitolo VIII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/010_stendhal_la_certo_sil_cap08.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo VIII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">34 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/010_stendhal_la_certo_sil_cap08.mp3', 'Capitolo VIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/010_stendhal_la_certo_sil_cap08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo IX</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">20 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/011_stendhal_la_certo_sil_cap09.mp3', 'Capitolo IX')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/011_stendhal_la_certo_sil_cap09.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo IX</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">20 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/011_stendhal_la_certo_sil_cap09.mp3', 'Capitolo IX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/011_stendhal_la_certo_sil_cap09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo X</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/012_stendhal_la_certo_sil_cap10.mp3', 'Capitolo X')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/012_stendhal_la_certo_sil_cap10.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo X</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">16 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/012_stendhal_la_certo_sil_cap10.mp3', 'Capitolo X')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/012_stendhal_la_certo_sil_cap10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo XI</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">47 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/013_stendhal_la_certo_sil_cap11.mp3', 'Capitolo XI')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/013_stendhal_la_certo_sil_cap11.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo XI</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">47 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/013_stendhal_la_certo_sil_cap11.mp3', 'Capitolo XI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/013_stendhal_la_certo_sil_cap11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo XII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">28 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/014_stendhal_la_certo_sil_cap12.mp3', 'Capitolo XII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/014_stendhal_la_certo_sil_cap12.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo XII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">28 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/014_stendhal_la_certo_sil_cap12.mp3', 'Capitolo XII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/014_stendhal_la_certo_sil_cap12.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo XIII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">51 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/015_stendhal_la_certo_sil_cap13.mp3', 'Capitolo XIII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/015_stendhal_la_certo_sil_cap13.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo XIII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">51 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/015_stendhal_la_certo_sil_cap13.mp3', 'Capitolo XIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/015_stendhal_la_certo_sil_cap13.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo XIV</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">42 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/016_stendhal_la_certo_sil_cap14.mp3', 'Capitolo XIV')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/016_stendhal_la_certo_sil_cap14.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo XIV</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">42 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/016_stendhal_la_certo_sil_cap14.mp3', 'Capitolo XIV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/016_stendhal_la_certo_sil_cap14.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo XV</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">33 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/017_stendhal_la_certo_sil_cap15.mp3', 'Capitolo XV')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/017_stendhal_la_certo_sil_cap15.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo XV</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">33 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/017_stendhal_la_certo_sil_cap15.mp3', 'Capitolo XV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/017_stendhal_la_certo_sil_cap15.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo XVI</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">34 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/018_stendhal_la_certo_sil_cap16.mp3', 'Capitolo XVI')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/018_stendhal_la_certo_sil_cap16.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo XVI</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">34 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/018_stendhal_la_certo_sil_cap16.mp3', 'Capitolo XVI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/018_stendhal_la_certo_sil_cap16.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo XVII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">30 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/019_stendhal_la_certo_sil_cap17.mp3', 'Capitolo XVII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/019_stendhal_la_certo_sil_cap17.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo XVII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">30 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/019_stendhal_la_certo_sil_cap17.mp3', 'Capitolo XVII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/019_stendhal_la_certo_sil_cap17.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo XVIII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">40 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/020_stendhal_la_certo_sil_cap18.mp3', 'Capitolo XVIII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/020_stendhal_la_certo_sil_cap18.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo XVIII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">40 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/020_stendhal_la_certo_sil_cap18.mp3', 'Capitolo XVIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/020_stendhal_la_certo_sil_cap18.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo XIX</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">35 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/021_stendhal_la_certo_sil_cap19.mp3', 'Capitolo XIX')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/021_stendhal_la_certo_sil_cap19.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo XIX</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">35 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/021_stendhal_la_certo_sil_cap19.mp3', 'Capitolo XIX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/021_stendhal_la_certo_sil_cap19.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo XX</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">47 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/022_stendhal_la_certo_sil_cap20.mp3', 'Capitolo XX')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/022_stendhal_la_certo_sil_cap20.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo XX</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">47 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/022_stendhal_la_certo_sil_cap20.mp3', 'Capitolo XX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/022_stendhal_la_certo_sil_cap20.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo XXI</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">39 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/023_stendhal_la_certo_sil_cap21.mp3', 'Capitolo XXI')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/023_stendhal_la_certo_sil_cap21.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo XXI</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">39 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/023_stendhal_la_certo_sil_cap21.mp3', 'Capitolo XXI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/023_stendhal_la_certo_sil_cap21.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo XXII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">36 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/024_stendhal_la_certo_sil_cap22.mp3', 'Capitolo XXII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/024_stendhal_la_certo_sil_cap22.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo XXII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">36 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/024_stendhal_la_certo_sil_cap22.mp3', 'Capitolo XXII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/024_stendhal_la_certo_sil_cap22.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo XXIII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">43 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/025_stendhal_la_certo_sil_cap23.mp3', 'Capitolo XXIII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/025_stendhal_la_certo_sil_cap23.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo XXIII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">43 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/025_stendhal_la_certo_sil_cap23.mp3', 'Capitolo XXIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/025_stendhal_la_certo_sil_cap23.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo XXIV</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">36 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/026_stendhal_la_certo_sil_cap24.mp3', 'Capitolo XXIV')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/026_stendhal_la_certo_sil_cap24.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo XXIV</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">36 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/026_stendhal_la_certo_sil_cap24.mp3', 'Capitolo XXIV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/026_stendhal_la_certo_sil_cap24.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo XXV</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">37 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/027_stendhal_la_certo_sil_cap25.mp3', 'Capitolo XXV')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/027_stendhal_la_certo_sil_cap25.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo XXV</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">37 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/027_stendhal_la_certo_sil_cap25.mp3', 'Capitolo XXV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/027_stendhal_la_certo_sil_cap25.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo XXVI</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">32 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/028_stendhal_la_certo_sil_cap26.mp3', 'Capitolo XXVI')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/028_stendhal_la_certo_sil_cap26.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo XXVI</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">32 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/028_stendhal_la_certo_sil_cap26.mp3', 'Capitolo XXVI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/028_stendhal_la_certo_sil_cap26.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo XXVII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">29 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/029_stendhal_la_certo_sil_cap27.mp3', 'Capitolo XXVII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/029_stendhal_la_certo_sil_cap27.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo XXVII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">29 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/029_stendhal_la_certo_sil_cap27.mp3', 'Capitolo XXVII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/029_stendhal_la_certo_sil_cap27.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo XXVIII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">35 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/030_stendhal_la_certo_sil_cap28.mp3', 'Capitolo XXVIII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/030_stendhal_la_certo_sil_cap28.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo XXVIII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">35 min</span>
+                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/030_stendhal_la_certo_sil_cap28.mp3', 'Capitolo XXVIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stendhal/la_certosa_di_parma/mp3/030_stendhal_la_certo_sil_cap28.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 

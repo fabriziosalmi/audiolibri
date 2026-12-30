@@ -129,6 +129,24 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
 .bp-fact dt { font-size:var(--text-xs); text-transform:uppercase; letter-spacing:.06em; color:var(--secondary-text); }
 .bp-fact dd { margin:.15rem 0 0; font-weight:600; color:var(--text-color); }
 .bp-fact dd a { color:var(--primary-color); text-decoration:none; }
+/* Player notices and the chapter list: these were inline style attributes on
+   every page; the values are unchanged, and the selectors that meet an
+   .ios-button or .index-item rule carry two classes so they still win, as the
+   inline style did (including :hover and :active). */
+.bp-notice { display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.03); border:1px dashed var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; text-align:center; margin-bottom:2rem; width:100%; }
+.bp-notice-text { margin:0 0 1.25rem; font-size:var(--text-lg); color:var(--secondary-text); }
+.bp-notice-text:last-child { margin:0; }
+.ios-button.bp-notice-cta, .ios-button.bp-notice-cta:active { text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; color:white; font-weight:600; background-color:var(--cta); }
+audio.bp-player { height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem; }
+.bp-chapters { margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem; }
+.bp-chapters-title { font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem; }
+.chapters-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem; }
+.bp-ch { display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem; }
+.bp-ch-title { font-weight:600; font-size:var(--text-sm); }
+.bp-ch-actions { display:flex; gap:0.5rem; align-items:center; }
+.bp-ch-dur { font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem; }
+.index-item.bp-ch-btn, .index-item.bp-ch-btn:hover { padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color); }
+button.index-item.bp-ch-btn { cursor:pointer; }
 .bp-authorbio { font-size:var(--text-lg); line-height:1.7; color:var(--secondary-text); max-width:72ch; margin:.2rem 0 1.8rem; }
 </style>
 </head>
@@ -156,7 +174,7 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
     <p class="bp-author">di <b><a href="/autore/federico-de-roberto/">Federico De Roberto</a></b></p>
     <div class="bp-chips"><a class="bp-chip" href="/genere/romanzo/">Romanzo</a><span class="bp-chip">23 h 34 min</span></div>
     
-        <audio id="audio-player-static" class="bp-player" style="height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem;" controls preload="none">
+        <audio id="audio-player-static" class="bp-player" controls preload="none">
             <source src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/001_de_rober_i_vicere_sil_copert.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
@@ -176,484 +194,484 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
             </script>
             
         
-            <div class="bp-chapters" style="margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem;">
-                <h2 style="font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem;" id="active-chapter-title">Capitoli</h2>
-                <ul class="chapters-list" style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem;">
+            <div class="bp-chapters">
+                <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
+                <ul class="chapters-list">
                     
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Copertina</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/001_de_rober_i_vicere_sil_copert.mp3', 'Copertina')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/001_de_rober_i_vicere_sil_copert.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Copertina</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/001_de_rober_i_vicere_sil_copert.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/001_de_rober_i_vicere_sil_copert.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte prima: 1 - a</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">36 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/002_de_rober_i_vicere_sil_p1_1a.mp3', 'Parte prima: 1 - a')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/002_de_rober_i_vicere_sil_p1_1a.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte prima: 1 - a</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">36 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/002_de_rober_i_vicere_sil_p1_1a.mp3', 'Parte prima: 1 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/002_de_rober_i_vicere_sil_p1_1a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte prima: 1 - b</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">30 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/003_de_rober_i_vicere_sil_p1_1b.mp3', 'Parte prima: 1 - b')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/003_de_rober_i_vicere_sil_p1_1b.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte prima: 1 - b</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">30 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/003_de_rober_i_vicere_sil_p1_1b.mp3', 'Parte prima: 1 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/003_de_rober_i_vicere_sil_p1_1b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte prima: 2 - a</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/004_de_rober_i_vicere_sil_p1_2a.mp3', 'Parte prima: 2 - a')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/004_de_rober_i_vicere_sil_p1_2a.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte prima: 2 - a</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">24 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/004_de_rober_i_vicere_sil_p1_2a.mp3', 'Parte prima: 2 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/004_de_rober_i_vicere_sil_p1_2a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte prima: 2 - b</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/005_de_rober_i_vicere_sil_p1_2b.mp3', 'Parte prima: 2 - b')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/005_de_rober_i_vicere_sil_p1_2b.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte prima: 2 - b</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">27 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/005_de_rober_i_vicere_sil_p1_2b.mp3', 'Parte prima: 2 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/005_de_rober_i_vicere_sil_p1_2b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte prima: 3 - a</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">36 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/006_de_rober_i_vicere_sil_p1_3a.mp3', 'Parte prima: 3 - a')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/006_de_rober_i_vicere_sil_p1_3a.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte prima: 3 - a</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">36 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/006_de_rober_i_vicere_sil_p1_3a.mp3', 'Parte prima: 3 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/006_de_rober_i_vicere_sil_p1_3a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte prima: 3 - b</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/007_de_rober_i_vicere_sil_p1_3b.mp3', 'Parte prima: 3 - b')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/007_de_rober_i_vicere_sil_p1_3b.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte prima: 3 - b</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">24 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/007_de_rober_i_vicere_sil_p1_3b.mp3', 'Parte prima: 3 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/007_de_rober_i_vicere_sil_p1_3b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte prima: 3 - c</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">35 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/008_de_rober_i_vicere_sil_p1_3c.mp3', 'Parte prima: 3 - c')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/008_de_rober_i_vicere_sil_p1_3c.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte prima: 3 - c</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">35 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/008_de_rober_i_vicere_sil_p1_3c.mp3', 'Parte prima: 3 - c')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/008_de_rober_i_vicere_sil_p1_3c.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte prima: 3 - d</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/009_de_rober_i_vicere_sil_p1_3d.mp3', 'Parte prima: 3 - d')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/009_de_rober_i_vicere_sil_p1_3d.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte prima: 3 - d</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">17 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/009_de_rober_i_vicere_sil_p1_3d.mp3', 'Parte prima: 3 - d')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/009_de_rober_i_vicere_sil_p1_3d.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte prima: 4 - a</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">29 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/010_de_rober_i_vicere_sil_p1_4a.mp3', 'Parte prima: 4 - a')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/010_de_rober_i_vicere_sil_p1_4a.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte prima: 4 - a</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">29 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/010_de_rober_i_vicere_sil_p1_4a.mp3', 'Parte prima: 4 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/010_de_rober_i_vicere_sil_p1_4a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte prima: 4 - b</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">31 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/011_de_rober_i_vicere_sil_p1_4b.mp3', 'Parte prima: 4 - b')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/011_de_rober_i_vicere_sil_p1_4b.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte prima: 4 - b</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">31 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/011_de_rober_i_vicere_sil_p1_4b.mp3', 'Parte prima: 4 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/011_de_rober_i_vicere_sil_p1_4b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte prima: 5 - a</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">35 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/012_de_rober_i_vicere_sil_p1_5a.mp3', 'Parte prima: 5 - a')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/012_de_rober_i_vicere_sil_p1_5a.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte prima: 5 - a</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">35 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/012_de_rober_i_vicere_sil_p1_5a.mp3', 'Parte prima: 5 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/012_de_rober_i_vicere_sil_p1_5a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte prima: 5 - b</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">35 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/013_de_rober_i_vicere_sil_p1_5b.mp3', 'Parte prima: 5 - b')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/013_de_rober_i_vicere_sil_p1_5b.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte prima: 5 - b</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">35 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/013_de_rober_i_vicere_sil_p1_5b.mp3', 'Parte prima: 5 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/013_de_rober_i_vicere_sil_p1_5b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte prima: 6 - a</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">33 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/014_de_rober_i_vicere_sil_p1_6a.mp3', 'Parte prima: 6 - a')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/014_de_rober_i_vicere_sil_p1_6a.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte prima: 6 - a</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">33 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/014_de_rober_i_vicere_sil_p1_6a.mp3', 'Parte prima: 6 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/014_de_rober_i_vicere_sil_p1_6a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte prima: 6 - b</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/015_de_rober_i_vicere_sil_p1_6b.mp3', 'Parte prima: 6 - b')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/015_de_rober_i_vicere_sil_p1_6b.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte prima: 6 - b</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">18 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/015_de_rober_i_vicere_sil_p1_6b.mp3', 'Parte prima: 6 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/015_de_rober_i_vicere_sil_p1_6b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte prima: 7 - a</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">32 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/016_de_rober_i_vicere_sil_p1_7a.mp3', 'Parte prima: 7 - a')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/016_de_rober_i_vicere_sil_p1_7a.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte prima: 7 - a</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">32 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/016_de_rober_i_vicere_sil_p1_7a.mp3', 'Parte prima: 7 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/016_de_rober_i_vicere_sil_p1_7a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte prima: 7 - b</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">33 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/017_de_rober_i_vicere_sil_p1_7b.mp3', 'Parte prima: 7 - b')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/017_de_rober_i_vicere_sil_p1_7b.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte prima: 7 - b</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">33 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/017_de_rober_i_vicere_sil_p1_7b.mp3', 'Parte prima: 7 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/017_de_rober_i_vicere_sil_p1_7b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte prima: 8 - a</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/018_de_rober_i_vicere_sil_p1_8a.mp3', 'Parte prima: 8 - a')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/018_de_rober_i_vicere_sil_p1_8a.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte prima: 8 - a</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">24 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/018_de_rober_i_vicere_sil_p1_8a.mp3', 'Parte prima: 8 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/018_de_rober_i_vicere_sil_p1_8a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte prima: 8 - b</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">36 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/019_de_rober_i_vicere_sil_p1_8b.mp3', 'Parte prima: 8 - b')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/019_de_rober_i_vicere_sil_p1_8b.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte prima: 8 - b</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">36 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/019_de_rober_i_vicere_sil_p1_8b.mp3', 'Parte prima: 8 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/019_de_rober_i_vicere_sil_p1_8b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte prima: 9 - a</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/020_de_rober_i_vicere_sil_p1_9a.mp3', 'Parte prima: 9 - a')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/020_de_rober_i_vicere_sil_p1_9a.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte prima: 9 - a</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">21 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/020_de_rober_i_vicere_sil_p1_9a.mp3', 'Parte prima: 9 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/020_de_rober_i_vicere_sil_p1_9a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte prima: 9 - b</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/021_de_rober_i_vicere_sil_p1_9b.mp3', 'Parte prima: 9 - b')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/021_de_rober_i_vicere_sil_p1_9b.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte prima: 9 - b</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">27 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/021_de_rober_i_vicere_sil_p1_9b.mp3', 'Parte prima: 9 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/021_de_rober_i_vicere_sil_p1_9b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte seconda: 1</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">39 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/022_de_rober_i_vicere_sil_p2_1.mp3', 'Parte seconda: 1')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/022_de_rober_i_vicere_sil_p2_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte seconda: 1</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">39 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/022_de_rober_i_vicere_sil_p2_1.mp3', 'Parte seconda: 1')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/022_de_rober_i_vicere_sil_p2_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte seconda: 2 - a</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/023_de_rober_i_vicere_sil_p2_2a.mp3', 'Parte seconda: 2 - a')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/023_de_rober_i_vicere_sil_p2_2a.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte seconda: 2 - a</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">17 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/023_de_rober_i_vicere_sil_p2_2a.mp3', 'Parte seconda: 2 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/023_de_rober_i_vicere_sil_p2_2a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte seconda: 2 - b</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">23 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/024_de_rober_i_vicere_sil_p2_2b.mp3', 'Parte seconda: 2 - b')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/024_de_rober_i_vicere_sil_p2_2b.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte seconda: 2 - b</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">23 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/024_de_rober_i_vicere_sil_p2_2b.mp3', 'Parte seconda: 2 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/024_de_rober_i_vicere_sil_p2_2b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte seconda: 3 - a</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/025_de_rober_i_vicere_sil_p2_3a.mp3', 'Parte seconda: 3 - a')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/025_de_rober_i_vicere_sil_p2_3a.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte seconda: 3 - a</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">21 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/025_de_rober_i_vicere_sil_p2_3a.mp3', 'Parte seconda: 3 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/025_de_rober_i_vicere_sil_p2_3a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte seconda: 3 - b</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/026_de_rober_i_vicere_sil_p2_3b.mp3', 'Parte seconda: 3 - b')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/026_de_rober_i_vicere_sil_p2_3b.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte seconda: 3 - b</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">19 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/026_de_rober_i_vicere_sil_p2_3b.mp3', 'Parte seconda: 3 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/026_de_rober_i_vicere_sil_p2_3b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte seconda: 4 - a</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">30 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/027_de_rober_i_vicere_sil_p2_4a.mp3', 'Parte seconda: 4 - a')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/027_de_rober_i_vicere_sil_p2_4a.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte seconda: 4 - a</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">30 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/027_de_rober_i_vicere_sil_p2_4a.mp3', 'Parte seconda: 4 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/027_de_rober_i_vicere_sil_p2_4a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte seconda: 4 - b</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">28 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/028_de_rober_i_vicere_sil_p2_4b.mp3', 'Parte seconda: 4 - b')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/028_de_rober_i_vicere_sil_p2_4b.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte seconda: 4 - b</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">28 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/028_de_rober_i_vicere_sil_p2_4b.mp3', 'Parte seconda: 4 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/028_de_rober_i_vicere_sil_p2_4b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte seconda: 5 - a</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">25 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/029_de_rober_i_vicere_sil_p2_5a.mp3', 'Parte seconda: 5 - a')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/029_de_rober_i_vicere_sil_p2_5a.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte seconda: 5 - a</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">25 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/029_de_rober_i_vicere_sil_p2_5a.mp3', 'Parte seconda: 5 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/029_de_rober_i_vicere_sil_p2_5a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte seconda: 5 - b</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/030_de_rober_i_vicere_sil_p2_5b.mp3', 'Parte seconda: 5 - b')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/030_de_rober_i_vicere_sil_p2_5b.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte seconda: 5 - b</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">27 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/030_de_rober_i_vicere_sil_p2_5b.mp3', 'Parte seconda: 5 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/030_de_rober_i_vicere_sil_p2_5b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte seconda: 6 - a</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/031_de_rober_i_vicere_sil_p2_6a.mp3', 'Parte seconda: 6 - a')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/031_de_rober_i_vicere_sil_p2_6a.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte seconda: 6 - a</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">24 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/031_de_rober_i_vicere_sil_p2_6a.mp3', 'Parte seconda: 6 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/031_de_rober_i_vicere_sil_p2_6a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte seconda: 6 - b</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/032_de_rober_i_vicere_sil_p2_6b.mp3', 'Parte seconda: 6 - b')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/032_de_rober_i_vicere_sil_p2_6b.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte seconda: 6 - b</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">21 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/032_de_rober_i_vicere_sil_p2_6b.mp3', 'Parte seconda: 6 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/032_de_rober_i_vicere_sil_p2_6b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte seconda: 7 - a</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">22 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/033_de_rober_i_vicere_sil_p2_7a.mp3', 'Parte seconda: 7 - a')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/033_de_rober_i_vicere_sil_p2_7a.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte seconda: 7 - a</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">22 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/033_de_rober_i_vicere_sil_p2_7a.mp3', 'Parte seconda: 7 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/033_de_rober_i_vicere_sil_p2_7a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte seconda: 7 - b</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">26 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/034_de_rober_i_vicere_sil_p2_7b.mp3', 'Parte seconda: 7 - b')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/034_de_rober_i_vicere_sil_p2_7b.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte seconda: 7 - b</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">26 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/034_de_rober_i_vicere_sil_p2_7b.mp3', 'Parte seconda: 7 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/034_de_rober_i_vicere_sil_p2_7b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte seconda: 8 - a</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/035_de_rober_i_vicere_sil_p2_8a.mp3', 'Parte seconda: 8 - a')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/035_de_rober_i_vicere_sil_p2_8a.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte seconda: 8 - a</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">21 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/035_de_rober_i_vicere_sil_p2_8a.mp3', 'Parte seconda: 8 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/035_de_rober_i_vicere_sil_p2_8a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte seconda: 8 - b</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/036_de_rober_i_vicere_sil_p2_8b.mp3', 'Parte seconda: 8 - b')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/036_de_rober_i_vicere_sil_p2_8b.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte seconda: 8 - b</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">14 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/036_de_rober_i_vicere_sil_p2_8b.mp3', 'Parte seconda: 8 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/036_de_rober_i_vicere_sil_p2_8b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte seconda: 9</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/037_de_rober_i_vicere_sil_p2_9.mp3', 'Parte seconda: 9')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/037_de_rober_i_vicere_sil_p2_9.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte seconda: 9</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">27 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/037_de_rober_i_vicere_sil_p2_9.mp3', 'Parte seconda: 9')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/037_de_rober_i_vicere_sil_p2_9.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte terza: 1</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/038_de_rober_i_vicere_sil_p3_1.mp3', 'Parte terza: 1')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/038_de_rober_i_vicere_sil_p3_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte terza: 1</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">27 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/038_de_rober_i_vicere_sil_p3_1.mp3', 'Parte terza: 1')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/038_de_rober_i_vicere_sil_p3_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte terza: 2 - a</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">22 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/039_de_rober_i_vicere_sil_p3_2a.mp3', 'Parte terza: 2 - a')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/039_de_rober_i_vicere_sil_p3_2a.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte terza: 2 - a</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">22 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/039_de_rober_i_vicere_sil_p3_2a.mp3', 'Parte terza: 2 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/039_de_rober_i_vicere_sil_p3_2a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte terza: 2 - b</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/040_de_rober_i_vicere_sil_p3_2b.mp3', 'Parte terza: 2 - b')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/040_de_rober_i_vicere_sil_p3_2b.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte terza: 2 - b</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">20 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/040_de_rober_i_vicere_sil_p3_2b.mp3', 'Parte terza: 2 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/040_de_rober_i_vicere_sil_p3_2b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte terza: 3 - a</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">26 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/041_de_rober_i_vicere_sil_p3_3a.mp3', 'Parte terza: 3 - a')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/041_de_rober_i_vicere_sil_p3_3a.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte terza: 3 - a</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">26 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/041_de_rober_i_vicere_sil_p3_3a.mp3', 'Parte terza: 3 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/041_de_rober_i_vicere_sil_p3_3a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte terza: 3 - b</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/042_de_rober_i_vicere_sil_p3_3b.mp3', 'Parte terza: 3 - b')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/042_de_rober_i_vicere_sil_p3_3b.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte terza: 3 - b</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">27 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/042_de_rober_i_vicere_sil_p3_3b.mp3', 'Parte terza: 3 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/042_de_rober_i_vicere_sil_p3_3b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte terza: 4 - a</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/043_de_rober_i_vicere_sil_p3_4a.mp3', 'Parte terza: 4 - a')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/043_de_rober_i_vicere_sil_p3_4a.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte terza: 4 - a</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">20 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/043_de_rober_i_vicere_sil_p3_4a.mp3', 'Parte terza: 4 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/043_de_rober_i_vicere_sil_p3_4a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte terza: 4 - b</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/044_de_rober_i_vicere_sil_p3_4b.mp3', 'Parte terza: 4 - b')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/044_de_rober_i_vicere_sil_p3_4b.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte terza: 4 - b</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">13 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/044_de_rober_i_vicere_sil_p3_4b.mp3', 'Parte terza: 4 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/044_de_rober_i_vicere_sil_p3_4b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte terza: 5 - a</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/045_de_rober_i_vicere_sil_p3_5a.mp3', 'Parte terza: 5 - a')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/045_de_rober_i_vicere_sil_p3_5a.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte terza: 5 - a</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">24 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/045_de_rober_i_vicere_sil_p3_5a.mp3', 'Parte terza: 5 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/045_de_rober_i_vicere_sil_p3_5a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte terza: 5 - b</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">22 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/046_de_rober_i_vicere_sil_p3_5b.mp3', 'Parte terza: 5 - b')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/046_de_rober_i_vicere_sil_p3_5b.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte terza: 5 - b</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">22 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/046_de_rober_i_vicere_sil_p3_5b.mp3', 'Parte terza: 5 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/046_de_rober_i_vicere_sil_p3_5b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte terza: 6</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">31 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/047_de_rober_i_vicere_sil_p3_6.mp3', 'Parte terza: 6')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/047_de_rober_i_vicere_sil_p3_6.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte terza: 6</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">31 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/047_de_rober_i_vicere_sil_p3_6.mp3', 'Parte terza: 6')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/047_de_rober_i_vicere_sil_p3_6.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte terza: 7 - a</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">32 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/048_de_rober_i_vicere_sil_p3_7a.mp3', 'Parte terza: 7 - a')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/048_de_rober_i_vicere_sil_p3_7a.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte terza: 7 - a</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">32 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/048_de_rober_i_vicere_sil_p3_7a.mp3', 'Parte terza: 7 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/048_de_rober_i_vicere_sil_p3_7a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte terza: 7 - b</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">34 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/049_de_rober_i_vicere_sil_p3_7b.mp3', 'Parte terza: 7 - b')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/049_de_rober_i_vicere_sil_p3_7b.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte terza: 7 - b</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">34 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/049_de_rober_i_vicere_sil_p3_7b.mp3', 'Parte terza: 7 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/049_de_rober_i_vicere_sil_p3_7b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte terza: 8</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">31 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/050_de_rober_i_vicere_sil_p3_8.mp3', 'Parte terza: 8')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/050_de_rober_i_vicere_sil_p3_8.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte terza: 8</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">31 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/050_de_rober_i_vicere_sil_p3_8.mp3', 'Parte terza: 8')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/050_de_rober_i_vicere_sil_p3_8.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte terza: 9 - a</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">30 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/051_de_rober_i_vicere_sil_p3_9a.mp3', 'Parte terza: 9 - a')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/051_de_rober_i_vicere_sil_p3_9a.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte terza: 9 - a</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">30 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/051_de_rober_i_vicere_sil_p3_9a.mp3', 'Parte terza: 9 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/051_de_rober_i_vicere_sil_p3_9a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte terza: 9 - b</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">37 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/052_de_rober_i_vicere_sil_p3_9b.mp3', 'Parte terza: 9 - b')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/052_de_rober_i_vicere_sil_p3_9b.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte terza: 9 - b</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">37 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/052_de_rober_i_vicere_sil_p3_9b.mp3', 'Parte terza: 9 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/052_de_rober_i_vicere_sil_p3_9b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Parte terza: 9 - c</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">25 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/053_de_rober_i_vicere_sil_p3_9c.mp3', 'Parte terza: 9 - c')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/053_de_rober_i_vicere_sil_p3_9c.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Parte terza: 9 - c</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">25 min</span>
+                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/053_de_rober_i_vicere_sil_p3_9c.mp3', 'Parte terza: 9 - c')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/053_de_rober_i_vicere_sil_p3_9c.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 

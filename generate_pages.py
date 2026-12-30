@@ -209,6 +209,24 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
 .bp-fact dt { font-size:var(--text-xs); text-transform:uppercase; letter-spacing:.06em; color:var(--secondary-text); }
 .bp-fact dd { margin:.15rem 0 0; font-weight:600; color:var(--text-color); }
 .bp-fact dd a { color:var(--primary-color); text-decoration:none; }
+/* Player notices and the chapter list: these were inline style attributes on
+   every page; the values are unchanged, and the selectors that meet an
+   .ios-button or .index-item rule carry two classes so they still win, as the
+   inline style did (including :hover and :active). */
+.bp-notice { display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.03); border:1px dashed var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; text-align:center; margin-bottom:2rem; width:100%; }
+.bp-notice-text { margin:0 0 1.25rem; font-size:var(--text-lg); color:var(--secondary-text); }
+.bp-notice-text:last-child { margin:0; }
+.ios-button.bp-notice-cta, .ios-button.bp-notice-cta:active { text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; color:white; font-weight:600; background-color:var(--cta); }
+audio.bp-player { height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem; }
+.bp-chapters { margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem; }
+.bp-chapters-title { font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem; }
+.chapters-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem; }
+.bp-ch { display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem; }
+.bp-ch-title { font-weight:600; font-size:var(--text-sm); }
+.bp-ch-actions { display:flex; gap:0.5rem; align-items:center; }
+.bp-ch-dur { font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem; }
+.index-item.bp-ch-btn, .index-item.bp-ch-btn:hover { padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color); }
+button.index-item.bp-ch-btn { cursor:pointer; }
 .bp-authorbio { font-size:var(--text-lg); line-height:1.7; color:var(--secondary-text); max-width:72ch; margin:.2rem 0 1.8rem; }
 </style>"""
 
@@ -518,13 +536,13 @@ def build_book_page(b: dict, related=(), in_series=False, series_name=None, auth
 
     player = ""
     if estatus in (401, 403):
-        player = (f'<div style="display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.03); border:1px dashed var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; text-align:center; margin-bottom:2rem; width:100%;">'
-                  f'<p style="margin:0 0 1.25rem; font-size:var(--text-lg); color:var(--secondary-text);">L\'incorporamento è stato disattivato dal canale, ma puoi ascoltare «{e(title)}» gratis su YouTube.</p>'
-                  f'<a class="ios-button" href="https://www.youtube.com/watch?v={e(vid)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; color:white; font-weight:600; background-color:#FF0000;">▶ Ascolta su YouTube</a>'
+        player = (f'<div class="bp-notice">'
+                  f'<p class="bp-notice-text">L\'incorporamento è stato disattivato dal canale, ma puoi ascoltare «{e(title)}» gratis su YouTube.</p>'
+                  f'<a class="ios-button bp-notice-cta" href="https://www.youtube.com/watch?v={e(vid)}" target="_blank" rel="noopener noreferrer" style="--cta:#FF0000">▶ Ascolta su YouTube</a>'
                   f'</div>')
     elif estatus == 404:
-        player = (f'<div style="display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.03); border:1px dashed var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; text-align:center; margin-bottom:2rem; width:100%;">'
-                  f'<p style="margin:0; font-size:var(--text-lg); color:var(--secondary-text);">Questo audiolibro non è più disponibile alla fonte. Trovi tanti altri titoli qui sotto e nella <a href="/">libreria completa</a>.</p>'
+        player = (f'<div class="bp-notice">'
+                  f'<p class="bp-notice-text">Questo audiolibro non è più disponibile alla fonte. Trovi tanti altri titoli qui sotto e nella <a href="/">libreria completa</a>.</p>'
                   f'</div>')
     elif embed_type == "youtube" and vid:
         player = facade(
@@ -540,9 +558,9 @@ def build_book_page(b: dict, related=(), in_series=False, series_name=None, auth
         btn_label = "Ascolta su Spotify" if source == "spotify" else ("Ascolta su Facebook" if source == "facebook" else f"Ascolta su {source.capitalize()}")
         btn_color = "#1DB954" if source == "spotify" else ("#1877F2" if source == "facebook" else "var(--primary-color)")
         player = f"""
-        <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.03); border:1px dashed var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; text-align:center; margin-bottom:2rem; width:100%;">
-            <p style="margin:0 0 1.25rem; font-size:var(--text-lg); color:var(--secondary-text);">Questo audiolibro è disponibile esternamente su {e(source.capitalize())}.</p>
-            <a class="ios-button" href="{e(source_url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; color:white; font-weight:600; background-color:{btn_color};">
+        <div class="bp-notice">
+            <p class="bp-notice-text">Questo audiolibro è disponibile esternamente su {e(source.capitalize())}.</p>
+            <a class="ios-button bp-notice-cta" href="{e(source_url)}" target="_blank" rel="noopener noreferrer" style="--cta:{btn_color}">
                 {e(btn_label)}
             </a>
         </div>
@@ -559,20 +577,20 @@ def build_book_page(b: dict, related=(), in_series=False, series_name=None, auth
                 ch_dur_str = human_duration(ch_dur) if ch_dur else ""
                 
                 chapters_li.append(f"""
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">{e(ch_title)}</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        {f'<span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">{e(ch_dur_str)}</span>' if ch_dur_str else ''}
-                        <button onclick="playChapter('{e(ch_url)}', '{e(ch_title)}')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="{e(ch_url)}" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">{e(ch_title)}</span>
+                    <div class="bp-ch-actions">
+                        {f'<span class="bp-ch-dur">{e(ch_dur_str)}</span>' if ch_dur_str else ''}
+                        <button onclick="playChapter('{e(ch_url)}', '{e(ch_title)}')" class="index-item bp-ch-btn">Ascolta</button>
+                        <a href="{e(ch_url)}" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 """)
             
             chapters_list_html = f"""
-            <div class="bp-chapters" style="margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem;">
-                <h2 style="font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem;" id="active-chapter-title">Capitoli</h2>
-                <ul class="chapters-list" style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem;">
+            <div class="bp-chapters">
+                <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
+                <ul class="chapters-list">
                     {"".join(chapters_li)}
                 </ul>
             </div>
@@ -595,7 +613,7 @@ def build_book_page(b: dict, related=(), in_series=False, series_name=None, auth
             """
             
         player = f"""
-        <audio id="audio-player-static" class="bp-player" style="height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem;" controls preload="none">
+        <audio id="audio-player-static" class="bp-player" controls preload="none">
             <source src="{e(audio_url)}" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
