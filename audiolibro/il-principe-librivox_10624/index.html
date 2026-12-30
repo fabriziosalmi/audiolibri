@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://archive.org/download/il_principe_1711_librivox/ilprincipe_00_machiavelli_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">00 - Il Principe - Dedica</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_principe_1711_librivox/ilprincipe_00_machiavelli_64kb.mp3', '00 - Il Principe - Dedica')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_principe_1711_librivox/ilprincipe_00_machiavelli_64kb.mp3" data-chapter-title="00 - Il Principe - Dedica">Ascolta</button>
                         <a href="https://archive.org/download/il_principe_1711_librivox/ilprincipe_00_machiavelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">01 - Il Principe - Cap. 01-03</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_principe_1711_librivox/ilprincipe_01_machiavelli_64kb.mp3', '01 - Il Principe - Cap. 01-03')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_principe_1711_librivox/ilprincipe_01_machiavelli_64kb.mp3" data-chapter-title="01 - Il Principe - Cap. 01-03">Ascolta</button>
                         <a href="https://archive.org/download/il_principe_1711_librivox/ilprincipe_01_machiavelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">02 - Il Principe - Cap. 04-06</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_principe_1711_librivox/ilprincipe_02_machiavelli_64kb.mp3', '02 - Il Principe - Cap. 04-06')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_principe_1711_librivox/ilprincipe_02_machiavelli_64kb.mp3" data-chapter-title="02 - Il Principe - Cap. 04-06">Ascolta</button>
                         <a href="https://archive.org/download/il_principe_1711_librivox/ilprincipe_02_machiavelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">03 - Il Principe - Cap. 07-08</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">27 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_principe_1711_librivox/ilprincipe_03_machiavelli_64kb.mp3', '03 - Il Principe - Cap. 07-08')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_principe_1711_librivox/ilprincipe_03_machiavelli_64kb.mp3" data-chapter-title="03 - Il Principe - Cap. 07-08">Ascolta</button>
                         <a href="https://archive.org/download/il_principe_1711_librivox/ilprincipe_03_machiavelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">04 - Il Principe - Cap. 09-11</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_principe_1711_librivox/ilprincipe_04_machiavelli_64kb.mp3', '04 - Il Principe - Cap. 09-11')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_principe_1711_librivox/ilprincipe_04_machiavelli_64kb.mp3" data-chapter-title="04 - Il Principe - Cap. 09-11">Ascolta</button>
                         <a href="https://archive.org/download/il_principe_1711_librivox/ilprincipe_04_machiavelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">05 - Il Principe - Cap. 12-13</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_principe_1711_librivox/ilprincipe_05_machiavelli_64kb.mp3', '05 - Il Principe - Cap. 12-13')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_principe_1711_librivox/ilprincipe_05_machiavelli_64kb.mp3" data-chapter-title="05 - Il Principe - Cap. 12-13">Ascolta</button>
                         <a href="https://archive.org/download/il_principe_1711_librivox/ilprincipe_05_machiavelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">06 - Il Principe - Cap. 14-16</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_principe_1711_librivox/ilprincipe_06_machiavelli_64kb.mp3', '06 - Il Principe - Cap. 14-16')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_principe_1711_librivox/ilprincipe_06_machiavelli_64kb.mp3" data-chapter-title="06 - Il Principe - Cap. 14-16">Ascolta</button>
                         <a href="https://archive.org/download/il_principe_1711_librivox/ilprincipe_06_machiavelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">07 - Il Principe - Cap. 17-18</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_principe_1711_librivox/ilprincipe_07_machiavelli_64kb.mp3', '07 - Il Principe - Cap. 17-18')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_principe_1711_librivox/ilprincipe_07_machiavelli_64kb.mp3" data-chapter-title="07 - Il Principe - Cap. 17-18">Ascolta</button>
                         <a href="https://archive.org/download/il_principe_1711_librivox/ilprincipe_07_machiavelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">08 - Il Principe - Cap. 19</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_principe_1711_librivox/ilprincipe_08_machiavelli_64kb.mp3', '08 - Il Principe - Cap. 19')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_principe_1711_librivox/ilprincipe_08_machiavelli_64kb.mp3" data-chapter-title="08 - Il Principe - Cap. 19">Ascolta</button>
                         <a href="https://archive.org/download/il_principe_1711_librivox/ilprincipe_08_machiavelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">09 - Il Principe - Cap. 20-22</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_principe_1711_librivox/ilprincipe_09_machiavelli_64kb.mp3', '09 - Il Principe - Cap. 20-22')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_principe_1711_librivox/ilprincipe_09_machiavelli_64kb.mp3" data-chapter-title="09 - Il Principe - Cap. 20-22">Ascolta</button>
                         <a href="https://archive.org/download/il_principe_1711_librivox/ilprincipe_09_machiavelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">10 - Il Principe - Cap. 23-26</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">25 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_principe_1711_librivox/ilprincipe_10_machiavelli_64kb.mp3', '10 - Il Principe - Cap. 23-26')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_principe_1711_librivox/ilprincipe_10_machiavelli_64kb.mp3" data-chapter-title="10 - Il Principe - Cap. 23-26">Ascolta</button>
                         <a href="https://archive.org/download/il_principe_1711_librivox/ilprincipe_10_machiavelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

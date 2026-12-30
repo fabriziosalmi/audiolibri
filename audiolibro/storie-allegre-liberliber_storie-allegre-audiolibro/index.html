@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/001_collodi_storie_allegre_rr.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/001_collodi_storie_allegre_rr.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/001_collodi_storie_allegre_rr.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/001_collodi_storie_allegre_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">L’omino anticipato</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/002_collodi_storie_allegre_rr.mp3', 'L’omino anticipato')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/002_collodi_storie_allegre_rr.mp3" data-chapter-title="L’omino anticipato">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/002_collodi_storie_allegre_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">L’omino anticipato. Parte seconda</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/003_collodi_storie_allegre_rr.mp3', 'L’omino anticipato. Parte seconda')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/003_collodi_storie_allegre_rr.mp3" data-chapter-title="L’omino anticipato. Parte seconda">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/003_collodi_storie_allegre_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pipì.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">25 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/004_collodi_storie_allegre_rr.mp3', 'Pipì.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/004_collodi_storie_allegre_rr.mp3" data-chapter-title="Pipì.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/004_collodi_storie_allegre_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pipì. Parte seconda</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/005_collodi_storie_allegre_rr.mp3', 'Pipì. Parte seconda')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/005_collodi_storie_allegre_rr.mp3" data-chapter-title="Pipì. Parte seconda">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/005_collodi_storie_allegre_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pipì. Parte terza</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/006_collodi_storie_allegre_rr.mp3', 'Pipì. Parte terza')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/006_collodi_storie_allegre_rr.mp3" data-chapter-title="Pipì. Parte terza">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/006_collodi_storie_allegre_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pipì. Parte quarta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">26 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/007_collodi_storie_allegre_rr.mp3', 'Pipì. Parte quarta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/007_collodi_storie_allegre_rr.mp3" data-chapter-title="Pipì. Parte quarta">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/007_collodi_storie_allegre_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La festa di Natale</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/008_collodi_storie_allegre_rr.mp3', 'La festa di Natale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/008_collodi_storie_allegre_rr.mp3" data-chapter-title="La festa di Natale">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/008_collodi_storie_allegre_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Dopo il teatro</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/009_collodi_storie_allegre_rr.mp3', 'Dopo il teatro')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/009_collodi_storie_allegre_rr.mp3" data-chapter-title="Dopo il teatro">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/009_collodi_storie_allegre_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Chi non ha coraggio non vada alla guerra</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/010_collodi_storie_allegre_rr.mp3', 'Chi non ha coraggio non vada alla guerra')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/010_collodi_storie_allegre_rr.mp3" data-chapter-title="Chi non ha coraggio non vada alla guerra">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/010_collodi_storie_allegre_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Chi non ha coraggio non vada alla guerra. Parte seconda</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/011_collodi_storie_allegre_rr.mp3', 'Chi non ha coraggio non vada alla guerra. Parte seconda')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/011_collodi_storie_allegre_rr.mp3" data-chapter-title="Chi non ha coraggio non vada alla guerra. Parte seconda">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/011_collodi_storie_allegre_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">L’avvocatino difensore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/012_collodi_storie_allegre_rr.mp3', 'L’avvocatino difensore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/012_collodi_storie_allegre_rr.mp3" data-chapter-title="L’avvocatino difensore">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/012_collodi_storie_allegre_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Quand’ero ragazzo!</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/013_collodi_storie_allegre_rr.mp3', 'Quand’ero ragazzo!')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/013_collodi_storie_allegre_rr.mp3" data-chapter-title="Quand’ero ragazzo!">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/013_collodi_storie_allegre_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Una mascherata di Carnevale</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/014_collodi_storie_allegre_rr.mp3', 'Una mascherata di Carnevale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/014_collodi_storie_allegre_rr.mp3" data-chapter-title="Una mascherata di Carnevale">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/c/collodi/storie_allegre/mp3/014_collodi_storie_allegre_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/001_de_angelis_picche_rr_cop_etc.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/001_de_angelis_picche_rr_cop_etc.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/001_de_angelis_picche_rr_cop_etc.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/001_de_angelis_picche_rr_cop_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LE PERSONE DEL ROMANZO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/002_de_angelis_picche_rr_pre_etc.mp3', 'LE PERSONE DEL ROMANZO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/002_de_angelis_picche_rr_pre_etc.mp3" data-chapter-title="LE PERSONE DEL ROMANZO">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/002_de_angelis_picche_rr_pre_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PREFAZIONE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/003_de_angelis_picche_rr_pre_etc.mp3', 'PREFAZIONE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/003_de_angelis_picche_rr_pre_etc.mp3" data-chapter-title="PREFAZIONE">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/003_de_angelis_picche_rr_pre_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA. I GIOCATORI DELL&#x27;ALBERGO LONDRA. Preliminari del pomeriggio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/004_de_angelis_picche_rr_gio_etc.mp3', 'PARTE PRIMA. I GIOCATORI DELL&#x27;ALBERGO LONDRA. Preliminari del pomeriggio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/004_de_angelis_picche_rr_gio_etc.mp3" data-chapter-title="PARTE PRIMA. I GIOCATORI DELL&#x27;ALBERGO LONDRA. Preliminari del pomeriggio">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/004_de_angelis_picche_rr_gio_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA. I GIOCATORI DELL&#x27;ALBERGO LONDRA. Preliminari della sera</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/005_de_angelis_picche_rr_gio_etc.mp3', 'PARTE PRIMA. I GIOCATORI DELL&#x27;ALBERGO LONDRA. Preliminari della sera')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/005_de_angelis_picche_rr_gio_etc.mp3" data-chapter-title="PARTE PRIMA. I GIOCATORI DELL&#x27;ALBERGO LONDRA. Preliminari della sera">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/005_de_angelis_picche_rr_gio_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE SECONDA. IL CADAVERE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/006_de_angelis_picche_rr_cad_etc.mp3', 'PARTE SECONDA. IL CADAVERE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/006_de_angelis_picche_rr_cad_etc.mp3" data-chapter-title="PARTE SECONDA. IL CADAVERE">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/006_de_angelis_picche_rr_cad_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE TERZA. LA FIALETTA</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/007_de_angelis_picche_rr_fia_etc.mp3', 'PARTE TERZA. LA FIALETTA')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/007_de_angelis_picche_rr_fia_etc.mp3" data-chapter-title="PARTE TERZA. LA FIALETTA">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/007_de_angelis_picche_rr_fia_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE QUARTA. INCHIESTA. Capitolo I, II, III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/008_de_angelis_picche_rr_inc_etc.mp3', 'PARTE QUARTA. INCHIESTA. Capitolo I, II, III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/008_de_angelis_picche_rr_inc_etc.mp3" data-chapter-title="PARTE QUARTA. INCHIESTA. Capitolo I, II, III">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/008_de_angelis_picche_rr_inc_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE QUARTA. INCHIESTA. Capitolo IV, V</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">25 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/009_de_angelis_picche_rr_inc_etc.mp3', 'PARTE QUARTA. INCHIESTA. Capitolo IV, V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/009_de_angelis_picche_rr_inc_etc.mp3" data-chapter-title="PARTE QUARTA. INCHIESTA. Capitolo IV, V">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/009_de_angelis_picche_rr_inc_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE QUARTA. INCHIESTA. Capitolo VI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/010_de_angelis_picche_rr_inc_etc.mp3', 'PARTE QUARTA. INCHIESTA. Capitolo VI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/010_de_angelis_picche_rr_inc_etc.mp3" data-chapter-title="PARTE QUARTA. INCHIESTA. Capitolo VI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/010_de_angelis_picche_rr_inc_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE QUINTA. &quot;PONTE&quot;. Capitolo I, II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">25 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/011_de_angelis_picche_rr_pon_etc.mp3', 'PARTE QUINTA. &quot;PONTE&quot;. Capitolo I, II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/011_de_angelis_picche_rr_pon_etc.mp3" data-chapter-title="PARTE QUINTA. &quot;PONTE&quot;. Capitolo I, II">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/011_de_angelis_picche_rr_pon_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE QUINTA. &quot;PONTE&quot;. Capitolo III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/012_de_angelis_picche_rr_pon_etc.mp3', 'PARTE QUINTA. &quot;PONTE&quot;. Capitolo III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/012_de_angelis_picche_rr_pon_etc.mp3" data-chapter-title="PARTE QUINTA. &quot;PONTE&quot;. Capitolo III">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/012_de_angelis_picche_rr_pon_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE SESTA. SCINTILLE. Capitolo I, II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/013_de_angelis_picche_rr_sci_etc.mp3', 'PARTE SESTA. SCINTILLE. Capitolo I, II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/013_de_angelis_picche_rr_sci_etc.mp3" data-chapter-title="PARTE SESTA. SCINTILLE. Capitolo I, II">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/013_de_angelis_picche_rr_sci_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE SESTA. SCINTILLE. Capitolo III, IV, V, VI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/014_de_angelis_picche_rr_sci_etc.mp3', 'PARTE SESTA. SCINTILLE. Capitolo III, IV, V, VI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/014_de_angelis_picche_rr_sci_etc.mp3" data-chapter-title="PARTE SESTA. SCINTILLE. Capitolo III, IV, V, VI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/014_de_angelis_picche_rr_sci_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE SETTIMA. UN PICCIONE. Capitolo I, II, III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/015_de_angelis_picche_rr_pic_etc.mp3', 'PARTE SETTIMA. UN PICCIONE. Capitolo I, II, III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/015_de_angelis_picche_rr_pic_etc.mp3" data-chapter-title="PARTE SETTIMA. UN PICCIONE. Capitolo I, II, III">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/015_de_angelis_picche_rr_pic_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE SETTIMA. UN PICCIONE. Capitolo IV, V, VI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/016_de_angelis_picche_rr_pic_etc.mp3', 'PARTE SETTIMA. UN PICCIONE. Capitolo IV, V, VI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/016_de_angelis_picche_rr_pic_etc.mp3" data-chapter-title="PARTE SETTIMA. UN PICCIONE. Capitolo IV, V, VI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/016_de_angelis_picche_rr_pic_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE OTTAVA. ANAGRAMMA. Capitolo I, II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/017_de_angelis_picche_rr_ana_etc.mp3', 'PARTE OTTAVA. ANAGRAMMA. Capitolo I, II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/017_de_angelis_picche_rr_ana_etc.mp3" data-chapter-title="PARTE OTTAVA. ANAGRAMMA. Capitolo I, II">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/017_de_angelis_picche_rr_ana_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE OTTAVA. ANAGRAMMA. Capitolo III, IV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/018_de_angelis_picche_rr_ana_etc.mp3', 'PARTE OTTAVA. ANAGRAMMA. Capitolo III, IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/018_de_angelis_picche_rr_ana_etc.mp3" data-chapter-title="PARTE OTTAVA. ANAGRAMMA. Capitolo III, IV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/018_de_angelis_picche_rr_ana_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE NONA. IL DUELLO. Capitolo I, II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/019_de_angelis_picche_rr_due_etc.mp3', 'PARTE NONA. IL DUELLO. Capitolo I, II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/019_de_angelis_picche_rr_due_etc.mp3" data-chapter-title="PARTE NONA. IL DUELLO. Capitolo I, II">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/019_de_angelis_picche_rr_due_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE NONA. IL DUELLO. Capitolo III, IV, V</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/020_de_angelis_picche_rr_due_etc.mp3', 'PARTE NONA. IL DUELLO. Capitolo III, IV, V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/020_de_angelis_picche_rr_due_etc.mp3" data-chapter-title="PARTE NONA. IL DUELLO. Capitolo III, IV, V">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/020_de_angelis_picche_rr_due_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE DECIMA. BAGLIORI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">26 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/021_de_angelis_picche_rr_bag_etc.mp3', 'PARTE DECIMA. BAGLIORI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/021_de_angelis_picche_rr_bag_etc.mp3" data-chapter-title="PARTE DECIMA. BAGLIORI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/021_de_angelis_picche_rr_bag_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE UNDECIMA. LA PRIMA &quot;MANCHE&quot;</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/022_de_angelis_picche_rr_man_etc.mp3', 'PARTE UNDECIMA. LA PRIMA &quot;MANCHE&quot;')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/022_de_angelis_picche_rr_man_etc.mp3" data-chapter-title="PARTE UNDECIMA. LA PRIMA &quot;MANCHE&quot;">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/022_de_angelis_picche_rr_man_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE DODICESIMA. &quot;SLAM&quot; e &quot;RUBBER&quot;</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/023_de_angelis_picche_rr_sla_etc.mp3', 'PARTE DODICESIMA. &quot;SLAM&quot; e &quot;RUBBER&quot;')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/023_de_angelis_picche_rr_sla_etc.mp3" data-chapter-title="PARTE DODICESIMA. &quot;SLAM&quot; e &quot;RUBBER&quot;">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/023_de_angelis_picche_rr_sla_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">APPENDICE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/024_de_angelis_picche_rr_app_etc.mp3', 'APPENDICE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/024_de_angelis_picche_rr_app_etc.mp3" data-chapter-title="APPENDICE">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/le_sette_picche_doppiate/mp3/024_de_angelis_picche_rr_app_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

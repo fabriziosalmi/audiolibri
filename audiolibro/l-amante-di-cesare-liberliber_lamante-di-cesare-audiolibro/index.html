@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/001_de_angelis_l_amante_rm_coper.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/001_de_angelis_l_amante_rm_coper.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/001_de_angelis_l_amante_rm_coper.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/001_de_angelis_l_amante_rm_coper.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Introduzione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/002_de_angelis_l_amante_rm_intro.mp3', 'Introduzione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/002_de_angelis_l_amante_rm_intro.mp3" data-chapter-title="Introduzione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/002_de_angelis_l_amante_rm_intro.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Regina precoce</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/003_de_angelis_l_amante_rm_regin.mp3', 'Regina precoce')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/003_de_angelis_l_amante_rm_regin.mp3" data-chapter-title="Regina precoce">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/003_de_angelis_l_amante_rm_regin.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Un eunuco, un guerriero e un sofo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/004_de_angelis_l_amante_rm_eunuc.mp3', 'Un eunuco, un guerriero e un sofo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/004_de_angelis_l_amante_rm_eunuc.mp3" data-chapter-title="Un eunuco, un guerriero e un sofo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/004_de_angelis_l_amante_rm_eunuc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Cesare</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/005_de_angelis_l_amante_rm_cesar.mp3', 'Cesare')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/005_de_angelis_l_amante_rm_cesar.mp3" data-chapter-title="Cesare">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/005_de_angelis_l_amante_rm_cesar.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Un marito in collera</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/006_de_angelis_l_amante_rm_marit.mp3', 'Un marito in collera')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/006_de_angelis_l_amante_rm_marit.mp3" data-chapter-title="Un marito in collera">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/006_de_angelis_l_amante_rm_marit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Cesare se ne va</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/007_de_angelis_l_amante_rm_cesar.mp3', 'Cesare se ne va')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/007_de_angelis_l_amante_rm_cesar.mp3" data-chapter-title="Cesare se ne va">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/007_de_angelis_l_amante_rm_cesar.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Bacco e Venere</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/008_de_angelis_l_amante_rm_bacco.mp3', 'Bacco e Venere')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/008_de_angelis_l_amante_rm_bacco.mp3" data-chapter-title="Bacco e Venere">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/008_de_angelis_l_amante_rm_bacco.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Due perle un impero</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/009_de_angelis_l_amante_rm_due_p.mp3', 'Due perle un impero')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/009_de_angelis_l_amante_rm_due_p.mp3" data-chapter-title="Due perle un impero">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/009_de_angelis_l_amante_rm_due_p.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Gli ozi di Alessandria</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/010_de_angelis_l_amante_rm_gli_o.mp3', 'Gli ozi di Alessandria')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/010_de_angelis_l_amante_rm_gli_o.mp3" data-chapter-title="Gli ozi di Alessandria">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/010_de_angelis_l_amante_rm_gli_o.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Breve assenza... per prender moglie</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/011_de_angelis_l_amante_rm_breve.mp3', 'Breve assenza... per prender moglie')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/011_de_angelis_l_amante_rm_breve.mp3" data-chapter-title="Breve assenza... per prender moglie">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/011_de_angelis_l_amante_rm_breve.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Coloro che moriranno uniti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/012_de_angelis_l_amante_rm_color.mp3', 'Coloro che moriranno uniti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/012_de_angelis_l_amante_rm_color.mp3" data-chapter-title="Coloro che moriranno uniti">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/012_de_angelis_l_amante_rm_color.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Gli amanti assediati dalla morte</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/013_de_angelis_l_amante_rm_gli_a.mp3', 'Gli amanti assediati dalla morte')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/013_de_angelis_l_amante_rm_gli_a.mp3" data-chapter-title="Gli amanti assediati dalla morte">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/013_de_angelis_l_amante_rm_gli_a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">L&#x27;aspide della Storia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/014_de_angelis_l_amante_rm_l_asp.mp3', 'L&#x27;aspide della Storia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/014_de_angelis_l_amante_rm_l_asp.mp3" data-chapter-title="L&#x27;aspide della Storia">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_amante_di_cesare/mp3/014_de_angelis_l_amante_rm_l_asp.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

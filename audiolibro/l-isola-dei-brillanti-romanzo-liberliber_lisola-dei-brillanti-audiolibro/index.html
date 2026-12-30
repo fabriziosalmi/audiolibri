@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/001_de_angelis_isola_rr_cope_etc.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/001_de_angelis_isola_rr_cope_etc.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/001_de_angelis_isola_rr_cope_etc.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/001_de_angelis_isola_rr_cope_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I. Paura</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/002_de_angelis_isola_rr_paur_etc.mp3', 'I. Paura')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/002_de_angelis_isola_rr_paur_etc.mp3" data-chapter-title="I. Paura">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/002_de_angelis_isola_rr_paur_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">II. Terrore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/003_de_angelis_isola_rr_terr_etc.mp3', 'II. Terrore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/003_de_angelis_isola_rr_terr_etc.mp3" data-chapter-title="II. Terrore">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/003_de_angelis_isola_rr_terr_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">III. La pendola</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/004_de_angelis_isola_rr_la_p_etc.mp3', 'III. La pendola')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/004_de_angelis_isola_rr_la_p_etc.mp3" data-chapter-title="III. La pendola">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/004_de_angelis_isola_rr_la_p_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IV. Verso l’ignoto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/005_de_angelis_isola_rr_vers_etc.mp3', 'IV. Verso l’ignoto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/005_de_angelis_isola_rr_vers_etc.mp3" data-chapter-title="IV. Verso l’ignoto">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/005_de_angelis_isola_rr_vers_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">V. Lo sparviero</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/006_de_angelis_isola_rr_lo_s_etc.mp3', 'V. Lo sparviero')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/006_de_angelis_isola_rr_lo_s_etc.mp3" data-chapter-title="V. Lo sparviero">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/006_de_angelis_isola_rr_lo_s_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VI. L’equipaggio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/007_de_angelis_isola_rr_l_eq_etc.mp3', 'VI. L’equipaggio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/007_de_angelis_isola_rr_l_eq_etc.mp3" data-chapter-title="VI. L’equipaggio">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/007_de_angelis_isola_rr_l_eq_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VII. Prigioniero</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/008_de_angelis_isola_rr_prig_etc.mp3', 'VII. Prigioniero')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/008_de_angelis_isola_rr_prig_etc.mp3" data-chapter-title="VII. Prigioniero">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/008_de_angelis_isola_rr_prig_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VIII. Il segreto del capitano</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/009_de_angelis_isola_rr_il_s_etc.mp3', 'VIII. Il segreto del capitano')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/009_de_angelis_isola_rr_il_s_etc.mp3" data-chapter-title="VIII. Il segreto del capitano">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/009_de_angelis_isola_rr_il_s_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IX. Il misterioso professor Zipak</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/010_de_angelis_isola_rr_il_m_etc.mp3', 'IX. Il misterioso professor Zipak')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/010_de_angelis_isola_rr_il_m_etc.mp3" data-chapter-title="IX. Il misterioso professor Zipak">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/010_de_angelis_isola_rr_il_m_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">X. L’allucinante mistero</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/011_de_angelis_isola_rr_l_al_etc.mp3', 'X. L’allucinante mistero')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/011_de_angelis_isola_rr_l_al_etc.mp3" data-chapter-title="X. L’allucinante mistero">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/011_de_angelis_isola_rr_l_al_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XI. Magda</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/012_de_angelis_isola_rr_magd_etc.mp3', 'XI. Magda')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/012_de_angelis_isola_rr_magd_etc.mp3" data-chapter-title="XI. Magda">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/012_de_angelis_isola_rr_magd_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XII. L’attesa</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/013_de_angelis_isola_rr_l_at_etc.mp3', 'XII. L’attesa')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/013_de_angelis_isola_rr_l_at_etc.mp3" data-chapter-title="XII. L’attesa">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/013_de_angelis_isola_rr_l_at_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XIII. La fine di un incubo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/014_de_angelis_isola_rr_la_f_etc.mp3', 'XIII. La fine di un incubo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/014_de_angelis_isola_rr_la_f_etc.mp3" data-chapter-title="XIII. La fine di un incubo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/l_isola_dei_brillanti/mp3/014_de_angelis_isola_rr_la_f_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://archive.org/download/canti_leopardi_1512_librivox/canti_01_leopardi_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">01 - All&#x27;Italia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_01_leopardi_64kb.mp3', '01 - All&#x27;Italia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_01_leopardi_64kb.mp3" data-chapter-title="01 - All&#x27;Italia">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_01_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">02 - Sopra il monumento di Dante che si preparava in Firenze</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_02_leopardi_64kb.mp3', '02 - Sopra il monumento di Dante che si preparava in Firenze')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_02_leopardi_64kb.mp3" data-chapter-title="02 - Sopra il monumento di Dante che si preparava in Firenze">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_02_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">03 - Ad Angelo Mai quand&#x27;ebbe trovato i libri di Cicerone della Repubblica</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_03_leopardi_64kb.mp3', '03 - Ad Angelo Mai quand&#x27;ebbe trovato i libri di Cicerone della Repubblica')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_03_leopardi_64kb.mp3" data-chapter-title="03 - Ad Angelo Mai quand&#x27;ebbe trovato i libri di Cicerone della Repubblica">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_03_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">04 - Nelle nozze della sorella Paolina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_04_leopardi_64kb.mp3', '04 - Nelle nozze della sorella Paolina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_04_leopardi_64kb.mp3" data-chapter-title="04 - Nelle nozze della sorella Paolina">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_04_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">05 - A un vincitore nel pallone</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_05_leopardi_64kb.mp3', '05 - A un vincitore nel pallone')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_05_leopardi_64kb.mp3" data-chapter-title="05 - A un vincitore nel pallone">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_05_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">06 - Bruto minore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_06_leopardi_64kb.mp3', '06 - Bruto minore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_06_leopardi_64kb.mp3" data-chapter-title="06 - Bruto minore">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_06_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">07 - Alla primavera, o delle favole antiche</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_07_leopardi_64kb.mp3', '07 - Alla primavera, o delle favole antiche')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_07_leopardi_64kb.mp3" data-chapter-title="07 - Alla primavera, o delle favole antiche">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_07_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">08 - Inno ai patriarchi o De&#x27; princ&amp;iacute;pi del genere umano</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_08_leopardi_64kb.mp3', '08 - Inno ai patriarchi o De&#x27; princ&amp;iacute;pi del genere umano')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_08_leopardi_64kb.mp3" data-chapter-title="08 - Inno ai patriarchi o De&#x27; princ&amp;iacute;pi del genere umano">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_08_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">09 - Ultimo canto di Saffo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_09_leopardi_64kb.mp3', '09 - Ultimo canto di Saffo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_09_leopardi_64kb.mp3" data-chapter-title="09 - Ultimo canto di Saffo">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_09_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">10 - Il primo amore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_10_leopardi_64kb.mp3', '10 - Il primo amore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_10_leopardi_64kb.mp3" data-chapter-title="10 - Il primo amore">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_10_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">11- Il passero solitario</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_11_leopardi_64kb.mp3', '11- Il passero solitario')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_11_leopardi_64kb.mp3" data-chapter-title="11- Il passero solitario">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_11_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">12 - L&#x27;infinito</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_12_leopardi_64kb.mp3', '12 - L&#x27;infinito')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_12_leopardi_64kb.mp3" data-chapter-title="12 - L&#x27;infinito">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_12_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">13 - La sera del dì di festa</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_13_leopardi_64kb.mp3', '13 - La sera del dì di festa')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_13_leopardi_64kb.mp3" data-chapter-title="13 - La sera del dì di festa">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_13_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">14 - Alla luna</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_14_leopardi_64kb.mp3', '14 - Alla luna')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_14_leopardi_64kb.mp3" data-chapter-title="14 - Alla luna">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_14_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">15 - Il sogno</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_15_leopardi_64kb.mp3', '15 - Il sogno')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_15_leopardi_64kb.mp3" data-chapter-title="15 - Il sogno">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_15_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">16 - La vita solitaria</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_16_leopardi_64kb.mp3', '16 - La vita solitaria')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_16_leopardi_64kb.mp3" data-chapter-title="16 - La vita solitaria">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_16_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">17 - Consalvo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_17_leopardi_64kb.mp3', '17 - Consalvo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_17_leopardi_64kb.mp3" data-chapter-title="17 - Consalvo">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_17_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">18 - Alla sua donna</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_18_leopardi_64kb.mp3', '18 - Alla sua donna')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_18_leopardi_64kb.mp3" data-chapter-title="18 - Alla sua donna">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_18_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">19 - Al conte Carlo Pepoli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_19_leopardi_64kb.mp3', '19 - Al conte Carlo Pepoli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_19_leopardi_64kb.mp3" data-chapter-title="19 - Al conte Carlo Pepoli">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_19_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">20 - Il risorgimento</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_20_leopardi_64kb.mp3', '20 - Il risorgimento')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_20_leopardi_64kb.mp3" data-chapter-title="20 - Il risorgimento">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_20_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">21 - A Silvia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_21_leopardi_64kb.mp3', '21 - A Silvia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_21_leopardi_64kb.mp3" data-chapter-title="21 - A Silvia">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_21_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">22 - Le ricordanze</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_22_leopardi_64kb.mp3', '22 - Le ricordanze')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_22_leopardi_64kb.mp3" data-chapter-title="22 - Le ricordanze">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_22_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">23 - Canto notturno di un pastore errante dell’Asia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_23_leopardi_64kb.mp3', '23 - Canto notturno di un pastore errante dell’Asia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_23_leopardi_64kb.mp3" data-chapter-title="23 - Canto notturno di un pastore errante dell’Asia">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_23_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">24 - La quiete dopo la tempesta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_24_leopardi_64kb.mp3', '24 - La quiete dopo la tempesta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_24_leopardi_64kb.mp3" data-chapter-title="24 - La quiete dopo la tempesta">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_24_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">25 - Il sabato del villaggio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_25_leopardi_64kb.mp3', '25 - Il sabato del villaggio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_25_leopardi_64kb.mp3" data-chapter-title="25 - Il sabato del villaggio">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_25_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">26 - Il pensiero dominante</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_26_leopardi_64kb.mp3', '26 - Il pensiero dominante')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_26_leopardi_64kb.mp3" data-chapter-title="26 - Il pensiero dominante">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_26_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">27 - Amore e morte</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_27_leopardi_64kb.mp3', '27 - Amore e morte')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_27_leopardi_64kb.mp3" data-chapter-title="27 - Amore e morte">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_27_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">28 - A se stesso</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_28_leopardi_64kb.mp3', '28 - A se stesso')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_28_leopardi_64kb.mp3" data-chapter-title="28 - A se stesso">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_28_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">29 - Aspasia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_29_leopardi_64kb.mp3', '29 - Aspasia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_29_leopardi_64kb.mp3" data-chapter-title="29 - Aspasia">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_29_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">30 - Sopra un basso rilievo antico sepolcrale</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_30_leopardi_64kb.mp3', '30 - Sopra un basso rilievo antico sepolcrale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_30_leopardi_64kb.mp3" data-chapter-title="30 - Sopra un basso rilievo antico sepolcrale">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_30_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">31 - Sopra il ritratto di una bella donna</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_31_leopardi_64kb.mp3', '31 - Sopra il ritratto di una bella donna')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_31_leopardi_64kb.mp3" data-chapter-title="31 - Sopra il ritratto di una bella donna">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_31_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">32 - Palinodia al marchese Gino Capponi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_32_leopardi_64kb.mp3', '32 - Palinodia al marchese Gino Capponi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_32_leopardi_64kb.mp3" data-chapter-title="32 - Palinodia al marchese Gino Capponi">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_32_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">33 - Il tramonto della luna</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_33_leopardi_64kb.mp3', '33 - Il tramonto della luna')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_33_leopardi_64kb.mp3" data-chapter-title="33 - Il tramonto della luna">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_33_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -499,7 +485,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">34 - La ginestra</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_34_leopardi_64kb.mp3', '34 - La ginestra')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_34_leopardi_64kb.mp3" data-chapter-title="34 - La ginestra">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_34_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -508,7 +494,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">35 - Imitazione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_35_leopardi_64kb.mp3', '35 - Imitazione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_35_leopardi_64kb.mp3" data-chapter-title="35 - Imitazione">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_35_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -517,7 +503,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">36 - Scherzo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_36_leopardi_64kb.mp3', '36 - Scherzo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_36_leopardi_64kb.mp3" data-chapter-title="36 - Scherzo">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_36_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -526,7 +512,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">37 - (Odi, Melisso)</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_37_leopardi_64kb.mp3', '37 - (Odi, Melisso)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_37_leopardi_64kb.mp3" data-chapter-title="37 - (Odi, Melisso)">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_37_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -535,7 +521,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">38 - (Io qui vagando)</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_38_leopardi_64kb.mp3', '38 - (Io qui vagando)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_38_leopardi_64kb.mp3" data-chapter-title="38 - (Io qui vagando)">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_38_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -544,7 +530,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">39 - (Spento il diurno raggio)</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_39_leopardi_64kb.mp3', '39 - (Spento il diurno raggio)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_39_leopardi_64kb.mp3" data-chapter-title="39 - (Spento il diurno raggio)">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_39_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -553,7 +539,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">40 - Dal greco di Simonide</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_40_leopardi_64kb.mp3', '40 - Dal greco di Simonide')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_40_leopardi_64kb.mp3" data-chapter-title="40 - Dal greco di Simonide">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_40_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -562,7 +548,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">41 - Dello stesso</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canti_leopardi_1512_librivox/canti_41_leopardi_64kb.mp3', '41 - Dello stesso')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canti_leopardi_1512_librivox/canti_41_leopardi_64kb.mp3" data-chapter-title="41 - Dello stesso">Ascolta</button>
                         <a href="https://archive.org/download/canti_leopardi_1512_librivox/canti_41_leopardi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

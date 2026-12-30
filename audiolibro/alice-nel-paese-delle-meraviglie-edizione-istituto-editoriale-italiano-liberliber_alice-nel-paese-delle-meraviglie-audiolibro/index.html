@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/001_carroll_alice_ne_coper.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/001_carroll_alice_ne_coper.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/001_carroll_alice_ne_coper.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/001_carroll_alice_ne_coper.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo I - NELLA CONIGLIERA</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/002_carroll_alice_ne_cap01.mp3', 'Capitolo I - NELLA CONIGLIERA')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/002_carroll_alice_ne_cap01.mp3" data-chapter-title="Capitolo I - NELLA CONIGLIERA">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/002_carroll_alice_ne_cap01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo II - LO STAGNO DI LAGRIME</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/003_carroll_alice_ne_cap02.mp3', 'Capitolo II - LO STAGNO DI LAGRIME')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/003_carroll_alice_ne_cap02.mp3" data-chapter-title="Capitolo II - LO STAGNO DI LAGRIME">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/003_carroll_alice_ne_cap02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo III - CORSA SCOMPIGLIATA RACCONTO CON LA CODA</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/004_carroll_alice_ne_cap03.mp3', 'Capitolo III - CORSA SCOMPIGLIATA RACCONTO CON LA CODA')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/004_carroll_alice_ne_cap03.mp3" data-chapter-title="Capitolo III - CORSA SCOMPIGLIATA RACCONTO CON LA CODA">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/004_carroll_alice_ne_cap03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo IV - LA CASETTINA DEL CONIGLIO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/005_carroll_alice_ne_cap04.mp3', 'Capitolo IV - LA CASETTINA DEL CONIGLIO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/005_carroll_alice_ne_cap04.mp3" data-chapter-title="Capitolo IV - LA CASETTINA DEL CONIGLIO">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/005_carroll_alice_ne_cap04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo V - CONSIGLI DEL BRUCO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/006_carroll_alice_ne_cap05.mp3', 'Capitolo V - CONSIGLI DEL BRUCO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/006_carroll_alice_ne_cap05.mp3" data-chapter-title="Capitolo V - CONSIGLI DEL BRUCO">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/006_carroll_alice_ne_cap05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo VI - PORCO E PEPE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/007_carroll_alice_ne_cap06.mp3', 'Capitolo VI - PORCO E PEPE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/007_carroll_alice_ne_cap06.mp3" data-chapter-title="Capitolo VI - PORCO E PEPE">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/007_carroll_alice_ne_cap06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo VII - UN TÈ DI MATTI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/008_carroll_alice_ne_cap07.mp3', 'Capitolo VII - UN TÈ DI MATTI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/008_carroll_alice_ne_cap07.mp3" data-chapter-title="Capitolo VII - UN TÈ DI MATTI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/008_carroll_alice_ne_cap07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo VIII - IL CROQUET DELLA REGINA</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/009_carroll_alice_ne_cap08.mp3', 'Capitolo VIII - IL CROQUET DELLA REGINA')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/009_carroll_alice_ne_cap08.mp3" data-chapter-title="Capitolo VIII - IL CROQUET DELLA REGINA">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/009_carroll_alice_ne_cap08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo IX - STORIA DELLA FALSA TESTUGGINE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/010_carroll_alice_ne_cap09.mp3', 'Capitolo IX - STORIA DELLA FALSA TESTUGGINE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/010_carroll_alice_ne_cap09.mp3" data-chapter-title="Capitolo IX - STORIA DELLA FALSA TESTUGGINE">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/010_carroll_alice_ne_cap09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo X - IL BALLO DEI GAMBERI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/011_carroll_alice_ne_cap10.mp3', 'Capitolo X - IL BALLO DEI GAMBERI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/011_carroll_alice_ne_cap10.mp3" data-chapter-title="Capitolo X - IL BALLO DEI GAMBERI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/011_carroll_alice_ne_cap10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XI - CHI HA RUBATO LE TORTE?</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/012_carroll_alice_ne_cap11.mp3', 'Capitolo XI - CHI HA RUBATO LE TORTE?')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/012_carroll_alice_ne_cap11.mp3" data-chapter-title="Capitolo XI - CHI HA RUBATO LE TORTE?">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/012_carroll_alice_ne_cap11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XII - LA TESTIMONIANZA DI ALICE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/013_carroll_alice_ne_cap12.mp3', 'Capitolo XII - LA TESTIMONIANZA DI ALICE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/013_carroll_alice_ne_cap12.mp3" data-chapter-title="Capitolo XII - LA TESTIMONIANZA DI ALICE">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/carroll/alice_nel_paese_delle_meraviglie/mp3/013_carroll_alice_ne_cap12.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

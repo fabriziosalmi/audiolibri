@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/c/croce/bertoldo_e_bertoldino_etc/mp3/001_croce_bert_clp_copertina.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/croce/bertoldo_e_bertoldino_etc/mp3/001_croce_bert_clp_copertina.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/croce/bertoldo_e_bertoldino_etc/mp3/001_croce_bert_clp_copertina.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/croce/bertoldo_e_bertoldino_etc/mp3/001_croce_bert_clp_copertina.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Bertoldo: parte I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">41 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/croce/bertoldo_e_bertoldino_etc/mp3/002_croce_bert_clp_bertoldo_1.mp3', 'Bertoldo: parte I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/croce/bertoldo_e_bertoldino_etc/mp3/002_croce_bert_clp_bertoldo_1.mp3" data-chapter-title="Bertoldo: parte I">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/croce/bertoldo_e_bertoldino_etc/mp3/002_croce_bert_clp_bertoldo_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Bertoldo: parte II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">46 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/croce/bertoldo_e_bertoldino_etc/mp3/003_croce_bert_clp_bertoldo_2.mp3', 'Bertoldo: parte II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/croce/bertoldo_e_bertoldino_etc/mp3/003_croce_bert_clp_bertoldo_2.mp3" data-chapter-title="Bertoldo: parte II">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/croce/bertoldo_e_bertoldino_etc/mp3/003_croce_bert_clp_bertoldo_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Bertoldo: parte III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">49 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/croce/bertoldo_e_bertoldino_etc/mp3/004_croce_bert_clp_bertoldo_3.mp3', 'Bertoldo: parte III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/croce/bertoldo_e_bertoldino_etc/mp3/004_croce_bert_clp_bertoldo_3.mp3" data-chapter-title="Bertoldo: parte III">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/croce/bertoldo_e_bertoldino_etc/mp3/004_croce_bert_clp_bertoldo_3.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Bertoldino: parte I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">38 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/croce/bertoldo_e_bertoldino_etc/mp3/005_croce_bert_clp_bertoldino_1.mp3', 'Bertoldino: parte I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/croce/bertoldo_e_bertoldino_etc/mp3/005_croce_bert_clp_bertoldino_1.mp3" data-chapter-title="Bertoldino: parte I">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/croce/bertoldo_e_bertoldino_etc/mp3/005_croce_bert_clp_bertoldino_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Bertoldino: parte II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">32 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/croce/bertoldo_e_bertoldino_etc/mp3/006_croce_bert_clp_bertoldino_2.mp3', 'Bertoldino: parte II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/croce/bertoldo_e_bertoldino_etc/mp3/006_croce_bert_clp_bertoldino_2.mp3" data-chapter-title="Bertoldino: parte II">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/croce/bertoldo_e_bertoldino_etc/mp3/006_croce_bert_clp_bertoldino_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Bertoldino: parte III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/croce/bertoldo_e_bertoldino_etc/mp3/007_croce_bert_clp_bertoldino_3.mp3', 'Bertoldino: parte III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/croce/bertoldo_e_bertoldino_etc/mp3/007_croce_bert_clp_bertoldino_3.mp3" data-chapter-title="Bertoldino: parte III">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/croce/bertoldo_e_bertoldino_etc/mp3/007_croce_bert_clp_bertoldino_3.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Bertoldino: parte IV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">37 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/croce/bertoldo_e_bertoldino_etc/mp3/008_croce_bert_clp_bertoldino_4.mp3', 'Bertoldino: parte IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/croce/bertoldo_e_bertoldino_etc/mp3/008_croce_bert_clp_bertoldino_4.mp3" data-chapter-title="Bertoldino: parte IV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/croce/bertoldo_e_bertoldino_etc/mp3/008_croce_bert_clp_bertoldino_4.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Cacasenno</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 h 11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/croce/bertoldo_e_bertoldino_etc/mp3/009_croce_bert_clp_cacasenno.mp3', 'Cacasenno')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/croce/bertoldo_e_bertoldino_etc/mp3/009_croce_bert_clp_cacasenno.mp3" data-chapter-title="Cacasenno">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/croce/bertoldo_e_bertoldino_etc/mp3/009_croce_bert_clp_cacasenno.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

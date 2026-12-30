@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/000_pavese_la_luna_e_i_etc.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/000_pavese_la_luna_e_i_etc.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/000_pavese_la_luna_e_i_etc.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/000_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/001_pavese_la_luna_e_i_etc.mp3', 'I.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/001_pavese_la_luna_e_i_etc.mp3" data-chapter-title="I.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/001_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">II.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/002_pavese_la_luna_e_i_etc.mp3', 'II.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/002_pavese_la_luna_e_i_etc.mp3" data-chapter-title="II.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/002_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">III.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/003_pavese_la_luna_e_i_etc.mp3', 'III.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/003_pavese_la_luna_e_i_etc.mp3" data-chapter-title="III.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/003_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IV.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/004_pavese_la_luna_e_i_etc.mp3', 'IV.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/004_pavese_la_luna_e_i_etc.mp3" data-chapter-title="IV.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/004_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">V.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/005_pavese_la_luna_e_i_etc.mp3', 'V.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/005_pavese_la_luna_e_i_etc.mp3" data-chapter-title="V.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/005_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VI.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/006_pavese_la_luna_e_i_etc.mp3', 'VI.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/006_pavese_la_luna_e_i_etc.mp3" data-chapter-title="VI.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/006_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VII.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/007_pavese_la_luna_e_i_etc.mp3', 'VII.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/007_pavese_la_luna_e_i_etc.mp3" data-chapter-title="VII.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/007_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VIII.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/008_pavese_la_luna_e_i_etc.mp3', 'VIII.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/008_pavese_la_luna_e_i_etc.mp3" data-chapter-title="VIII.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/008_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IX.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/009_pavese_la_luna_e_i_etc.mp3', 'IX.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/009_pavese_la_luna_e_i_etc.mp3" data-chapter-title="IX.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/009_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">X.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/010_pavese_la_luna_e_i_etc.mp3', 'X.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/010_pavese_la_luna_e_i_etc.mp3" data-chapter-title="X.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/010_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XI.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/011_pavese_la_luna_e_i_etc.mp3', 'XI.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/011_pavese_la_luna_e_i_etc.mp3" data-chapter-title="XI.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/011_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XII.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/012_pavese_la_luna_e_i_etc.mp3', 'XII.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/012_pavese_la_luna_e_i_etc.mp3" data-chapter-title="XII.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/012_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XIII.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/013_pavese_la_luna_e_i_etc.mp3', 'XIII.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/013_pavese_la_luna_e_i_etc.mp3" data-chapter-title="XIII.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/013_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XIV.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/014_pavese_la_luna_e_i_etc.mp3', 'XIV.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/014_pavese_la_luna_e_i_etc.mp3" data-chapter-title="XIV.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/014_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XV.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/015_pavese_la_luna_e_i_etc.mp3', 'XV.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/015_pavese_la_luna_e_i_etc.mp3" data-chapter-title="XV.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/015_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XVI.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/016_pavese_la_luna_e_i_etc.mp3', 'XVI.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/016_pavese_la_luna_e_i_etc.mp3" data-chapter-title="XVI.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/016_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XVII.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/017_pavese_la_luna_e_i_etc.mp3', 'XVII.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/017_pavese_la_luna_e_i_etc.mp3" data-chapter-title="XVII.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/017_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XVIII.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/018_pavese_la_luna_e_i_etc.mp3', 'XVIII.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/018_pavese_la_luna_e_i_etc.mp3" data-chapter-title="XVIII.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/018_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XIX.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/019_pavese_la_luna_e_i_etc.mp3', 'XIX.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/019_pavese_la_luna_e_i_etc.mp3" data-chapter-title="XIX.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/019_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XX.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/020_pavese_la_luna_e_i_etc.mp3', 'XX.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/020_pavese_la_luna_e_i_etc.mp3" data-chapter-title="XX.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/020_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXI.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/021_pavese_la_luna_e_i_etc.mp3', 'XXI.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/021_pavese_la_luna_e_i_etc.mp3" data-chapter-title="XXI.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/021_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXII.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/022_pavese_la_luna_e_i_etc.mp3', 'XXII.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/022_pavese_la_luna_e_i_etc.mp3" data-chapter-title="XXII.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/022_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXIII.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/023_pavese_la_luna_e_i_etc.mp3', 'XXIII.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/023_pavese_la_luna_e_i_etc.mp3" data-chapter-title="XXIII.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/023_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXIV.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/024_pavese_la_luna_e_i_etc.mp3', 'XXIV.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/024_pavese_la_luna_e_i_etc.mp3" data-chapter-title="XXIV.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/024_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXV.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/025_pavese_la_luna_e_i_etc.mp3', 'XXV.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/025_pavese_la_luna_e_i_etc.mp3" data-chapter-title="XXV.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/025_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXVI.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/026_pavese_la_luna_e_i_etc.mp3', 'XXVI.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/026_pavese_la_luna_e_i_etc.mp3" data-chapter-title="XXVI.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/026_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXVII.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/027_pavese_la_luna_e_i_etc.mp3', 'XXVII.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/027_pavese_la_luna_e_i_etc.mp3" data-chapter-title="XXVII.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/027_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXVIII.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/028_pavese_la_luna_e_i_etc.mp3', 'XXVIII.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/028_pavese_la_luna_e_i_etc.mp3" data-chapter-title="XXVIII.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/028_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXIX.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/029_pavese_la_luna_e_i_etc.mp3', 'XXIX.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/029_pavese_la_luna_e_i_etc.mp3" data-chapter-title="XXIX.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/029_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXX.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/030_pavese_la_luna_e_i_etc.mp3', 'XXX.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/030_pavese_la_luna_e_i_etc.mp3" data-chapter-title="XXX.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/030_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXXI.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/031_pavese_la_luna_e_i_etc.mp3', 'XXXI.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/031_pavese_la_luna_e_i_etc.mp3" data-chapter-title="XXXI.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/031_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXXII.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/032_pavese_la_luna_e_i_etc.mp3', 'XXXII.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/032_pavese_la_luna_e_i_etc.mp3" data-chapter-title="XXXII.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pavese/la_luna_e_i_falo/mp3/032_pavese_la_luna_e_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

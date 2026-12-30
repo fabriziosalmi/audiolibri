@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/l/lawrence/la_volpe/mp3/001_lawrence_la_volpe_mb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La volpe, Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/lawrence/la_volpe/mp3/001_lawrence_la_volpe_mb.mp3', 'La volpe, Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/lawrence/la_volpe/mp3/001_lawrence_la_volpe_mb.mp3" data-chapter-title="La volpe, Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/lawrence/la_volpe/mp3/001_lawrence_la_volpe_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La volpe, parte prima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">41 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/lawrence/la_volpe/mp3/002_lawrence_la_volpe_mb.mp3', 'La volpe, parte prima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/lawrence/la_volpe/mp3/002_lawrence_la_volpe_mb.mp3" data-chapter-title="La volpe, parte prima">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/lawrence/la_volpe/mp3/002_lawrence_la_volpe_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La volpe, parte seconda</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">57 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/lawrence/la_volpe/mp3/003_lawrence_la_volpe_mb.mp3', 'La volpe, parte seconda')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/lawrence/la_volpe/mp3/003_lawrence_la_volpe_mb.mp3" data-chapter-title="La volpe, parte seconda">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/lawrence/la_volpe/mp3/003_lawrence_la_volpe_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La volpe, parte terza</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">53 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/lawrence/la_volpe/mp3/004_lawrence_la_volpe_mb.mp3', 'La volpe, parte terza')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/lawrence/la_volpe/mp3/004_lawrence_la_volpe_mb.mp3" data-chapter-title="La volpe, parte terza">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/lawrence/la_volpe/mp3/004_lawrence_la_volpe_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La volpe, parte quarta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 h 4 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/lawrence/la_volpe/mp3/005_lawrence_la_volpe_mb.mp3', 'La volpe, parte quarta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/lawrence/la_volpe/mp3/005_lawrence_la_volpe_mb.mp3" data-chapter-title="La volpe, parte quarta">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/lawrence/la_volpe/mp3/005_lawrence_la_volpe_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

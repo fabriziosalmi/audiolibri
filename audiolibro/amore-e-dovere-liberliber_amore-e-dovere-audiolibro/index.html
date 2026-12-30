@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/amore_e_dovere/mp3/001_tolstoj_amore_dovere_ms_cope.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/amore_e_dovere/mp3/001_tolstoj_amore_dovere_ms_cope.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/amore_e_dovere/mp3/001_tolstoj_amore_dovere_ms_cope.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/amore_e_dovere/mp3/001_tolstoj_amore_dovere_ms_cope.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Prefazione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/amore_e_dovere/mp3/002_tolstoj_amore_dovere_ms_pref.mp3', 'Prefazione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/amore_e_dovere/mp3/002_tolstoj_amore_dovere_ms_pref.mp3" data-chapter-title="Prefazione">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/amore_e_dovere/mp3/002_tolstoj_amore_dovere_ms_pref.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Perchè amano gli uomini</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/amore_e_dovere/mp3/003_tolstoj_amore_dovere_ms_perc.mp3', 'Perchè amano gli uomini')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/amore_e_dovere/mp3/003_tolstoj_amore_dovere_ms_perc.mp3" data-chapter-title="Perchè amano gli uomini">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/amore_e_dovere/mp3/003_tolstoj_amore_dovere_ms_perc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Le specie dell&#x27;amore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/amore_e_dovere/mp3/004_tolstoj_amore_dovere_ms_le_s.mp3', 'Le specie dell&#x27;amore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/amore_e_dovere/mp3/004_tolstoj_amore_dovere_ms_le_s.mp3" data-chapter-title="Le specie dell&#x27;amore">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/amore_e_dovere/mp3/004_tolstoj_amore_dovere_ms_le_s.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">L&#x27;amore e il dovere</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/amore_e_dovere/mp3/005_tolstoj_amore_dovere_ms_l_am.mp3', 'L&#x27;amore e il dovere')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/amore_e_dovere/mp3/005_tolstoj_amore_dovere_ms_l_am.mp3" data-chapter-title="L&#x27;amore e il dovere">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/amore_e_dovere/mp3/005_tolstoj_amore_dovere_ms_l_am.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La vita morale</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/amore_e_dovere/mp3/006_tolstoj_amore_dovere_ms_la_v.mp3', 'La vita morale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/amore_e_dovere/mp3/006_tolstoj_amore_dovere_ms_la_v.mp3" data-chapter-title="La vita morale">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/amore_e_dovere/mp3/006_tolstoj_amore_dovere_ms_la_v.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Delle relazioni fra i sessi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/amore_e_dovere/mp3/007_tolstoj_amore_dovere_ms_dell.mp3', 'Delle relazioni fra i sessi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/amore_e_dovere/mp3/007_tolstoj_amore_dovere_ms_dell.mp3" data-chapter-title="Delle relazioni fra i sessi">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/amore_e_dovere/mp3/007_tolstoj_amore_dovere_ms_dell.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Donne e madri</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/amore_e_dovere/mp3/008_tolstoj_amore_dovere_ms_donn.mp3', 'Donne e madri')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/amore_e_dovere/mp3/008_tolstoj_amore_dovere_ms_donn.mp3" data-chapter-title="Donne e madri">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/amore_e_dovere/mp3/008_tolstoj_amore_dovere_ms_donn.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

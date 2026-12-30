@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/001_farina_s_carta_bo_ric_coper.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Carta bollata - Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/001_farina_s_carta_bo_ric_coper.mp3', 'Carta bollata - Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/001_farina_s_carta_bo_ric_coper.mp3" data-chapter-title="Carta bollata - Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/001_farina_s_carta_bo_ric_coper.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Carta bollata - cap. 1</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/002_farina_s_carta_bo_ric_cap01.mp3', 'Carta bollata - cap. 1')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/002_farina_s_carta_bo_ric_cap01.mp3" data-chapter-title="Carta bollata - cap. 1">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/002_farina_s_carta_bo_ric_cap01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Carta bollata - cap. 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/003_farina_s_carta_bo_ric_cap02.mp3', 'Carta bollata - cap. 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/003_farina_s_carta_bo_ric_cap02.mp3" data-chapter-title="Carta bollata - cap. 2">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/003_farina_s_carta_bo_ric_cap02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Carta bollata - cap. 3</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/004_farina_s_carta_bo_ric_cap03.mp3', 'Carta bollata - cap. 3')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/004_farina_s_carta_bo_ric_cap03.mp3" data-chapter-title="Carta bollata - cap. 3">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/004_farina_s_carta_bo_ric_cap03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Carta bollata - cap. 4</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/005_farina_s_carta_bo_ric_cap04.mp3', 'Carta bollata - cap. 4')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/005_farina_s_carta_bo_ric_cap04.mp3" data-chapter-title="Carta bollata - cap. 4">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/005_farina_s_carta_bo_ric_cap04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Carta bollata - cap. 5</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/006_farina_s_carta_bo_ric_cap05.mp3', 'Carta bollata - cap. 5')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/006_farina_s_carta_bo_ric_cap05.mp3" data-chapter-title="Carta bollata - cap. 5">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/006_farina_s_carta_bo_ric_cap05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Carta bollata - cap. 6</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/007_farina_s_carta_bo_ric_cap06.mp3', 'Carta bollata - cap. 6')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/007_farina_s_carta_bo_ric_cap06.mp3" data-chapter-title="Carta bollata - cap. 6">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/007_farina_s_carta_bo_ric_cap06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Carta bollata - cap. 7</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">29 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/008_farina_s_carta_bo_ric_cap07.mp3', 'Carta bollata - cap. 7')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/008_farina_s_carta_bo_ric_cap07.mp3" data-chapter-title="Carta bollata - cap. 7">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/008_farina_s_carta_bo_ric_cap07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Carta bollata - cap. 8</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/009_farina_s_carta_bo_ric_cap08.mp3', 'Carta bollata - cap. 8')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/009_farina_s_carta_bo_ric_cap08.mp3" data-chapter-title="Carta bollata - cap. 8">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/009_farina_s_carta_bo_ric_cap08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Carta bollata - cap. 9</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/010_farina_s_carta_bo_ric_cap09.mp3', 'Carta bollata - cap. 9')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/010_farina_s_carta_bo_ric_cap09.mp3" data-chapter-title="Carta bollata - cap. 9">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/010_farina_s_carta_bo_ric_cap09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Carta bollata - cap. 10</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/011_farina_s_carta_bo_ric_cap10.mp3', 'Carta bollata - cap. 10')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/011_farina_s_carta_bo_ric_cap10.mp3" data-chapter-title="Carta bollata - cap. 10">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/farina/carta_bollata_racconto/mp3/011_farina_s_carta_bo_ric_cap10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

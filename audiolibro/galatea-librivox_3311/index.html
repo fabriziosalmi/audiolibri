@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://archive.org/download/galatea_0908_librivox/galatea_01_barrili_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">01 - Rinaldo a Filippo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_01_barrili_64kb.mp3', '01 - Rinaldo a Filippo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/galatea_0908_librivox/galatea_01_barrili_64kb.mp3" data-chapter-title="01 - Rinaldo a Filippo">Ascolta</button>
                         <a href="https://archive.org/download/galatea_0908_librivox/galatea_01_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">02 - Sequitur Lamentatio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_02_barrili_64kb.mp3', '02 - Sequitur Lamentatio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/galatea_0908_librivox/galatea_02_barrili_64kb.mp3" data-chapter-title="02 - Sequitur Lamentatio">Ascolta</button>
                         <a href="https://archive.org/download/galatea_0908_librivox/galatea_02_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">03 - All\&#x27;Acqua Ascosa</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_03_barrili_64kb.mp3', '03 - All\&#x27;Acqua Ascosa')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/galatea_0908_librivox/galatea_03_barrili_64kb.mp3" data-chapter-title="03 - All\&#x27;Acqua Ascosa">Ascolta</button>
                         <a href="https://archive.org/download/galatea_0908_librivox/galatea_03_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">04 - Poscritto... rimasto a casa</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_04_barrili_64kb.mp3', '04 - Poscritto... rimasto a casa')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/galatea_0908_librivox/galatea_04_barrili_64kb.mp3" data-chapter-title="04 - Poscritto... rimasto a casa">Ascolta</button>
                         <a href="https://archive.org/download/galatea_0908_librivox/galatea_04_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">05 - All\&#x27;altra bellissima ottava</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_05_barrili_64kb.mp3', '05 - All\&#x27;altra bellissima ottava')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/galatea_0908_librivox/galatea_05_barrili_64kb.mp3" data-chapter-title="05 - All\&#x27;altra bellissima ottava">Ascolta</button>
                         <a href="https://archive.org/download/galatea_0908_librivox/galatea_05_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">06 - In alto e in basso</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_06_barrili_64kb.mp3', '06 - In alto e in basso')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/galatea_0908_librivox/galatea_06_barrili_64kb.mp3" data-chapter-title="06 - In alto e in basso">Ascolta</button>
                         <a href="https://archive.org/download/galatea_0908_librivox/galatea_06_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">07 - Rinaldo a Filippo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_07_barrili_64kb.mp3', '07 - Rinaldo a Filippo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/galatea_0908_librivox/galatea_07_barrili_64kb.mp3" data-chapter-title="07 - Rinaldo a Filippo">Ascolta</button>
                         <a href="https://archive.org/download/galatea_0908_librivox/galatea_07_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">08 - Si torna al memoriale</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_08_barrili_64kb.mp3', '08 - Si torna al memoriale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/galatea_0908_librivox/galatea_08_barrili_64kb.mp3" data-chapter-title="08 - Si torna al memoriale">Ascolta</button>
                         <a href="https://archive.org/download/galatea_0908_librivox/galatea_08_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">09 - Il castello dei burattini</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_09_barrili_64kb.mp3', '09 - Il castello dei burattini')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/galatea_0908_librivox/galatea_09_barrili_64kb.mp3" data-chapter-title="09 - Il castello dei burattini">Ascolta</button>
                         <a href="https://archive.org/download/galatea_0908_librivox/galatea_09_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">10 - Pelle di Spagna</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">28 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_10_barrili_64kb.mp3', '10 - Pelle di Spagna')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/galatea_0908_librivox/galatea_10_barrili_64kb.mp3" data-chapter-title="10 - Pelle di Spagna">Ascolta</button>
                         <a href="https://archive.org/download/galatea_0908_librivox/galatea_10_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">11 - Marlborough s\&#x27;en va-t en guerre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_11_barrili_64kb.mp3', '11 - Marlborough s\&#x27;en va-t en guerre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/galatea_0908_librivox/galatea_11_barrili_64kb.mp3" data-chapter-title="11 - Marlborough s\&#x27;en va-t en guerre">Ascolta</button>
                         <a href="https://archive.org/download/galatea_0908_librivox/galatea_11_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">12 - Violino di spalla</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_12_barrili_64kb.mp3', '12 - Violino di spalla')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/galatea_0908_librivox/galatea_12_barrili_64kb.mp3" data-chapter-title="12 - Violino di spalla">Ascolta</button>
                         <a href="https://archive.org/download/galatea_0908_librivox/galatea_12_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">13 - Una giornata campale</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">39 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_13_barrili_64kb.mp3', '13 - Una giornata campale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/galatea_0908_librivox/galatea_13_barrili_64kb.mp3" data-chapter-title="13 - Una giornata campale">Ascolta</button>
                         <a href="https://archive.org/download/galatea_0908_librivox/galatea_13_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">14 - Il prologo... e l\&#x27;epilogo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_14_barrili_64kb.mp3', '14 - Il prologo... e l\&#x27;epilogo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/galatea_0908_librivox/galatea_14_barrili_64kb.mp3" data-chapter-title="14 - Il prologo... e l\&#x27;epilogo">Ascolta</button>
                         <a href="https://archive.org/download/galatea_0908_librivox/galatea_14_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">15 - Per quei cari bambini</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_15_barrili_64kb.mp3', '15 - Per quei cari bambini')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/galatea_0908_librivox/galatea_15_barrili_64kb.mp3" data-chapter-title="15 - Per quei cari bambini">Ascolta</button>
                         <a href="https://archive.org/download/galatea_0908_librivox/galatea_15_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">16 - Mattina e sera</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">26 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_16_barrili_64kb.mp3', '16 - Mattina e sera')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/galatea_0908_librivox/galatea_16_barrili_64kb.mp3" data-chapter-title="16 - Mattina e sera">Ascolta</button>
                         <a href="https://archive.org/download/galatea_0908_librivox/galatea_16_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">17 - A tu per tu</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_17_barrili_64kb.mp3', '17 - A tu per tu')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/galatea_0908_librivox/galatea_17_barrili_64kb.mp3" data-chapter-title="17 - A tu per tu">Ascolta</button>
                         <a href="https://archive.org/download/galatea_0908_librivox/galatea_17_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">18 - Teste rotte</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">25 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_18_barrili_64kb.mp3', '18 - Teste rotte')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/galatea_0908_librivox/galatea_18_barrili_64kb.mp3" data-chapter-title="18 - Teste rotte">Ascolta</button>
                         <a href="https://archive.org/download/galatea_0908_librivox/galatea_18_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">19 - Cavalier bagnato</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">29 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_19_barrili_64kb.mp3', '19 - Cavalier bagnato')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/galatea_0908_librivox/galatea_19_barrili_64kb.mp3" data-chapter-title="19 - Cavalier bagnato">Ascolta</button>
                         <a href="https://archive.org/download/galatea_0908_librivox/galatea_19_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">20 - Galathea for ever</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/galatea_0908_librivox/galatea_20_barrili_64kb.mp3', '20 - Galathea for ever')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/galatea_0908_librivox/galatea_20_barrili_64kb.mp3" data-chapter-title="20 - Galathea for ever">Ascolta</button>
                         <a href="https://archive.org/download/galatea_0908_librivox/galatea_20_barrili_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

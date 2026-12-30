@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/001_neera_lydia_mc_copertina.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/001_neera_lydia_mc_copertina.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/001_neera_lydia_mc_copertina.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/001_neera_lydia_mc_copertina.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/002_neera_lydia_mc_capitolo_01.mp3', 'Capitolo I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/002_neera_lydia_mc_capitolo_01.mp3" data-chapter-title="Capitolo I">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/002_neera_lydia_mc_capitolo_01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/003_neera_lydia_mc_capitolo_02.mp3', 'Capitolo II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/003_neera_lydia_mc_capitolo_02.mp3" data-chapter-title="Capitolo II">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/003_neera_lydia_mc_capitolo_02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/004_neera_lydia_mc_capitolo_03.mp3', 'Capitolo III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/004_neera_lydia_mc_capitolo_03.mp3" data-chapter-title="Capitolo III">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/004_neera_lydia_mc_capitolo_03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo IV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/005_neera_lydia_mc_capitolo_04.mp3', 'Capitolo IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/005_neera_lydia_mc_capitolo_04.mp3" data-chapter-title="Capitolo IV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/005_neera_lydia_mc_capitolo_04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo V</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/006_neera_lydia_mc_capitolo_05.mp3', 'Capitolo V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/006_neera_lydia_mc_capitolo_05.mp3" data-chapter-title="Capitolo V">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/006_neera_lydia_mc_capitolo_05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo VI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/007_neera_lydia_mc_capitolo_06.mp3', 'Capitolo VI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/007_neera_lydia_mc_capitolo_06.mp3" data-chapter-title="Capitolo VI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/007_neera_lydia_mc_capitolo_06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo VII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/008_neera_lydia_mc_capitolo_07.mp3', 'Capitolo VII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/008_neera_lydia_mc_capitolo_07.mp3" data-chapter-title="Capitolo VII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/008_neera_lydia_mc_capitolo_07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo VIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/009_neera_lydia_mc_capitolo_08.mp3', 'Capitolo VIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/009_neera_lydia_mc_capitolo_08.mp3" data-chapter-title="Capitolo VIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/009_neera_lydia_mc_capitolo_08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo IX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/010_neera_lydia_mc_capitolo_09.mp3', 'Capitolo IX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/010_neera_lydia_mc_capitolo_09.mp3" data-chapter-title="Capitolo IX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/010_neera_lydia_mc_capitolo_09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo X</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/011_neera_lydia_mc_capitolo_10.mp3', 'Capitolo X')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/011_neera_lydia_mc_capitolo_10.mp3" data-chapter-title="Capitolo X">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/011_neera_lydia_mc_capitolo_10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/012_neera_lydia_mc_capitolo_11.mp3', 'Capitolo XI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/012_neera_lydia_mc_capitolo_11.mp3" data-chapter-title="Capitolo XI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/012_neera_lydia_mc_capitolo_11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/013_neera_lydia_mc_capitolo_12.mp3', 'Capitolo XII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/013_neera_lydia_mc_capitolo_12.mp3" data-chapter-title="Capitolo XII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/013_neera_lydia_mc_capitolo_12.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/014_neera_lydia_mc_capitolo_13.mp3', 'Capitolo XIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/014_neera_lydia_mc_capitolo_13.mp3" data-chapter-title="Capitolo XIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/014_neera_lydia_mc_capitolo_13.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XIV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/015_neera_lydia_mc_capitolo_14.mp3', 'Capitolo XIV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/015_neera_lydia_mc_capitolo_14.mp3" data-chapter-title="Capitolo XIV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/015_neera_lydia_mc_capitolo_14.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/016_neera_lydia_mc_capitolo_15.mp3', 'Capitolo XV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/016_neera_lydia_mc_capitolo_15.mp3" data-chapter-title="Capitolo XV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/016_neera_lydia_mc_capitolo_15.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XVI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/017_neera_lydia_mc_capitolo_16.mp3', 'Capitolo XVI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/017_neera_lydia_mc_capitolo_16.mp3" data-chapter-title="Capitolo XVI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/017_neera_lydia_mc_capitolo_16.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XVII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/018_neera_lydia_mc_capitolo_17.mp3', 'Capitolo XVII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/018_neera_lydia_mc_capitolo_17.mp3" data-chapter-title="Capitolo XVII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/018_neera_lydia_mc_capitolo_17.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XVIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/019_neera_lydia_mc_capitolo_18.mp3', 'Capitolo XVIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/019_neera_lydia_mc_capitolo_18.mp3" data-chapter-title="Capitolo XVIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/019_neera_lydia_mc_capitolo_18.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XIX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/020_neera_lydia_mc_capitolo_19.mp3', 'Capitolo XIX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/020_neera_lydia_mc_capitolo_19.mp3" data-chapter-title="Capitolo XIX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/020_neera_lydia_mc_capitolo_19.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/021_neera_lydia_mc_capitolo_20.mp3', 'Capitolo XX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/021_neera_lydia_mc_capitolo_20.mp3" data-chapter-title="Capitolo XX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/021_neera_lydia_mc_capitolo_20.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Appendice</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/022_neera_lydia_mc_appendice.mp3', 'Appendice')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/022_neera_lydia_mc_appendice.mp3" data-chapter-title="Appendice">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/neera/lydia/mp3/022_neera_lydia_mc_appendice.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

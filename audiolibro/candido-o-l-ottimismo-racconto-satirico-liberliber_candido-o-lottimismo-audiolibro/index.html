@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/001_voltaire_candido_cdl_coperti.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/001_voltaire_candido_cdl_coperti.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/001_voltaire_candido_cdl_coperti.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/001_voltaire_candido_cdl_coperti.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO I. Come Candido è allevato in un bel castello e come n’è cacciato via</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/002_voltaire_candido_cdl_p01_c01.mp3', 'PARTE PRIMA - CAPITOLO I. Come Candido è allevato in un bel castello e come n’è cacciato via')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/002_voltaire_candido_cdl_p01_c01.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO I. Come Candido è allevato in un bel castello e come n’è cacciato via">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/002_voltaire_candido_cdl_p01_c01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO II. Quel che divenne Candido fra i Bulgari</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/003_voltaire_candido_cdl_p01_c02.mp3', 'PARTE PRIMA - CAPITOLO II. Quel che divenne Candido fra i Bulgari')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/003_voltaire_candido_cdl_p01_c02.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO II. Quel che divenne Candido fra i Bulgari">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/003_voltaire_candido_cdl_p01_c02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO III. Come Candido scappò da&#x27; Bulgari e quel che gli avvenne.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/004_voltaire_candido_cdl_p01_c03.mp3', 'PARTE PRIMA - CAPITOLO III. Come Candido scappò da&#x27; Bulgari e quel che gli avvenne.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/004_voltaire_candido_cdl_p01_c03.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO III. Come Candido scappò da&#x27; Bulgari e quel che gli avvenne.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/004_voltaire_candido_cdl_p01_c03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO IV. Come Candido ritrova il suo antico maestro di filosofia il dottor Pangloss, e quel che ne segue.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/005_voltaire_candido_cdl_p01_c04.mp3', 'PARTE PRIMA - CAPITOLO IV. Come Candido ritrova il suo antico maestro di filosofia il dottor Pangloss, e quel che ne segue.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/005_voltaire_candido_cdl_p01_c04.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO IV. Come Candido ritrova il suo antico maestro di filosofia il dottor Pangloss, e quel che ne segue.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/005_voltaire_candido_cdl_p01_c04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO V. Tempesta, naufragio, terremoto e quel che avvenne di Pangloss, di Candido e dell’anabattista.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/006_voltaire_candido_cdl_p01_c05.mp3', 'PARTE PRIMA - CAPITOLO V. Tempesta, naufragio, terremoto e quel che avvenne di Pangloss, di Candido e dell’anabattista.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/006_voltaire_candido_cdl_p01_c05.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO V. Tempesta, naufragio, terremoto e quel che avvenne di Pangloss, di Candido e dell’anabattista.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/006_voltaire_candido_cdl_p01_c05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO VI. Come si fece un bell’auto-da-fè per impedire i tremoti e come Candido fu frustato.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/007_voltaire_candido_cdl_p01_c06.mp3', 'PARTE PRIMA - CAPITOLO VI. Come si fece un bell’auto-da-fè per impedire i tremoti e come Candido fu frustato.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/007_voltaire_candido_cdl_p01_c06.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO VI. Come si fece un bell’auto-da-fè per impedire i tremoti e come Candido fu frustato.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/007_voltaire_candido_cdl_p01_c06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO VII. Come una vecchia prese cura di Candido e come egli ritrova quel che volea.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/008_voltaire_candido_cdl_p01_c07.mp3', 'PARTE PRIMA - CAPITOLO VII. Come una vecchia prese cura di Candido e come egli ritrova quel che volea.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/008_voltaire_candido_cdl_p01_c07.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO VII. Come una vecchia prese cura di Candido e come egli ritrova quel che volea.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/008_voltaire_candido_cdl_p01_c07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO VIII. Istoria di Cunegonda.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/009_voltaire_candido_cdl_p01_c08.mp3', 'PARTE PRIMA - CAPITOLO VIII. Istoria di Cunegonda.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/009_voltaire_candido_cdl_p01_c08.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO VIII. Istoria di Cunegonda.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/009_voltaire_candido_cdl_p01_c08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO IX. Quel che successe di Cunegonda, di Candido, del Grand’Inquisitore e d&#x27;un Ebreo.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/010_voltaire_candido_cdl_p01_c09.mp3', 'PARTE PRIMA - CAPITOLO IX. Quel che successe di Cunegonda, di Candido, del Grand’Inquisitore e d&#x27;un Ebreo.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/010_voltaire_candido_cdl_p01_c09.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO IX. Quel che successe di Cunegonda, di Candido, del Grand’Inquisitore e d&#x27;un Ebreo.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/010_voltaire_candido_cdl_p01_c09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO X. In quale indigenza Candido, Cunegonda e la vecchia arrivarono a Cadice e del loro imbarco.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/011_voltaire_candido_cdl_p01_c10.mp3', 'PARTE PRIMA - CAPITOLO X. In quale indigenza Candido, Cunegonda e la vecchia arrivarono a Cadice e del loro imbarco.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/011_voltaire_candido_cdl_p01_c10.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO X. In quale indigenza Candido, Cunegonda e la vecchia arrivarono a Cadice e del loro imbarco.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/011_voltaire_candido_cdl_p01_c10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO XI. Istoria della vecchia.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/012_voltaire_candido_cdl_p01_c11.mp3', 'PARTE PRIMA - CAPITOLO XI. Istoria della vecchia.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/012_voltaire_candido_cdl_p01_c11.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO XI. Istoria della vecchia.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/012_voltaire_candido_cdl_p01_c11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO XII. Seguito delle sciagure della vecchia.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/013_voltaire_candido_cdl_p01_c12.mp3', 'PARTE PRIMA - CAPITOLO XII. Seguito delle sciagure della vecchia.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/013_voltaire_candido_cdl_p01_c12.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO XII. Seguito delle sciagure della vecchia.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/013_voltaire_candido_cdl_p01_c12.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO XIII. Come Candido fu obbligato di separarsi dalla bella Cunegonda e dalla vecchia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/014_voltaire_candido_cdl_p01_c13.mp3', 'PARTE PRIMA - CAPITOLO XIII. Come Candido fu obbligato di separarsi dalla bella Cunegonda e dalla vecchia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/014_voltaire_candido_cdl_p01_c13.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO XIII. Come Candido fu obbligato di separarsi dalla bella Cunegonda e dalla vecchia">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/014_voltaire_candido_cdl_p01_c13.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO XIV. Come Candido e Cacambo furono ricevuti da’ Gesuiti del Paraguai</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/015_voltaire_candido_cdl_p01_c14.mp3', 'PARTE PRIMA - CAPITOLO XIV. Come Candido e Cacambo furono ricevuti da’ Gesuiti del Paraguai')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/015_voltaire_candido_cdl_p01_c14.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO XIV. Come Candido e Cacambo furono ricevuti da’ Gesuiti del Paraguai">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/015_voltaire_candido_cdl_p01_c14.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO XV. Come Candido uccise il fratello della sua cara Cunegonda.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/016_voltaire_candido_cdl_p01_c15.mp3', 'PARTE PRIMA - CAPITOLO XV. Come Candido uccise il fratello della sua cara Cunegonda.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/016_voltaire_candido_cdl_p01_c15.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO XV. Come Candido uccise il fratello della sua cara Cunegonda.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/016_voltaire_candido_cdl_p01_c15.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO XVI. Quel che avvenne a&#x27; due viaggiatori con le due femmine, due scimmie, e gli uomini selvaggi chiamati Orecchioni.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/017_voltaire_candido_cdl_p01_c16.mp3', 'PARTE PRIMA - CAPITOLO XVI. Quel che avvenne a&#x27; due viaggiatori con le due femmine, due scimmie, e gli uomini selvaggi chiamati Orecchioni.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/017_voltaire_candido_cdl_p01_c16.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO XVI. Quel che avvenne a&#x27; due viaggiatori con le due femmine, due scimmie, e gli uomini selvaggi chiamati Orecchioni.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/017_voltaire_candido_cdl_p01_c16.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO XVII. Arrivo di Candido e del suo servo al Paese d’Eldorado e ciò ch’essi vi videro.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/018_voltaire_candido_cdl_p01_c17.mp3', 'PARTE PRIMA - CAPITOLO XVII. Arrivo di Candido e del suo servo al Paese d’Eldorado e ciò ch’essi vi videro.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/018_voltaire_candido_cdl_p01_c17.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO XVII. Arrivo di Candido e del suo servo al Paese d’Eldorado e ciò ch’essi vi videro.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/018_voltaire_candido_cdl_p01_c17.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO XVIII. Ciò che videro nel paese d’Eldorado.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/019_voltaire_candido_cdl_p01_c18.mp3', 'PARTE PRIMA - CAPITOLO XVIII. Ciò che videro nel paese d’Eldorado.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/019_voltaire_candido_cdl_p01_c18.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO XVIII. Ciò che videro nel paese d’Eldorado.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/019_voltaire_candido_cdl_p01_c18.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO XIX. Ciò che accadde loro a Surinam e come Candido fece conoscenza con Martino.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/020_voltaire_candido_cdl_p01_c19.mp3', 'PARTE PRIMA - CAPITOLO XIX. Ciò che accadde loro a Surinam e come Candido fece conoscenza con Martino.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/020_voltaire_candido_cdl_p01_c19.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO XIX. Ciò che accadde loro a Surinam e come Candido fece conoscenza con Martino.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/020_voltaire_candido_cdl_p01_c19.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO XX. Ciò che accadde sul mare a Candido e a Martino.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/021_voltaire_candido_cdl_p01_c20.mp3', 'PARTE PRIMA - CAPITOLO XX. Ciò che accadde sul mare a Candido e a Martino.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/021_voltaire_candido_cdl_p01_c20.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO XX. Ciò che accadde sul mare a Candido e a Martino.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/021_voltaire_candido_cdl_p01_c20.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO XXI. Candido e Martino si avvicinano alle coste di Francia e ragionano.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/022_voltaire_candido_cdl_p01_c21.mp3', 'PARTE PRIMA - CAPITOLO XXI. Candido e Martino si avvicinano alle coste di Francia e ragionano.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/022_voltaire_candido_cdl_p01_c21.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO XXI. Candido e Martino si avvicinano alle coste di Francia e ragionano.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/022_voltaire_candido_cdl_p01_c21.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO XXII. Ciò che accadde in Francia a Candido e a Martino.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/023_voltaire_candido_cdl_p01_c22.mp3', 'PARTE PRIMA - CAPITOLO XXII. Ciò che accadde in Francia a Candido e a Martino.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/023_voltaire_candido_cdl_p01_c22.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO XXII. Ciò che accadde in Francia a Candido e a Martino.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/023_voltaire_candido_cdl_p01_c22.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO XXIII. Candido e Martino arrivano sulle coste d’Inghilterra e ciò che vi vedono.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/024_voltaire_candido_cdl_p01_c23.mp3', 'PARTE PRIMA - CAPITOLO XXIII. Candido e Martino arrivano sulle coste d’Inghilterra e ciò che vi vedono.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/024_voltaire_candido_cdl_p01_c23.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO XXIII. Candido e Martino arrivano sulle coste d’Inghilterra e ciò che vi vedono.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/024_voltaire_candido_cdl_p01_c23.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO XXIV. Visita al signor Pococurante, nobile veneziano.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/025_voltaire_candido_cdl_p01_c24.mp3', 'PARTE PRIMA - CAPITOLO XXIV. Visita al signor Pococurante, nobile veneziano.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/025_voltaire_candido_cdl_p01_c24.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO XXIV. Visita al signor Pococurante, nobile veneziano.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/025_voltaire_candido_cdl_p01_c24.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO XXV. D’una cena che Candido e Martino fecero con sei forestieri, e chi erano.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/026_voltaire_candido_cdl_p01_c25.mp3', 'PARTE PRIMA - CAPITOLO XXV. D’una cena che Candido e Martino fecero con sei forestieri, e chi erano.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/026_voltaire_candido_cdl_p01_c25.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO XXV. D’una cena che Candido e Martino fecero con sei forestieri, e chi erano.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/026_voltaire_candido_cdl_p01_c25.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO XXVI. Viaggio di Candido a Costantinopoli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/027_voltaire_candido_cdl_p01_c26.mp3', 'PARTE PRIMA - CAPITOLO XXVI. Viaggio di Candido a Costantinopoli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/027_voltaire_candido_cdl_p01_c26.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO XXVI. Viaggio di Candido a Costantinopoli">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/027_voltaire_candido_cdl_p01_c26.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO XXVII. Ciò che accade a Candido, a Cunegonda, a Pangloss, a Martino, ecc.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/028_voltaire_candido_cdl_p01_c27.mp3', 'PARTE PRIMA - CAPITOLO XXVII. Ciò che accade a Candido, a Cunegonda, a Pangloss, a Martino, ecc.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/028_voltaire_candido_cdl_p01_c27.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO XXVII. Ciò che accade a Candido, a Cunegonda, a Pangloss, a Martino, ecc.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/028_voltaire_candido_cdl_p01_c27.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO XXVIII. Come Candido ritrova Cunegonda e la vecchia.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/029_voltaire_candido_cdl_p01_c28.mp3', 'PARTE PRIMA - CAPITOLO XXVIII. Come Candido ritrova Cunegonda e la vecchia.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/029_voltaire_candido_cdl_p01_c28.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO XXVIII. Come Candido ritrova Cunegonda e la vecchia.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/029_voltaire_candido_cdl_p01_c28.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE PRIMA - CAPITOLO XXIX. Conclusione della prima parte.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/030_voltaire_candido_cdl_p01_c29.mp3', 'PARTE PRIMA - CAPITOLO XXIX. Conclusione della prima parte.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/030_voltaire_candido_cdl_p01_c29.mp3" data-chapter-title="PARTE PRIMA - CAPITOLO XXIX. Conclusione della prima parte.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/030_voltaire_candido_cdl_p01_c29.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE SECONDA - CAPITOLO I. Come Candido si separa dalla sua società e ciò che accade</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/031_voltaire_candido_cdl_p02_c01.mp3', 'PARTE SECONDA - CAPITOLO I. Come Candido si separa dalla sua società e ciò che accade')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/031_voltaire_candido_cdl_p02_c01.mp3" data-chapter-title="PARTE SECONDA - CAPITOLO I. Come Candido si separa dalla sua società e ciò che accade">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/031_voltaire_candido_cdl_p02_c01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE SECONDA - CAPITOLO II. Come Candido uscì dalla casa del Persiano</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/032_voltaire_candido_cdl_p02_c02.mp3', 'PARTE SECONDA - CAPITOLO II. Come Candido uscì dalla casa del Persiano')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/032_voltaire_candido_cdl_p02_c02.mp3" data-chapter-title="PARTE SECONDA - CAPITOLO II. Come Candido uscì dalla casa del Persiano">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/032_voltaire_candido_cdl_p02_c02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE SECONDA - CAPITOLO III. Candido Ricevuto alla Corte, e ciò che ne segue</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/033_voltaire_candido_cdl_p02_c03.mp3', 'PARTE SECONDA - CAPITOLO III. Candido Ricevuto alla Corte, e ciò che ne segue')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/033_voltaire_candido_cdl_p02_c03.mp3" data-chapter-title="PARTE SECONDA - CAPITOLO III. Candido Ricevuto alla Corte, e ciò che ne segue">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/033_voltaire_candido_cdl_p02_c03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -499,7 +485,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE SECONDA - CAPITOLO IV. Nuovi favori che riceve Candido, e sua elevazione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/034_voltaire_candido_cdl_p02_c04.mp3', 'PARTE SECONDA - CAPITOLO IV. Nuovi favori che riceve Candido, e sua elevazione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/034_voltaire_candido_cdl_p02_c04.mp3" data-chapter-title="PARTE SECONDA - CAPITOLO IV. Nuovi favori che riceve Candido, e sua elevazione">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/034_voltaire_candido_cdl_p02_c04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -508,7 +494,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE SECONDA - CAPITOLO V. Come Candido è un gran signore, e non è contento.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/035_voltaire_candido_cdl_p02_c05.mp3', 'PARTE SECONDA - CAPITOLO V. Come Candido è un gran signore, e non è contento.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/035_voltaire_candido_cdl_p02_c05.mp3" data-chapter-title="PARTE SECONDA - CAPITOLO V. Come Candido è un gran signore, e non è contento.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/035_voltaire_candido_cdl_p02_c05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -517,7 +503,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE SECONDA - CAPITOLO VI. Disgusto di Candido. Incontro ch’ei non s’aspettava.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/036_voltaire_candido_cdl_p02_c06.mp3', 'PARTE SECONDA - CAPITOLO VI. Disgusto di Candido. Incontro ch’ei non s’aspettava.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/036_voltaire_candido_cdl_p02_c06.mp3" data-chapter-title="PARTE SECONDA - CAPITOLO VI. Disgusto di Candido. Incontro ch’ei non s’aspettava.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/036_voltaire_candido_cdl_p02_c06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -526,7 +512,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE SECONDA - CAPITOLO VII. Disgrazie di Candido. Viaggi e avventure.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/037_voltaire_candido_cdl_p02_c07.mp3', 'PARTE SECONDA - CAPITOLO VII. Disgrazie di Candido. Viaggi e avventure.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/037_voltaire_candido_cdl_p02_c07.mp3" data-chapter-title="PARTE SECONDA - CAPITOLO VII. Disgrazie di Candido. Viaggi e avventure.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/037_voltaire_candido_cdl_p02_c07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -535,7 +521,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE SECONDA - CAPITOLO VIII. Arrivo di Candido e di Pangloss alla Propontide; ciò che videro e ciò che avvenne.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/038_voltaire_candido_cdl_p02_c08.mp3', 'PARTE SECONDA - CAPITOLO VIII. Arrivo di Candido e di Pangloss alla Propontide; ciò che videro e ciò che avvenne.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/038_voltaire_candido_cdl_p02_c08.mp3" data-chapter-title="PARTE SECONDA - CAPITOLO VIII. Arrivo di Candido e di Pangloss alla Propontide; ciò che videro e ciò che avvenne.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/038_voltaire_candido_cdl_p02_c08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -544,7 +530,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE SECONDA - CAPITOLO IX. Candido continua a viaggiare, ed in qual qualità.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/039_voltaire_candido_cdl_p02_c09.mp3', 'PARTE SECONDA - CAPITOLO IX. Candido continua a viaggiare, ed in qual qualità.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/039_voltaire_candido_cdl_p02_c09.mp3" data-chapter-title="PARTE SECONDA - CAPITOLO IX. Candido continua a viaggiare, ed in qual qualità.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/039_voltaire_candido_cdl_p02_c09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -553,7 +539,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE SECONDA - CAPITOLO X. Candido continua i suoi viaggi. Nuove avventure</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/040_voltaire_candido_cdl_p02_c10.mp3', 'PARTE SECONDA - CAPITOLO X. Candido continua i suoi viaggi. Nuove avventure')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/040_voltaire_candido_cdl_p02_c10.mp3" data-chapter-title="PARTE SECONDA - CAPITOLO X. Candido continua i suoi viaggi. Nuove avventure">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/040_voltaire_candido_cdl_p02_c10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -562,7 +548,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE SECONDA - CAPITOLO XI. Istoria di Zenoide. Come qualmente Candido se ne innamorò e quel che ne seguì.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/041_voltaire_candido_cdl_p02_c11.mp3', 'PARTE SECONDA - CAPITOLO XI. Istoria di Zenoide. Come qualmente Candido se ne innamorò e quel che ne seguì.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/041_voltaire_candido_cdl_p02_c11.mp3" data-chapter-title="PARTE SECONDA - CAPITOLO XI. Istoria di Zenoide. Come qualmente Candido se ne innamorò e quel che ne seguì.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/041_voltaire_candido_cdl_p02_c11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -571,7 +557,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE SECONDA - CAPITOLO XII. Continuazione dell’amore di Candido.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/042_voltaire_candido_cdl_p02_c12.mp3', 'PARTE SECONDA - CAPITOLO XII. Continuazione dell’amore di Candido.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/042_voltaire_candido_cdl_p02_c12.mp3" data-chapter-title="PARTE SECONDA - CAPITOLO XII. Continuazione dell’amore di Candido.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/042_voltaire_candido_cdl_p02_c12.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -580,7 +566,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE SECONDA - CAPITOLO XIII. Arrivo di Volhall. Viaggio a Copenaghen.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/043_voltaire_candido_cdl_p02_c13.mp3', 'PARTE SECONDA - CAPITOLO XIII. Arrivo di Volhall. Viaggio a Copenaghen.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/043_voltaire_candido_cdl_p02_c13.mp3" data-chapter-title="PARTE SECONDA - CAPITOLO XIII. Arrivo di Volhall. Viaggio a Copenaghen.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/043_voltaire_candido_cdl_p02_c13.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -589,7 +575,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE SECONDA - CAPITOLO XIV. Come Candido ritrovò la moglie e perdè l’amante.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/044_voltaire_candido_cdl_p02_c14.mp3', 'PARTE SECONDA - CAPITOLO XIV. Come Candido ritrovò la moglie e perdè l’amante.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/044_voltaire_candido_cdl_p02_c14.mp3" data-chapter-title="PARTE SECONDA - CAPITOLO XIV. Come Candido ritrovò la moglie e perdè l’amante.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/044_voltaire_candido_cdl_p02_c14.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -598,7 +584,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE SECONDA - CAPITOLO XV. Come Candido volesse ammazzarsi, e non ne facesse niente. Ciò che gli accadde in un’osteria.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/045_voltaire_candido_cdl_p02_c15.mp3', 'PARTE SECONDA - CAPITOLO XV. Come Candido volesse ammazzarsi, e non ne facesse niente. Ciò che gli accadde in un’osteria.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/045_voltaire_candido_cdl_p02_c15.mp3" data-chapter-title="PARTE SECONDA - CAPITOLO XV. Come Candido volesse ammazzarsi, e non ne facesse niente. Ciò che gli accadde in un’osteria.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/045_voltaire_candido_cdl_p02_c15.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -607,7 +593,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE SECONDA - CAPITOLO: XVI. Candido e Cacambo si ritirano in un ospedale. Incontro ch’essi fanno.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/046_voltaire_candido_cdl_p02_c16.mp3', 'PARTE SECONDA - CAPITOLO: XVI. Candido e Cacambo si ritirano in un ospedale. Incontro ch’essi fanno.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/046_voltaire_candido_cdl_p02_c16.mp3" data-chapter-title="PARTE SECONDA - CAPITOLO: XVI. Candido e Cacambo si ritirano in un ospedale. Incontro ch’essi fanno.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/046_voltaire_candido_cdl_p02_c16.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -616,7 +602,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE SECONDA - CAPITOLO XVII. Nuovi incontri.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/047_voltaire_candido_cdl_p02_c17.mp3', 'PARTE SECONDA - CAPITOLO XVII. Nuovi incontri.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/047_voltaire_candido_cdl_p02_c17.mp3" data-chapter-title="PARTE SECONDA - CAPITOLO XVII. Nuovi incontri.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/047_voltaire_candido_cdl_p02_c17.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -625,7 +611,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PARTE SECONDA - CAPITOLO XVIII. Seguito del disastro di Candido. Com&#x27;egli trovò la sua amante. La fine.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/048_voltaire_candido_cdl_p02_c18.mp3', 'PARTE SECONDA - CAPITOLO XVIII. Seguito del disastro di Candido. Com&#x27;egli trovò la sua amante. La fine.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/048_voltaire_candido_cdl_p02_c18.mp3" data-chapter-title="PARTE SECONDA - CAPITOLO XVIII. Seguito del disastro di Candido. Com&#x27;egli trovò la sua amante. La fine.">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/v/voltaire/candido_o_l_ottimismo/mp3/048_voltaire_candido_cdl_p02_c18.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

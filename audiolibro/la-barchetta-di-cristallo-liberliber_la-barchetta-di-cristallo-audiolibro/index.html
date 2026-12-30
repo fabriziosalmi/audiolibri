@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/001_de_angelis_barchetta_rr.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/001_de_angelis_barchetta_rr.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/001_de_angelis_barchetta_rr.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/001_de_angelis_barchetta_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Prologo. Lunedì</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/002_de_angelis_barchetta_rr.mp3', 'Prologo. Lunedì')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/002_de_angelis_barchetta_rr.mp3" data-chapter-title="Prologo. Lunedì">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/002_de_angelis_barchetta_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">1. Martedì )</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/003_de_angelis_barchetta_rr.mp3', '1. Martedì )')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/003_de_angelis_barchetta_rr.mp3" data-chapter-title="1. Martedì )">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/003_de_angelis_barchetta_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">2. Martedì )</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/004_de_angelis_barchetta_rr.mp3', '2. Martedì )')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/004_de_angelis_barchetta_rr.mp3" data-chapter-title="2. Martedì )">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/004_de_angelis_barchetta_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Martedì</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/005_de_angelis_barchetta_rr.mp3', 'Martedì')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/005_de_angelis_barchetta_rr.mp3" data-chapter-title="Martedì">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/005_de_angelis_barchetta_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">3. Martedì</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/006_de_angelis_barchetta_rr.mp3', '3. Martedì')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/006_de_angelis_barchetta_rr.mp3" data-chapter-title="3. Martedì">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/006_de_angelis_barchetta_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Martedì</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/007_de_angelis_barchetta_rr.mp3', 'Martedì')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/007_de_angelis_barchetta_rr.mp3" data-chapter-title="Martedì">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/007_de_angelis_barchetta_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">4. Martedì</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/008_de_angelis_barchetta_rr.mp3', '4. Martedì')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/008_de_angelis_barchetta_rr.mp3" data-chapter-title="4. Martedì">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/008_de_angelis_barchetta_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Martedì</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/009_de_angelis_barchetta_rr.mp3', 'Martedì')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/009_de_angelis_barchetta_rr.mp3" data-chapter-title="Martedì">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/009_de_angelis_barchetta_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">5. Martedì</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/010_de_angelis_barchetta_rr.mp3', '5. Martedì')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/010_de_angelis_barchetta_rr.mp3" data-chapter-title="5. Martedì">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/010_de_angelis_barchetta_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Martedì</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/011_de_angelis_barchetta_rr.mp3', 'Martedì')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/011_de_angelis_barchetta_rr.mp3" data-chapter-title="Martedì">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/011_de_angelis_barchetta_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">6. Martedì</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/012_de_angelis_barchetta_rr.mp3', '6. Martedì')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/012_de_angelis_barchetta_rr.mp3" data-chapter-title="6. Martedì">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/012_de_angelis_barchetta_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">6. Martedì . Ore 17.45</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">25 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/013_de_angelis_barchetta_rr.mp3', '6. Martedì . Ore 17.45')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/013_de_angelis_barchetta_rr.mp3" data-chapter-title="6. Martedì . Ore 17.45">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/013_de_angelis_barchetta_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">7. Martedì</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/014_de_angelis_barchetta_rr.mp3', '7. Martedì')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/014_de_angelis_barchetta_rr.mp3" data-chapter-title="7. Martedì">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/014_de_angelis_barchetta_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">7. Martedì . Ore 19.40</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/015_de_angelis_barchetta_rr.mp3', '7. Martedì . Ore 19.40')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/015_de_angelis_barchetta_rr.mp3" data-chapter-title="7. Martedì . Ore 19.40">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/015_de_angelis_barchetta_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">8. Martedì</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/016_de_angelis_barchetta_rr.mp3', '8. Martedì')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/016_de_angelis_barchetta_rr.mp3" data-chapter-title="8. Martedì">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/016_de_angelis_barchetta_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">8. Martedì . Ore 22</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/017_de_angelis_barchetta_rr.mp3', '8. Martedì . Ore 22')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/017_de_angelis_barchetta_rr.mp3" data-chapter-title="8. Martedì . Ore 22">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/017_de_angelis_barchetta_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">9. Martedì</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">25 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/018_de_angelis_barchetta_rr.mp3', '9. Martedì')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/018_de_angelis_barchetta_rr.mp3" data-chapter-title="9. Martedì">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/018_de_angelis_barchetta_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">9. Martedì . Ore 22.30</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/019_de_angelis_barchetta_rr.mp3', '9. Martedì . Ore 22.30')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/019_de_angelis_barchetta_rr.mp3" data-chapter-title="9. Martedì . Ore 22.30">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/019_de_angelis_barchetta_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">10. De Vincenzi non scherza più</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/020_de_angelis_barchetta_rr.mp3', '10. De Vincenzi non scherza più')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/020_de_angelis_barchetta_rr.mp3" data-chapter-title="10. De Vincenzi non scherza più">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/020_de_angelis_barchetta_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">11. Harry Gordon</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/021_de_angelis_barchetta_rr.mp3', '11. Harry Gordon')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/021_de_angelis_barchetta_rr.mp3" data-chapter-title="11. Harry Gordon">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/021_de_angelis_barchetta_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">12. Le gemme</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/022_de_angelis_barchetta_rr.mp3', '12. Le gemme')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/022_de_angelis_barchetta_rr.mp3" data-chapter-title="12. Le gemme">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/022_de_angelis_barchetta_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">13. Gastone Vitelleschi dei Marchesi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/023_de_angelis_barchetta_rr.mp3', '13. Gastone Vitelleschi dei Marchesi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/023_de_angelis_barchetta_rr.mp3" data-chapter-title="13. Gastone Vitelleschi dei Marchesi">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/023_de_angelis_barchetta_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">14. Risveglio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/024_de_angelis_barchetta_rr.mp3', '14. Risveglio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/024_de_angelis_barchetta_rr.mp3" data-chapter-title="14. Risveglio">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/024_de_angelis_barchetta_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">15. Lo specchio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/025_de_angelis_barchetta_rr.mp3', '15. Lo specchio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/025_de_angelis_barchetta_rr.mp3" data-chapter-title="15. Lo specchio">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/025_de_angelis_barchetta_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">16. Venerdì tredici</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/026_de_angelis_barchetta_rr.mp3', '16. Venerdì tredici')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/026_de_angelis_barchetta_rr.mp3" data-chapter-title="16. Venerdì tredici">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/026_de_angelis_barchetta_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Epilogo. A rapporto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/027_de_angelis_barchetta_rr.mp3', 'Epilogo. A rapporto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/027_de_angelis_barchetta_rr.mp3" data-chapter-title="Epilogo. A rapporto">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_angelis/la_barchetta_di_cristallo/mp3/027_de_angelis_barchetta_rr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

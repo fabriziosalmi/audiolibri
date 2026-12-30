@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/001_tolstoj_ilijc_kreutzer_01_co.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/001_tolstoj_ilijc_kreutzer_01_co.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/001_tolstoj_ilijc_kreutzer_01_co.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/001_tolstoj_ilijc_kreutzer_01_co.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Introduzione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/002_tolstoj_ilijc_kreutzer_02_in.mp3', 'Introduzione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/002_tolstoj_ilijc_kreutzer_02_in.mp3" data-chapter-title="Introduzione">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/002_tolstoj_ilijc_kreutzer_02_in.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La morte di Ivan Ilijc. I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">26 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/003_tolstoj_ilijc_kreutzer_03_01.mp3', 'La morte di Ivan Ilijc. I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/003_tolstoj_ilijc_kreutzer_03_01.mp3" data-chapter-title="La morte di Ivan Ilijc. I">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/003_tolstoj_ilijc_kreutzer_03_01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La morte di Ivan Ilijc. II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/004_tolstoj_ilijc_kreutzer_04_02.mp3', 'La morte di Ivan Ilijc. II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/004_tolstoj_ilijc_kreutzer_04_02.mp3" data-chapter-title="La morte di Ivan Ilijc. II">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/004_tolstoj_ilijc_kreutzer_04_02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La morte di Ivan Ilijc. III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/005_tolstoj_ilijc_kreutzer_05_03.mp3', 'La morte di Ivan Ilijc. III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/005_tolstoj_ilijc_kreutzer_05_03.mp3" data-chapter-title="La morte di Ivan Ilijc. III">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/005_tolstoj_ilijc_kreutzer_05_03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La morte di Ivan Ilijc. IV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/006_tolstoj_ilijc_kreutzer_06_04.mp3', 'La morte di Ivan Ilijc. IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/006_tolstoj_ilijc_kreutzer_06_04.mp3" data-chapter-title="La morte di Ivan Ilijc. IV">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/006_tolstoj_ilijc_kreutzer_06_04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La morte di Ivan Ilijc. V</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/007_tolstoj_ilijc_kreutzer_07_05.mp3', 'La morte di Ivan Ilijc. V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/007_tolstoj_ilijc_kreutzer_07_05.mp3" data-chapter-title="La morte di Ivan Ilijc. V">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/007_tolstoj_ilijc_kreutzer_07_05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La morte di Ivan Ilijc. VI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/008_tolstoj_ilijc_kreutzer_08_06.mp3', 'La morte di Ivan Ilijc. VI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/008_tolstoj_ilijc_kreutzer_08_06.mp3" data-chapter-title="La morte di Ivan Ilijc. VI">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/008_tolstoj_ilijc_kreutzer_08_06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La morte di Ivan Ilijc. VII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/009_tolstoj_ilijc_kreutzer_09_07.mp3', 'La morte di Ivan Ilijc. VII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/009_tolstoj_ilijc_kreutzer_09_07.mp3" data-chapter-title="La morte di Ivan Ilijc. VII">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/009_tolstoj_ilijc_kreutzer_09_07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La morte di Ivan Ilijc. VIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/010_tolstoj_ilijc_kreutzer_10_08.mp3', 'La morte di Ivan Ilijc. VIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/010_tolstoj_ilijc_kreutzer_10_08.mp3" data-chapter-title="La morte di Ivan Ilijc. VIII">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/010_tolstoj_ilijc_kreutzer_10_08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La morte di Ivan Ilijc. IX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/011_tolstoj_ilijc_kreutzer_11_09.mp3', 'La morte di Ivan Ilijc. IX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/011_tolstoj_ilijc_kreutzer_11_09.mp3" data-chapter-title="La morte di Ivan Ilijc. IX">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/011_tolstoj_ilijc_kreutzer_11_09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La morte di Ivan Ilijc. X</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/012_tolstoj_ilijc_kreutzer_12_10.mp3', 'La morte di Ivan Ilijc. X')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/012_tolstoj_ilijc_kreutzer_12_10.mp3" data-chapter-title="La morte di Ivan Ilijc. X">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/012_tolstoj_ilijc_kreutzer_12_10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La morte di Ivan Ilijc. XI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/013_tolstoj_ilijc_kreutzer_13_11.mp3', 'La morte di Ivan Ilijc. XI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/013_tolstoj_ilijc_kreutzer_13_11.mp3" data-chapter-title="La morte di Ivan Ilijc. XI">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/013_tolstoj_ilijc_kreutzer_13_11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La morte di Ivan Ilijc. XII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/014_tolstoj_ilijc_kreutzer_14_12.mp3', 'La morte di Ivan Ilijc. XII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/014_tolstoj_ilijc_kreutzer_14_12.mp3" data-chapter-title="La morte di Ivan Ilijc. XII">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/014_tolstoj_ilijc_kreutzer_14_12.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sonata a Kreutzer. I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/015_tolstoj_ilijc_kreutzer_15_01.mp3', 'La sonata a Kreutzer. I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/015_tolstoj_ilijc_kreutzer_15_01.mp3" data-chapter-title="La sonata a Kreutzer. I">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/015_tolstoj_ilijc_kreutzer_15_01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sonata a Kreutzer. II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/016_tolstoj_ilijc_kreutzer_16_02.mp3', 'La sonata a Kreutzer. II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/016_tolstoj_ilijc_kreutzer_16_02.mp3" data-chapter-title="La sonata a Kreutzer. II">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/016_tolstoj_ilijc_kreutzer_16_02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sonata a Kreutzer. III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/017_tolstoj_ilijc_kreutzer_17_03.mp3', 'La sonata a Kreutzer. III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/017_tolstoj_ilijc_kreutzer_17_03.mp3" data-chapter-title="La sonata a Kreutzer. III">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/017_tolstoj_ilijc_kreutzer_17_03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sonata a Kreutzer. IV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/018_tolstoj_ilijc_kreutzer_18_04.mp3', 'La sonata a Kreutzer. IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/018_tolstoj_ilijc_kreutzer_18_04.mp3" data-chapter-title="La sonata a Kreutzer. IV">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/018_tolstoj_ilijc_kreutzer_18_04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sonata a Kreutzer. V</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/019_tolstoj_ilijc_kreutzer_19_05.mp3', 'La sonata a Kreutzer. V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/019_tolstoj_ilijc_kreutzer_19_05.mp3" data-chapter-title="La sonata a Kreutzer. V">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/019_tolstoj_ilijc_kreutzer_19_05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sonata a Kreutzer. VI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/020_tolstoj_ilijc_kreutzer_20_06.mp3', 'La sonata a Kreutzer. VI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/020_tolstoj_ilijc_kreutzer_20_06.mp3" data-chapter-title="La sonata a Kreutzer. VI">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/020_tolstoj_ilijc_kreutzer_20_06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sonata a Kreutzer. VII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/021_tolstoj_ilijc_kreutzer_21_07.mp3', 'La sonata a Kreutzer. VII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/021_tolstoj_ilijc_kreutzer_21_07.mp3" data-chapter-title="La sonata a Kreutzer. VII">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/021_tolstoj_ilijc_kreutzer_21_07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sonata a Kreutzer. VIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/022_tolstoj_ilijc_kreutzer_22_08.mp3', 'La sonata a Kreutzer. VIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/022_tolstoj_ilijc_kreutzer_22_08.mp3" data-chapter-title="La sonata a Kreutzer. VIII">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/022_tolstoj_ilijc_kreutzer_22_08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sonata a Kreutzer. IX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/023_tolstoj_ilijc_kreutzer_23_09.mp3', 'La sonata a Kreutzer. IX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/023_tolstoj_ilijc_kreutzer_23_09.mp3" data-chapter-title="La sonata a Kreutzer. IX">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/023_tolstoj_ilijc_kreutzer_23_09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sonata a Kreutzer. X</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/024_tolstoj_ilijc_kreutzer_24_10.mp3', 'La sonata a Kreutzer. X')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/024_tolstoj_ilijc_kreutzer_24_10.mp3" data-chapter-title="La sonata a Kreutzer. X">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/024_tolstoj_ilijc_kreutzer_24_10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sonata a Kreutzer. XI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/025_tolstoj_ilijc_kreutzer_25_11.mp3', 'La sonata a Kreutzer. XI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/025_tolstoj_ilijc_kreutzer_25_11.mp3" data-chapter-title="La sonata a Kreutzer. XI">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/025_tolstoj_ilijc_kreutzer_25_11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sonata a Kreutzer. XII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/026_tolstoj_ilijc_kreutzer_26_12.mp3', 'La sonata a Kreutzer. XII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/026_tolstoj_ilijc_kreutzer_26_12.mp3" data-chapter-title="La sonata a Kreutzer. XII">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/026_tolstoj_ilijc_kreutzer_26_12.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sonata a Kreutzer. XIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/027_tolstoj_ilijc_kreutzer_27_13.mp3', 'La sonata a Kreutzer. XIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/027_tolstoj_ilijc_kreutzer_27_13.mp3" data-chapter-title="La sonata a Kreutzer. XIII">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/027_tolstoj_ilijc_kreutzer_27_13.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sonata a Kreutzer. XIV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/028_tolstoj_ilijc_kreutzer_28_14.mp3', 'La sonata a Kreutzer. XIV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/028_tolstoj_ilijc_kreutzer_28_14.mp3" data-chapter-title="La sonata a Kreutzer. XIV">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/028_tolstoj_ilijc_kreutzer_28_14.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sonata a Kreutzer. XV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/029_tolstoj_ilijc_kreutzer_29_15.mp3', 'La sonata a Kreutzer. XV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/029_tolstoj_ilijc_kreutzer_29_15.mp3" data-chapter-title="La sonata a Kreutzer. XV">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/029_tolstoj_ilijc_kreutzer_29_15.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sonata a Kreutzer. XVI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/030_tolstoj_ilijc_kreutzer_30_16.mp3', 'La sonata a Kreutzer. XVI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/030_tolstoj_ilijc_kreutzer_30_16.mp3" data-chapter-title="La sonata a Kreutzer. XVI">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/030_tolstoj_ilijc_kreutzer_30_16.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sonata a Kreutzer. XVII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/031_tolstoj_ilijc_kreutzer_31_17.mp3', 'La sonata a Kreutzer. XVII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/031_tolstoj_ilijc_kreutzer_31_17.mp3" data-chapter-title="La sonata a Kreutzer. XVII">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/031_tolstoj_ilijc_kreutzer_31_17.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sonata a Kreutzer. XVIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/032_tolstoj_ilijc_kreutzer_32_18.mp3', 'La sonata a Kreutzer. XVIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/032_tolstoj_ilijc_kreutzer_32_18.mp3" data-chapter-title="La sonata a Kreutzer. XVIII">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/032_tolstoj_ilijc_kreutzer_32_18.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sonata a Kreutzer. XIX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/033_tolstoj_ilijc_kreutzer_33_19.mp3', 'La sonata a Kreutzer. XIX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/033_tolstoj_ilijc_kreutzer_33_19.mp3" data-chapter-title="La sonata a Kreutzer. XIX">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/033_tolstoj_ilijc_kreutzer_33_19.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -499,7 +485,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sonata a Kreutzer. XX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/034_tolstoj_ilijc_kreutzer_34_20.mp3', 'La sonata a Kreutzer. XX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/034_tolstoj_ilijc_kreutzer_34_20.mp3" data-chapter-title="La sonata a Kreutzer. XX">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/034_tolstoj_ilijc_kreutzer_34_20.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -508,7 +494,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sonata a Kreutzer. XXI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/035_tolstoj_ilijc_kreutzer_35_21.mp3', 'La sonata a Kreutzer. XXI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/035_tolstoj_ilijc_kreutzer_35_21.mp3" data-chapter-title="La sonata a Kreutzer. XXI">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/035_tolstoj_ilijc_kreutzer_35_21.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -517,7 +503,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sonata a Kreutzer. XXII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/036_tolstoj_ilijc_kreutzer_36_22.mp3', 'La sonata a Kreutzer. XXII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/036_tolstoj_ilijc_kreutzer_36_22.mp3" data-chapter-title="La sonata a Kreutzer. XXII">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/036_tolstoj_ilijc_kreutzer_36_22.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -526,7 +512,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sonata a Kreutzer. XXIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/037_tolstoj_ilijc_kreutzer_37_23.mp3', 'La sonata a Kreutzer. XXIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/037_tolstoj_ilijc_kreutzer_37_23.mp3" data-chapter-title="La sonata a Kreutzer. XXIII">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/037_tolstoj_ilijc_kreutzer_37_23.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -535,7 +521,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sonata a Kreutzer. XXIV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/038_tolstoj_ilijc_kreutzer_38_24.mp3', 'La sonata a Kreutzer. XXIV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/038_tolstoj_ilijc_kreutzer_38_24.mp3" data-chapter-title="La sonata a Kreutzer. XXIV">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/038_tolstoj_ilijc_kreutzer_38_24.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -544,7 +530,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sonata a Kreutzer. XXV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/039_tolstoj_ilijc_kreutzer_39_25.mp3', 'La sonata a Kreutzer. XXV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/039_tolstoj_ilijc_kreutzer_39_25.mp3" data-chapter-title="La sonata a Kreutzer. XXV">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/039_tolstoj_ilijc_kreutzer_39_25.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -553,7 +539,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sonata a Kreutzer. XXVI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/040_tolstoj_ilijc_kreutzer_40_26.mp3', 'La sonata a Kreutzer. XXVI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/040_tolstoj_ilijc_kreutzer_40_26.mp3" data-chapter-title="La sonata a Kreutzer. XXVI">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/040_tolstoj_ilijc_kreutzer_40_26.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -562,7 +548,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sonata a Kreutzer. XXVII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/041_tolstoj_ilijc_kreutzer_41_27.mp3', 'La sonata a Kreutzer. XXVII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/041_tolstoj_ilijc_kreutzer_41_27.mp3" data-chapter-title="La sonata a Kreutzer. XXVII">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/041_tolstoj_ilijc_kreutzer_41_27.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -571,7 +557,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sonata a Kreutzer. XXVIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/042_tolstoj_ilijc_kreutzer_42_28.mp3', 'La sonata a Kreutzer. XXVIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/042_tolstoj_ilijc_kreutzer_42_28.mp3" data-chapter-title="La sonata a Kreutzer. XXVIII">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/la_morte_di_ivan_ilijc/mp3/042_tolstoj_ilijc_kreutzer_42_28.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

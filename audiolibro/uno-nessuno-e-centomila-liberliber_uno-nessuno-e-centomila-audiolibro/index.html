@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/001_pirandello_uno_ness_mc_0_0.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/001_pirandello_uno_ness_mc_0_0.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/001_pirandello_uno_ness_mc_0_0.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/001_pirandello_uno_ness_mc_0_0.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO PRIMO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/002_pirandello_uno_ness_mc_1_0.mp3', 'LIBRO PRIMO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/002_pirandello_uno_ness_mc_1_0.mp3" data-chapter-title="LIBRO PRIMO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/002_pirandello_uno_ness_mc_1_0.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I. Mia moglie e il mio naso</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/003_pirandello_uno_ness_mc_1_1.mp3', 'I. Mia moglie e il mio naso')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/003_pirandello_uno_ness_mc_1_1.mp3" data-chapter-title="I. Mia moglie e il mio naso">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/003_pirandello_uno_ness_mc_1_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">II. E il vostro naso?</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/004_pirandello_uno_ness_mc_1_2.mp3', 'II. E il vostro naso?')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/004_pirandello_uno_ness_mc_1_2.mp3" data-chapter-title="II. E il vostro naso?">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/004_pirandello_uno_ness_mc_1_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">III. Bel modo di essere soli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/005_pirandello_uno_ness_mc_1_3.mp3', 'III. Bel modo di essere soli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/005_pirandello_uno_ness_mc_1_3.mp3" data-chapter-title="III. Bel modo di essere soli">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/005_pirandello_uno_ness_mc_1_3.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IV. Com’io volevo esser solo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/006_pirandello_uno_ness_mc_1_4.mp3', 'IV. Com’io volevo esser solo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/006_pirandello_uno_ness_mc_1_4.mp3" data-chapter-title="IV. Com’io volevo esser solo">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/006_pirandello_uno_ness_mc_1_4.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">V. Inseguimento dell’estraneo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/007_pirandello_uno_ness_mc_1_5.mp3', 'V. Inseguimento dell’estraneo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/007_pirandello_uno_ness_mc_1_5.mp3" data-chapter-title="V. Inseguimento dell’estraneo">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/007_pirandello_uno_ness_mc_1_5.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VI. Finalmente!</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/008_pirandello_uno_ness_mc_1_6.mp3', 'VI. Finalmente!')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/008_pirandello_uno_ness_mc_1_6.mp3" data-chapter-title="VI. Finalmente!">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/008_pirandello_uno_ness_mc_1_6.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VII. Filo d’aria</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/009_pirandello_uno_ness_mc_1_7.mp3', 'VII. Filo d’aria')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/009_pirandello_uno_ness_mc_1_7.mp3" data-chapter-title="VII. Filo d’aria">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/009_pirandello_uno_ness_mc_1_7.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VIII. E dunque?</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/010_pirandello_uno_ness_mc_1_8.mp3', 'VIII. E dunque?')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/010_pirandello_uno_ness_mc_1_8.mp3" data-chapter-title="VIII. E dunque?">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/010_pirandello_uno_ness_mc_1_8.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/011_pirandello_uno_ness_mc_2_0.mp3', 'LIBRO SECONDO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/011_pirandello_uno_ness_mc_2_0.mp3" data-chapter-title="LIBRO SECONDO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/011_pirandello_uno_ness_mc_2_0.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I. Ci sono io e ci siete voi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/012_pirandello_uno_ness_mc_2_1.mp3', 'I. Ci sono io e ci siete voi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/012_pirandello_uno_ness_mc_2_1.mp3" data-chapter-title="I. Ci sono io e ci siete voi">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/012_pirandello_uno_ness_mc_2_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">II. E allora?</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/013_pirandello_uno_ness_mc_2_2.mp3', 'II. E allora?')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/013_pirandello_uno_ness_mc_2_2.mp3" data-chapter-title="II. E allora?">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/013_pirandello_uno_ness_mc_2_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">III. Con permesso</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/014_pirandello_uno_ness_mc_2_3.mp3', 'III. Con permesso')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/014_pirandello_uno_ness_mc_2_3.mp3" data-chapter-title="III. Con permesso">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/014_pirandello_uno_ness_mc_2_3.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IV. Scusate ancora</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/015_pirandello_uno_ness_mc_2_4.mp3', 'IV. Scusate ancora')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/015_pirandello_uno_ness_mc_2_4.mp3" data-chapter-title="IV. Scusate ancora">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/015_pirandello_uno_ness_mc_2_4.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">V. Fissazioni</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/016_pirandello_uno_ness_mc_2_5.mp3', 'V. Fissazioni')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/016_pirandello_uno_ness_mc_2_5.mp3" data-chapter-title="V. Fissazioni">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/016_pirandello_uno_ness_mc_2_5.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VI. Anzi ve lo dico adesso</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/017_pirandello_uno_ness_mc_2_6.mp3', 'VI. Anzi ve lo dico adesso')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/017_pirandello_uno_ness_mc_2_6.mp3" data-chapter-title="VI. Anzi ve lo dico adesso">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/017_pirandello_uno_ness_mc_2_6.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VII. Che c’entra la casa?</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/018_pirandello_uno_ness_mc_2_7.mp3', 'VII. Che c’entra la casa?')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/018_pirandello_uno_ness_mc_2_7.mp3" data-chapter-title="VII. Che c’entra la casa?">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/018_pirandello_uno_ness_mc_2_7.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VIII. Fuori all’aperto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/019_pirandello_uno_ness_mc_2_8.mp3', 'VIII. Fuori all’aperto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/019_pirandello_uno_ness_mc_2_8.mp3" data-chapter-title="VIII. Fuori all’aperto">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/019_pirandello_uno_ness_mc_2_8.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IX. Nuvole e vento</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/020_pirandello_uno_ness_mc_2_9.mp3', 'IX. Nuvole e vento')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/020_pirandello_uno_ness_mc_2_9.mp3" data-chapter-title="IX. Nuvole e vento">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/020_pirandello_uno_ness_mc_2_9.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">X. L’uccellino</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/021_pirandello_uno_ness_mc_2_10.mp3', 'X. L’uccellino')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/021_pirandello_uno_ness_mc_2_10.mp3" data-chapter-title="X. L’uccellino">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/021_pirandello_uno_ness_mc_2_10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XI. Rientrando in città</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/022_pirandello_uno_ness_mc_2_11.mp3', 'XI. Rientrando in città')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/022_pirandello_uno_ness_mc_2_11.mp3" data-chapter-title="XI. Rientrando in città">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/022_pirandello_uno_ness_mc_2_11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XII. Quel caro Gengè</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/023_pirandello_uno_ness_mc_2_12.mp3', 'XII. Quel caro Gengè')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/023_pirandello_uno_ness_mc_2_12.mp3" data-chapter-title="XII. Quel caro Gengè">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/023_pirandello_uno_ness_mc_2_12.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO TERZO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/024_pirandello_uno_ness_mc_3_0.mp3', 'LIBRO TERZO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/024_pirandello_uno_ness_mc_3_0.mp3" data-chapter-title="LIBRO TERZO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/024_pirandello_uno_ness_mc_3_0.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I. Pazzie per forza</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/025_pirandello_uno_ness_mc_3_1.mp3', 'I. Pazzie per forza')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/025_pirandello_uno_ness_mc_3_1.mp3" data-chapter-title="I. Pazzie per forza">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/025_pirandello_uno_ness_mc_3_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">II. Scoperte</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/026_pirandello_uno_ness_mc_3_2.mp3', 'II. Scoperte')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/026_pirandello_uno_ness_mc_3_2.mp3" data-chapter-title="II. Scoperte">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/026_pirandello_uno_ness_mc_3_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">III. Le radici</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/027_pirandello_uno_ness_mc_3_3.mp3', 'III. Le radici')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/027_pirandello_uno_ness_mc_3_3.mp3" data-chapter-title="III. Le radici">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/027_pirandello_uno_ness_mc_3_3.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IV. Il seme</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/028_pirandello_uno_ness_mc_3_4.mp3', 'IV. Il seme')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/028_pirandello_uno_ness_mc_3_4.mp3" data-chapter-title="IV. Il seme">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/028_pirandello_uno_ness_mc_3_4.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">V. Traduzione d’un titolo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/029_pirandello_uno_ness_mc_3_5.mp3', 'V. Traduzione d’un titolo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/029_pirandello_uno_ness_mc_3_5.mp3" data-chapter-title="V. Traduzione d’un titolo">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/029_pirandello_uno_ness_mc_3_5.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VI. Il buon figliuolo feroce</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/030_pirandello_uno_ness_mc_3_6.mp3', 'VI. Il buon figliuolo feroce')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/030_pirandello_uno_ness_mc_3_6.mp3" data-chapter-title="VI. Il buon figliuolo feroce">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/030_pirandello_uno_ness_mc_3_6.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VII. Parentesi necessaria, una per tutti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/031_pirandello_uno_ness_mc_3_7.mp3', 'VII. Parentesi necessaria, una per tutti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/031_pirandello_uno_ness_mc_3_7.mp3" data-chapter-title="VII. Parentesi necessaria, una per tutti">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/031_pirandello_uno_ness_mc_3_7.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VIII. Caliamo un poco</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/032_pirandello_uno_ness_mc_3_8.mp3', 'VIII. Caliamo un poco')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/032_pirandello_uno_ness_mc_3_8.mp3" data-chapter-title="VIII. Caliamo un poco">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/032_pirandello_uno_ness_mc_3_8.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IX. Chiudiamo la parentesi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/033_pirandello_uno_ness_mc_3_9.mp3', 'IX. Chiudiamo la parentesi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/033_pirandello_uno_ness_mc_3_9.mp3" data-chapter-title="IX. Chiudiamo la parentesi">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/033_pirandello_uno_ness_mc_3_9.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -499,7 +485,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">X. Due visite</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/034_pirandello_uno_ness_mc_3_10.mp3', 'X. Due visite')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/034_pirandello_uno_ness_mc_3_10.mp3" data-chapter-title="X. Due visite">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/034_pirandello_uno_ness_mc_3_10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -508,7 +494,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO QUARTO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/035_pirandello_uno_ness_mc_4_0.mp3', 'LIBRO QUARTO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/035_pirandello_uno_ness_mc_4_0.mp3" data-chapter-title="LIBRO QUARTO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/035_pirandello_uno_ness_mc_4_0.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -517,7 +503,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I. Com’erano per me Marco di Dio e sua moglie Diamante</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/036_pirandello_uno_ness_mc_4_1.mp3', 'I. Com’erano per me Marco di Dio e sua moglie Diamante')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/036_pirandello_uno_ness_mc_4_1.mp3" data-chapter-title="I. Com’erano per me Marco di Dio e sua moglie Diamante">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/036_pirandello_uno_ness_mc_4_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -526,7 +512,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">II. Ma fu totale</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/037_pirandello_uno_ness_mc_4_2.mp3', 'II. Ma fu totale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/037_pirandello_uno_ness_mc_4_2.mp3" data-chapter-title="II. Ma fu totale">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/037_pirandello_uno_ness_mc_4_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -535,7 +521,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">III. Atto notarile</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/038_pirandello_uno_ness_mc_4_3.mp3', 'III. Atto notarile')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/038_pirandello_uno_ness_mc_4_3.mp3" data-chapter-title="III. Atto notarile">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/038_pirandello_uno_ness_mc_4_3.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -544,7 +530,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IV. La strada maestra</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/039_pirandello_uno_ness_mc_4_4.mp3', 'IV. La strada maestra')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/039_pirandello_uno_ness_mc_4_4.mp3" data-chapter-title="IV. La strada maestra">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/039_pirandello_uno_ness_mc_4_4.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -553,7 +539,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">V. Sopraffazione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/040_pirandello_uno_ness_mc_4_5.mp3', 'V. Sopraffazione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/040_pirandello_uno_ness_mc_4_5.mp3" data-chapter-title="V. Sopraffazione">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/040_pirandello_uno_ness_mc_4_5.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -562,7 +548,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VI. Il furto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/041_pirandello_uno_ness_mc_4_6.mp3', 'VI. Il furto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/041_pirandello_uno_ness_mc_4_6.mp3" data-chapter-title="VI. Il furto">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/041_pirandello_uno_ness_mc_4_6.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -571,7 +557,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VII. Lo scoppio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/042_pirandello_uno_ness_mc_4_7.mp3', 'VII. Lo scoppio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/042_pirandello_uno_ness_mc_4_7.mp3" data-chapter-title="VII. Lo scoppio">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/042_pirandello_uno_ness_mc_4_7.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -580,7 +566,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO QUINTO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/043_pirandello_uno_ness_mc_5_0.mp3', 'LIBRO QUINTO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/043_pirandello_uno_ness_mc_5_0.mp3" data-chapter-title="LIBRO QUINTO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/043_pirandello_uno_ness_mc_5_0.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -589,7 +575,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I. Con la coda fra le gambe</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/044_pirandello_uno_ness_mc_5_1.mp3', 'I. Con la coda fra le gambe')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/044_pirandello_uno_ness_mc_5_1.mp3" data-chapter-title="I. Con la coda fra le gambe">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/044_pirandello_uno_ness_mc_5_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -598,7 +584,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">II. Il riso di Dida</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/045_pirandello_uno_ness_mc_5_2.mp3', 'II. Il riso di Dida')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/045_pirandello_uno_ness_mc_5_2.mp3" data-chapter-title="II. Il riso di Dida">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/045_pirandello_uno_ness_mc_5_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -607,7 +593,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">III. Parlo con Bibí</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/046_pirandello_uno_ness_mc_5_3.mp3', 'III. Parlo con Bibí')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/046_pirandello_uno_ness_mc_5_3.mp3" data-chapter-title="III. Parlo con Bibí">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/046_pirandello_uno_ness_mc_5_3.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -616,7 +602,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IV. La vista degli altri</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/047_pirandello_uno_ness_mc_5_4.mp3', 'IV. La vista degli altri')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/047_pirandello_uno_ness_mc_5_4.mp3" data-chapter-title="IV. La vista degli altri">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/047_pirandello_uno_ness_mc_5_4.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -625,7 +611,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">V. Il bel giuoco</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/048_pirandello_uno_ness_mc_5_5.mp3', 'V. Il bel giuoco')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/048_pirandello_uno_ness_mc_5_5.mp3" data-chapter-title="V. Il bel giuoco">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/048_pirandello_uno_ness_mc_5_5.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -634,7 +620,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VI. Moltiplicazione e sottrazione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/049_pirandello_uno_ness_mc_5_6.mp3', 'VI. Moltiplicazione e sottrazione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/049_pirandello_uno_ness_mc_5_6.mp3" data-chapter-title="VI. Moltiplicazione e sottrazione">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/049_pirandello_uno_ness_mc_5_6.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -643,7 +629,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VII. Ma io intanto dicevo tra me:</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/050_pirandello_uno_ness_mc_5_7.mp3', 'VII. Ma io intanto dicevo tra me:')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/050_pirandello_uno_ness_mc_5_7.mp3" data-chapter-title="VII. Ma io intanto dicevo tra me:">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/050_pirandello_uno_ness_mc_5_7.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -652,7 +638,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VIII. Il punto vivo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/051_pirandello_uno_ness_mc_5_8.mp3', 'VIII. Il punto vivo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/051_pirandello_uno_ness_mc_5_8.mp3" data-chapter-title="VIII. Il punto vivo">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/051_pirandello_uno_ness_mc_5_8.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -661,7 +647,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SESTO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/052_pirandello_uno_ness_mc_6_0.mp3', 'LIBRO SESTO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/052_pirandello_uno_ness_mc_6_0.mp3" data-chapter-title="LIBRO SESTO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/052_pirandello_uno_ness_mc_6_0.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -670,7 +656,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I. A tu per tu</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/053_pirandello_uno_ness_mc_6_1.mp3', 'I. A tu per tu')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/053_pirandello_uno_ness_mc_6_1.mp3" data-chapter-title="I. A tu per tu">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/053_pirandello_uno_ness_mc_6_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -679,7 +665,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">II. Nel vuoto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/054_pirandello_uno_ness_mc_6_2.mp3', 'II. Nel vuoto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/054_pirandello_uno_ness_mc_6_2.mp3" data-chapter-title="II. Nel vuoto">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/054_pirandello_uno_ness_mc_6_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -688,7 +674,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">III. Seguito a compromettermi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/055_pirandello_uno_ness_mc_6_3.mp3', 'III. Seguito a compromettermi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/055_pirandello_uno_ness_mc_6_3.mp3" data-chapter-title="III. Seguito a compromettermi">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/055_pirandello_uno_ness_mc_6_3.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -697,7 +683,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IV. Medico? Avvocato? Professore? Deputato?</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/056_pirandello_uno_ness_mc_6_4.mp3', 'IV. Medico? Avvocato? Professore? Deputato?')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/056_pirandello_uno_ness_mc_6_4.mp3" data-chapter-title="IV. Medico? Avvocato? Professore? Deputato?">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/056_pirandello_uno_ness_mc_6_4.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -706,7 +692,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">V. Io dico, poi, perché?</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/057_pirandello_uno_ness_mc_6_5.mp3', 'V. Io dico, poi, perché?')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/057_pirandello_uno_ness_mc_6_5.mp3" data-chapter-title="V. Io dico, poi, perché?">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/057_pirandello_uno_ness_mc_6_5.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -715,7 +701,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VI. Vincendo il riso</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/058_pirandello_uno_ness_mc_6_6.mp3', 'VI. Vincendo il riso')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/058_pirandello_uno_ness_mc_6_6.mp3" data-chapter-title="VI. Vincendo il riso">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/058_pirandello_uno_ness_mc_6_6.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -724,7 +710,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SETTIMO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/059_pirandello_uno_ness_mc_7_0.mp3', 'LIBRO SETTIMO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/059_pirandello_uno_ness_mc_7_0.mp3" data-chapter-title="LIBRO SETTIMO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/059_pirandello_uno_ness_mc_7_0.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -733,7 +719,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I. Complicazione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/060_pirandello_uno_ness_mc_7_1.mp3', 'I. Complicazione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/060_pirandello_uno_ness_mc_7_1.mp3" data-chapter-title="I. Complicazione">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/060_pirandello_uno_ness_mc_7_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -742,7 +728,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">II. Primo avvertimento</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/061_pirandello_uno_ness_mc_7_2.mp3', 'II. Primo avvertimento')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/061_pirandello_uno_ness_mc_7_2.mp3" data-chapter-title="II. Primo avvertimento">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/061_pirandello_uno_ness_mc_7_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -751,7 +737,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">III. La rivoltella tra i fiori</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/062_pirandello_uno_ness_mc_7_3.mp3', 'III. La rivoltella tra i fiori')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/062_pirandello_uno_ness_mc_7_3.mp3" data-chapter-title="III. La rivoltella tra i fiori">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/062_pirandello_uno_ness_mc_7_3.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -760,7 +746,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IV. La spiegazione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/063_pirandello_uno_ness_mc_7_4.mp3', 'IV. La spiegazione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/063_pirandello_uno_ness_mc_7_4.mp3" data-chapter-title="IV. La spiegazione">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/063_pirandello_uno_ness_mc_7_4.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -769,7 +755,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">V. Il Dio di dentro e il Dio di fuori</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/064_pirandello_uno_ness_mc_7_5.mp3', 'V. Il Dio di dentro e il Dio di fuori')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/064_pirandello_uno_ness_mc_7_5.mp3" data-chapter-title="V. Il Dio di dentro e il Dio di fuori">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/064_pirandello_uno_ness_mc_7_5.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -778,7 +764,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VI. Un vescovo non comodo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/065_pirandello_uno_ness_mc_7_6.mp3', 'VI. Un vescovo non comodo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/065_pirandello_uno_ness_mc_7_6.mp3" data-chapter-title="VI. Un vescovo non comodo">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/065_pirandello_uno_ness_mc_7_6.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -787,7 +773,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VII. Un colloquio con Monsignore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/066_pirandello_uno_ness_mc_7_7.mp3', 'VII. Un colloquio con Monsignore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/066_pirandello_uno_ness_mc_7_7.mp3" data-chapter-title="VII. Un colloquio con Monsignore">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/066_pirandello_uno_ness_mc_7_7.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -796,7 +782,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VIII. Aspettando</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/067_pirandello_uno_ness_mc_7_8.mp3', 'VIII. Aspettando')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/067_pirandello_uno_ness_mc_7_8.mp3" data-chapter-title="VIII. Aspettando">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/067_pirandello_uno_ness_mc_7_8.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -805,7 +791,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO OTTAVO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/068_pirandello_uno_ness_mc_8_0.mp3', 'LIBRO OTTAVO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/068_pirandello_uno_ness_mc_8_0.mp3" data-chapter-title="LIBRO OTTAVO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/068_pirandello_uno_ness_mc_8_0.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -814,7 +800,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I. Il giudice vuole il suo tempo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/069_pirandello_uno_ness_mc_8_1.mp3', 'I. Il giudice vuole il suo tempo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/069_pirandello_uno_ness_mc_8_1.mp3" data-chapter-title="I. Il giudice vuole il suo tempo">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/069_pirandello_uno_ness_mc_8_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -823,7 +809,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">II. La coperta di lana verde</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/070_pirandello_uno_ness_mc_8_2.mp3', 'II. La coperta di lana verde')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/070_pirandello_uno_ness_mc_8_2.mp3" data-chapter-title="II. La coperta di lana verde">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/070_pirandello_uno_ness_mc_8_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -832,7 +818,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">III. Remissione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/071_pirandello_uno_ness_mc_8_3.mp3', 'III. Remissione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/071_pirandello_uno_ness_mc_8_3.mp3" data-chapter-title="III. Remissione">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/071_pirandello_uno_ness_mc_8_3.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -841,7 +827,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IV. Non conclude</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/072_pirandello_uno_ness_mc_8_4.mp3', 'IV. Non conclude')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/072_pirandello_uno_ness_mc_8_4.mp3" data-chapter-title="IV. Non conclude">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/p/pirandello/uno_nessuno_e_centomila/mp3/072_pirandello_uno_ness_mc_8_4.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

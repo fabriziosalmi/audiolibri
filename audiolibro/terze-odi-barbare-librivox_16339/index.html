@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_01_carducci_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">01 - Sole d&#x27;inverno</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_01_carducci_64kb.mp3', '01 - Sole d&#x27;inverno')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_01_carducci_64kb.mp3" data-chapter-title="01 - Sole d&#x27;inverno">Ascolta</button>
                         <a href="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_01_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">02 - Primo vere</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_02_carducci_64kb.mp3', '02 - Primo vere')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_02_carducci_64kb.mp3" data-chapter-title="02 - Primo vere">Ascolta</button>
                         <a href="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_02_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">03 - Egle</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_03_carducci_64kb.mp3', '03 - Egle')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_03_carducci_64kb.mp3" data-chapter-title="03 - Egle">Ascolta</button>
                         <a href="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_03_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">04 - Canto di marzo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_04_carducci_64kb.mp3', '04 - Canto di marzo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_04_carducci_64kb.mp3" data-chapter-title="04 - Canto di marzo">Ascolta</button>
                         <a href="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_04_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">05 - Cèrilo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_05_carducci_64kb.mp3', '05 - Cèrilo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_05_carducci_64kb.mp3" data-chapter-title="05 - Cèrilo">Ascolta</button>
                         <a href="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_05_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">06 - Saluto d&#x27;autunno</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_06_carducci_64kb.mp3', '06 - Saluto d&#x27;autunno')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_06_carducci_64kb.mp3" data-chapter-title="06 - Saluto d&#x27;autunno">Ascolta</button>
                         <a href="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_06_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">07 - Le due torri</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_07_carducci_64kb.mp3', '07 - Le due torri')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_07_carducci_64kb.mp3" data-chapter-title="07 - Le due torri">Ascolta</button>
                         <a href="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_07_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">08 - Miramar</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_08_carducci_64kb.mp3', '08 - Miramar')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_08_carducci_64kb.mp3" data-chapter-title="08 - Miramar">Ascolta</button>
                         <a href="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_08_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">09 - Roma</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_09_carducci_64kb.mp3', '09 - Roma')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_09_carducci_64kb.mp3" data-chapter-title="09 - Roma">Ascolta</button>
                         <a href="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_09_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">10 - Su Monte Mario</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_10_carducci_64kb.mp3', '10 - Su Monte Mario')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_10_carducci_64kb.mp3" data-chapter-title="10 - Su Monte Mario">Ascolta</button>
                         <a href="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_10_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">11 - Davanti il Castel vecchio di Verona</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_11_carducci_64kb.mp3', '11 - Davanti il Castel vecchio di Verona')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_11_carducci_64kb.mp3" data-chapter-title="11 - Davanti il Castel vecchio di Verona">Ascolta</button>
                         <a href="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_11_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">12 - Da Desenzano (a Gino Rocchi)</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_12_carducci_64kb.mp3', '12 - Da Desenzano (a Gino Rocchi)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_12_carducci_64kb.mp3" data-chapter-title="12 - Da Desenzano (a Gino Rocchi)">Ascolta</button>
                         <a href="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_12_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">13 - Alessandria (a Giuseppe Regaldi)</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_13_carducci_64kb.mp3', '13 - Alessandria (a Giuseppe Regaldi)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_13_carducci_64kb.mp3" data-chapter-title="13 - Alessandria (a Giuseppe Regaldi)">Ascolta</button>
                         <a href="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_13_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">14 - A una bottiglia di Valtellina del 1848</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_14_carducci_64kb.mp3', '14 - A una bottiglia di Valtellina del 1848')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_14_carducci_64kb.mp3" data-chapter-title="14 - A una bottiglia di Valtellina del 1848">Ascolta</button>
                         <a href="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_14_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">15 - Lo scoglio di Quarto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_15_carducci_64kb.mp3', '15 - Lo scoglio di Quarto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_15_carducci_64kb.mp3" data-chapter-title="15 - Lo scoglio di Quarto">Ascolta</button>
                         <a href="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_15_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">16 - Lo scoglio di Quarto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_16_carducci_64kb.mp3', '16 - Lo scoglio di Quarto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_16_carducci_64kb.mp3" data-chapter-title="16 - Lo scoglio di Quarto">Ascolta</button>
                         <a href="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_16_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">17 - Courmayeur</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_17_carducci_64kb.mp3', '17 - Courmayeur')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_17_carducci_64kb.mp3" data-chapter-title="17 - Courmayeur">Ascolta</button>
                         <a href="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_17_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">18 - a Margherita regina d&#x27;Italia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_18_carducci_64kb.mp3', '18 - a Margherita regina d&#x27;Italia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_18_carducci_64kb.mp3" data-chapter-title="18 - a Margherita regina d&#x27;Italia">Ascolta</button>
                         <a href="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_18_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">19 - Colli toscani</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_19_carducci_64kb.mp3', '19 - Colli toscani')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_19_carducci_64kb.mp3" data-chapter-title="19 - Colli toscani">Ascolta</button>
                         <a href="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_19_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">20 - Convivale</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_20_carducci_64kb.mp3', '20 - Convivale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_20_carducci_64kb.mp3" data-chapter-title="20 - Convivale">Ascolta</button>
                         <a href="https://archive.org/download/terze_odi_barbare_2105_librivox/terzeodibarbare_20_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

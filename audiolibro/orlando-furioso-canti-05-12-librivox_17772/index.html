@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://archive.org/download/orlandofurioso0512_2301_librivox/orlandofurioso_05_ariosto_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">01 - Canto V</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">45 min</span>
-                        <button onclick="playChapter('https://archive.org/download/orlandofurioso0512_2301_librivox/orlandofurioso_05_ariosto_64kb.mp3', '01 - Canto V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/orlandofurioso0512_2301_librivox/orlandofurioso_05_ariosto_64kb.mp3" data-chapter-title="01 - Canto V">Ascolta</button>
                         <a href="https://archive.org/download/orlandofurioso0512_2301_librivox/orlandofurioso_05_ariosto_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">02 - Canto VI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">37 min</span>
-                        <button onclick="playChapter('https://archive.org/download/orlandofurioso0512_2301_librivox/orlandofurioso_06_ariosto_64kb.mp3', '02 - Canto VI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/orlandofurioso0512_2301_librivox/orlandofurioso_06_ariosto_64kb.mp3" data-chapter-title="02 - Canto VI">Ascolta</button>
                         <a href="https://archive.org/download/orlandofurioso0512_2301_librivox/orlandofurioso_06_ariosto_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">03 - Canto VII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">38 min</span>
-                        <button onclick="playChapter('https://archive.org/download/orlandofurioso0512_2301_librivox/orlandofurioso_07_ariosto_64kb.mp3', '03 - Canto VII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/orlandofurioso0512_2301_librivox/orlandofurioso_07_ariosto_64kb.mp3" data-chapter-title="03 - Canto VII">Ascolta</button>
                         <a href="https://archive.org/download/orlandofurioso0512_2301_librivox/orlandofurioso_07_ariosto_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">04 - Canto VIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">41 min</span>
-                        <button onclick="playChapter('https://archive.org/download/orlandofurioso0512_2301_librivox/orlandofurioso_08_ariosto_64kb.mp3', '04 - Canto VIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/orlandofurioso0512_2301_librivox/orlandofurioso_08_ariosto_64kb.mp3" data-chapter-title="04 - Canto VIII">Ascolta</button>
                         <a href="https://archive.org/download/orlandofurioso0512_2301_librivox/orlandofurioso_08_ariosto_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">05 - Canto IX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">43 min</span>
-                        <button onclick="playChapter('https://archive.org/download/orlandofurioso0512_2301_librivox/orlandofurioso_09_ariosto_64kb.mp3', '05 - Canto IX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/orlandofurioso0512_2301_librivox/orlandofurioso_09_ariosto_64kb.mp3" data-chapter-title="05 - Canto IX">Ascolta</button>
                         <a href="https://archive.org/download/orlandofurioso0512_2301_librivox/orlandofurioso_09_ariosto_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">06 - Canto X</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">55 min</span>
-                        <button onclick="playChapter('https://archive.org/download/orlandofurioso0512_2301_librivox/orlandofurioso_10_ariosto_64kb.mp3', '06 - Canto X')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/orlandofurioso0512_2301_librivox/orlandofurioso_10_ariosto_64kb.mp3" data-chapter-title="06 - Canto X">Ascolta</button>
                         <a href="https://archive.org/download/orlandofurioso0512_2301_librivox/orlandofurioso_10_ariosto_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">07 - Canto XI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">38 min</span>
-                        <button onclick="playChapter('https://archive.org/download/orlandofurioso0512_2301_librivox/orlandofurioso_11_ariosto_64kb.mp3', '07 - Canto XI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/orlandofurioso0512_2301_librivox/orlandofurioso_11_ariosto_64kb.mp3" data-chapter-title="07 - Canto XI">Ascolta</button>
                         <a href="https://archive.org/download/orlandofurioso0512_2301_librivox/orlandofurioso_11_ariosto_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">08 - Canto XII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">42 min</span>
-                        <button onclick="playChapter('https://archive.org/download/orlandofurioso0512_2301_librivox/orlandofurioso_12_ariosto_64kb.mp3', '08 - Canto XII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/orlandofurioso0512_2301_librivox/orlandofurioso_12_ariosto_64kb.mp3" data-chapter-title="08 - Canto XII">Ascolta</button>
                         <a href="https://archive.org/download/orlandofurioso0512_2301_librivox/orlandofurioso_12_ariosto_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/d/dostoevskij/le_notti_bianche/mp3/001_dostoevskij_notti_fi_cover.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dostoevskij/le_notti_bianche/mp3/001_dostoevskij_notti_fi_cover.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dostoevskij/le_notti_bianche/mp3/001_dostoevskij_notti_fi_cover.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dostoevskij/le_notti_bianche/mp3/001_dostoevskij_notti_fi_cover.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Prima notte</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">34 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dostoevskij/le_notti_bianche/mp3/002_dostoevskij_notti_fi_prima.mp3', 'Prima notte')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dostoevskij/le_notti_bianche/mp3/002_dostoevskij_notti_fi_prima.mp3" data-chapter-title="Prima notte">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dostoevskij/le_notti_bianche/mp3/002_dostoevskij_notti_fi_prima.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Seconda notte</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">42 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dostoevskij/le_notti_bianche/mp3/003_dostoevskij_notti_fi_secon.mp3', 'Seconda notte')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dostoevskij/le_notti_bianche/mp3/003_dostoevskij_notti_fi_secon.mp3" data-chapter-title="Seconda notte">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dostoevskij/le_notti_bianche/mp3/003_dostoevskij_notti_fi_secon.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La storia di Nastenka</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dostoevskij/le_notti_bianche/mp3/004_dostoevskij_notti_fi_storia.mp3', 'La storia di Nastenka')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dostoevskij/le_notti_bianche/mp3/004_dostoevskij_notti_fi_storia.mp3" data-chapter-title="La storia di Nastenka">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dostoevskij/le_notti_bianche/mp3/004_dostoevskij_notti_fi_storia.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Terza notte</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dostoevskij/le_notti_bianche/mp3/005_dostoevskij_notti_fi_terza.mp3', 'Terza notte')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dostoevskij/le_notti_bianche/mp3/005_dostoevskij_notti_fi_terza.mp3" data-chapter-title="Terza notte">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dostoevskij/le_notti_bianche/mp3/005_dostoevskij_notti_fi_terza.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Quarta notte Mattina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dostoevskij/le_notti_bianche/mp3/006_dostoevskij_notti_fi_quarta.mp3', 'Quarta notte Mattina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dostoevskij/le_notti_bianche/mp3/006_dostoevskij_notti_fi_quarta.mp3" data-chapter-title="Quarta notte Mattina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dostoevskij/le_notti_bianche/mp3/006_dostoevskij_notti_fi_quarta.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Le tappe della follia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 h 8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dostoevskij/le_notti_bianche/mp3/008_dostoevskij_notti_fi_tappe.mp3', 'Le tappe della follia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dostoevskij/le_notti_bianche/mp3/008_dostoevskij_notti_fi_tappe.mp3" data-chapter-title="Le tappe della follia">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dostoevskij/le_notti_bianche/mp3/008_dostoevskij_notti_fi_tappe.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il primo amore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 h 47 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dostoevskij/le_notti_bianche/mp3/009_dostoevskij_notti_fi_amore.mp3', 'Il primo amore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dostoevskij/le_notti_bianche/mp3/009_dostoevskij_notti_fi_amore.mp3" data-chapter-title="Il primo amore">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dostoevskij/le_notti_bianche/mp3/009_dostoevskij_notti_fi_amore.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

@@ -581,7 +581,7 @@ def build_book_page(b: dict, related=(), in_series=False, series_name=None, auth
                     <span class="bp-ch-title">{e(ch_title)}</span>
                     <div class="bp-ch-actions">
                         {f'<span class="bp-ch-dur">{e(ch_dur_str)}</span>' if ch_dur_str else ''}
-                        <button onclick="playChapter('{e(ch_url)}', '{e(ch_title)}')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="{e(ch_url)}" data-chapter-title="{e(ch_title)}">Ascolta</button>
                         <a href="{e(ch_url)}" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -596,21 +596,10 @@ def build_book_page(b: dict, related=(), in_series=False, series_name=None, auth
             </div>
             """
             
-            script_html = """
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            """
+            # A listener in /chapters.js, not an onclick attribute: a title with an
+            # apostrophe closed the JavaScript string inside onclick (459 of 5024
+            # chapter buttons did nothing), and the site's CSP allows no inline handler.
+            script_html = '<script src="/chapters.js" defer></script>'
             
         player = f"""
         <audio id="audio-player-static" class="bp-player" controls preload="none">

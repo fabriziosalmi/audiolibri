@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/001_lauda_cantiam_vit.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Lauda del Natale</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/001_lauda_cantiam_vit.mp3', 'Lauda del Natale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/001_lauda_cantiam_vit.mp3" data-chapter-title="Lauda del Natale">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/001_lauda_cantiam_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Sermone per il Natale</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">40 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/002_antonio_sermone_vit.mp3', 'Sermone per il Natale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/002_antonio_sermone_vit.mp3" data-chapter-title="Sermone per il Natale">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/002_antonio_sermone_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Natale 1833</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/003_manzoni_natale_ric.mp3', 'Natale 1833')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/003_manzoni_natale_ric.mp3" data-chapter-title="Natale 1833">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/003_manzoni_natale_ric.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La Vigilia di Natale</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">27 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/004_dickens_la_vigil_sil.mp3', 'La Vigilia di Natale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/004_dickens_la_vigil_sil.mp3" data-chapter-title="La Vigilia di Natale">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/004_dickens_la_vigil_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il Natale di Greccio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/005_tommaso_vita_vit.mp3', 'Il Natale di Greccio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/005_tommaso_vita_vit.mp3" data-chapter-title="Il Natale di Greccio">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/005_tommaso_vita_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Canzone anonima &quot;Per lo vostro gran valore&quot;</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/006_canzone_anonima_vit.mp3', 'Canzone anonima &quot;Per lo vostro gran valore&quot;')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/006_canzone_anonima_vit.mp3" data-chapter-title="Canzone anonima &quot;Per lo vostro gran valore&quot;">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/006_canzone_anonima_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Le ciaramelle</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/007_pascoli_le_ciara_manu.mp3', 'Le ciaramelle')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/007_pascoli_le_ciara_manu.mp3" data-chapter-title="Le ciaramelle">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/007_pascoli_le_ciara_manu.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Fioretti, 35</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/008_francesc_fioretti_ric_08.mp3', 'Fioretti, 35')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/008_francesc_fioretti_ric_08.mp3" data-chapter-title="Fioretti, 35">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/008_francesc_fioretti_ric_08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Sonetti: 288 - 673 - 2029</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/009_belli_tre_sone_enr.mp3', 'Sonetti: 288 - 673 - 2029')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/009_belli_tre_sone_enr.mp3" data-chapter-title="Sonetti: 288 - 673 - 2029">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/009_belli_tre_sone_enr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La festa di Natale</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/010_collodi_ festa_di_sil.mp3', 'La festa di Natale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/010_collodi_ festa_di_sil.mp3" data-chapter-title="La festa di Natale">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/010_collodi_ festa_di_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Le messe di Natale</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/011_passavan_specchio_vit.mp3', 'Le messe di Natale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/011_passavan_specchio_vit.mp3" data-chapter-title="Le messe di Natale">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/011_passavan_specchio_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il Natale</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/012_manzoni_il_natal_vit.mp3', 'Il Natale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/012_manzoni_il_natal_vit.mp3" data-chapter-title="Il Natale">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/012_manzoni_il_natal_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Natale</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/013_gozzano_natale_dan.mp3', 'Natale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/013_gozzano_natale_dan.mp3" data-chapter-title="Natale">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/013_gozzano_natale_dan.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo a laude della Natività</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/014_serdini_rime_vit.mp3', 'Capitolo a laude della Natività')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/014_serdini_rime_vit.mp3" data-chapter-title="Capitolo a laude della Natività">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/014_serdini_rime_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Sermone di Natale</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/015_guerrini_sermone_vit.mp3', 'Sermone di Natale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/015_guerrini_sermone_vit.mp3" data-chapter-title="Sermone di Natale">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/015_guerrini_sermone_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il Natale di Granfialunga</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/016_paolieri_novelle_sil.mp3', 'Il Natale di Granfialunga')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/016_paolieri_novelle_sil.mp3" data-chapter-title="Il Natale di Granfialunga">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/016_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il dono dei Magi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/017_henry_dono_dei_sil.mp3', 'Il dono dei Magi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/017_henry_dono_dei_sil.mp3" data-chapter-title="Il dono dei Magi">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/017_henry_dono_dei_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Cantilene di Natale</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/018_de_march_cantilen_vit.mp3', 'Cantilene di Natale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/018_de_march_cantilen_vit.mp3" data-chapter-title="Cantilene di Natale">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/018_de_march_cantilen_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Per il Santo Natale</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/019_fontana_per_il_s_vit.mp3', 'Per il Santo Natale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/019_fontana_per_il_s_vit.mp3" data-chapter-title="Per il Santo Natale">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/019_fontana_per_il_s_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Vespro di Natale - Il Natale di Lazzaro</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/020_satta_vespro_vit.mp3', 'Vespro di Natale - Il Natale di Lazzaro')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/020_satta_vespro_vit.mp3" data-chapter-title="Vespro di Natale - Il Natale di Lazzaro">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/020_satta_vespro_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Natale</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/021_zena_natale_vit.mp3', 'Natale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/021_zena_natale_vit.mp3" data-chapter-title="Natale">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/021_zena_natale_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Febbre - Natale... 1894 - Natale 1895!</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/022_aganoor_tre_poes_vit.mp3', 'Febbre - Natale... 1894 - Natale 1895!')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/022_aganoor_tre_poes_vit.mp3" data-chapter-title="Febbre - Natale... 1894 - Natale 1895!">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/022_aganoor_tre_poes_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Piccole donne. II. Un Natale felice</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">26 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/023_alcott_piccole_sil.mp3', 'Piccole donne. II. Un Natale felice')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/023_alcott_piccole_sil.mp3" data-chapter-title="Piccole donne. II. Un Natale felice">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/023_alcott_piccole_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Quel Dio che è nato fuori le mura</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/024_zanotell_quel_dio_vit.mp3', 'Quel Dio che è nato fuori le mura')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/024_zanotell_quel_dio_vit.mp3" data-chapter-title="Quel Dio che è nato fuori le mura">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/024_zanotell_quel_dio_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La tristezza del Natale</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/025_valera_la_trist_vit.mp3', 'La tristezza del Natale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/025_valera_la_trist_vit.mp3" data-chapter-title="La tristezza del Natale">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/025_valera_la_trist_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Notte Santa</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/026_gozzano_notte_san_sil.mp3', 'Notte Santa')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/026_gozzano_notte_san_sil.mp3" data-chapter-title="Notte Santa">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/026_gozzano_notte_san_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

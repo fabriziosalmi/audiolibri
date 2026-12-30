@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://archive.org/download/divina_commedia_librivox/divina_commedia_01_alighieri_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">01 - Inferno: Canti I-V</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">35 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_librivox/divina_commedia_01_alighieri_64kb.mp3', '01 - Inferno: Canti I-V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_librivox/divina_commedia_01_alighieri_64kb.mp3" data-chapter-title="01 - Inferno: Canti I-V">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_librivox/divina_commedia_01_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">02 - Inferno: Canti VI-X</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">43 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_librivox/divina_commedia_02_alighieri_64kb.mp3', '02 - Inferno: Canti VI-X')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_librivox/divina_commedia_02_alighieri_64kb.mp3" data-chapter-title="02 - Inferno: Canti VI-X">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_librivox/divina_commedia_02_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">03 - Inferno: Canti XI-XV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">36 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_librivox/divina_commedia_03_alighieri_64kb.mp3', '03 - Inferno: Canti XI-XV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_librivox/divina_commedia_03_alighieri_64kb.mp3" data-chapter-title="03 - Inferno: Canti XI-XV">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_librivox/divina_commedia_03_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">04 - Inferno: Canti XVI-XX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">28 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_librivox/divina_commedia_04_alighieri_64kb.mp3', '04 - Inferno: Canti XVI-XX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_librivox/divina_commedia_04_alighieri_64kb.mp3" data-chapter-title="04 - Inferno: Canti XVI-XX">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_librivox/divina_commedia_04_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">05 - Inferno: Canti XXI-XXV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">39 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_librivox/divina_commedia_05_alighieri_64kb.mp3', '05 - Inferno: Canti XXI-XXV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_librivox/divina_commedia_05_alighieri_64kb.mp3" data-chapter-title="05 - Inferno: Canti XXI-XXV">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_librivox/divina_commedia_05_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">06 - Inferno: Canti XXVI-XXX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">41 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_librivox/divina_commedia_06_alighieri_64kb.mp3', '06 - Inferno: Canti XXVI-XXX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_librivox/divina_commedia_06_alighieri_64kb.mp3" data-chapter-title="06 - Inferno: Canti XXVI-XXX">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_librivox/divina_commedia_06_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">07 - Inferno: Canti XXXI-XXXIV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">29 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_librivox/divina_commedia_07_alighieri_64kb.mp3', '07 - Inferno: Canti XXXI-XXXIV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_librivox/divina_commedia_07_alighieri_64kb.mp3" data-chapter-title="07 - Inferno: Canti XXXI-XXXIV">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_librivox/divina_commedia_07_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">08 - Purgatorio: Canti I-V</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">47 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_librivox/divina_commedia_08_alighieri_64kb.mp3', '08 - Purgatorio: Canti I-V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_librivox/divina_commedia_08_alighieri_64kb.mp3" data-chapter-title="08 - Purgatorio: Canti I-V">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_librivox/divina_commedia_08_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">09 - Purgatorio: Canti VI-XI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">36 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_librivox/divina_commedia_09_alighieri_64kb.mp3', '09 - Purgatorio: Canti VI-XI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_librivox/divina_commedia_09_alighieri_64kb.mp3" data-chapter-title="09 - Purgatorio: Canti VI-XI">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_librivox/divina_commedia_09_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">10 - Purgatorio: Canti XII-XVI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">36 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_librivox/divina_commedia_10_alighieri_64kb.mp3', '10 - Purgatorio: Canti XII-XVI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_librivox/divina_commedia_10_alighieri_64kb.mp3" data-chapter-title="10 - Purgatorio: Canti XII-XVI">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_librivox/divina_commedia_10_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">11 - Purgatorio: Canti XVII-XXI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">30 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_librivox/divina_commedia_11_alighieri_64kb.mp3', '11 - Purgatorio: Canti XVII-XXI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_librivox/divina_commedia_11_alighieri_64kb.mp3" data-chapter-title="11 - Purgatorio: Canti XVII-XXI">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_librivox/divina_commedia_11_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">12 - Purgatorio: Canti XXII-XXVII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">45 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_librivox/divina_commedia_12_alighieri_64kb.mp3', '12 - Purgatorio: Canti XXII-XXVII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_librivox/divina_commedia_12_alighieri_64kb.mp3" data-chapter-title="12 - Purgatorio: Canti XXII-XXVII">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_librivox/divina_commedia_12_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">13 - Purgatorio: Canti XXVIII-XXXIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">40 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_librivox/divina_commedia_13_alighieri_64kb.mp3', '13 - Purgatorio: Canti XXVIII-XXXIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_librivox/divina_commedia_13_alighieri_64kb.mp3" data-chapter-title="13 - Purgatorio: Canti XXVIII-XXXIII">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_librivox/divina_commedia_13_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">14 - Paradiso: Canti I-V</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">29 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_librivox/divina_commedia_14_alighieri_64kb.mp3', '14 - Paradiso: Canti I-V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_librivox/divina_commedia_14_alighieri_64kb.mp3" data-chapter-title="14 - Paradiso: Canti I-V">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_librivox/divina_commedia_14_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">15 - Paradiso: Canti VI-XI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">34 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_librivox/divina_commedia_15_alighieri_64kb.mp3', '15 - Paradiso: Canti VI-XI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_librivox/divina_commedia_15_alighieri_64kb.mp3" data-chapter-title="15 - Paradiso: Canti VI-XI">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_librivox/divina_commedia_15_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">16 - Paradiso: Canti XII-XVI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">37 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_librivox/divina_commedia_16_alighieri_64kb.mp3', '16 - Paradiso: Canti XII-XVI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_librivox/divina_commedia_16_alighieri_64kb.mp3" data-chapter-title="16 - Paradiso: Canti XII-XVI">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_librivox/divina_commedia_16_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">17 - Paradiso: Canti XVII-XXI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">41 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_librivox/divina_commedia_17_alighieri_64kb.mp3', '17 - Paradiso: Canti XVII-XXI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_librivox/divina_commedia_17_alighieri_64kb.mp3" data-chapter-title="17 - Paradiso: Canti XVII-XXI">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_librivox/divina_commedia_17_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">18 - Paradiso: Canti XXII-XXVII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 h 8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_librivox/divina_commedia_18_alighieri_64kb.mp3', '18 - Paradiso: Canti XXII-XXVII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_librivox/divina_commedia_18_alighieri_64kb.mp3" data-chapter-title="18 - Paradiso: Canti XXII-XXVII">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_librivox/divina_commedia_18_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">19 - Paradiso: Canti XXVIII-XXXIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">38 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_librivox/divina_commedia_19_alighieri_64kb.mp3', '19 - Paradiso: Canti XXVIII-XXXIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_librivox/divina_commedia_19_alighieri_64kb.mp3" data-chapter-title="19 - Paradiso: Canti XXVIII-XXXIII">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_librivox/divina_commedia_19_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

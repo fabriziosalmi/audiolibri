@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://liberliber.eu/mediateca/audiolibri/s/svevo/una_burla_riuscita/mp3/001_svevo_una_burla_ms_copertina.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/una_burla_riuscita/mp3/001_svevo_una_burla_ms_copertina.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/una_burla_riuscita/mp3/001_svevo_una_burla_ms_copertina.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/una_burla_riuscita/mp3/001_svevo_una_burla_ms_copertina.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/una_burla_riuscita/mp3/002_svevo_una_burla_ms_capito_01.mp3', 'Capitolo I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/una_burla_riuscita/mp3/002_svevo_una_burla_ms_capito_01.mp3" data-chapter-title="Capitolo I">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/una_burla_riuscita/mp3/002_svevo_una_burla_ms_capito_01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/una_burla_riuscita/mp3/003_svevo_una_burla_ms_capito_02.mp3', 'Capitolo II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/una_burla_riuscita/mp3/003_svevo_una_burla_ms_capito_02.mp3" data-chapter-title="Capitolo II">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/una_burla_riuscita/mp3/003_svevo_una_burla_ms_capito_02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/una_burla_riuscita/mp3/004_svevo_una_burla_ms_capito_03.mp3', 'Capitolo III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/una_burla_riuscita/mp3/004_svevo_una_burla_ms_capito_03.mp3" data-chapter-title="Capitolo III">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/una_burla_riuscita/mp3/004_svevo_una_burla_ms_capito_03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo IV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/una_burla_riuscita/mp3/005_svevo_una_burla_ms_capito_04.mp3', 'Capitolo IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/una_burla_riuscita/mp3/005_svevo_una_burla_ms_capito_04.mp3" data-chapter-title="Capitolo IV">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/una_burla_riuscita/mp3/005_svevo_una_burla_ms_capito_04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo V</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/una_burla_riuscita/mp3/006_svevo_una_burla_ms_capito_05.mp3', 'Capitolo V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/una_burla_riuscita/mp3/006_svevo_una_burla_ms_capito_05.mp3" data-chapter-title="Capitolo V">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/una_burla_riuscita/mp3/006_svevo_una_burla_ms_capito_05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo VI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/una_burla_riuscita/mp3/007_svevo_una_burla_ms_capito_06.mp3', 'Capitolo VI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/una_burla_riuscita/mp3/007_svevo_una_burla_ms_capito_06.mp3" data-chapter-title="Capitolo VI">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/una_burla_riuscita/mp3/007_svevo_una_burla_ms_capito_06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo VII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/una_burla_riuscita/mp3/008_svevo_una_burla_ms_capito_07.mp3', 'Capitolo VII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/una_burla_riuscita/mp3/008_svevo_una_burla_ms_capito_07.mp3" data-chapter-title="Capitolo VII">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/una_burla_riuscita/mp3/008_svevo_una_burla_ms_capito_07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo VIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/una_burla_riuscita/mp3/009_svevo_una_burla_ms_capito_08.mp3', 'Capitolo VIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/una_burla_riuscita/mp3/009_svevo_una_burla_ms_capito_08.mp3" data-chapter-title="Capitolo VIII">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/una_burla_riuscita/mp3/009_svevo_una_burla_ms_capito_08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

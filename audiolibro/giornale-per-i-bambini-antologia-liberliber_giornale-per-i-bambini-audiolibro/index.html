@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/001_giornale_per_i_b_sil_coper.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/001_giornale_per_i_b_sil_coper.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/001_giornale_per_i_b_sil_coper.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/001_giornale_per_i_b_sil_coper.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Come andò...</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/002_giornale_per_i_b_sil_come.mp3', 'Come andò...')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/002_giornale_per_i_b_sil_come.mp3" data-chapter-title="Come andò...">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/002_giornale_per_i_b_sil_come.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La principessa di Nénuphar</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/003_giornale_per_i_b_ser_nenuph.mp3', 'La principessa di Nénuphar')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/003_giornale_per_i_b_ser_nenuph.mp3" data-chapter-title="La principessa di Nénuphar">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/003_giornale_per_i_b_ser_nenuph.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Stiaccia-noci</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/004_giornale_per_i_b_dan_stiac.mp3', 'Stiaccia-noci')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/004_giornale_per_i_b_dan_stiac.mp3" data-chapter-title="Stiaccia-noci">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/004_giornale_per_i_b_dan_stiac.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Le due bambole</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/005_giornale_per_i_b_sil_le_due_b.mp3', 'Le due bambole')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/005_giornale_per_i_b_sil_le_due_b.mp3" data-chapter-title="Le due bambole">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/005_giornale_per_i_b_sil_le_due_b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La giunca degli uomini vecchi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/006_giornale_per_i_b_ser_giunca.mp3', 'La giunca degli uomini vecchi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/006_giornale_per_i_b_ser_giunca.mp3" data-chapter-title="La giunca degli uomini vecchi">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/006_giornale_per_i_b_ser_giunca.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il pesciolino d&#x27;oro</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/007_giornale_per_i_b_dan_pesc.mp3', 'Il pesciolino d&#x27;oro')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/007_giornale_per_i_b_dan_pesc.mp3" data-chapter-title="Il pesciolino d&#x27;oro">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/007_giornale_per_i_b_dan_pesc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La vita d&#x27;un passerotto raccontata da lui medesimo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">32 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/008_giornale_per_i_b_sil_la_vita.mp3', 'La vita d&#x27;un passerotto raccontata da lui medesimo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/008_giornale_per_i_b_sil_la_vita.mp3" data-chapter-title="La vita d&#x27;un passerotto raccontata da lui medesimo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/008_giornale_per_i_b_sil_la_vita.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Bortolino</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/009_giornale_per_i_b_ser_bort.mp3', 'Bortolino')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/009_giornale_per_i_b_ser_bort.mp3" data-chapter-title="Bortolino">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/009_giornale_per_i_b_ser_bort.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I viaggi d&#x27;una lacrima di Bice raccontati da lei stessa</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">59 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/010_giornale_per_i_b_dan_viaggi.mp3', 'I viaggi d&#x27;una lacrima di Bice raccontati da lei stessa')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/010_giornale_per_i_b_dan_viaggi.mp3" data-chapter-title="I viaggi d&#x27;una lacrima di Bice raccontati da lei stessa">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/010_giornale_per_i_b_dan_viaggi.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La Regina Bella</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">41 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/011_giornale_per_i_b_sil_la_regina.mp3', 'La Regina Bella')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/011_giornale_per_i_b_sil_la_regina.mp3" data-chapter-title="La Regina Bella">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/011_giornale_per_i_b_sil_la_regina.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Provvidenza, buona speranza</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/012_giornale_per_i_b_ser_provv.mp3', 'Provvidenza, buona speranza')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/012_giornale_per_i_b_ser_provv.mp3" data-chapter-title="Provvidenza, buona speranza">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/012_giornale_per_i_b_ser_provv.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Un viaggio nel paese di Bengodi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/013_giornale_per_i_b_dan_bengod.mp3', 'Un viaggio nel paese di Bengodi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/013_giornale_per_i_b_dan_bengod.mp3" data-chapter-title="Un viaggio nel paese di Bengodi">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/013_giornale_per_i_b_dan_bengod.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I quattro musicanti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/014_giornale_per_i_b_sil_i_quattro.mp3', 'I quattro musicanti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/014_giornale_per_i_b_sil_i_quattro.mp3" data-chapter-title="I quattro musicanti">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/014_giornale_per_i_b_sil_i_quattro.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il lavoro del giorno di Natale</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/015_giornale_per_i_b_ser_natal.mp3', 'Il lavoro del giorno di Natale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/015_giornale_per_i_b_ser_natal.mp3" data-chapter-title="Il lavoro del giorno di Natale">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/015_giornale_per_i_b_ser_natal.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Dovere</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/016_giornale_per_i_b_dan_dover.mp3', 'Dovere')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/016_giornale_per_i_b_dan_dover.mp3" data-chapter-title="Dovere">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/016_giornale_per_i_b_dan_dover.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il primo premio. Racconto russo.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/017_giornale_per_i_b_sil_il_primo.mp3', 'Il primo premio. Racconto russo.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/017_giornale_per_i_b_sil_il_primo.mp3" data-chapter-title="Il primo premio. Racconto russo.">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/017_giornale_per_i_b_sil_il_primo.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Novella Indiana</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/018_giornale_per_i_b_ser_india.mp3', 'Novella Indiana')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/018_giornale_per_i_b_ser_india.mp3" data-chapter-title="Novella Indiana">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/018_giornale_per_i_b_ser_india.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Nennella o le uova di Pasqua</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/019_giornale_per_i_b_dan_nenne.mp3', 'Nennella o le uova di Pasqua')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/019_giornale_per_i_b_dan_nenne.mp3" data-chapter-title="Nennella o le uova di Pasqua">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/019_giornale_per_i_b_dan_nenne.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La principessa coi capelli d&#x27;oro</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">39 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/020_giornale_per_i_b_sil_la_princip.mp3', 'La principessa coi capelli d&#x27;oro')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/020_giornale_per_i_b_sil_la_princip.mp3" data-chapter-title="La principessa coi capelli d&#x27;oro">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/020_giornale_per_i_b_sil_la_princip.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sarta delle bambole</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">56 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/021_giornale_per_i_b_ser_sarta.mp3', 'La sarta delle bambole')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/021_giornale_per_i_b_ser_sarta.mp3" data-chapter-title="La sarta delle bambole">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/021_giornale_per_i_b_ser_sarta.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Belinda e il mostro</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">34 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/022_giornale_per_i_b_dan_belind.mp3', 'Belinda e il mostro')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/022_giornale_per_i_b_dan_belind.mp3" data-chapter-title="Belinda e il mostro">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/022_giornale_per_i_b_dan_belind.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La vecchina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/023_giornale_per_i_b_sil_la_vecchina.mp3', 'La vecchina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/023_giornale_per_i_b_sil_la_vecchina.mp3" data-chapter-title="La vecchina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/023_giornale_per_i_b_sil_la_vecchina.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La principessa e le noci</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/024_giornale_per_i_b_ser_noci.mp3', 'La principessa e le noci')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/024_giornale_per_i_b_ser_noci.mp3" data-chapter-title="La principessa e le noci">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/024_giornale_per_i_b_ser_noci.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il cavallo di bronzo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/025_giornale_per_i_b_dan_il_cav.mp3', 'Il cavallo di bronzo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/025_giornale_per_i_b_dan_il_cav.mp3" data-chapter-title="Il cavallo di bronzo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/025_giornale_per_i_b_dan_il_cav.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il capo d&#x27;anno del gigante</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/026_giornale_per_i_b_sil_il_capo.mp3', 'Il capo d&#x27;anno del gigante')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/026_giornale_per_i_b_sil_il_capo.mp3" data-chapter-title="Il capo d&#x27;anno del gigante">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/026_giornale_per_i_b_sil_il_capo.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il dittamo del buon cuore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/027_giornale_per_i_b_ser_dittam.mp3', 'Il dittamo del buon cuore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/027_giornale_per_i_b_ser_dittam.mp3" data-chapter-title="Il dittamo del buon cuore">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/027_giornale_per_i_b_ser_dittam.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La scuola dell&#x27;esperienza</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">33 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/028_giornale_per_i_b_dan_la_scu.mp3', 'La scuola dell&#x27;esperienza')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/028_giornale_per_i_b_dan_la_scu.mp3" data-chapter-title="La scuola dell&#x27;esperienza">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/028_giornale_per_i_b_dan_la_scu.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Chioma d&#x27;argento</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/029_giornale_per_i_b_sil_chioma.mp3', 'Chioma d&#x27;argento')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/029_giornale_per_i_b_sil_chioma.mp3" data-chapter-title="Chioma d&#x27;argento">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/029_giornale_per_i_b_sil_chioma.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Chi non ha coraggio non vada alla guerra</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">39 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/030_giornale_per_i_b_ser_guerra.mp3', 'Chi non ha coraggio non vada alla guerra')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/030_giornale_per_i_b_ser_guerra.mp3" data-chapter-title="Chi non ha coraggio non vada alla guerra">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/030_giornale_per_i_b_ser_guerra.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La signorina delle api</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/031_giornale_per_i_b_dan_la_sig.mp3', 'La signorina delle api')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/031_giornale_per_i_b_dan_la_sig.mp3" data-chapter-title="La signorina delle api">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/031_giornale_per_i_b_dan_la_sig.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il manuale e la fata</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/032_giornale_per_i_b_sil_il_manuale.mp3', 'Il manuale e la fata')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/032_giornale_per_i_b_sil_il_manuale.mp3" data-chapter-title="Il manuale e la fata">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/032_giornale_per_i_b_sil_il_manuale.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La gita di piacere della famiglia Disgraziati</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/033_giornale_per_i_b_ser_disgra.mp3', 'La gita di piacere della famiglia Disgraziati')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/033_giornale_per_i_b_ser_disgra.mp3" data-chapter-title="La gita di piacere della famiglia Disgraziati">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/033_giornale_per_i_b_ser_disgra.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -499,7 +485,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pipì o lo scimmiottino color di rosa</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">40 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/034_giornale_per_i_b_dan_pipi.mp3', 'Pipì o lo scimmiottino color di rosa')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/034_giornale_per_i_b_dan_pipi.mp3" data-chapter-title="Pipì o lo scimmiottino color di rosa">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/034_giornale_per_i_b_dan_pipi.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -508,7 +494,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Buon giorno Annuccia!</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">26 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/035_giornale_per_i_b_sil_buongio.mp3', 'Buon giorno Annuccia!')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/035_giornale_per_i_b_sil_buongio.mp3" data-chapter-title="Buon giorno Annuccia!">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/035_giornale_per_i_b_sil_buongio.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -517,7 +503,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il cavaliere magico</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/036_giornale_per_i_b_ser_trott.mp3', 'Il cavaliere magico')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/036_giornale_per_i_b_ser_trott.mp3" data-chapter-title="Il cavaliere magico">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/036_giornale_per_i_b_ser_trott.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -526,7 +512,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il soldo bucato</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/037_giornale_per_i_b_dan_il_sold.mp3', 'Il soldo bucato')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/037_giornale_per_i_b_dan_il_sold.mp3" data-chapter-title="Il soldo bucato">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/giornale_per_i_bambini/giornale_per_i_bambini_antologia/mp3/037_giornale_per_i_b_dan_il_sold.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/001_boccaccio_decameron_b_coper.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/001_boccaccio_decameron_b_coper.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/001_boccaccio_decameron_b_coper.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/001_boccaccio_decameron_b_coper.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Nota per gli ascoltatori</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/002_boccaccio_decameron_b_nota.mp3', 'Nota per gli ascoltatori')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/002_boccaccio_decameron_b_nota.mp3" data-chapter-title="Nota per gli ascoltatori">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/002_boccaccio_decameron_b_nota.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Proemio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/003_boccaccio_decameron_b_proem.mp3', 'Proemio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/003_boccaccio_decameron_b_proem.mp3" data-chapter-title="Proemio">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/003_boccaccio_decameron_b_proem.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I. Introduzione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">55 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/004_boccaccio_decameron_b_01int.mp3', 'I. Introduzione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/004_boccaccio_decameron_b_01int.mp3" data-chapter-title="I. Introduzione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/004_boccaccio_decameron_b_01int.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I, 1: Ciappelletto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">37 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/005_boccaccio_decameron_b_01n01.mp3', 'I, 1: Ciappelletto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/005_boccaccio_decameron_b_01n01.mp3" data-chapter-title="I, 1: Ciappelletto">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/005_boccaccio_decameron_b_01n01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I, 2: Abraam giudeo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/006_boccaccio_decameron_b_01n02.mp3', 'I, 2: Abraam giudeo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/006_boccaccio_decameron_b_01n02.mp3" data-chapter-title="I, 2: Abraam giudeo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/006_boccaccio_decameron_b_01n02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I, 3: Melchisedec</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/007_boccaccio_decameron_b_01n03.mp3', 'I, 3: Melchisedec')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/007_boccaccio_decameron_b_01n03.mp3" data-chapter-title="I, 3: Melchisedec">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/007_boccaccio_decameron_b_01n03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I, 4: Il monaco di Lunigiana</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/008_boccaccio_decameron_b_01n04.mp3', 'I, 4: Il monaco di Lunigiana')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/008_boccaccio_decameron_b_01n04.mp3" data-chapter-title="I, 4: Il monaco di Lunigiana">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/008_boccaccio_decameron_b_01n04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I, 5: Le galline del Monferrato</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/009_boccaccio_decameron_b_01n05.mp3', 'I, 5: Le galline del Monferrato')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/009_boccaccio_decameron_b_01n05.mp3" data-chapter-title="I, 5: Le galline del Monferrato">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/009_boccaccio_decameron_b_01n05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I, 6: Ipocrisia brodaiola</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/010_boccaccio_decameron_b_01n06.mp3', 'I, 6: Ipocrisia brodaiola')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/010_boccaccio_decameron_b_01n06.mp3" data-chapter-title="I, 6: Ipocrisia brodaiola">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/010_boccaccio_decameron_b_01n06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I, 7: Bergamino</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/011_boccaccio_decameron_b_01n07.mp3', 'I, 7: Bergamino')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/011_boccaccio_decameron_b_01n07.mp3" data-chapter-title="I, 7: Bergamino">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/011_boccaccio_decameron_b_01n07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I, 8: Ermino Avarizia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/012_boccaccio_decameron_b_01n08.mp3', 'I, 8: Ermino Avarizia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/012_boccaccio_decameron_b_01n08.mp3" data-chapter-title="I, 8: Ermino Avarizia">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/012_boccaccio_decameron_b_01n08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I, 9: Il re di Cipro</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/013_boccaccio_decameron_b_01n09.mp3', 'I, 9: Il re di Cipro')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/013_boccaccio_decameron_b_01n09.mp3" data-chapter-title="I, 9: Il re di Cipro">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/013_boccaccio_decameron_b_01n09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I, 10: Maestro Alberto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/014_boccaccio_decameron_b_01n10.mp3', 'I, 10: Maestro Alberto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/014_boccaccio_decameron_b_01n10.mp3" data-chapter-title="I, 10: Maestro Alberto">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/014_boccaccio_decameron_b_01n10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I: Conclusione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/015_boccaccio_decameron_b_01con.mp3', 'I: Conclusione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/015_boccaccio_decameron_b_01con.mp3" data-chapter-title="I: Conclusione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/015_boccaccio_decameron_b_01con.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">II: Introduzione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/016_boccaccio_decameron_b_02int.mp3', 'II: Introduzione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/016_boccaccio_decameron_b_02int.mp3" data-chapter-title="II: Introduzione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/016_boccaccio_decameron_b_02int.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">II, 1: Martellino</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/017_boccaccio_decameron_b_02n01.mp3', 'II, 1: Martellino')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/017_boccaccio_decameron_b_02n01.mp3" data-chapter-title="II, 1: Martellino">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/017_boccaccio_decameron_b_02n01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">II, 2: Rinaldo d&#x27;Asti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/018_boccaccio_decameron_b_02n02.mp3', 'II, 2: Rinaldo d&#x27;Asti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/018_boccaccio_decameron_b_02n02.mp3" data-chapter-title="II, 2: Rinaldo d&#x27;Asti">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/018_boccaccio_decameron_b_02n02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">II, 3: La figlia del re d&#x27;Inghilterra</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/019_boccaccio_decameron_b_02n03.mp3', 'II, 3: La figlia del re d&#x27;Inghilterra')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/019_boccaccio_decameron_b_02n03.mp3" data-chapter-title="II, 3: La figlia del re d&#x27;Inghilterra">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/019_boccaccio_decameron_b_02n03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">II, 4: Landolfo Rufolo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/020_boccaccio_decameron_b_02n04.mp3', 'II, 4: Landolfo Rufolo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/020_boccaccio_decameron_b_02n04.mp3" data-chapter-title="II, 4: Landolfo Rufolo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/020_boccaccio_decameron_b_02n04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">II, 5: Andreuccio da Perugia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">38 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/021_boccaccio_decameron_b_02n05.mp3', 'II, 5: Andreuccio da Perugia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/021_boccaccio_decameron_b_02n05.mp3" data-chapter-title="II, 5: Andreuccio da Perugia">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/021_boccaccio_decameron_b_02n05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">II, 6: Madama Beritola</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">39 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/022_boccaccio_decameron_b_02n06.mp3', 'II, 6: Madama Beritola')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/022_boccaccio_decameron_b_02n06.mp3" data-chapter-title="II, 6: Madama Beritola">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/022_boccaccio_decameron_b_02n06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">II, 7: Alatiel</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 h 3 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/023_boccaccio_decameron_b_02n07.mp3', 'II, 7: Alatiel')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/023_boccaccio_decameron_b_02n07.mp3" data-chapter-title="II, 7: Alatiel">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/023_boccaccio_decameron_b_02n07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">II, 8: Il conte d&#x27;Anguersa</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">46 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/024_boccaccio_decameron_b_02n08.mp3', 'II, 8: Il conte d&#x27;Anguersa')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/024_boccaccio_decameron_b_02n08.mp3" data-chapter-title="II, 8: Il conte d&#x27;Anguersa">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/024_boccaccio_decameron_b_02n08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">II, 9: Bernabò da Genova</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">37 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/025_boccaccio_decameron_b_02n09.mp3', 'II, 9: Bernabò da Genova')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/025_boccaccio_decameron_b_02n09.mp3" data-chapter-title="II, 9: Bernabò da Genova">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/025_boccaccio_decameron_b_02n09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">II, 10: Paganino da Monaco</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/026_boccaccio_decameron_b_02n10.mp3', 'II, 10: Paganino da Monaco')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/026_boccaccio_decameron_b_02n10.mp3" data-chapter-title="II, 10: Paganino da Monaco">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/026_boccaccio_decameron_b_02n10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">II: Conclusione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/027_boccaccio_decameron_b_02con.mp3', 'II: Conclusione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/027_boccaccio_decameron_b_02con.mp3" data-chapter-title="II: Conclusione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/027_boccaccio_decameron_b_02con.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">III: Introduzione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/028_boccaccio_decameron_b_03int.mp3', 'III: Introduzione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/028_boccaccio_decameron_b_03int.mp3" data-chapter-title="III: Introduzione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/028_boccaccio_decameron_b_03int.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">III, 1: Masetto da Lamporecchio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/029_boccaccio_decameron_b_03n01.mp3', 'III, 1: Masetto da Lamporecchio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/029_boccaccio_decameron_b_03n01.mp3" data-chapter-title="III, 1: Masetto da Lamporecchio">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/029_boccaccio_decameron_b_03n01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">III, 2: Re Agilulf</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/030_boccaccio_decameron_b_03n02.mp3', 'III, 2: Re Agilulf')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/030_boccaccio_decameron_b_03n02.mp3" data-chapter-title="III, 2: Re Agilulf">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/030_boccaccio_decameron_b_03n02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">III, 3: Frate bestia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/031_boccaccio_decameron_b_03n03.mp3', 'III, 3: Frate bestia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/031_boccaccio_decameron_b_03n03.mp3" data-chapter-title="III, 3: Frate bestia">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/031_boccaccio_decameron_b_03n03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">III, 4: Frate Puccio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/032_boccaccio_decameron_b_03n04.mp3', 'III, 4: Frate Puccio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/032_boccaccio_decameron_b_03n04.mp3" data-chapter-title="III, 4: Frate Puccio">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/032_boccaccio_decameron_b_03n04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">III, 5: Il Zima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/033_boccaccio_decameron_b_03n05.mp3', 'III, 5: Il Zima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/033_boccaccio_decameron_b_03n05.mp3" data-chapter-title="III, 5: Il Zima">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/033_boccaccio_decameron_b_03n05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -499,7 +485,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">III, 6: Ricciardo Minutolo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/034_boccaccio_decameron_b_03n06.mp3', 'III, 6: Ricciardo Minutolo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/034_boccaccio_decameron_b_03n06.mp3" data-chapter-title="III, 6: Ricciardo Minutolo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/034_boccaccio_decameron_b_03n06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -508,7 +494,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">III, 7: Tedaldo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">47 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/035_boccaccio_decameron_b_03n07.mp3', 'III, 7: Tedaldo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/035_boccaccio_decameron_b_03n07.mp3" data-chapter-title="III, 7: Tedaldo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/035_boccaccio_decameron_b_03n07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -517,7 +503,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">III, 8: Ferondo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">28 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/036_boccaccio_decameron_b_03n08.mp3', 'III, 8: Ferondo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/036_boccaccio_decameron_b_03n08.mp3" data-chapter-title="III, 8: Ferondo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/036_boccaccio_decameron_b_03n08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -526,7 +512,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">III, 9: Giletta di Nerbona</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/037_boccaccio_decameron_b_03n09.mp3', 'III, 9: Giletta di Nerbona')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/037_boccaccio_decameron_b_03n09.mp3" data-chapter-title="III, 9: Giletta di Nerbona">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/037_boccaccio_decameron_b_03n09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -535,7 +521,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">III, 10: Alibech</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/038_boccaccio_decameron_b_03n10.mp3', 'III, 10: Alibech')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/038_boccaccio_decameron_b_03n10.mp3" data-chapter-title="III, 10: Alibech">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/038_boccaccio_decameron_b_03n10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -544,7 +530,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">III: Conclusione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/039_boccaccio_decameron_b_03con.mp3', 'III: Conclusione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/039_boccaccio_decameron_b_03con.mp3" data-chapter-title="III: Conclusione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/039_boccaccio_decameron_b_03con.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -553,7 +539,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IV: Introduzione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/040_boccaccio_decameron_b_04int.mp3', 'IV: Introduzione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/040_boccaccio_decameron_b_04int.mp3" data-chapter-title="IV: Introduzione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/040_boccaccio_decameron_b_04int.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -562,7 +548,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IV, 1: La figlia di Tancredi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">30 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/041_boccaccio_decameron_b_04n01.mp3', 'IV, 1: La figlia di Tancredi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/041_boccaccio_decameron_b_04n01.mp3" data-chapter-title="IV, 1: La figlia di Tancredi">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/041_boccaccio_decameron_b_04n01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -571,7 +557,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IV, 2: Frate Alberto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">28 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/042_boccaccio_decameron_b_04n02.mp3', 'IV, 2: Frate Alberto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/042_boccaccio_decameron_b_04n02.mp3" data-chapter-title="IV, 2: Frate Alberto">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/042_boccaccio_decameron_b_04n02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -580,7 +566,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IV, 3: Le tre sorelle</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/043_boccaccio_decameron_b_04n03.mp3', 'IV, 3: Le tre sorelle')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/043_boccaccio_decameron_b_04n03.mp3" data-chapter-title="IV, 3: Le tre sorelle">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/043_boccaccio_decameron_b_04n03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -589,7 +575,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IV, 4: Gerbino</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/044_boccaccio_decameron_b_04n04.mp3', 'IV, 4: Gerbino')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/044_boccaccio_decameron_b_04n04.mp3" data-chapter-title="IV, 4: Gerbino">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/044_boccaccio_decameron_b_04n04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -598,7 +584,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IV, 5: Il testo di basilico</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/045_boccaccio_decameron_b_04n05.mp3', 'IV, 5: Il testo di basilico')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/045_boccaccio_decameron_b_04n05.mp3" data-chapter-title="IV, 5: Il testo di basilico">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/045_boccaccio_decameron_b_04n05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -607,7 +593,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IV, 6: Andriuola</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/046_boccaccio_decameron_b_04n06.mp3', 'IV, 6: Andriuola')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/046_boccaccio_decameron_b_04n06.mp3" data-chapter-title="IV, 6: Andriuola">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/046_boccaccio_decameron_b_04n06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -616,7 +602,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IV, 7: La salvia velenosa</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/047_boccaccio_decameron_b_04n07.mp3', 'IV, 7: La salvia velenosa')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/047_boccaccio_decameron_b_04n07.mp3" data-chapter-title="IV, 7: La salvia velenosa">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/047_boccaccio_decameron_b_04n07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -625,7 +611,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IV, 8: Girolamo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/048_boccaccio_decameron_b_04n08.mp3', 'IV, 8: Girolamo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/048_boccaccio_decameron_b_04n08.mp3" data-chapter-title="IV, 8: Girolamo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/048_boccaccio_decameron_b_04n08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -634,7 +620,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IV, 9: Il cuore di Guardastagno</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/049_boccaccio_decameron_b_04n09.mp3', 'IV, 9: Il cuore di Guardastagno')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/049_boccaccio_decameron_b_04n09.mp3" data-chapter-title="IV, 9: Il cuore di Guardastagno">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/049_boccaccio_decameron_b_04n09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -643,7 +629,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IV, 10: L&#x27;amante narcotizzato</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">26 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/050_boccaccio_decameron_b_04n10.mp3', 'IV, 10: L&#x27;amante narcotizzato')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/050_boccaccio_decameron_b_04n10.mp3" data-chapter-title="IV, 10: L&#x27;amante narcotizzato">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/050_boccaccio_decameron_b_04n10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -652,7 +638,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IV: Conclusione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/051_boccaccio_decameron_b_04con.mp3', 'IV: Conclusione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/051_boccaccio_decameron_b_04con.mp3" data-chapter-title="IV: Conclusione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/051_boccaccio_decameron_b_04con.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -661,7 +647,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">V: Introduzione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/052_boccaccio_decameron_b_05int.mp3', 'V: Introduzione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/052_boccaccio_decameron_b_05int.mp3" data-chapter-title="V: Introduzione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/052_boccaccio_decameron_b_05int.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -670,7 +656,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">V, 1: Cimone</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">31 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/053_boccaccio_decameron_b_05n01.mp3', 'V, 1: Cimone')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/053_boccaccio_decameron_b_05n01.mp3" data-chapter-title="V, 1: Cimone">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/053_boccaccio_decameron_b_05n01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -679,7 +665,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">V, 2: Gostanza</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/054_boccaccio_decameron_b_05n02.mp3', 'V, 2: Gostanza')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/054_boccaccio_decameron_b_05n02.mp3" data-chapter-title="V, 2: Gostanza">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/054_boccaccio_decameron_b_05n02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -688,7 +674,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">V, 3: Agnolella</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/055_boccaccio_decameron_b_05n03.mp3', 'V, 3: Agnolella')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/055_boccaccio_decameron_b_05n03.mp3" data-chapter-title="V, 3: Agnolella">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/055_boccaccio_decameron_b_05n03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -697,7 +683,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">V, 4: L&#x27;usignolo di Caterina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/056_boccaccio_decameron_b_05n04.mp3', 'V, 4: L&#x27;usignolo di Caterina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/056_boccaccio_decameron_b_05n04.mp3" data-chapter-title="V, 4: L&#x27;usignolo di Caterina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/056_boccaccio_decameron_b_05n04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -706,7 +692,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">V, 5: La fanciulla di Faenza</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/057_boccaccio_decameron_b_05n05.mp3', 'V, 5: La fanciulla di Faenza')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/057_boccaccio_decameron_b_05n05.mp3" data-chapter-title="V, 5: La fanciulla di Faenza">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/057_boccaccio_decameron_b_05n05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -715,7 +701,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">V, 6: Gian di Procida</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/058_boccaccio_decameron_b_05n06.mp3', 'V, 6: Gian di Procida')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/058_boccaccio_decameron_b_05n06.mp3" data-chapter-title="V, 6: Gian di Procida">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/058_boccaccio_decameron_b_05n06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -724,7 +710,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">V, 7: Teodoro armeno e Violante</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/059_boccaccio_decameron_b_05n07.mp3', 'V, 7: Teodoro armeno e Violante')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/059_boccaccio_decameron_b_05n07.mp3" data-chapter-title="V, 7: Teodoro armeno e Violante">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/059_boccaccio_decameron_b_05n07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -733,7 +719,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">V, 8: Nastagio degli Onesti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/060_boccaccio_decameron_b_05n08.mp3', 'V, 8: Nastagio degli Onesti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/060_boccaccio_decameron_b_05n08.mp3" data-chapter-title="V, 8: Nastagio degli Onesti">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/060_boccaccio_decameron_b_05n08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -742,7 +728,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">V, 9: Federigo degli Alberighi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/061_boccaccio_decameron_b_05n09.mp3', 'V, 9: Federigo degli Alberighi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/061_boccaccio_decameron_b_05n09.mp3" data-chapter-title="V, 9: Federigo degli Alberighi">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/061_boccaccio_decameron_b_05n09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -751,7 +737,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">V, 10: L&#x27;amante a doppio uso</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">25 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/062_boccaccio_decameron_b_05n10.mp3', 'V, 10: L&#x27;amante a doppio uso')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/062_boccaccio_decameron_b_05n10.mp3" data-chapter-title="V, 10: L&#x27;amante a doppio uso">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/062_boccaccio_decameron_b_05n10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -760,7 +746,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">V: Conclusione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/063_boccaccio_decameron_b_05con.mp3', 'V: Conclusione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/063_boccaccio_decameron_b_05con.mp3" data-chapter-title="V: Conclusione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/063_boccaccio_decameron_b_05con.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -769,7 +755,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VI: Introduzione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/064_boccaccio_decameron_b_06int.mp3', 'VI: Introduzione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/064_boccaccio_decameron_b_06int.mp3" data-chapter-title="VI: Introduzione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/064_boccaccio_decameron_b_06int.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -778,7 +764,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VI, 1: Oretta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/065_boccaccio_decameron_b_06n01.mp3', 'VI, 1: Oretta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/065_boccaccio_decameron_b_06n01.mp3" data-chapter-title="VI, 1: Oretta">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/065_boccaccio_decameron_b_06n01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -787,7 +773,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VI, 2: Cisti fornaio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/066_boccaccio_decameron_b_06n02.mp3', 'VI, 2: Cisti fornaio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/066_boccaccio_decameron_b_06n02.mp3" data-chapter-title="VI, 2: Cisti fornaio">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/066_boccaccio_decameron_b_06n02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -796,7 +782,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VI, 3: Monna Nonna</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/067_boccaccio_decameron_b_06n03.mp3', 'VI, 3: Monna Nonna')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/067_boccaccio_decameron_b_06n03.mp3" data-chapter-title="VI, 3: Monna Nonna">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/067_boccaccio_decameron_b_06n03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -805,7 +791,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VI, 4: Chichibio cuoco</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/068_boccaccio_decameron_b_06n04.mp3', 'VI, 4: Chichibio cuoco')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/068_boccaccio_decameron_b_06n04.mp3" data-chapter-title="VI, 4: Chichibio cuoco">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/068_boccaccio_decameron_b_06n04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -814,7 +800,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VI, 5: Giotto e Forese</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/069_boccaccio_decameron_b_06n05.mp3', 'VI, 5: Giotto e Forese')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/069_boccaccio_decameron_b_06n05.mp3" data-chapter-title="VI, 5: Giotto e Forese">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/069_boccaccio_decameron_b_06n05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -823,7 +809,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VI, 6: I Baronci</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/070_boccaccio_decameron_b_06n06.mp3', 'VI, 6: I Baronci')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/070_boccaccio_decameron_b_06n06.mp3" data-chapter-title="VI, 6: I Baronci">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/070_boccaccio_decameron_b_06n06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -832,7 +818,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VI, 7: Madonna Filippa</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/071_boccaccio_decameron_b_06n07.mp3', 'VI, 7: Madonna Filippa')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/071_boccaccio_decameron_b_06n07.mp3" data-chapter-title="VI, 7: Madonna Filippa">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/071_boccaccio_decameron_b_06n07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -841,7 +827,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VI, 8: Lo specchio di Cesca</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/072_boccaccio_decameron_b_06n08.mp3', 'VI, 8: Lo specchio di Cesca')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/072_boccaccio_decameron_b_06n08.mp3" data-chapter-title="VI, 8: Lo specchio di Cesca">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/072_boccaccio_decameron_b_06n08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -850,7 +836,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VI, 9: Guido C avalcanti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/073_boccaccio_decameron_b_06n09.mp3', 'VI, 9: Guido C avalcanti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/073_boccaccio_decameron_b_06n09.mp3" data-chapter-title="VI, 9: Guido C avalcanti">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/073_boccaccio_decameron_b_06n09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -859,7 +845,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VI, 10: Frate Cipolla</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">26 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/074_boccaccio_decameron_b_06n10.mp3', 'VI, 10: Frate Cipolla')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/074_boccaccio_decameron_b_06n10.mp3" data-chapter-title="VI, 10: Frate Cipolla">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/074_boccaccio_decameron_b_06n10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -868,7 +854,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VI: Conclusione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/075_boccaccio_decameron_b_06con.mp3', 'VI: Conclusione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/075_boccaccio_decameron_b_06con.mp3" data-chapter-title="VI: Conclusione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/075_boccaccio_decameron_b_06con.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -877,7 +863,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VII: Introduzione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/076_boccaccio_decameron_b_07int.mp3', 'VII: Introduzione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/076_boccaccio_decameron_b_07int.mp3" data-chapter-title="VII: Introduzione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/076_boccaccio_decameron_b_07int.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -886,7 +872,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VII, 1: L&#x27;esorcismo di Tessa</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/077_boccaccio_decameron_b_07n01.mp3', 'VII, 1: L&#x27;esorcismo di Tessa')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/077_boccaccio_decameron_b_07n01.mp3" data-chapter-title="VII, 1: L&#x27;esorcismo di Tessa">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/077_boccaccio_decameron_b_07n01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -895,7 +881,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VII, 2: Peronella</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/078_boccaccio_decameron_b_07n02.mp3', 'VII, 2: Peronella')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/078_boccaccio_decameron_b_07n02.mp3" data-chapter-title="VII, 2: Peronella">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/078_boccaccio_decameron_b_07n02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -904,7 +890,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VII, 3: Frate Rinaldo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/079_boccaccio_decameron_b_07n03.mp3', 'VII, 3: Frate Rinaldo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/079_boccaccio_decameron_b_07n03.mp3" data-chapter-title="VII, 3: Frate Rinaldo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/079_boccaccio_decameron_b_07n03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -913,7 +899,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VII, 4: Tofano</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/080_boccaccio_decameron_b_07n04.mp3', 'VII, 4: Tofano')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/080_boccaccio_decameron_b_07n04.mp3" data-chapter-title="VII, 4: Tofano">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/080_boccaccio_decameron_b_07n04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -922,7 +908,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VII, 5: L&#x27;amante sul tetto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/081_boccaccio_decameron_b_07n05.mp3', 'VII, 5: L&#x27;amante sul tetto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/081_boccaccio_decameron_b_07n05.mp3" data-chapter-title="VII, 5: L&#x27;amante sul tetto">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/081_boccaccio_decameron_b_07n05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -931,7 +917,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VII, 6: Isabella</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/082_boccaccio_decameron_b_07n06.mp3', 'VII, 6: Isabella')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/082_boccaccio_decameron_b_07n06.mp3" data-chapter-title="VII, 6: Isabella">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/082_boccaccio_decameron_b_07n06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -940,7 +926,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VII, 7: Beatrice</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/083_boccaccio_decameron_b_07n07.mp3', 'VII, 7: Beatrice')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/083_boccaccio_decameron_b_07n07.mp3" data-chapter-title="VII, 7: Beatrice">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/083_boccaccio_decameron_b_07n07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -949,7 +935,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VII, 8: Sismonda</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/084_boccaccio_decameron_b_07n08.mp3', 'VII, 8: Sismonda')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/084_boccaccio_decameron_b_07n08.mp3" data-chapter-title="VII, 8: Sismonda">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/084_boccaccio_decameron_b_07n08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -958,7 +944,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VII, 9: Lidia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">30 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/085_boccaccio_decameron_b_07n09.mp3', 'VII, 9: Lidia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/085_boccaccio_decameron_b_07n09.mp3" data-chapter-title="VII, 9: Lidia">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/085_boccaccio_decameron_b_07n09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -967,7 +953,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VII, 10: Le comari dei senesi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/086_boccaccio_decameron_b_07n10.mp3', 'VII, 10: Le comari dei senesi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/086_boccaccio_decameron_b_07n10.mp3" data-chapter-title="VII, 10: Le comari dei senesi">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/086_boccaccio_decameron_b_07n10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -976,7 +962,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VII: Conclusione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/087_boccaccio_decameron_b_07con.mp3', 'VII: Conclusione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/087_boccaccio_decameron_b_07con.mp3" data-chapter-title="VII: Conclusione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/087_boccaccio_decameron_b_07con.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -985,7 +971,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VIII: Introduzione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/088_boccaccio_decameron_b_08int.mp3', 'VIII: Introduzione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/088_boccaccio_decameron_b_08int.mp3" data-chapter-title="VIII: Introduzione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/088_boccaccio_decameron_b_08int.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -994,7 +980,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VIII, 1: Gulfardo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/089_boccaccio_decameron_b_08n01.mp3', 'VIII, 1: Gulfardo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/089_boccaccio_decameron_b_08n01.mp3" data-chapter-title="VIII, 1: Gulfardo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/089_boccaccio_decameron_b_08n01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1003,7 +989,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VIII, 2: Il prete di Varlungo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/090_boccaccio_decameron_b_08n02.mp3', 'VIII, 2: Il prete di Varlungo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/090_boccaccio_decameron_b_08n02.mp3" data-chapter-title="VIII, 2: Il prete di Varlungo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/090_boccaccio_decameron_b_08n02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1012,7 +998,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VIII: Calandrino e l&#x27;elitropia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">25 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/091_boccaccio_decameron_b_08n03.mp3', 'VIII: Calandrino e l&#x27;elitropia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/091_boccaccio_decameron_b_08n03.mp3" data-chapter-title="VIII: Calandrino e l&#x27;elitropia">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/091_boccaccio_decameron_b_08n03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1021,7 +1007,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VIII, 4: La Ciutazza</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/092_boccaccio_decameron_b_08n04.mp3', 'VIII, 4: La Ciutazza')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/092_boccaccio_decameron_b_08n04.mp3" data-chapter-title="VIII, 4: La Ciutazza">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/092_boccaccio_decameron_b_08n04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1030,7 +1016,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VIII, 5: Le brache del giudice</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/093_boccaccio_decameron_b_08n05.mp3', 'VIII, 5: Le brache del giudice')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/093_boccaccio_decameron_b_08n05.mp3" data-chapter-title="VIII, 5: Le brache del giudice">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/093_boccaccio_decameron_b_08n05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1039,7 +1025,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VIII, 6: Calandrino e il porco rubato</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/094_boccaccio_decameron_b_08n06.mp3', 'VIII, 6: Calandrino e il porco rubato')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/094_boccaccio_decameron_b_08n06.mp3" data-chapter-title="VIII, 6: Calandrino e il porco rubato">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/094_boccaccio_decameron_b_08n06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1048,7 +1034,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VIII, 7: Elena e il dotto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 h 9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/095_boccaccio_decameron_b_08n07.mp3', 'VIII, 7: Elena e il dotto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/095_boccaccio_decameron_b_08n07.mp3" data-chapter-title="VIII, 7: Elena e il dotto">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/095_boccaccio_decameron_b_08n07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1057,7 +1043,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VIII, 8: Le mogli in comune</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/096_boccaccio_decameron_b_08n08.mp3', 'VIII, 8: Le mogli in comune')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/096_boccaccio_decameron_b_08n08.mp3" data-chapter-title="VIII, 8: Le mogli in comune">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/096_boccaccio_decameron_b_08n08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1066,7 +1052,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VIII, 9: Maestro Simone</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">46 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/097_boccaccio_decameron_b_08n09.mp3', 'VIII, 9: Maestro Simone')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/097_boccaccio_decameron_b_08n09.mp3" data-chapter-title="VIII, 9: Maestro Simone">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/097_boccaccio_decameron_b_08n09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1075,7 +1061,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VIII, 10: Salabaetto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">33 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/098_boccaccio_decameron_b_08n10.mp3', 'VIII, 10: Salabaetto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/098_boccaccio_decameron_b_08n10.mp3" data-chapter-title="VIII, 10: Salabaetto">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/098_boccaccio_decameron_b_08n10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1084,7 +1070,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VIII: Conclusione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/099_boccaccio_decameron_b_08con.mp3', 'VIII: Conclusione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/099_boccaccio_decameron_b_08con.mp3" data-chapter-title="VIII: Conclusione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/099_boccaccio_decameron_b_08con.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1093,7 +1079,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IX: Introduzione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/100_boccaccio_decameron_b_09int.mp3', 'IX: Introduzione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/100_boccaccio_decameron_b_09int.mp3" data-chapter-title="IX: Introduzione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/100_boccaccio_decameron_b_09int.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1102,7 +1088,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IX, 1: Madonna Francesca</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/101_boccaccio_decameron_b_09n01.mp3', 'IX, 1: Madonna Francesca')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/101_boccaccio_decameron_b_09n01.mp3" data-chapter-title="IX, 1: Madonna Francesca">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/101_boccaccio_decameron_b_09n01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1111,7 +1097,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IX, 1: I mutandoni in capo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/102_boccaccio_decameron_b_09n02.mp3', 'IX, 1: I mutandoni in capo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/102_boccaccio_decameron_b_09n02.mp3" data-chapter-title="IX, 1: I mutandoni in capo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/102_boccaccio_decameron_b_09n02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1120,7 +1106,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IX, 3: La gravidanza di Calandrino</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/103_boccaccio_decameron_b_09n03.mp3', 'IX, 3: La gravidanza di Calandrino')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/103_boccaccio_decameron_b_09n03.mp3" data-chapter-title="IX, 3: La gravidanza di Calandrino">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/103_boccaccio_decameron_b_09n03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1129,7 +1115,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IX, 4: Cecco Angiolieri</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/104_boccaccio_decameron_b_09n04.mp3', 'IX, 4: Cecco Angiolieri')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/104_boccaccio_decameron_b_09n04.mp3" data-chapter-title="IX, 4: Cecco Angiolieri">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/104_boccaccio_decameron_b_09n04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1138,7 +1124,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IX, 5: Calandrino innamorato</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/105_boccaccio_decameron_b_09n05.mp3', 'IX, 5: Calandrino innamorato')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/105_boccaccio_decameron_b_09n05.mp3" data-chapter-title="IX, 5: Calandrino innamorato">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/105_boccaccio_decameron_b_09n05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1147,7 +1133,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IX, 6: L&#x27;alberguccio medievale</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/106_boccaccio_decameron_b_09n06.mp3', 'IX, 6: L&#x27;alberguccio medievale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/106_boccaccio_decameron_b_09n06.mp3" data-chapter-title="IX, 6: L&#x27;alberguccio medievale">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/106_boccaccio_decameron_b_09n06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1156,7 +1142,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IX, 7: Il sogno del lupo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/107_boccaccio_decameron_b_09n07.mp3', 'IX, 7: Il sogno del lupo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/107_boccaccio_decameron_b_09n07.mp3" data-chapter-title="IX, 7: Il sogno del lupo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/107_boccaccio_decameron_b_09n07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1165,7 +1151,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IX, 8: Ciacco</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/108_boccaccio_decameron_b_09n08.mp3', 'IX, 8: Ciacco')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/108_boccaccio_decameron_b_09n08.mp3" data-chapter-title="IX, 8: Ciacco">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/108_boccaccio_decameron_b_09n08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1174,7 +1160,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IX, 9: I consigli di Salomone</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/109_boccaccio_decameron_b_09n09.mp3', 'IX, 9: I consigli di Salomone')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/109_boccaccio_decameron_b_09n09.mp3" data-chapter-title="IX, 9: I consigli di Salomone">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/109_boccaccio_decameron_b_09n09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1183,7 +1169,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IX, 10: L&#x27;incantesimo della cavalla</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/110_boccaccio_decameron_b_09n10.mp3', 'IX, 10: L&#x27;incantesimo della cavalla')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/110_boccaccio_decameron_b_09n10.mp3" data-chapter-title="IX, 10: L&#x27;incantesimo della cavalla">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/110_boccaccio_decameron_b_09n10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1192,7 +1178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IX: Conclusione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/111_boccaccio_decameron_b_09con.mp3', 'IX: Conclusione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/111_boccaccio_decameron_b_09con.mp3" data-chapter-title="IX: Conclusione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/111_boccaccio_decameron_b_09con.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1201,7 +1187,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">X: Introduzione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/112_boccaccio_decameron_b_10int.mp3', 'X: Introduzione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/112_boccaccio_decameron_b_10int.mp3" data-chapter-title="X: Introduzione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/112_boccaccio_decameron_b_10int.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1210,7 +1196,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">X, 1: La fortuna</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/113_boccaccio_decameron_b_10n01.mp3', 'X, 1: La fortuna')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/113_boccaccio_decameron_b_10n01.mp3" data-chapter-title="X, 1: La fortuna">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/113_boccaccio_decameron_b_10n01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1219,7 +1205,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">X, 2: Ghino di Tacco</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/114_boccaccio_decameron_b_10n02.mp3', 'X, 2: Ghino di Tacco')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/114_boccaccio_decameron_b_10n02.mp3" data-chapter-title="X, 2: Ghino di Tacco">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/114_boccaccio_decameron_b_10n02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1228,7 +1214,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">X, 3: Natan e Mitridanes</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/115_boccaccio_decameron_b_10n03.mp3', 'X, 3: Natan e Mitridanes')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/115_boccaccio_decameron_b_10n03.mp3" data-chapter-title="X, 3: Natan e Mitridanes">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/115_boccaccio_decameron_b_10n03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1237,7 +1223,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">X, 4: Gentile</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/116_boccaccio_decameron_b_10n04.mp3', 'X, 4: Gentile')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/116_boccaccio_decameron_b_10n04.mp3" data-chapter-title="X, 4: Gentile">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/116_boccaccio_decameron_b_10n04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1246,7 +1232,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">X, 5: Dianora</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/117_boccaccio_decameron_b_10n05.mp3', 'X, 5: Dianora')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/117_boccaccio_decameron_b_10n05.mp3" data-chapter-title="X, 5: Dianora">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/117_boccaccio_decameron_b_10n05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1255,7 +1241,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">X, 6: Le piccole fate di re Carlo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/118_boccaccio_decameron_b_10n06.mp3', 'X, 6: Le piccole fate di re Carlo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/118_boccaccio_decameron_b_10n06.mp3" data-chapter-title="X, 6: Le piccole fate di re Carlo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/118_boccaccio_decameron_b_10n06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1264,7 +1250,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">X, 7: La Lisa innamorata di re Pietro</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/119_boccaccio_decameron_b_10n07.mp3', 'X, 7: La Lisa innamorata di re Pietro')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/119_boccaccio_decameron_b_10n07.mp3" data-chapter-title="X, 7: La Lisa innamorata di re Pietro">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/119_boccaccio_decameron_b_10n07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1273,7 +1259,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">X, 8: Effetti dell&#x27;amicizia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">54 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/120_boccaccio_decameron_b_10n08.mp3', 'X, 8: Effetti dell&#x27;amicizia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/120_boccaccio_decameron_b_10n08.mp3" data-chapter-title="X, 8: Effetti dell&#x27;amicizia">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/120_boccaccio_decameron_b_10n08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1282,7 +1268,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">X, 9: Torello e il Saladino</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">54 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/121_boccaccio_decameron_b_10n09.mp3', 'X, 9: Torello e il Saladino')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/121_boccaccio_decameron_b_10n09.mp3" data-chapter-title="X, 9: Torello e il Saladino">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/121_boccaccio_decameron_b_10n09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1291,7 +1277,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">X, 10: Griselda</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">34 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/122_boccaccio_decameron_b_10n10.mp3', 'X, 10: Griselda')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/122_boccaccio_decameron_b_10n10.mp3" data-chapter-title="X, 10: Griselda">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/122_boccaccio_decameron_b_10n10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1300,7 +1286,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">X: conclusione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/123_boccaccio_decameron_b_10con.mp3', 'X: conclusione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/123_boccaccio_decameron_b_10con.mp3" data-chapter-title="X: conclusione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/123_boccaccio_decameron_b_10con.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1309,7 +1295,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Conclusione del libro</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/124_boccaccio_decameron_b_concl.mp3', 'Conclusione del libro')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/124_boccaccio_decameron_b_concl.mp3" data-chapter-title="Conclusione del libro">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/boccaccio/decameron_branca/mp3/124_boccaccio_decameron_b_concl.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

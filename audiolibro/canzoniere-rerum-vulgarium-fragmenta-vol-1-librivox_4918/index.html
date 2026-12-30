@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_001_petrarca_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">001 - Voi ch&#x27;ascoltate in rime sparse il suono</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_001_petrarca_64kb.mp3', '001 - Voi ch&#x27;ascoltate in rime sparse il suono')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_001_petrarca_64kb.mp3" data-chapter-title="001 - Voi ch&#x27;ascoltate in rime sparse il suono">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_001_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">002 - Per fare una leggiadra sua vendetta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_002_petrarca_64kb.mp3', '002 - Per fare una leggiadra sua vendetta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_002_petrarca_64kb.mp3" data-chapter-title="002 - Per fare una leggiadra sua vendetta">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_002_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">003 - Era il giorno ch&#x27;al sol si scoloraro</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_003_petrarca_64kb.mp3', '003 - Era il giorno ch&#x27;al sol si scoloraro')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_003_petrarca_64kb.mp3" data-chapter-title="003 - Era il giorno ch&#x27;al sol si scoloraro">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_003_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">004 - Que&#x27; ch&#x27;infinita providentia et arte</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_004_petrarca_64kb.mp3', '004 - Que&#x27; ch&#x27;infinita providentia et arte')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_004_petrarca_64kb.mp3" data-chapter-title="004 - Que&#x27; ch&#x27;infinita providentia et arte">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_004_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">005 - Quando io movo i sospiri a chiamar voi,</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_005_petrarca_64kb.mp3', '005 - Quando io movo i sospiri a chiamar voi,')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_005_petrarca_64kb.mp3" data-chapter-title="005 - Quando io movo i sospiri a chiamar voi,">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_005_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">006 - S</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_006_petrarca_64kb.mp3', '006 - S')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_006_petrarca_64kb.mp3" data-chapter-title="006 - S">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_006_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">007 - La gola e</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_007_petrarca_64kb.mp3', '007 - La gola e')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_007_petrarca_64kb.mp3" data-chapter-title="007 - La gola e">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_007_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">008 - A pie</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_008_petrarca_64kb.mp3', '008 - A pie')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_008_petrarca_64kb.mp3" data-chapter-title="008 - A pie">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_008_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">009 - Quando</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_009_petrarca_64kb.mp3', '009 - Quando')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_009_petrarca_64kb.mp3" data-chapter-title="009 - Quando">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_009_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">010 - Glor</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_010_petrarca_64kb.mp3', '010 - Glor')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_010_petrarca_64kb.mp3" data-chapter-title="010 - Glor">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_010_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">011 - Lassare il velo o per sole o per ombra,</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_011_petrarca_64kb.mp3', '011 - Lassare il velo o per sole o per ombra,')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_011_petrarca_64kb.mp3" data-chapter-title="011 - Lassare il velo o per sole o per ombra,">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_011_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">012 - Se la mia vita da l</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_012_petrarca_64kb.mp3', '012 - Se la mia vita da l')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_012_petrarca_64kb.mp3" data-chapter-title="012 - Se la mia vita da l">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_012_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">013 - Quando fra l</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_013_petrarca_64kb.mp3', '013 - Quando fra l')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_013_petrarca_64kb.mp3" data-chapter-title="013 - Quando fra l">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_013_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">014 - Occhi miei lassi, mentre ch</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_014_petrarca_64kb.mp3', '014 - Occhi miei lassi, mentre ch')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_014_petrarca_64kb.mp3" data-chapter-title="014 - Occhi miei lassi, mentre ch">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_014_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">015 - Io mi rivolgo indietro a ciascun passo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_015_petrarca_64kb.mp3', '015 - Io mi rivolgo indietro a ciascun passo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_015_petrarca_64kb.mp3" data-chapter-title="015 - Io mi rivolgo indietro a ciascun passo">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_015_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">016 - Movesi il vecchierel canuto et biancho</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_016_petrarca_64kb.mp3', '016 - Movesi il vecchierel canuto et biancho')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_016_petrarca_64kb.mp3" data-chapter-title="016 - Movesi il vecchierel canuto et biancho">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_016_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">017 - Piovonmi amare lagrime dal viso</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_017_petrarca_64kb.mp3', '017 - Piovonmi amare lagrime dal viso')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_017_petrarca_64kb.mp3" data-chapter-title="017 - Piovonmi amare lagrime dal viso">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_017_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">018 - Quand</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_018_petrarca_64kb.mp3', '018 - Quand')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_018_petrarca_64kb.mp3" data-chapter-title="018 - Quand">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_018_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">019 - Son animali al mondo de s</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_019_petrarca_64kb.mp3', '019 - Son animali al mondo de s')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_019_petrarca_64kb.mp3" data-chapter-title="019 - Son animali al mondo de s">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_019_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">020 - Vergognando talor ch</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_020_petrarca_64kb.mp3', '020 - Vergognando talor ch')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_020_petrarca_64kb.mp3" data-chapter-title="020 - Vergognando talor ch">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_020_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">021 - Mille f</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_021_petrarca_64kb.mp3', '021 - Mille f')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_021_petrarca_64kb.mp3" data-chapter-title="021 - Mille f">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_021_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">022 - A qualunque animale alberga in terra</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_022_petrarca_64kb.mp3', '022 - A qualunque animale alberga in terra')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_022_petrarca_64kb.mp3" data-chapter-title="022 - A qualunque animale alberga in terra">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_022_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">023 - Nel dolce tempo de la prima etade</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_023_petrarca_64kb.mp3', '023 - Nel dolce tempo de la prima etade')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_023_petrarca_64kb.mp3" data-chapter-title="023 - Nel dolce tempo de la prima etade">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_023_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">024 - Se l</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_024_petrarca_64kb.mp3', '024 - Se l')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_024_petrarca_64kb.mp3" data-chapter-title="024 - Se l">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_024_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">025 - Amor piangeva, et io con lui talvolta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_025_petrarca_64kb.mp3', '025 - Amor piangeva, et io con lui talvolta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_025_petrarca_64kb.mp3" data-chapter-title="025 - Amor piangeva, et io con lui talvolta">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_025_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">026 - Pi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_026_petrarca_64kb.mp3', '026 - Pi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_026_petrarca_64kb.mp3" data-chapter-title="026 - Pi">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_026_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">027 - Il successor di Karlo, che la chioma</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_027_petrarca_64kb.mp3', '027 - Il successor di Karlo, che la chioma')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_027_petrarca_64kb.mp3" data-chapter-title="027 - Il successor di Karlo, che la chioma">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_027_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">028 - O aspectata in ciel beata et bella</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_028_petrarca_64kb.mp3', '028 - O aspectata in ciel beata et bella')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_028_petrarca_64kb.mp3" data-chapter-title="028 - O aspectata in ciel beata et bella">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_028_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">029 - Verdi panni, sanguigni, oscuri o persi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_029_petrarca_64kb.mp3', '029 - Verdi panni, sanguigni, oscuri o persi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_029_petrarca_64kb.mp3" data-chapter-title="029 - Verdi panni, sanguigni, oscuri o persi">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_029_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">030 - Giovene donna sotto un verde lauro</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_030_petrarca_64kb.mp3', '030 - Giovene donna sotto un verde lauro')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_030_petrarca_64kb.mp3" data-chapter-title="030 - Giovene donna sotto un verde lauro">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_030_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">031 - Questa anima gentil che si diparte</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_031_petrarca_64kb.mp3', '031 - Questa anima gentil che si diparte')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_031_petrarca_64kb.mp3" data-chapter-title="031 - Questa anima gentil che si diparte">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_031_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">032 - Quanto pi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_032_petrarca_64kb.mp3', '032 - Quanto pi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_032_petrarca_64kb.mp3" data-chapter-title="032 - Quanto pi">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_032_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">033 - Gi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_033_petrarca_64kb.mp3', '033 - Gi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_033_petrarca_64kb.mp3" data-chapter-title="033 - Gi">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_033_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -499,7 +485,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">034 - Apollo, s</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_034_petrarca_64kb.mp3', '034 - Apollo, s')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_034_petrarca_64kb.mp3" data-chapter-title="034 - Apollo, s">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_034_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -508,7 +494,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">035 - Solo et pensoso i pi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_035_petrarca_64kb.mp3', '035 - Solo et pensoso i pi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_035_petrarca_64kb.mp3" data-chapter-title="035 - Solo et pensoso i pi">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_035_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -517,7 +503,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">036 - S</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_036_petrarca_64kb.mp3', '036 - S')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_036_petrarca_64kb.mp3" data-chapter-title="036 - S">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_036_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -526,7 +512,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">037 - S</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_037_petrarca_64kb.mp3', '037 - S')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_037_petrarca_64kb.mp3" data-chapter-title="037 - S">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_037_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -535,7 +521,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">038 - Orso, e</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_038_petrarca_64kb.mp3', '038 - Orso, e')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_038_petrarca_64kb.mp3" data-chapter-title="038 - Orso, e">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_038_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -544,7 +530,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">039 - Io temo s</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_039_petrarca_64kb.mp3', '039 - Io temo s')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_039_petrarca_64kb.mp3" data-chapter-title="039 - Io temo s">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_039_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -553,7 +539,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">040 - S</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_040_petrarca_64kb.mp3', '040 - S')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_040_petrarca_64kb.mp3" data-chapter-title="040 - S">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_040_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -562,7 +548,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">041 - Quando dal proprio sito si rimove</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_041_petrarca_64kb.mp3', '041 - Quando dal proprio sito si rimove')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_041_petrarca_64kb.mp3" data-chapter-title="041 - Quando dal proprio sito si rimove">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_041_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -571,7 +557,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">042 - Ma poi che</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_042_petrarca_64kb.mp3', '042 - Ma poi che')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_042_petrarca_64kb.mp3" data-chapter-title="042 - Ma poi che">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_042_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -580,7 +566,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">043 - Il figliuol di Latona avea gi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_043_petrarca_64kb.mp3', '043 - Il figliuol di Latona avea gi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_043_petrarca_64kb.mp3" data-chapter-title="043 - Il figliuol di Latona avea gi">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_043_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -589,7 +575,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">044 - Que</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_044_petrarca_64kb.mp3', '044 - Que')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_044_petrarca_64kb.mp3" data-chapter-title="044 - Que">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_044_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -598,7 +584,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">045 - Il mio adversario in cui veder solete</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_045_petrarca_64kb.mp3', '045 - Il mio adversario in cui veder solete')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_045_petrarca_64kb.mp3" data-chapter-title="045 - Il mio adversario in cui veder solete">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_045_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -607,7 +593,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">046 - L</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_046_petrarca_64kb.mp3', '046 - L')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_046_petrarca_64kb.mp3" data-chapter-title="046 - L">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_046_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -616,7 +602,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">047 - Io sentia dentr</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_047_petrarca_64kb.mp3', '047 - Io sentia dentr')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_047_petrarca_64kb.mp3" data-chapter-title="047 - Io sentia dentr">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_047_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -625,7 +611,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">048 - Se mai foco per foco non si spense</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_048_petrarca_64kb.mp3', '048 - Se mai foco per foco non si spense')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_048_petrarca_64kb.mp3" data-chapter-title="048 - Se mai foco per foco non si spense">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_048_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -634,7 +620,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">049 - Perch</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_049_petrarca_64kb.mp3', '049 - Perch')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_049_petrarca_64kb.mp3" data-chapter-title="049 - Perch">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_049_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -643,7 +629,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">050 - Ne la stagion che</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_050_petrarca_64kb.mp3', '050 - Ne la stagion che')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_050_petrarca_64kb.mp3" data-chapter-title="050 - Ne la stagion che">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_050_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -652,7 +638,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">051 . Poco era ad appressarsi agli occhi miei</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_051_petrarca_64kb.mp3', '051 . Poco era ad appressarsi agli occhi miei')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_051_petrarca_64kb.mp3" data-chapter-title="051 . Poco era ad appressarsi agli occhi miei">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_051_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -661,7 +647,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">052 - Non al suo amante pi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_052_petrarca_64kb.mp3', '052 - Non al suo amante pi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_052_petrarca_64kb.mp3" data-chapter-title="052 - Non al suo amante pi">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_052_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -670,7 +656,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">053 - Spirto gentil, che quelle membra reggi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_053_petrarca_64kb.mp3', '053 - Spirto gentil, che quelle membra reggi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_053_petrarca_64kb.mp3" data-chapter-title="053 - Spirto gentil, che quelle membra reggi">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_053_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -679,7 +665,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">054 - Perch</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_054_petrarca_64kb.mp3', '054 - Perch')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_054_petrarca_64kb.mp3" data-chapter-title="054 - Perch">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_054_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -688,7 +674,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">055 - Quel foco ch</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_055_petrarca_64kb.mp3', '055 - Quel foco ch')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_055_petrarca_64kb.mp3" data-chapter-title="055 - Quel foco ch">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_055_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -697,7 +683,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">056 - Se col cieco desir che</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_056_petrarca_64kb.mp3', '056 - Se col cieco desir che')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_056_petrarca_64kb.mp3" data-chapter-title="056 - Se col cieco desir che">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_056_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -706,7 +692,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">057 - Mie venture al venir son tarde et pigre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_057_petrarca_64kb.mp3', '057 - Mie venture al venir son tarde et pigre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_057_petrarca_64kb.mp3" data-chapter-title="057 - Mie venture al venir son tarde et pigre">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_057_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -715,7 +701,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">058 - La guancia che fu gi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_058_petrarca_64kb.mp3', '058 - La guancia che fu gi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_058_petrarca_64kb.mp3" data-chapter-title="058 - La guancia che fu gi">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_058_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -724,7 +710,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">059 - Perch</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_059_petrarca_64kb.mp3', '059 - Perch')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_059_petrarca_64kb.mp3" data-chapter-title="059 - Perch">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_059_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -733,7 +719,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">060 - L&#x27;arbor gentil che forte amai molt&#x27;anni</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_060_petrarca_64kb.mp3', '060 - L&#x27;arbor gentil che forte amai molt&#x27;anni')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_060_petrarca_64kb.mp3" data-chapter-title="060 - L&#x27;arbor gentil che forte amai molt&#x27;anni">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_060_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -742,7 +728,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">061 - Benedetto sia &#x27;l giorno, e &#x27;l mese, e l&#x27;anno</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_061_petrarca_64kb.mp3', '061 - Benedetto sia &#x27;l giorno, e &#x27;l mese, e l&#x27;anno')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_061_petrarca_64kb.mp3" data-chapter-title="061 - Benedetto sia &#x27;l giorno, e &#x27;l mese, e l&#x27;anno">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_061_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -751,7 +737,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">062 - Padre del ciel, dopo i perduti giorni</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_062_petrarca_64kb.mp3', '062 - Padre del ciel, dopo i perduti giorni')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_062_petrarca_64kb.mp3" data-chapter-title="062 - Padre del ciel, dopo i perduti giorni">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_062_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -760,7 +746,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">063 - Volgendo gli occhi al mio novo colore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_063_petrarca_64kb.mp3', '063 - Volgendo gli occhi al mio novo colore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_063_petrarca_64kb.mp3" data-chapter-title="063 - Volgendo gli occhi al mio novo colore">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_063_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -769,7 +755,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">064 - Se voi poteste per turbati segni</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_064_petrarca_64kb.mp3', '064 - Se voi poteste per turbati segni')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_064_petrarca_64kb.mp3" data-chapter-title="064 - Se voi poteste per turbati segni">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_064_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -778,7 +764,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">065 - Lasso, che mal accorto fui da prima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_065_petrarca_64kb.mp3', '065 - Lasso, che mal accorto fui da prima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_065_petrarca_64kb.mp3" data-chapter-title="065 - Lasso, che mal accorto fui da prima">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_065_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -787,7 +773,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">066 - L&#x27;aere gravato, et l&#x27;importuna nebbia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_066_petrarca_64kb.mp3', '066 - L&#x27;aere gravato, et l&#x27;importuna nebbia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_066_petrarca_64kb.mp3" data-chapter-title="066 - L&#x27;aere gravato, et l&#x27;importuna nebbia">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_066_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -796,7 +782,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">067 - Del mar Tirreno a la sinistra riva</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_067_petrarca_64kb.mp3', '067 - Del mar Tirreno a la sinistra riva')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_067_petrarca_64kb.mp3" data-chapter-title="067 - Del mar Tirreno a la sinistra riva">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_067_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -805,7 +791,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">068 - L</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_068_petrarca_64kb.mp3', '068 - L')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_068_petrarca_64kb.mp3" data-chapter-title="068 - L">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_068_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -814,7 +800,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">069 - Ben sapeva io che natural consiglio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_069_petrarca_64kb.mp3', '069 - Ben sapeva io che natural consiglio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_069_petrarca_64kb.mp3" data-chapter-title="069 - Ben sapeva io che natural consiglio">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_069_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -823,7 +809,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">070 - Lasso me, ch</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_070_petrarca_64kb.mp3', '070 - Lasso me, ch')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_070_petrarca_64kb.mp3" data-chapter-title="070 - Lasso me, ch">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_070_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -832,7 +818,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">071 - Perch</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_071_petrarca_64kb.mp3', '071 - Perch')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_071_petrarca_64kb.mp3" data-chapter-title="071 - Perch">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_071_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -841,7 +827,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">072 - Gentil mia donna, i&#x27; veggio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_072_petrarca_64kb.mp3', '072 - Gentil mia donna, i&#x27; veggio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_072_petrarca_64kb.mp3" data-chapter-title="072 - Gentil mia donna, i&#x27; veggio">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_072_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -850,7 +836,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">073 - Poi che per mio destino</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_073_petrarca_64kb.mp3', '073 - Poi che per mio destino')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_073_petrarca_64kb.mp3" data-chapter-title="073 - Poi che per mio destino">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_073_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -859,7 +845,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">074 - Io son gi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_074_petrarca_64kb.mp3', '074 - Io son gi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_074_petrarca_64kb.mp3" data-chapter-title="074 - Io son gi">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_074_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -868,7 +854,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">075 - I begli occhi ond</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_075_petrarca_64kb.mp3', '075 - I begli occhi ond')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_075_petrarca_64kb.mp3" data-chapter-title="075 - I begli occhi ond">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_075_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -877,7 +863,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">076 - Amor con sue promesse lusingando</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_076_petrarca_64kb.mp3', '076 - Amor con sue promesse lusingando')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_076_petrarca_64kb.mp3" data-chapter-title="076 - Amor con sue promesse lusingando">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_076_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -886,7 +872,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">077 - Per mirar Policleto a prova fiso</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_077_petrarca_64kb.mp3', '077 - Per mirar Policleto a prova fiso')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_077_petrarca_64kb.mp3" data-chapter-title="077 - Per mirar Policleto a prova fiso">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_077_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -895,7 +881,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">078 - Quando giunse a Simon l</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_078_petrarca_64kb.mp3', '078 - Quando giunse a Simon l')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_078_petrarca_64kb.mp3" data-chapter-title="078 - Quando giunse a Simon l">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_078_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -904,7 +890,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">079 - S</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_079_petrarca_64kb.mp3', '079 - S')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_079_petrarca_64kb.mp3" data-chapter-title="079 - S">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_079_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -913,7 +899,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">080 - Chi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_080_petrarca_64kb.mp3', '080 - Chi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_080_petrarca_64kb.mp3" data-chapter-title="080 - Chi">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_080_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -922,7 +908,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">081 - Io son s</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_081_petrarca_64kb.mp3', '081 - Io son s')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_081_petrarca_64kb.mp3" data-chapter-title="081 - Io son s">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_081_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -931,7 +917,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">082 - Io non fu</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_082_petrarca_64kb.mp3', '082 - Io non fu')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_082_petrarca_64kb.mp3" data-chapter-title="082 - Io non fu">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_082_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -940,7 +926,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">083 - Se bianche non son prima ambe le tempie</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_083_petrarca_64kb.mp3', '083 - Se bianche non son prima ambe le tempie')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_083_petrarca_64kb.mp3" data-chapter-title="083 - Se bianche non son prima ambe le tempie">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_083_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -949,7 +935,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">084 - Occhi piangete: accompagnate il core</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_084_petrarca_64kb.mp3', '084 - Occhi piangete: accompagnate il core')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_084_petrarca_64kb.mp3" data-chapter-title="084 - Occhi piangete: accompagnate il core">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_084_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -958,7 +944,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">085 - Io amai sempre, et amo forte anchora</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_085_petrarca_64kb.mp3', '085 - Io amai sempre, et amo forte anchora')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_085_petrarca_64kb.mp3" data-chapter-title="085 - Io amai sempre, et amo forte anchora">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_085_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -967,7 +953,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">086 - Io avr</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_086_petrarca_64kb.mp3', '086 - Io avr')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_086_petrarca_64kb.mp3" data-chapter-title="086 - Io avr">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_086_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -976,7 +962,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">087 - S</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_087_petrarca_64kb.mp3', '087 - S')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_087_petrarca_64kb.mp3" data-chapter-title="087 - S">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_087_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -985,7 +971,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">088 - Poi che mia speme</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_088_petrarca_64kb.mp3', '088 - Poi che mia speme')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_088_petrarca_64kb.mp3" data-chapter-title="088 - Poi che mia speme">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_088_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -994,7 +980,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">089 - Fuggendo la pregione ove Amor m</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_089_petrarca_64kb.mp3', '089 - Fuggendo la pregione ove Amor m')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_089_petrarca_64kb.mp3" data-chapter-title="089 - Fuggendo la pregione ove Amor m">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_089_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1003,7 +989,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">090 - Erano i capei d</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_090_petrarca_64kb.mp3', '090 - Erano i capei d')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_090_petrarca_64kb.mp3" data-chapter-title="090 - Erano i capei d">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_090_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1012,7 +998,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">091 - La bella donna che cotanto amavi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_091_petrarca_64kb.mp3', '091 - La bella donna che cotanto amavi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_091_petrarca_64kb.mp3" data-chapter-title="091 - La bella donna che cotanto amavi">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_091_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1021,7 +1007,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">092 - Piangete, donne, et con voi pianga Amore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_092_petrarca_64kb.mp3', '092 - Piangete, donne, et con voi pianga Amore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_092_petrarca_64kb.mp3" data-chapter-title="092 - Piangete, donne, et con voi pianga Amore">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_092_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1030,7 +1016,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">093 - Pi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_093_petrarca_64kb.mp3', '093 - Pi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_093_petrarca_64kb.mp3" data-chapter-title="093 - Pi">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_093_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1039,7 +1025,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">094 - Quando giugne per gli occhi al cor profondo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_094_petrarca_64kb.mp3', '094 - Quando giugne per gli occhi al cor profondo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_094_petrarca_64kb.mp3" data-chapter-title="094 - Quando giugne per gli occhi al cor profondo">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_094_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1048,7 +1034,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">095 - Cos</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_095_petrarca_64kb.mp3', '095 - Cos')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_095_petrarca_64kb.mp3" data-chapter-title="095 - Cos">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_095_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1057,7 +1043,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">096 - Io son de l</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_096_petrarca_64kb.mp3', '096 - Io son de l')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_096_petrarca_64kb.mp3" data-chapter-title="096 - Io son de l">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_096_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1066,7 +1052,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">097 - Ahi, bella libert</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_097_petrarca_64kb.mp3', '097 - Ahi, bella libert')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_097_petrarca_64kb.mp3" data-chapter-title="097 - Ahi, bella libert">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_097_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1075,7 +1061,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">098 - Orso, al vostro destrier si p</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_098_petrarca_64kb.mp3', '098 - Orso, al vostro destrier si p')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_098_petrarca_64kb.mp3" data-chapter-title="098 - Orso, al vostro destrier si p">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_098_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1084,7 +1070,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">099 - Poi che voi et io pi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_099_petrarca_64kb.mp3', '099 - Poi che voi et io pi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_099_petrarca_64kb.mp3" data-chapter-title="099 - Poi che voi et io pi">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_099_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1093,7 +1079,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">100 - Quella fenestra ove l</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_100_petrarca_64kb.mp3', '100 - Quella fenestra ove l')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_100_petrarca_64kb.mp3" data-chapter-title="100 - Quella fenestra ove l">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_100_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1102,7 +1088,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">101 - Lasso, ben so che dolorose prede</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_101_petrarca_64kb.mp3', '101 - Lasso, ben so che dolorose prede')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_101_petrarca_64kb.mp3" data-chapter-title="101 - Lasso, ben so che dolorose prede">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_101_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1111,7 +1097,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">102 - Cesare, poi che</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_102_petrarca_64kb.mp3', '102 - Cesare, poi che')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_102_petrarca_64kb.mp3" data-chapter-title="102 - Cesare, poi che">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_102_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1120,7 +1106,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">103 - Vinse Hanib</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_103_petrarca_64kb.mp3', '103 - Vinse Hanib')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_103_petrarca_64kb.mp3" data-chapter-title="103 - Vinse Hanib">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_103_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1129,7 +1115,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">104 - L</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_104_petrarca_64kb.mp3', '104 - L')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_104_petrarca_64kb.mp3" data-chapter-title="104 - L">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_104_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1138,7 +1124,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">105 - Mai non vo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_105_petrarca_64kb.mp3', '105 - Mai non vo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_105_petrarca_64kb.mp3" data-chapter-title="105 - Mai non vo">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_105_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1147,7 +1133,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">106 - Nova angeletta sovra l</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_106_petrarca_64kb.mp3', '106 - Nova angeletta sovra l')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_106_petrarca_64kb.mp3" data-chapter-title="106 - Nova angeletta sovra l">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_106_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1156,7 +1142,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">107 - Non veggio ove scampar mi possa omai</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_107_petrarca_64kb.mp3', '107 - Non veggio ove scampar mi possa omai')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_107_petrarca_64kb.mp3" data-chapter-title="107 - Non veggio ove scampar mi possa omai">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_107_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1165,7 +1151,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">108 - Aventuroso pi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_108_petrarca_64kb.mp3', '108 - Aventuroso pi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_108_petrarca_64kb.mp3" data-chapter-title="108 - Aventuroso pi">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_108_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1174,7 +1160,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">109 - Lasso, quante f</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_109_petrarca_64kb.mp3', '109 - Lasso, quante f')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_109_petrarca_64kb.mp3" data-chapter-title="109 - Lasso, quante f">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_109_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1183,7 +1169,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">110 - Persequendomi Amor al luogo usato</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_110_petrarca_64kb.mp3', '110 - Persequendomi Amor al luogo usato')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_110_petrarca_64kb.mp3" data-chapter-title="110 - Persequendomi Amor al luogo usato">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_110_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1192,7 +1178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">111 - La donna che</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_111_petrarca_64kb.mp3', '111 - La donna che')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_111_petrarca_64kb.mp3" data-chapter-title="111 - La donna che">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_111_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1201,7 +1187,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">112 - Sennuccio, i</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_112_petrarca_64kb.mp3', '112 - Sennuccio, i')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_112_petrarca_64kb.mp3" data-chapter-title="112 - Sennuccio, i">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_112_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1210,7 +1196,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">113 - Qui dove mezzo son, Sennuccio mio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_113_petrarca_64kb.mp3', '113 - Qui dove mezzo son, Sennuccio mio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_113_petrarca_64kb.mp3" data-chapter-title="113 - Qui dove mezzo son, Sennuccio mio">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_113_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1219,7 +1205,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">114 - De l</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_114_petrarca_64kb.mp3', '114 - De l')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_114_petrarca_64kb.mp3" data-chapter-title="114 - De l">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_114_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1228,7 +1214,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">115 - In mezzo di duo amanti honesta altera</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_115_petrarca_64kb.mp3', '115 - In mezzo di duo amanti honesta altera')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_115_petrarca_64kb.mp3" data-chapter-title="115 - In mezzo di duo amanti honesta altera">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_115_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1237,7 +1223,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">116 - Pien di quella ineffabile dolcezza</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_116_petrarca_64kb.mp3', '116 - Pien di quella ineffabile dolcezza')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_116_petrarca_64kb.mp3" data-chapter-title="116 - Pien di quella ineffabile dolcezza">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_116_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1246,7 +1232,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">117 - Se &#x27;l sasso, ond&#x27;</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_117_petrarca_64kb.mp3', '117 - Se &#x27;l sasso, ond&#x27;')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_117_petrarca_64kb.mp3" data-chapter-title="117 - Se &#x27;l sasso, ond&#x27;">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_117_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1255,7 +1241,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">118 - Rimansi a dietro il sestodecimo anno</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_118_petrarca_64kb.mp3', '118 - Rimansi a dietro il sestodecimo anno')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_118_petrarca_64kb.mp3" data-chapter-title="118 - Rimansi a dietro il sestodecimo anno">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_118_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1264,7 +1250,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">119 - Una donna pi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_119_petrarca_64kb.mp3', '119 - Una donna pi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_119_petrarca_64kb.mp3" data-chapter-title="119 - Una donna pi">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_119_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1273,7 +1259,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">120 - Quelle pietose rime in ch&#x27;io m&#x27;accorsi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_120_petrarca_64kb.mp3', '120 - Quelle pietose rime in ch&#x27;io m&#x27;accorsi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_120_petrarca_64kb.mp3" data-chapter-title="120 - Quelle pietose rime in ch&#x27;io m&#x27;accorsi">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_120_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1282,7 +1268,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">121 - Or vedi, Amor, che giovenetta donna</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_121_petrarca_64kb.mp3', '121 - Or vedi, Amor, che giovenetta donna')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_121_petrarca_64kb.mp3" data-chapter-title="121 - Or vedi, Amor, che giovenetta donna">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_121_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1291,7 +1277,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">122 - Dicesette anni</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_122_petrarca_64kb.mp3', '122 - Dicesette anni')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_122_petrarca_64kb.mp3" data-chapter-title="122 - Dicesette anni">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_122_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1300,7 +1286,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">123 - Quel vago impallidir che</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_123_petrarca_64kb.mp3', '123 - Quel vago impallidir che')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_123_petrarca_64kb.mp3" data-chapter-title="123 - Quel vago impallidir che">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_123_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1309,7 +1295,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">124 - Amor, Fortuna et la mia mente, schiva</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_124_petrarca_64kb.mp3', '124 - Amor, Fortuna et la mia mente, schiva')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_124_petrarca_64kb.mp3" data-chapter-title="124 - Amor, Fortuna et la mia mente, schiva">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_124_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1318,7 +1304,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">125 - Se &#x27;l pensier che mi strugge</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_125_petrarca_64kb.mp3', '125 - Se &#x27;l pensier che mi strugge')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_125_petrarca_64kb.mp3" data-chapter-title="125 - Se &#x27;l pensier che mi strugge">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_125_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1327,7 +1313,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">126 - Chiare, fresche et dolci acque</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_126_petrarca_64kb.mp3', '126 - Chiare, fresche et dolci acque')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_126_petrarca_64kb.mp3" data-chapter-title="126 - Chiare, fresche et dolci acque">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_126_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1336,7 +1322,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">127 - In quella parte dove Amor mi sprona</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_127_petrarca_64kb.mp3', '127 - In quella parte dove Amor mi sprona')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_127_petrarca_64kb.mp3" data-chapter-title="127 - In quella parte dove Amor mi sprona">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_127_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1345,7 +1331,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">128 - Italia mia, bench</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_128_petrarca_64kb.mp3', '128 - Italia mia, bench')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_128_petrarca_64kb.mp3" data-chapter-title="128 - Italia mia, bench">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_128_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1354,7 +1340,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">129 - Di pensier in pensier, di monte in monte</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_129_petrarca_64kb.mp3', '129 - Di pensier in pensier, di monte in monte')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_129_petrarca_64kb.mp3" data-chapter-title="129 - Di pensier in pensier, di monte in monte">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_129_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1363,7 +1349,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">130 - Poi che</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_130_petrarca_64kb.mp3', '130 - Poi che')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_130_petrarca_64kb.mp3" data-chapter-title="130 - Poi che">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_130_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1372,7 +1358,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">131 - Io canterei d</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_131_petrarca_64kb.mp3', '131 - Io canterei d')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_131_petrarca_64kb.mp3" data-chapter-title="131 - Io canterei d">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_131_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1381,7 +1367,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">132 - S&#x27;amor non</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_132_petrarca_64kb.mp3', '132 - S&#x27;amor non')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_132_petrarca_64kb.mp3" data-chapter-title="132 - S&#x27;amor non">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_132_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1390,7 +1376,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">133 - Amor m</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_133_petrarca_64kb.mp3', '133 - Amor m')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_133_petrarca_64kb.mp3" data-chapter-title="133 - Amor m">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_133_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1399,7 +1385,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">134 - Pace non trovo, et non</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_134_petrarca_64kb.mp3', '134 - Pace non trovo, et non')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_134_petrarca_64kb.mp3" data-chapter-title="134 - Pace non trovo, et non">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_134_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1408,7 +1394,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">135 - Qual pi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_135_petrarca_64kb.mp3', '135 - Qual pi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_135_petrarca_64kb.mp3" data-chapter-title="135 - Qual pi">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_135_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1417,7 +1403,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">136 - Fiamma dal ciel su le tue treccie piova</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_136_petrarca_64kb.mp3', '136 - Fiamma dal ciel su le tue treccie piova')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_136_petrarca_64kb.mp3" data-chapter-title="136 - Fiamma dal ciel su le tue treccie piova">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_136_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1426,7 +1412,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">137 - L&#x27;avara Babilonia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_137_petrarca_64kb.mp3', '137 - L&#x27;avara Babilonia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_137_petrarca_64kb.mp3" data-chapter-title="137 - L&#x27;avara Babilonia">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_137_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1435,7 +1421,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">138 - Fontana di dolore, albergo d&#x27;ira</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_138_petrarca_64kb.mp3', '138 - Fontana di dolore, albergo d&#x27;ira')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_138_petrarca_64kb.mp3" data-chapter-title="138 - Fontana di dolore, albergo d&#x27;ira">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_138_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1444,7 +1430,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">139 - Quanto pi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_139_petrarca_64kb.mp3', '139 - Quanto pi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_139_petrarca_64kb.mp3" data-chapter-title="139 - Quanto pi">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_139_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1453,7 +1439,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">140 - Amor, che nel penser mio vive et regna</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_140_petrarca_64kb.mp3', '140 - Amor, che nel penser mio vive et regna')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_140_petrarca_64kb.mp3" data-chapter-title="140 - Amor, che nel penser mio vive et regna">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_140_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1462,7 +1448,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">141 - Come talora al caldo tempo s</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_141_petrarca_64kb.mp3', '141 - Come talora al caldo tempo s')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_141_petrarca_64kb.mp3" data-chapter-title="141 - Come talora al caldo tempo s">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_141_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1471,7 +1457,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">142 - A la dolce ombra de le belle frondi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_142_petrarca_64kb.mp3', '142 - A la dolce ombra de le belle frondi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_142_petrarca_64kb.mp3" data-chapter-title="142 - A la dolce ombra de le belle frondi">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_142_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1480,7 +1466,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">143 - Quand&#x27;io v&#x27;odo parlar s</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_143_petrarca_64kb.mp3', '143 - Quand&#x27;io v&#x27;odo parlar s')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_143_petrarca_64kb.mp3" data-chapter-title="143 - Quand&#x27;io v&#x27;odo parlar s">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_143_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1489,7 +1475,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">144 - N</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_144_petrarca_64kb.mp3', '144 - N')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_144_petrarca_64kb.mp3" data-chapter-title="144 - N">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_144_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1498,7 +1484,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">145 - Ponmi ove</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_145_petrarca_64kb.mp3', '145 - Ponmi ove')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_145_petrarca_64kb.mp3" data-chapter-title="145 - Ponmi ove">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_145_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1507,7 +1493,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">146 - O d</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_146_petrarca_64kb.mp3', '146 - O d')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_146_petrarca_64kb.mp3" data-chapter-title="146 - O d">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_146_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1516,7 +1502,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">147 - Quando &#x27;l voler che con duo sproni ardenti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_147_petrarca_64kb.mp3', '147 - Quando &#x27;l voler che con duo sproni ardenti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_147_petrarca_64kb.mp3" data-chapter-title="147 - Quando &#x27;l voler che con duo sproni ardenti">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_147_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1525,7 +1511,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">148 - Non Tesin, Po, Varo, Arno, Adige et Tebro</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_148_petrarca_64kb.mp3', '148 - Non Tesin, Po, Varo, Arno, Adige et Tebro')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_148_petrarca_64kb.mp3" data-chapter-title="148 - Non Tesin, Po, Varo, Arno, Adige et Tebro">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_148_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1534,7 +1520,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">149 - Di tempo in tempo mi si fa men dura</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_149_petrarca_64kb.mp3', '149 - Di tempo in tempo mi si fa men dura')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_149_petrarca_64kb.mp3" data-chapter-title="149 - Di tempo in tempo mi si fa men dura">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_149_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1543,7 +1529,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">150 - Che fai alma? che pensi? avrem mai pace?</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_150_petrarca_64kb.mp3', '150 - Che fai alma? che pensi? avrem mai pace?')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_150_petrarca_64kb.mp3" data-chapter-title="150 - Che fai alma? che pensi? avrem mai pace?">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_150_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1552,7 +1538,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">151 - Non d&#x27;atra et tempestosa onda marina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_151_petrarca_64kb.mp3', '151 - Non d&#x27;atra et tempestosa onda marina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_151_petrarca_64kb.mp3" data-chapter-title="151 - Non d&#x27;atra et tempestosa onda marina">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_151_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1561,7 +1547,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">152 - Questa humil fera, un cor di tigre o d</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_152_petrarca_64kb.mp3', '152 - Questa humil fera, un cor di tigre o d')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_152_petrarca_64kb.mp3" data-chapter-title="152 - Questa humil fera, un cor di tigre o d">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_152_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1570,7 +1556,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">153 - Ite, caldi sospiri, al freddo core</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_153_petrarca_64kb.mp3', '153 - Ite, caldi sospiri, al freddo core')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_153_petrarca_64kb.mp3" data-chapter-title="153 - Ite, caldi sospiri, al freddo core">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_153_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1579,7 +1565,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">154 - Le stelle, il cielo et gli elementi a prova</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_154_petrarca_64kb.mp3', '154 - Le stelle, il cielo et gli elementi a prova')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_154_petrarca_64kb.mp3" data-chapter-title="154 - Le stelle, il cielo et gli elementi a prova">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_154_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1588,7 +1574,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">155 - Non fur ma</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_155_petrarca_64kb.mp3', '155 - Non fur ma')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_155_petrarca_64kb.mp3" data-chapter-title="155 - Non fur ma">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_155_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1597,7 +1583,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">156 - I&#x27; vidi in terra angelici costumi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_156_petrarca_64kb.mp3', '156 - I&#x27; vidi in terra angelici costumi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_156_petrarca_64kb.mp3" data-chapter-title="156 - I&#x27; vidi in terra angelici costumi">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_156_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1606,7 +1592,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">157 - Quel sempre acerbo et honorato giorno</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_157_petrarca_64kb.mp3', '157 - Quel sempre acerbo et honorato giorno')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_157_petrarca_64kb.mp3" data-chapter-title="157 - Quel sempre acerbo et honorato giorno">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_157_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1615,7 +1601,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">158 - Ove ch&#x27;i&#x27; posi gli occhi lassi o giri</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_158_petrarca_64kb.mp3', '158 - Ove ch&#x27;i&#x27; posi gli occhi lassi o giri')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_158_petrarca_64kb.mp3" data-chapter-title="158 - Ove ch&#x27;i&#x27; posi gli occhi lassi o giri">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_158_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1624,7 +1610,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">159 - In qual parte del ciel, in quale ydea</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_159_petrarca_64kb.mp3', '159 - In qual parte del ciel, in quale ydea')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_159_petrarca_64kb.mp3" data-chapter-title="159 - In qual parte del ciel, in quale ydea">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_159_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1633,7 +1619,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">160 - Amor et io s</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_160_petrarca_64kb.mp3', '160 - Amor et io s')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_160_petrarca_64kb.mp3" data-chapter-title="160 - Amor et io s">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_160_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1642,7 +1628,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">161 - O passi sparsi, o pensier&#x27; vaghi et pronti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_161_petrarca_64kb.mp3', '161 - O passi sparsi, o pensier&#x27; vaghi et pronti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_161_petrarca_64kb.mp3" data-chapter-title="161 - O passi sparsi, o pensier&#x27; vaghi et pronti">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_161_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1651,7 +1637,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">162 - Lieti fiori et felici, et ben nate herbe</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_162_petrarca_64kb.mp3', '162 - Lieti fiori et felici, et ben nate herbe')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_162_petrarca_64kb.mp3" data-chapter-title="162 - Lieti fiori et felici, et ben nate herbe">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_162_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1660,7 +1646,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">163 - Amor, che vedi ogni pensero aperto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_163_petrarca_64kb.mp3', '163 - Amor, che vedi ogni pensero aperto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_163_petrarca_64kb.mp3" data-chapter-title="163 - Amor, che vedi ogni pensero aperto">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_163_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1669,7 +1655,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">164 - Or che &#x27;l ciel et la terra e &#x27;l vento tace</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_164_petrarca_64kb.mp3', '164 - Or che &#x27;l ciel et la terra e &#x27;l vento tace')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_164_petrarca_64kb.mp3" data-chapter-title="164 - Or che &#x27;l ciel et la terra e &#x27;l vento tace">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_164_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1678,7 +1664,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">165 - Come &#x27;l candido pie&#x27; per l&#x27;erba fresca</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_165_petrarca_64kb.mp3', '165 - Come &#x27;l candido pie&#x27; per l&#x27;erba fresca')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_165_petrarca_64kb.mp3" data-chapter-title="165 - Come &#x27;l candido pie&#x27; per l&#x27;erba fresca">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_165_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1687,7 +1673,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">166 - S&#x27;i&#x27; fussi stato fermo a la spelunca</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_166_petrarca_64kb.mp3', '166 - S&#x27;i&#x27; fussi stato fermo a la spelunca')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_166_petrarca_64kb.mp3" data-chapter-title="166 - S&#x27;i&#x27; fussi stato fermo a la spelunca">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_166_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1696,7 +1682,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">167 - Quando Amor i belli occhi a terra inchina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_167_petrarca_64kb.mp3', '167 - Quando Amor i belli occhi a terra inchina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_167_petrarca_64kb.mp3" data-chapter-title="167 - Quando Amor i belli occhi a terra inchina">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_167_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1705,7 +1691,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">168 - Amor mi manda quel dolce pensero</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_168_petrarca_64kb.mp3', '168 - Amor mi manda quel dolce pensero')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_168_petrarca_64kb.mp3" data-chapter-title="168 - Amor mi manda quel dolce pensero">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_168_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1714,7 +1700,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">169 - Pien d&#x27;un vago penser che me desvia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_169_petrarca_64kb.mp3', '169 - Pien d&#x27;un vago penser che me desvia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_169_petrarca_64kb.mp3" data-chapter-title="169 - Pien d&#x27;un vago penser che me desvia">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_169_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1723,7 +1709,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">170 - Pi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_170_petrarca_64kb.mp3', '170 - Pi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_170_petrarca_64kb.mp3" data-chapter-title="170 - Pi">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_170_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1732,7 +1718,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">171 - Giunto m&#x27;</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_171_petrarca_64kb.mp3', '171 - Giunto m&#x27;')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_171_petrarca_64kb.mp3" data-chapter-title="171 - Giunto m&#x27;">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_171_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1741,7 +1727,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">172 - O Invidia nimica di vertute</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_172_petrarca_64kb.mp3', '172 - O Invidia nimica di vertute')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_172_petrarca_64kb.mp3" data-chapter-title="172 - O Invidia nimica di vertute">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_172_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1750,7 +1736,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">173 - Mirando &#x27;l sol de&#x27; begli occhi sereno</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_173_petrarca_64kb.mp3', '173 - Mirando &#x27;l sol de&#x27; begli occhi sereno')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_173_petrarca_64kb.mp3" data-chapter-title="173 - Mirando &#x27;l sol de&#x27; begli occhi sereno">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_173_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1759,7 +1745,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">174 - Fera stella (se &#x27;l cielo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_174_petrarca_64kb.mp3', '174 - Fera stella (se &#x27;l cielo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_174_petrarca_64kb.mp3" data-chapter-title="174 - Fera stella (se &#x27;l cielo">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_174_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1768,7 +1754,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">175 - Quando mi v</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_175_petrarca_64kb.mp3', '175 - Quando mi v')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_175_petrarca_64kb.mp3" data-chapter-title="175 - Quando mi v">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_175_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1777,7 +1763,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">176 - Per mezz&#x27;i boschi inhospiti et selvaggi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_176_petrarca_64kb.mp3', '176 - Per mezz&#x27;i boschi inhospiti et selvaggi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_176_petrarca_64kb.mp3" data-chapter-title="176 - Per mezz&#x27;i boschi inhospiti et selvaggi">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_176_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1786,7 +1772,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">177 - Mille piagge in un giorno et mille rivi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_177_petrarca_64kb.mp3', '177 - Mille piagge in un giorno et mille rivi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_177_petrarca_64kb.mp3" data-chapter-title="177 - Mille piagge in un giorno et mille rivi">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_177_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1795,7 +1781,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">178 - Amor mi sprona in un tempo et affrena</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_178_petrarca_64kb.mp3', '178 - Amor mi sprona in un tempo et affrena')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_178_petrarca_64kb.mp3" data-chapter-title="178 - Amor mi sprona in un tempo et affrena">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_178_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1804,7 +1790,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">179 - Geri, quando talor meco s&#x27;adira</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_179_petrarca_64kb.mp3', '179 - Geri, quando talor meco s&#x27;adira')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_179_petrarca_64kb.mp3" data-chapter-title="179 - Geri, quando talor meco s&#x27;adira">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_179_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1813,7 +1799,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">180 - Po, ben puo&#x27; tu portartene la scorza</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_180_petrarca_64kb.mp3', '180 - Po, ben puo&#x27; tu portartene la scorza')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_180_petrarca_64kb.mp3" data-chapter-title="180 - Po, ben puo&#x27; tu portartene la scorza">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_180_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1822,7 +1808,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">181 - Amor fra l&#x27;erbe una leggiadra rete</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_181_petrarca_64kb.mp3', '181 - Amor fra l&#x27;erbe una leggiadra rete')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_181_petrarca_64kb.mp3" data-chapter-title="181 - Amor fra l&#x27;erbe una leggiadra rete">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_181_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1831,7 +1817,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">182 - Amor, che &#x27;ncende il cor d&#x27;ardente zelo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_182_petrarca_64kb.mp3', '182 - Amor, che &#x27;ncende il cor d&#x27;ardente zelo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_182_petrarca_64kb.mp3" data-chapter-title="182 - Amor, che &#x27;ncende il cor d&#x27;ardente zelo">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_182_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1840,7 +1826,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">183 - Se &#x27;l dolce sguardo di costei m&#x27;ancide</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_183_petrarca_64kb.mp3', '183 - Se &#x27;l dolce sguardo di costei m&#x27;ancide')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_183_petrarca_64kb.mp3" data-chapter-title="183 - Se &#x27;l dolce sguardo di costei m&#x27;ancide">Ascolta</button>
                         <a href="https://archive.org/download/canzoniere_vol1_sb_librivox/canzoniere_183_petrarca_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

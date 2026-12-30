@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/001_shake_la_tempe_clp_coper.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/001_shake_la_tempe_clp_coper.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/001_shake_la_tempe_clp_coper.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/001_shake_la_tempe_clp_coper.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Personaggi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/002_shake_la_tempe_clp_person.mp3', 'Personaggi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/002_shake_la_tempe_clp_person.mp3" data-chapter-title="Personaggi">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/002_shake_la_tempe_clp_person.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Atto I: scena I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/003_shake_la_tempe_clp_at_1_sc_1.mp3', 'Atto I: scena I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/003_shake_la_tempe_clp_at_1_sc_1.mp3" data-chapter-title="Atto I: scena I">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/003_shake_la_tempe_clp_at_1_sc_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Atto I: scena II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">41 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/004_shake_la_tempe_clp_at_1_sc_2.mp3', 'Atto I: scena II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/004_shake_la_tempe_clp_at_1_sc_2.mp3" data-chapter-title="Atto I: scena II">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/004_shake_la_tempe_clp_at_1_sc_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Atto II: scena I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">27 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/005_shake_la_tempe_clp_at_2_sc_1.mp3', 'Atto II: scena I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/005_shake_la_tempe_clp_at_2_sc_1.mp3" data-chapter-title="Atto II: scena I">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/005_shake_la_tempe_clp_at_2_sc_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Atto II: scena II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/006_shake_la_tempe_clp_at_2_sc_2.mp3', 'Atto II: scena II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/006_shake_la_tempe_clp_at_2_sc_2.mp3" data-chapter-title="Atto II: scena II">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/006_shake_la_tempe_clp_at_2_sc_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Atto III: scena I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/007_shake_la_tempe_clp_at_3_sc_1.mp3', 'Atto III: scena I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/007_shake_la_tempe_clp_at_3_sc_1.mp3" data-chapter-title="Atto III: scena I">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/007_shake_la_tempe_clp_at_3_sc_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Atto III: scena II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/008_shake_la_tempe_clp_at_3_sc_2.mp3', 'Atto III: scena II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/008_shake_la_tempe_clp_at_3_sc_2.mp3" data-chapter-title="Atto III: scena II">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/008_shake_la_tempe_clp_at_3_sc_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Atto III: scena III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/009_shake_la_tempe_clp_at_3_sc_3.mp3', 'Atto III: scena III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/009_shake_la_tempe_clp_at_3_sc_3.mp3" data-chapter-title="Atto III: scena III">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/009_shake_la_tempe_clp_at_3_sc_3.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Atto IV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/010_shake_la_tempe_clp_at_4.mp3', 'Atto IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/010_shake_la_tempe_clp_at_4.mp3" data-chapter-title="Atto IV">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/010_shake_la_tempe_clp_at_4.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Atto V</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">34 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/011_shake_la_tempe_clp_at_5.mp3', 'Atto V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/011_shake_la_tempe_clp_at_5.mp3" data-chapter-title="Atto V">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/shakespeare/la_tempesta/mp3/011_shake_la_tempe_clp_at_5.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

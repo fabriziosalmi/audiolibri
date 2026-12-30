@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/001_dumas_montecristo_rr_cover.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/001_dumas_montecristo_rr_cover.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/001_dumas_montecristo_rr_cover.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/001_dumas_montecristo_rr_cover.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I. - MARSIGLIA - L’ARRIVO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/002_dumas_montecristo_rr_i.mp3', 'I. - MARSIGLIA - L’ARRIVO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/002_dumas_montecristo_rr_i.mp3" data-chapter-title="I. - MARSIGLIA - L’ARRIVO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/002_dumas_montecristo_rr_i.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">II. - IL PADRE ED IL FIGLIO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/003_dumas_montecristo_rr_ii.mp3', 'II. - IL PADRE ED IL FIGLIO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/003_dumas_montecristo_rr_ii.mp3" data-chapter-title="II. - IL PADRE ED IL FIGLIO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/003_dumas_montecristo_rr_ii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">III. - I CATALANI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">25 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/004_dumas_montecristo_rr_iii.mp3', 'III. - I CATALANI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/004_dumas_montecristo_rr_iii.mp3" data-chapter-title="III. - I CATALANI">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/004_dumas_montecristo_rr_iii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IV. - IL COMPLOTTO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/005_dumas_montecristo_rr_iv.mp3', 'IV. - IL COMPLOTTO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/005_dumas_montecristo_rr_iv.mp3" data-chapter-title="IV. - IL COMPLOTTO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/005_dumas_montecristo_rr_iv.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">V. - IL PRANZO DEGLI SPONSALI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/006_dumas_montecristo_rr_v.mp3', 'V. - IL PRANZO DEGLI SPONSALI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/006_dumas_montecristo_rr_v.mp3" data-chapter-title="V. - IL PRANZO DEGLI SPONSALI">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/006_dumas_montecristo_rr_v.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">V. - IL PRANZO DEGLI SPONSALI. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/007_dumas_montecristo_rr_v_2.mp3', 'V. - IL PRANZO DEGLI SPONSALI. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/007_dumas_montecristo_rr_v_2.mp3" data-chapter-title="V. - IL PRANZO DEGLI SPONSALI. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/007_dumas_montecristo_rr_v_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VI. - IL SOSTITUTO DEL PROCURATORE DEL RE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/008_dumas_montecristo_rr_vi.mp3', 'VI. - IL SOSTITUTO DEL PROCURATORE DEL RE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/008_dumas_montecristo_rr_vi.mp3" data-chapter-title="VI. - IL SOSTITUTO DEL PROCURATORE DEL RE">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/008_dumas_montecristo_rr_vi.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VII. - L’INTERROGATORIO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/009_dumas_montecristo_rr_vii.mp3', 'VII. - L’INTERROGATORIO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/009_dumas_montecristo_rr_vii.mp3" data-chapter-title="VII. - L’INTERROGATORIO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/009_dumas_montecristo_rr_vii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VII. - L’INTERROGATORIO. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/010_dumas_montecristo_rr_vii_2.mp3', 'VII. - L’INTERROGATORIO. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/010_dumas_montecristo_rr_vii_2.mp3" data-chapter-title="VII. - L’INTERROGATORIO. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/010_dumas_montecristo_rr_vii_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VIII. - IL CASTELLO D’IF</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/011_dumas_montecristo_rr_viii.mp3', 'VIII. - IL CASTELLO D’IF')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/011_dumas_montecristo_rr_viii.mp3" data-chapter-title="VIII. - IL CASTELLO D’IF">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/011_dumas_montecristo_rr_viii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VIII. - IL CASTELLO D’IF. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/012_dumas_montecristo_rr_viii_2.mp3', 'VIII. - IL CASTELLO D’IF. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/012_dumas_montecristo_rr_viii_2.mp3" data-chapter-title="VIII. - IL CASTELLO D’IF. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/012_dumas_montecristo_rr_viii_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IX. - LA SERA DEGLI SPONSALI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/013_dumas_montecristo_rr_ix.mp3', 'IX. - LA SERA DEGLI SPONSALI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/013_dumas_montecristo_rr_ix.mp3" data-chapter-title="IX. - LA SERA DEGLI SPONSALI">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/013_dumas_montecristo_rr_ix.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">X. - IL PICCOLO GABINETTO DELLE TUGLIERIE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/014_dumas_montecristo_rr_x.mp3', 'X. - IL PICCOLO GABINETTO DELLE TUGLIERIE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/014_dumas_montecristo_rr_x.mp3" data-chapter-title="X. - IL PICCOLO GABINETTO DELLE TUGLIERIE">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/014_dumas_montecristo_rr_x.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XI. - IL LUPO DI CORSICA</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/015_dumas_montecristo_rr_xi.mp3', 'XI. - IL LUPO DI CORSICA')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/015_dumas_montecristo_rr_xi.mp3" data-chapter-title="XI. - IL LUPO DI CORSICA">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/015_dumas_montecristo_rr_xi.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XII. - IL PADRE ED IL FIGLIO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/016_dumas_montecristo_rr_xii.mp3', 'XII. - IL PADRE ED IL FIGLIO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/016_dumas_montecristo_rr_xii.mp3" data-chapter-title="XII. - IL PADRE ED IL FIGLIO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/016_dumas_montecristo_rr_xii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XIII. - I CENTO GIORNI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/017_dumas_montecristo_rr_xiii.mp3', 'XIII. - I CENTO GIORNI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/017_dumas_montecristo_rr_xiii.mp3" data-chapter-title="XIII. - I CENTO GIORNI">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/017_dumas_montecristo_rr_xiii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XIV. - IL PRIGIONIERO FURIOSO ED IL PRIGIONIERO PAZZO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/018_dumas_montecristo_rr_xiv.mp3', 'XIV. - IL PRIGIONIERO FURIOSO ED IL PRIGIONIERO PAZZO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/018_dumas_montecristo_rr_xiv.mp3" data-chapter-title="XIV. - IL PRIGIONIERO FURIOSO ED IL PRIGIONIERO PAZZO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/018_dumas_montecristo_rr_xiv.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XV. - IL NUMERO XXXIV ED IL NUMERO XXVII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/019_dumas_montecristo_rr_xv.mp3', 'XV. - IL NUMERO XXXIV ED IL NUMERO XXVII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/019_dumas_montecristo_rr_xv.mp3" data-chapter-title="XV. - IL NUMERO XXXIV ED IL NUMERO XXVII">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/019_dumas_montecristo_rr_xv.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XV. - IL NUMERO XXXIV ED IL NUMERO XXVII. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/020_dumas_montecristo_rr_xv_2.mp3', 'XV. - IL NUMERO XXXIV ED IL NUMERO XXVII. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/020_dumas_montecristo_rr_xv_2.mp3" data-chapter-title="XV. - IL NUMERO XXXIV ED IL NUMERO XXVII. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/020_dumas_montecristo_rr_xv_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XVI. - LO SCIENZIATO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/021_dumas_montecristo_rr_xvi.mp3', 'XVI. - LO SCIENZIATO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/021_dumas_montecristo_rr_xvi.mp3" data-chapter-title="XVI. - LO SCIENZIATO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/021_dumas_montecristo_rr_xvi.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XVII. - LA CAMERA DELLO SCIENZIATO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/022_dumas_montecristo_rr_xvii.mp3', 'XVII. - LA CAMERA DELLO SCIENZIATO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/022_dumas_montecristo_rr_xvii.mp3" data-chapter-title="XVII. - LA CAMERA DELLO SCIENZIATO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/022_dumas_montecristo_rr_xvii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XVII. - LA CAMERA DELLO SCIENZIATO. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/023_dumas_montecristo_rr_xvii_2.mp3', 'XVII. - LA CAMERA DELLO SCIENZIATO. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/023_dumas_montecristo_rr_xvii_2.mp3" data-chapter-title="XVII. - LA CAMERA DELLO SCIENZIATO. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/023_dumas_montecristo_rr_xvii_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XVIII. - IL TESORO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/024_dumas_montecristo_rr_xviii.mp3', 'XVIII. - IL TESORO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/024_dumas_montecristo_rr_xviii.mp3" data-chapter-title="XVIII. - IL TESORO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/024_dumas_montecristo_rr_xviii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XIX. - IL TERZO ACCESSO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/025_dumas_montecristo_rr_xix.mp3', 'XIX. - IL TERZO ACCESSO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/025_dumas_montecristo_rr_xix.mp3" data-chapter-title="XIX. - IL TERZO ACCESSO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/025_dumas_montecristo_rr_xix.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XX. - IL CIMITERO DEL CASTELLO D’IF</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/026_dumas_montecristo_rr_xx.mp3', 'XX. - IL CIMITERO DEL CASTELLO D’IF')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/026_dumas_montecristo_rr_xx.mp3" data-chapter-title="XX. - IL CIMITERO DEL CASTELLO D’IF">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/026_dumas_montecristo_rr_xx.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXI. - L’ISOLA DI TIBOULEN</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/027_dumas_montecristo_rr_xxi.mp3', 'XXI. - L’ISOLA DI TIBOULEN')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/027_dumas_montecristo_rr_xxi.mp3" data-chapter-title="XXI. - L’ISOLA DI TIBOULEN">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/027_dumas_montecristo_rr_xxi.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXI. - L’ISOLA DI TIBOULEN. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/028_dumas_montecristo_rr_xxi_2.mp3', 'XXI. - L’ISOLA DI TIBOULEN. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/028_dumas_montecristo_rr_xxi_2.mp3" data-chapter-title="XXI. - L’ISOLA DI TIBOULEN. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/028_dumas_montecristo_rr_xxi_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXII. - I CONTRABBANDIERI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/029_dumas_montecristo_rr_xxii.mp3', 'XXII. - I CONTRABBANDIERI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/029_dumas_montecristo_rr_xxii.mp3" data-chapter-title="XXII. - I CONTRABBANDIERI">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/029_dumas_montecristo_rr_xxii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXIII. - L’ISOLA DI MONTE-CRISTO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/030_dumas_montecristo_rr_xxiii.mp3', 'XXIII. - L’ISOLA DI MONTE-CRISTO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/030_dumas_montecristo_rr_xxiii.mp3" data-chapter-title="XXIII. - L’ISOLA DI MONTE-CRISTO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/030_dumas_montecristo_rr_xxiii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXIV. - L’ABBAGLIAMENTO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/031_dumas_montecristo_rr_xxiv.mp3', 'XXIV. - L’ABBAGLIAMENTO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/031_dumas_montecristo_rr_xxiv.mp3" data-chapter-title="XXIV. - L’ABBAGLIAMENTO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/031_dumas_montecristo_rr_xxiv.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXV. - LO SCONOSCIUTO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/032_dumas_montecristo_rr_xxv.mp3', 'XXV. - LO SCONOSCIUTO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/032_dumas_montecristo_rr_xxv.mp3" data-chapter-title="XXV. - LO SCONOSCIUTO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/032_dumas_montecristo_rr_xxv.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXVI. - L’ALBERGO DEL PONTE DI GARD</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/033_dumas_montecristo_rr_xxvi.mp3', 'XXVI. - L’ALBERGO DEL PONTE DI GARD')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/033_dumas_montecristo_rr_xxvi.mp3" data-chapter-title="XXVI. - L’ALBERGO DEL PONTE DI GARD">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/033_dumas_montecristo_rr_xxvi.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -499,7 +485,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXVII. - IL RACCONTO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">29 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/034_dumas_montecristo_rr_xxvii.mp3', 'XXVII. - IL RACCONTO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/034_dumas_montecristo_rr_xxvii.mp3" data-chapter-title="XXVII. - IL RACCONTO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/034_dumas_montecristo_rr_xxvii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -508,7 +494,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXVIII. - I REGISTRI DELLE PRIGIONI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/035_dumas_montecristo_rr_xxviii.mp3', 'XXVIII. - I REGISTRI DELLE PRIGIONI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/035_dumas_montecristo_rr_xxviii.mp3" data-chapter-title="XXVIII. - I REGISTRI DELLE PRIGIONI">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/035_dumas_montecristo_rr_xxviii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -517,7 +503,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXIX. - LA CASA MORREL</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/036_dumas_montecristo_rr_xxix.mp3', 'XXIX. - LA CASA MORREL')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/036_dumas_montecristo_rr_xxix.mp3" data-chapter-title="XXIX. - LA CASA MORREL">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/036_dumas_montecristo_rr_xxix.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -526,7 +512,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXIX. - LA CASA MORREL. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/037_dumas_montecristo_rr_xxix_2.mp3', 'XXIX. - LA CASA MORREL. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/037_dumas_montecristo_rr_xxix_2.mp3" data-chapter-title="XXIX. - LA CASA MORREL. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/037_dumas_montecristo_rr_xxix_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -535,7 +521,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXX. - IL 5 SETTEMBRE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/038_dumas_montecristo_rr_xxx.mp3', 'XXX. - IL 5 SETTEMBRE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/038_dumas_montecristo_rr_xxx.mp3" data-chapter-title="XXX. - IL 5 SETTEMBRE">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/038_dumas_montecristo_rr_xxx.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -544,7 +530,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXX. - IL 5 SETTEMBRE. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/039_dumas_montecristo_rr_xxx_2.mp3', 'XXX. - IL 5 SETTEMBRE. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/039_dumas_montecristo_rr_xxx_2.mp3" data-chapter-title="XXX. - IL 5 SETTEMBRE. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/039_dumas_montecristo_rr_xxx_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -553,7 +539,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXXI. - ITALIA - SINDBAD IL MARINARO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/040_dumas_montecristo_rr_xxxi.mp3', 'XXXI. - ITALIA - SINDBAD IL MARINARO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/040_dumas_montecristo_rr_xxxi.mp3" data-chapter-title="XXXI. - ITALIA - SINDBAD IL MARINARO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/040_dumas_montecristo_rr_xxxi.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -562,7 +548,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXXI. - ITALIA - SINDBAD IL MARINARO. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/041_dumas_montecristo_rr_xxxi_2.mp3', 'XXXI. - ITALIA - SINDBAD IL MARINARO. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/041_dumas_montecristo_rr_xxxi_2.mp3" data-chapter-title="XXXI. - ITALIA - SINDBAD IL MARINARO. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/041_dumas_montecristo_rr_xxxi_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -571,7 +557,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXXI. - ITALIA - SINDBAD IL MARINARO. Parte 3</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/042_dumas_montecristo_rr_xxxi_3.mp3', 'XXXI. - ITALIA - SINDBAD IL MARINARO. Parte 3')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/042_dumas_montecristo_rr_xxxi_3.mp3" data-chapter-title="XXXI. - ITALIA - SINDBAD IL MARINARO. Parte 3">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/042_dumas_montecristo_rr_xxxi_3.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -580,7 +566,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXXII. - RISVEGLIAMENTO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/043_dumas_montecristo_rr_xxxii.mp3', 'XXXII. - RISVEGLIAMENTO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/043_dumas_montecristo_rr_xxxii.mp3" data-chapter-title="XXXII. - RISVEGLIAMENTO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/043_dumas_montecristo_rr_xxxii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -589,7 +575,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXXIII. - I BRIGANTI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/044_dumas_montecristo_rr_xxxiii.mp3', 'XXXIII. - I BRIGANTI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/044_dumas_montecristo_rr_xxxiii.mp3" data-chapter-title="XXXIII. - I BRIGANTI">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/044_dumas_montecristo_rr_xxxiii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -598,7 +584,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXXIII. - I BRIGANTI. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/045_dumas_montecristo_rr_xxxiii_2.mp3', 'XXXIII. - I BRIGANTI. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/045_dumas_montecristo_rr_xxxiii_2.mp3" data-chapter-title="XXXIII. - I BRIGANTI. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/045_dumas_montecristo_rr_xxxiii_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -607,7 +593,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXXIII. - I BRIGANTI. Parte 3</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/046_dumas_montecristo_rr_xxxiii_3.mp3', 'XXXIII. - I BRIGANTI. Parte 3')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/046_dumas_montecristo_rr_xxxiii_3.mp3" data-chapter-title="XXXIII. - I BRIGANTI. Parte 3">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/046_dumas_montecristo_rr_xxxiii_3.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -616,7 +602,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXXIV. - LE APPARIZIONI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/047_dumas_montecristo_rr_xxxiv.mp3', 'XXXIV. - LE APPARIZIONI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/047_dumas_montecristo_rr_xxxiv.mp3" data-chapter-title="XXXIV. - LE APPARIZIONI">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/047_dumas_montecristo_rr_xxxiv.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -625,7 +611,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXXIV. - LE APPARIZIONI. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/048_dumas_montecristo_rr_xxxiv_2.mp3', 'XXXIV. - LE APPARIZIONI. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/048_dumas_montecristo_rr_xxxiv_2.mp3" data-chapter-title="XXXIV. - LE APPARIZIONI. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/048_dumas_montecristo_rr_xxxiv_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -634,7 +620,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXXIV. - LE APPARIZIONI. Parte 3</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/049_dumas_montecristo_rr_xxxiv_3.mp3', 'XXXIV. - LE APPARIZIONI. Parte 3')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/049_dumas_montecristo_rr_xxxiv_3.mp3" data-chapter-title="XXXIV. - LE APPARIZIONI. Parte 3">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/049_dumas_montecristo_rr_xxxiv_3.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -643,7 +629,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXXV. - IL PATIBOLO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/050_dumas_montecristo_rr_xxxv.mp3', 'XXXV. - IL PATIBOLO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/050_dumas_montecristo_rr_xxxv.mp3" data-chapter-title="XXXV. - IL PATIBOLO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/050_dumas_montecristo_rr_xxxv.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -652,7 +638,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXXV. - IL PATIBOLO. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/051_dumas_montecristo_rr_xxxv_2.mp3', 'XXXV. - IL PATIBOLO. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/051_dumas_montecristo_rr_xxxv_2.mp3" data-chapter-title="XXXV. - IL PATIBOLO. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/051_dumas_montecristo_rr_xxxv_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -661,7 +647,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXXVI. - IL CARNEVALE DI ROMA</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/052_dumas_montecristo_rr_xxxvi.mp3', 'XXXVI. - IL CARNEVALE DI ROMA')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/052_dumas_montecristo_rr_xxxvi.mp3" data-chapter-title="XXXVI. - IL CARNEVALE DI ROMA">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/052_dumas_montecristo_rr_xxxvi.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -670,7 +656,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXXVI. - IL CARNEVALE DI ROMA. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/053_dumas_montecristo_rr_xxxvi_2.mp3', 'XXXVI. - IL CARNEVALE DI ROMA. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/053_dumas_montecristo_rr_xxxvi_2.mp3" data-chapter-title="XXXVI. - IL CARNEVALE DI ROMA. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/053_dumas_montecristo_rr_xxxvi_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -679,7 +665,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXXVII. - LE CATACOMBE DI S. SEBASTIANO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/054_dumas_montecristo_rr_xxxvii.mp3', 'XXXVII. - LE CATACOMBE DI S. SEBASTIANO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/054_dumas_montecristo_rr_xxxvii.mp3" data-chapter-title="XXXVII. - LE CATACOMBE DI S. SEBASTIANO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/054_dumas_montecristo_rr_xxxvii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -688,7 +674,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXXVII. - LE CATACOMBE DI S. SEBASTIANO. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/055_dumas_montecristo_rr_xxxvii_2.mp3', 'XXXVII. - LE CATACOMBE DI S. SEBASTIANO. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/055_dumas_montecristo_rr_xxxvii_2.mp3" data-chapter-title="XXXVII. - LE CATACOMBE DI S. SEBASTIANO. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/055_dumas_montecristo_rr_xxxvii_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -697,7 +683,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXXVIII. - IL CONVEGNO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/056_dumas_montecristo_rr_xxxviii.mp3', 'XXXVIII. - IL CONVEGNO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/056_dumas_montecristo_rr_xxxviii.mp3" data-chapter-title="XXXVIII. - IL CONVEGNO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/056_dumas_montecristo_rr_xxxviii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -706,7 +692,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXXIX. - LA COLAZIONE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/057_dumas_montecristo_rr_xxxix.mp3', 'XXXIX. - LA COLAZIONE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/057_dumas_montecristo_rr_xxxix.mp3" data-chapter-title="XXXIX. - LA COLAZIONE">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/057_dumas_montecristo_rr_xxxix.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -715,7 +701,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXXIX. - LA COLAZIONE. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/058_dumas_montecristo_rr_xxxix_2.mp3', 'XXXIX. - LA COLAZIONE. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/058_dumas_montecristo_rr_xxxix_2.mp3" data-chapter-title="XXXIX. - LA COLAZIONE. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/058_dumas_montecristo_rr_xxxix_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -724,7 +710,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXXIX. - LA COLAZIONE. Parte 3</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/059_dumas_montecristo_rr_xxxix_3.mp3', 'XXXIX. - LA COLAZIONE. Parte 3')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/059_dumas_montecristo_rr_xxxix_3.mp3" data-chapter-title="XXXIX. - LA COLAZIONE. Parte 3">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/059_dumas_montecristo_rr_xxxix_3.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -733,7 +719,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XXXIX. - LA COLAZIONE. Parte 4</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/060_dumas_montecristo_rr_xxxix_4.mp3', 'XXXIX. - LA COLAZIONE. Parte 4')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/060_dumas_montecristo_rr_xxxix_4.mp3" data-chapter-title="XXXIX. - LA COLAZIONE. Parte 4">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/060_dumas_montecristo_rr_xxxix_4.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -742,7 +728,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XL. - LA PRESENTAZIONE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/061_dumas_montecristo_rr_xl.mp3', 'XL. - LA PRESENTAZIONE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/061_dumas_montecristo_rr_xl.mp3" data-chapter-title="XL. - LA PRESENTAZIONE">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/061_dumas_montecristo_rr_xl.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -751,7 +737,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XL. - LA PRESENTAZIONE. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/062_dumas_montecristo_rr_xl_2.mp3', 'XL. - LA PRESENTAZIONE. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/062_dumas_montecristo_rr_xl_2.mp3" data-chapter-title="XL. - LA PRESENTAZIONE. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/062_dumas_montecristo_rr_xl_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -760,7 +746,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XLI. - BERTUCCIO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/063_dumas_montecristo_rr_xli.mp3', 'XLI. - BERTUCCIO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/063_dumas_montecristo_rr_xli.mp3" data-chapter-title="XLI. - BERTUCCIO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/063_dumas_montecristo_rr_xli.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -769,7 +755,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XLII. - LA CASA D’AUTEUIL</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/064_dumas_montecristo_rr_xlii.mp3', 'XLII. - LA CASA D’AUTEUIL')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/064_dumas_montecristo_rr_xlii.mp3" data-chapter-title="XLII. - LA CASA D’AUTEUIL">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/064_dumas_montecristo_rr_xlii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -778,7 +764,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XLIII. - LA VENDETTA</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/065_dumas_montecristo_rr_xliii.mp3', 'XLIII. - LA VENDETTA')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/065_dumas_montecristo_rr_xliii.mp3" data-chapter-title="XLIII. - LA VENDETTA">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/065_dumas_montecristo_rr_xliii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -787,7 +773,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XLIII. - LA VENDETTA. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/066_dumas_montecristo_rr_xliii_2.mp3', 'XLIII. - LA VENDETTA. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/066_dumas_montecristo_rr_xliii_2.mp3" data-chapter-title="XLIII. - LA VENDETTA. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/066_dumas_montecristo_rr_xliii_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -796,7 +782,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XLIII. - LA VENDETTA. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/067_dumas_montecristo_rr_xliii_3.mp3', 'XLIII. - LA VENDETTA. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/067_dumas_montecristo_rr_xliii_3.mp3" data-chapter-title="XLIII. - LA VENDETTA. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/067_dumas_montecristo_rr_xliii_3.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -805,7 +791,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XLIV. - LA PIOGGIA DI SANGUE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">26 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/068_dumas_montecristo_rr_xliv.mp3', 'XLIV. - LA PIOGGIA DI SANGUE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/068_dumas_montecristo_rr_xliv.mp3" data-chapter-title="XLIV. - LA PIOGGIA DI SANGUE">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/068_dumas_montecristo_rr_xliv.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -814,7 +800,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XLV. - IL CREDITO ILLIMITATO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">27 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/069_dumas_montecristo_rr_xlv.mp3', 'XLV. - IL CREDITO ILLIMITATO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/069_dumas_montecristo_rr_xlv.mp3" data-chapter-title="XLV. - IL CREDITO ILLIMITATO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/069_dumas_montecristo_rr_xlv.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -823,7 +809,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XLVI. - LA PARIGLIA GRIGIO-POMELLATA</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">25 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/070_dumas_montecristo_rr_xlvi.mp3', 'XLVI. - LA PARIGLIA GRIGIO-POMELLATA')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/070_dumas_montecristo_rr_xlvi.mp3" data-chapter-title="XLVI. - LA PARIGLIA GRIGIO-POMELLATA">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/070_dumas_montecristo_rr_xlvi.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -832,7 +818,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XLVII. - IDEOLOGIA</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">25 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/071_dumas_montecristo_rr_xlvii.mp3', 'XLVII. - IDEOLOGIA')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/071_dumas_montecristo_rr_xlvii.mp3" data-chapter-title="XLVII. - IDEOLOGIA">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/071_dumas_montecristo_rr_xlvii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -841,7 +827,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XLVIII. - HAYDÉE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/072_dumas_montecristo_rr_xlviii.mp3', 'XLVIII. - HAYDÉE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/072_dumas_montecristo_rr_xlviii.mp3" data-chapter-title="XLVIII. - HAYDÉE">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/072_dumas_montecristo_rr_xlviii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -850,7 +836,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IL. - LA FAMIGLIA MORREL</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/073_dumas_montecristo_rr_il.mp3', 'IL. - LA FAMIGLIA MORREL')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/073_dumas_montecristo_rr_il.mp3" data-chapter-title="IL. - LA FAMIGLIA MORREL">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/073_dumas_montecristo_rr_il.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -859,7 +845,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">L. - PIRAMO E TISBE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">25 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/074_dumas_montecristo_rr_l.mp3', 'L. - PIRAMO E TISBE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/074_dumas_montecristo_rr_l.mp3" data-chapter-title="L. - PIRAMO E TISBE">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/074_dumas_montecristo_rr_l.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -868,7 +854,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LI. - TOSSICOLOGIA</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/075_dumas_montecristo_rr_li.mp3', 'LI. - TOSSICOLOGIA')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/075_dumas_montecristo_rr_li.mp3" data-chapter-title="LI. - TOSSICOLOGIA">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/075_dumas_montecristo_rr_li.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -877,7 +863,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LI. - TOSSICOLOGIA. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/076_dumas_montecristo_rr_li_2.mp3', 'LI. - TOSSICOLOGIA. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/076_dumas_montecristo_rr_li_2.mp3" data-chapter-title="LI. - TOSSICOLOGIA. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/076_dumas_montecristo_rr_li_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -886,7 +872,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LII. - ROBERTO IL DIAVOLO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/077_dumas_montecristo_rr_lii.mp3', 'LII. - ROBERTO IL DIAVOLO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/077_dumas_montecristo_rr_lii.mp3" data-chapter-title="LII. - ROBERTO IL DIAVOLO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/077_dumas_montecristo_rr_lii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -895,7 +881,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LII. - ROBERTO IL DIAVOLO. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/078_dumas_montecristo_rr_lii_2.mp3', 'LII. - ROBERTO IL DIAVOLO. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/078_dumas_montecristo_rr_lii_2.mp3" data-chapter-title="LII. - ROBERTO IL DIAVOLO. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/078_dumas_montecristo_rr_lii_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -904,7 +890,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIII. - ALTO E BASSO DEI FONDI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/079_dumas_montecristo_rr_liii.mp3', 'LIII. - ALTO E BASSO DEI FONDI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/079_dumas_montecristo_rr_liii.mp3" data-chapter-title="LIII. - ALTO E BASSO DEI FONDI">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/079_dumas_montecristo_rr_liii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -913,7 +899,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIV. - IL MAGGIORE CAVALCANTI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/080_dumas_montecristo_rr_liv.mp3', 'LIV. - IL MAGGIORE CAVALCANTI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/080_dumas_montecristo_rr_liv.mp3" data-chapter-title="LIV. - IL MAGGIORE CAVALCANTI">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/080_dumas_montecristo_rr_liv.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -922,7 +908,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LV. - ANDREA CAVALCANTI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/081_dumas_montecristo_rr_lv.mp3', 'LV. - ANDREA CAVALCANTI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/081_dumas_montecristo_rr_lv.mp3" data-chapter-title="LV. - ANDREA CAVALCANTI">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/081_dumas_montecristo_rr_lv.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -931,7 +917,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LVI. - IL RECINTO A TRIFOGLIO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/082_dumas_montecristo_rr_lvi.mp3', 'LVI. - IL RECINTO A TRIFOGLIO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/082_dumas_montecristo_rr_lvi.mp3" data-chapter-title="LVI. - IL RECINTO A TRIFOGLIO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/082_dumas_montecristo_rr_lvi.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -940,7 +926,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LVII. - IL SIG. NOIRTIER DE VILLEFORT</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/083_dumas_montecristo_rr_lvii.mp3', 'LVII. - IL SIG. NOIRTIER DE VILLEFORT')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/083_dumas_montecristo_rr_lvii.mp3" data-chapter-title="LVII. - IL SIG. NOIRTIER DE VILLEFORT">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/083_dumas_montecristo_rr_lvii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -949,7 +935,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LVIII. - IL TESTAMENTO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/084_dumas_montecristo_rr_lviii.mp3', 'LVIII. - IL TESTAMENTO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/084_dumas_montecristo_rr_lviii.mp3" data-chapter-title="LVIII. - IL TESTAMENTO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/084_dumas_montecristo_rr_lviii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -958,7 +944,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIX. - IL TELEGRAFO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/085_dumas_montecristo_rr_lix.mp3', 'LIX. - IL TELEGRAFO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/085_dumas_montecristo_rr_lix.mp3" data-chapter-title="LIX. - IL TELEGRAFO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/085_dumas_montecristo_rr_lix.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -967,7 +953,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LX. - MEZZO DI LIBERARE UN GIARDINIERE DAI GHIRI CHE GLI MANGIANO LE PESCHE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/086_dumas_montecristo_rr_lx.mp3', 'LX. - MEZZO DI LIBERARE UN GIARDINIERE DAI GHIRI CHE GLI MANGIANO LE PESCHE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/086_dumas_montecristo_rr_lx.mp3" data-chapter-title="LX. - MEZZO DI LIBERARE UN GIARDINIERE DAI GHIRI CHE GLI MANGIANO LE PESCHE">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/086_dumas_montecristo_rr_lx.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -976,7 +962,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXI. - I FANTASMI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/087_dumas_montecristo_rr_lxi.mp3', 'LXI. - I FANTASMI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/087_dumas_montecristo_rr_lxi.mp3" data-chapter-title="LXI. - I FANTASMI">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/087_dumas_montecristo_rr_lxi.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -985,7 +971,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXII. - IL PRANZO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/088_dumas_montecristo_rr_lxii.mp3', 'LXII. - IL PRANZO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/088_dumas_montecristo_rr_lxii.mp3" data-chapter-title="LXII. - IL PRANZO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/088_dumas_montecristo_rr_lxii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -994,7 +980,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXIII. - IL MENDICO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/089_dumas_montecristo_rr_lxiii.mp3', 'LXIII. - IL MENDICO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/089_dumas_montecristo_rr_lxiii.mp3" data-chapter-title="LXIII. - IL MENDICO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/089_dumas_montecristo_rr_lxiii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1003,7 +989,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXIV. - SCENA CONIUGALE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/090_dumas_montecristo_rr_lxiv.mp3', 'LXIV. - SCENA CONIUGALE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/090_dumas_montecristo_rr_lxiv.mp3" data-chapter-title="LXIV. - SCENA CONIUGALE">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/090_dumas_montecristo_rr_lxiv.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1012,7 +998,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXV. - DISEGNI DI MATRIMONIO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/091_dumas_montecristo_rr_lxv.mp3', 'LXV. - DISEGNI DI MATRIMONIO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/091_dumas_montecristo_rr_lxv.mp3" data-chapter-title="LXV. - DISEGNI DI MATRIMONIO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/091_dumas_montecristo_rr_lxv.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1021,7 +1007,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXVI. - Il GABINETTO DEL PROCURATOR DEL RE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/092_dumas_montecristo_rr_lxvi.mp3', 'LXVI. - Il GABINETTO DEL PROCURATOR DEL RE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/092_dumas_montecristo_rr_lxvi.mp3" data-chapter-title="LXVI. - Il GABINETTO DEL PROCURATOR DEL RE">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/092_dumas_montecristo_rr_lxvi.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1030,7 +1016,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXVI. - Il GABINETTO DEL PROCURATOR DEL RE. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/093_dumas_montecristo_rr_lxvi_2.mp3', 'LXVI. - Il GABINETTO DEL PROCURATOR DEL RE. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/093_dumas_montecristo_rr_lxvi_2.mp3" data-chapter-title="LXVI. - Il GABINETTO DEL PROCURATOR DEL RE. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/093_dumas_montecristo_rr_lxvi_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1039,7 +1025,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXVII. - UN BALLO IN ESTATE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/094_dumas_montecristo_rr_lxvii.mp3', 'LXVII. - UN BALLO IN ESTATE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/094_dumas_montecristo_rr_lxvii.mp3" data-chapter-title="LXVII. - UN BALLO IN ESTATE">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/094_dumas_montecristo_rr_lxvii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1048,7 +1034,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXVIII. - LE INFORMAZIONI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/095_dumas_montecristo_rr_lxviii.mp3', 'LXVIII. - LE INFORMAZIONI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/095_dumas_montecristo_rr_lxviii.mp3" data-chapter-title="LXVIII. - LE INFORMAZIONI">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/095_dumas_montecristo_rr_lxviii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1057,7 +1043,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXIX. - LA FESTA DI BALLO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/096_dumas_montecristo_rr_lxix.mp3', 'LXIX. - LA FESTA DI BALLO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/096_dumas_montecristo_rr_lxix.mp3" data-chapter-title="LXIX. - LA FESTA DI BALLO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/096_dumas_montecristo_rr_lxix.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1066,7 +1052,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXX. - IL PANE ED IL SALE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/097_dumas_montecristo_rr_lxx.mp3', 'LXX. - IL PANE ED IL SALE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/097_dumas_montecristo_rr_lxx.mp3" data-chapter-title="LXX. - IL PANE ED IL SALE">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/097_dumas_montecristo_rr_lxx.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1075,7 +1061,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXI. - LA SIGNORA DI SAINT-MÉRAN</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/098_dumas_montecristo_rr_lxxi.mp3', 'LXXI. - LA SIGNORA DI SAINT-MÉRAN')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/098_dumas_montecristo_rr_lxxi.mp3" data-chapter-title="LXXI. - LA SIGNORA DI SAINT-MÉRAN">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/098_dumas_montecristo_rr_lxxi.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1084,7 +1070,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXI. - LA SIGNORA DI SAINT-MÉRAN. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/099_dumas_montecristo_rr_lxxi_2.mp3', 'LXXI. - LA SIGNORA DI SAINT-MÉRAN. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/099_dumas_montecristo_rr_lxxi_2.mp3" data-chapter-title="LXXI. - LA SIGNORA DI SAINT-MÉRAN. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/099_dumas_montecristo_rr_lxxi_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1093,7 +1079,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXII. - LA PROMESSA</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/100_dumas_montecristo_rr_lxxii.mp3', 'LXXII. - LA PROMESSA')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/100_dumas_montecristo_rr_lxxii.mp3" data-chapter-title="LXXII. - LA PROMESSA">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/100_dumas_montecristo_rr_lxxii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1102,7 +1088,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXII. - LA PROMESSA. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/101_dumas_montecristo_rr_lxxii_2.mp3', 'LXXII. - LA PROMESSA. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/101_dumas_montecristo_rr_lxxii_2.mp3" data-chapter-title="LXXII. - LA PROMESSA. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/101_dumas_montecristo_rr_lxxii_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1111,7 +1097,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXII. - LA PROMESSA. Parte 3</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/102_dumas_montecristo_rr_lxxii_3.mp3', 'LXXII. - LA PROMESSA. Parte 3')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/102_dumas_montecristo_rr_lxxii_3.mp3" data-chapter-title="LXXII. - LA PROMESSA. Parte 3">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/102_dumas_montecristo_rr_lxxii_3.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1120,7 +1106,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXIII. - LA TOMBA DELLA FAMIGLIA VILLEFORT</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/103_dumas_montecristo_rr_lxxiii.mp3', 'LXXIII. - LA TOMBA DELLA FAMIGLIA VILLEFORT')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/103_dumas_montecristo_rr_lxxiii.mp3" data-chapter-title="LXXIII. - LA TOMBA DELLA FAMIGLIA VILLEFORT">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/103_dumas_montecristo_rr_lxxiii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1129,7 +1115,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXIV. - PROCESSO VERBALE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/104_dumas_montecristo_rr_lxxiv.mp3', 'LXXIV. - PROCESSO VERBALE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/104_dumas_montecristo_rr_lxxiv.mp3" data-chapter-title="LXXIV. - PROCESSO VERBALE">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/104_dumas_montecristo_rr_lxxiv.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1138,7 +1124,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXIV. - PROCESSO VERBALE. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/105_dumas_montecristo_rr_lxxiv_2.mp3', 'LXXIV. - PROCESSO VERBALE. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/105_dumas_montecristo_rr_lxxiv_2.mp3" data-chapter-title="LXXIV. - PROCESSO VERBALE. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/105_dumas_montecristo_rr_lxxiv_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1147,7 +1133,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXV. - I PROGRESSI DEL SIG. CAVALCANTI FIGLIO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/106_dumas_montecristo_rr_lxxv.mp3', 'LXXV. - I PROGRESSI DEL SIG. CAVALCANTI FIGLIO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/106_dumas_montecristo_rr_lxxv.mp3" data-chapter-title="LXXV. - I PROGRESSI DEL SIG. CAVALCANTI FIGLIO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/106_dumas_montecristo_rr_lxxv.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1156,7 +1142,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXVI. - HAYDÉE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/107_dumas_montecristo_rr_lxxvi.mp3', 'LXXVI. - HAYDÉE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/107_dumas_montecristo_rr_lxxvi.mp3" data-chapter-title="LXXVI. - HAYDÉE">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/107_dumas_montecristo_rr_lxxvi.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1165,7 +1151,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXVI. - HAYDÉE. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/108_dumas_montecristo_rr_lxxvi_2.mp3', 'LXXVI. - HAYDÉE. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/108_dumas_montecristo_rr_lxxvi_2.mp3" data-chapter-title="LXXVI. - HAYDÉE. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/108_dumas_montecristo_rr_lxxvi_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1174,7 +1160,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXVII. - CI SCRIVONO DA GIANNINA</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/109_dumas_montecristo_rr_lxxvii.mp3', 'LXXVII. - CI SCRIVONO DA GIANNINA')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/109_dumas_montecristo_rr_lxxvii.mp3" data-chapter-title="LXXVII. - CI SCRIVONO DA GIANNINA">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/109_dumas_montecristo_rr_lxxvii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1183,7 +1169,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXVII. - CI SCRIVONO DA GIANNINA. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/110_dumas_montecristo_rr_lxxvii_2.mp3', 'LXXVII. - CI SCRIVONO DA GIANNINA. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/110_dumas_montecristo_rr_lxxvii_2.mp3" data-chapter-title="LXXVII. - CI SCRIVONO DA GIANNINA. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/110_dumas_montecristo_rr_lxxvii_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1192,7 +1178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXVIII. - LA LIMONATA</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/111_dumas_montecristo_rr_lxxviii.mp3', 'LXXVIII. - LA LIMONATA')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/111_dumas_montecristo_rr_lxxviii.mp3" data-chapter-title="LXXVIII. - LA LIMONATA">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/111_dumas_montecristo_rr_lxxviii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1201,7 +1187,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXIX. - L’ACCUSA</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/112_dumas_montecristo_rr_lxxix.mp3', 'LXXIX. - L’ACCUSA')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/112_dumas_montecristo_rr_lxxix.mp3" data-chapter-title="LXXIX. - L’ACCUSA">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/112_dumas_montecristo_rr_lxxix.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1210,7 +1196,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXX. - LA CAMERA DEL FORNAIO IN RITIRO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/113_dumas_montecristo_rr_lxxx.mp3', 'LXXX. - LA CAMERA DEL FORNAIO IN RITIRO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/113_dumas_montecristo_rr_lxxx.mp3" data-chapter-title="LXXX. - LA CAMERA DEL FORNAIO IN RITIRO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/113_dumas_montecristo_rr_lxxx.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1219,7 +1205,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXX. - LA CAMERA DEL FORNAIO IN RITIRO. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/114_dumas_montecristo_rr_lxxx_2.mp3', 'LXXX. - LA CAMERA DEL FORNAIO IN RITIRO. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/114_dumas_montecristo_rr_lxxx_2.mp3" data-chapter-title="LXXX. - LA CAMERA DEL FORNAIO IN RITIRO. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/114_dumas_montecristo_rr_lxxx_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1228,7 +1214,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXXI. - LA ROTTURA</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/115_dumas_montecristo_rr_lxxxi.mp3', 'LXXXI. - LA ROTTURA')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/115_dumas_montecristo_rr_lxxxi.mp3" data-chapter-title="LXXXI. - LA ROTTURA">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/115_dumas_montecristo_rr_lxxxi.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1237,7 +1223,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXXI. - LA ROTTURA. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/116_dumas_montecristo_rr_lxxxi_2.mp3', 'LXXXI. - LA ROTTURA. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/116_dumas_montecristo_rr_lxxxi_2.mp3" data-chapter-title="LXXXI. - LA ROTTURA. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/116_dumas_montecristo_rr_lxxxi_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1246,7 +1232,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXXII. - LA MANO DI DIO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/117_dumas_montecristo_rr_lxxxii.mp3', 'LXXXII. - LA MANO DI DIO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/117_dumas_montecristo_rr_lxxxii.mp3" data-chapter-title="LXXXII. - LA MANO DI DIO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/117_dumas_montecristo_rr_lxxxii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1255,7 +1241,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXXIII. - BEAUCHAMP</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/118_dumas_montecristo_rr_lxxxiii.mp3', 'LXXXIII. - BEAUCHAMP')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/118_dumas_montecristo_rr_lxxxiii.mp3" data-chapter-title="LXXXIII. - BEAUCHAMP">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/118_dumas_montecristo_rr_lxxxiii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1264,7 +1250,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXXIV. - IL VIAGGIO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">25 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/119_dumas_montecristo_rr_lxxxiv.mp3', 'LXXXIV. - IL VIAGGIO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/119_dumas_montecristo_rr_lxxxiv.mp3" data-chapter-title="LXXXIV. - IL VIAGGIO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/119_dumas_montecristo_rr_lxxxiv.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1273,7 +1259,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXXV. - IL GIUDIZIO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/120_dumas_montecristo_rr_lxxxv.mp3', 'LXXXV. - IL GIUDIZIO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/120_dumas_montecristo_rr_lxxxv.mp3" data-chapter-title="LXXXV. - IL GIUDIZIO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/120_dumas_montecristo_rr_lxxxv.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1282,7 +1268,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXXV. - IL GIUDIZIO. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/121_dumas_montecristo_rr_lxxxv_2.mp3', 'LXXXV. - IL GIUDIZIO. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/121_dumas_montecristo_rr_lxxxv_2.mp3" data-chapter-title="LXXXV. - IL GIUDIZIO. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/121_dumas_montecristo_rr_lxxxv_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1291,7 +1277,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXXVI. - LA PROVOCAZIONE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/122_dumas_montecristo_rr_lxxxvi.mp3', 'LXXXVI. - LA PROVOCAZIONE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/122_dumas_montecristo_rr_lxxxvi.mp3" data-chapter-title="LXXXVI. - LA PROVOCAZIONE">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/122_dumas_montecristo_rr_lxxxvi.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1300,7 +1286,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXXVII. - L’INSULTO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/123_dumas_montecristo_rr_lxxxvii.mp3', 'LXXXVII. - L’INSULTO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/123_dumas_montecristo_rr_lxxxvii.mp3" data-chapter-title="LXXXVII. - L’INSULTO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/123_dumas_montecristo_rr_lxxxvii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1309,7 +1295,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXXVIII. - LA NOTTE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/124_dumas_montecristo_rr_lxxxviii.mp3', 'LXXXVIII. - LA NOTTE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/124_dumas_montecristo_rr_lxxxviii.mp3" data-chapter-title="LXXXVIII. - LA NOTTE">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/124_dumas_montecristo_rr_lxxxviii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1318,7 +1304,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXXIX. - L’INCONTRO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/125_dumas_montecristo_rr_lxxxix.mp3', 'LXXXIX. - L’INCONTRO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/125_dumas_montecristo_rr_lxxxix.mp3" data-chapter-title="LXXXIX. - L’INCONTRO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/125_dumas_montecristo_rr_lxxxix.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1327,7 +1313,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LXXXIX. - L’INCONTRO. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/126_dumas_montecristo_rr_lxxxix_2.mp3', 'LXXXIX. - L’INCONTRO. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/126_dumas_montecristo_rr_lxxxix_2.mp3" data-chapter-title="LXXXIX. - L’INCONTRO. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/126_dumas_montecristo_rr_lxxxix_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1336,7 +1322,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XC. - LA MADRE ED IL FIGLIO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/127_dumas_montecristo_rr_xc.mp3', 'XC. - LA MADRE ED IL FIGLIO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/127_dumas_montecristo_rr_xc.mp3" data-chapter-title="XC. - LA MADRE ED IL FIGLIO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/127_dumas_montecristo_rr_xc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1345,7 +1331,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XCI. - IL SUICIDIO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/128_dumas_montecristo_rr_xci.mp3', 'XCI. - IL SUICIDIO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/128_dumas_montecristo_rr_xci.mp3" data-chapter-title="XCI. - IL SUICIDIO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/128_dumas_montecristo_rr_xci.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1354,7 +1340,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XCII. - VALENTINA</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/129_dumas_montecristo_rr_xcii.mp3', 'XCII. - VALENTINA')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/129_dumas_montecristo_rr_xcii.mp3" data-chapter-title="XCII. - VALENTINA">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/129_dumas_montecristo_rr_xcii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1363,7 +1349,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XCIII. - LA CONFESSIONE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">26 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/130_dumas_montecristo_rr_xciii.mp3', 'XCIII. - LA CONFESSIONE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/130_dumas_montecristo_rr_xciii.mp3" data-chapter-title="XCIII. - LA CONFESSIONE">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/130_dumas_montecristo_rr_xciii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1372,7 +1358,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XCIV. - IL PADRE E LA FIGLIA</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/131_dumas_montecristo_rr_xciv.mp3', 'XCIV. - IL PADRE E LA FIGLIA')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/131_dumas_montecristo_rr_xciv.mp3" data-chapter-title="XCIV. - IL PADRE E LA FIGLIA">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/131_dumas_montecristo_rr_xciv.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1381,7 +1367,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XCV. - IL CONTRATTO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/132_dumas_montecristo_rr_xcv.mp3', 'XCV. - IL CONTRATTO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/132_dumas_montecristo_rr_xcv.mp3" data-chapter-title="XCV. - IL CONTRATTO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/132_dumas_montecristo_rr_xcv.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1390,7 +1376,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XCVI. - LA STRADA DEL BELGIO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/133_dumas_montecristo_rr_xcvi.mp3', 'XCVI. - LA STRADA DEL BELGIO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/133_dumas_montecristo_rr_xcvi.mp3" data-chapter-title="XCVI. - LA STRADA DEL BELGIO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/133_dumas_montecristo_rr_xcvi.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1399,7 +1385,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XCVII. - L’ALBERGO DELLA CAMPANA E DELLA BOTTIGLIA</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/134_dumas_montecristo_rr_xcvii.mp3', 'XCVII. - L’ALBERGO DELLA CAMPANA E DELLA BOTTIGLIA')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/134_dumas_montecristo_rr_xcvii.mp3" data-chapter-title="XCVII. - L’ALBERGO DELLA CAMPANA E DELLA BOTTIGLIA">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/134_dumas_montecristo_rr_xcvii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1408,7 +1394,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XCVII. - L’ALBERGO DELLA CAMPANA E DELLA BOTTIGLIA. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/135_dumas_montecristo_rr_xcvii_2.mp3', 'XCVII. - L’ALBERGO DELLA CAMPANA E DELLA BOTTIGLIA. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/135_dumas_montecristo_rr_xcvii_2.mp3" data-chapter-title="XCVII. - L’ALBERGO DELLA CAMPANA E DELLA BOTTIGLIA. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/135_dumas_montecristo_rr_xcvii_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1417,7 +1403,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XCVIII. - LA LEGGE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/136_dumas_montecristo_rr_xcviii.mp3', 'XCVIII. - LA LEGGE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/136_dumas_montecristo_rr_xcviii.mp3" data-chapter-title="XCVIII. - LA LEGGE">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/136_dumas_montecristo_rr_xcviii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1426,7 +1412,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">ICIX. - L’APPARIZIONE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/137_dumas_montecristo_rr_icix.mp3', 'ICIX. - L’APPARIZIONE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/137_dumas_montecristo_rr_icix.mp3" data-chapter-title="ICIX. - L’APPARIZIONE">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/137_dumas_montecristo_rr_icix.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1435,7 +1421,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">C. - LOCUSTA</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/138_dumas_montecristo_rr_c.mp3', 'C. - LOCUSTA')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/138_dumas_montecristo_rr_c.mp3" data-chapter-title="C. - LOCUSTA">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/138_dumas_montecristo_rr_c.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1444,7 +1430,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CI. - VALENTINA</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/139_dumas_montecristo_rr_ci.mp3', 'CI. - VALENTINA')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/139_dumas_montecristo_rr_ci.mp3" data-chapter-title="CI. - VALENTINA">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/139_dumas_montecristo_rr_ci.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1453,7 +1439,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CII. - MASSIMILIANO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/140_dumas_montecristo_rr_cii.mp3', 'CII. - MASSIMILIANO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/140_dumas_montecristo_rr_cii.mp3" data-chapter-title="CII. - MASSIMILIANO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/140_dumas_montecristo_rr_cii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1462,7 +1448,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CIII. - LA FIRMA DI DANGLARS</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/141_dumas_montecristo_rr_ciii.mp3', 'CIII. - LA FIRMA DI DANGLARS')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/141_dumas_montecristo_rr_ciii.mp3" data-chapter-title="CIII. - LA FIRMA DI DANGLARS">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/141_dumas_montecristo_rr_ciii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1471,7 +1457,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CIV. - IL CIMITERO DEL PADRE LACHAISE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/142_dumas_montecristo_rr_civ.mp3', 'CIV. - IL CIMITERO DEL PADRE LACHAISE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/142_dumas_montecristo_rr_civ.mp3" data-chapter-title="CIV. - IL CIMITERO DEL PADRE LACHAISE">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/142_dumas_montecristo_rr_civ.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1480,7 +1466,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CIV. - IL CIMITERO DEL PADRE LACHAISE. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/143_dumas_montecristo_rr_civ_2.mp3', 'CIV. - IL CIMITERO DEL PADRE LACHAISE. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/143_dumas_montecristo_rr_civ_2.mp3" data-chapter-title="CIV. - IL CIMITERO DEL PADRE LACHAISE. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/143_dumas_montecristo_rr_civ_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1489,7 +1475,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CV. - LA DIVISIONE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/144_dumas_montecristo_rr_cv.mp3', 'CV. - LA DIVISIONE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/144_dumas_montecristo_rr_cv.mp3" data-chapter-title="CV. - LA DIVISIONE">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/144_dumas_montecristo_rr_cv.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1498,7 +1484,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CV. - LA DIVISIONE. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/145_dumas_montecristo_rr_cv_2.mp3', 'CV. - LA DIVISIONE. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/145_dumas_montecristo_rr_cv_2.mp3" data-chapter-title="CV. - LA DIVISIONE. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/145_dumas_montecristo_rr_cv_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1507,7 +1493,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CVI. - LA FOSSA DEI LEONI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/146_dumas_montecristo_rr_cvi.mp3', 'CVI. - LA FOSSA DEI LEONI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/146_dumas_montecristo_rr_cvi.mp3" data-chapter-title="CVI. - LA FOSSA DEI LEONI">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/146_dumas_montecristo_rr_cvi.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1516,7 +1502,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CVII. - IL GIUDICE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/147_dumas_montecristo_rr_cvii.mp3', 'CVII. - IL GIUDICE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/147_dumas_montecristo_rr_cvii.mp3" data-chapter-title="CVII. - IL GIUDICE">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/147_dumas_montecristo_rr_cvii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1525,7 +1511,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CVIII. - LE ASSISE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/148_dumas_montecristo_rr_cviii.mp3', 'CVIII. - LE ASSISE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/148_dumas_montecristo_rr_cviii.mp3" data-chapter-title="CVIII. - LE ASSISE">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/148_dumas_montecristo_rr_cviii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1534,7 +1520,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CIX. - L’ATTO D’ACCUSA</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/149_dumas_montecristo_rr_cix.mp3', 'CIX. - L’ATTO D’ACCUSA')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/149_dumas_montecristo_rr_cix.mp3" data-chapter-title="CIX. - L’ATTO D’ACCUSA">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/149_dumas_montecristo_rr_cix.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1543,7 +1529,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CX. - L’ESPIAZIONE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/150_dumas_montecristo_rr_cx.mp3', 'CX. - L’ESPIAZIONE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/150_dumas_montecristo_rr_cx.mp3" data-chapter-title="CX. - L’ESPIAZIONE">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/150_dumas_montecristo_rr_cx.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1552,7 +1538,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CXI. - LA PARTENZA</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/151_dumas_montecristo_rr_cxi.mp3', 'CXI. - LA PARTENZA')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/151_dumas_montecristo_rr_cxi.mp3" data-chapter-title="CXI. - LA PARTENZA">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/151_dumas_montecristo_rr_cxi.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1561,7 +1547,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CXII. - LA CASA DEI VIALI DI MEILLAN</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/152_dumas_montecristo_rr_cxii.mp3', 'CXII. - LA CASA DEI VIALI DI MEILLAN')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/152_dumas_montecristo_rr_cxii.mp3" data-chapter-title="CXII. - LA CASA DEI VIALI DI MEILLAN">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/152_dumas_montecristo_rr_cxii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1570,7 +1556,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CXIII. - IL PASSATO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/153_dumas_montecristo_rr_cxiii.mp3', 'CXIII. - IL PASSATO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/153_dumas_montecristo_rr_cxiii.mp3" data-chapter-title="CXIII. - IL PASSATO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/153_dumas_montecristo_rr_cxiii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1579,7 +1565,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CXIII. - IL PASSATO. Parte 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/154_dumas_montecristo_rr_cxiii_2.mp3', 'CXIII. - IL PASSATO. Parte 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/154_dumas_montecristo_rr_cxiii_2.mp3" data-chapter-title="CXIII. - IL PASSATO. Parte 2">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/154_dumas_montecristo_rr_cxiii_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1588,7 +1574,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CXIV. - PEPPINO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/155_dumas_montecristo_rr_cxiv.mp3', 'CXIV. - PEPPINO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/155_dumas_montecristo_rr_cxiv.mp3" data-chapter-title="CXIV. - PEPPINO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/155_dumas_montecristo_rr_cxiv.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1597,7 +1583,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CXV. - LA CARTA DI LUIGI VAMPA</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/156_dumas_montecristo_rr_cxv.mp3', 'CXV. - LA CARTA DI LUIGI VAMPA')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/156_dumas_montecristo_rr_cxv.mp3" data-chapter-title="CXV. - LA CARTA DI LUIGI VAMPA">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/156_dumas_montecristo_rr_cxv.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1606,7 +1592,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CXVI. - IL PERDONO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/157_dumas_montecristo_rr_cxvi.mp3', 'CXVI. - IL PERDONO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/157_dumas_montecristo_rr_cxvi.mp3" data-chapter-title="CXVI. - IL PERDONO">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/157_dumas_montecristo_rr_cxvi.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1615,7 +1601,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CXVII. - IL CINQUE OTTOBRE</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">31 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/158_dumas_montecristo_rr_cxvii.mp3', 'CXVII. - IL CINQUE OTTOBRE')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/158_dumas_montecristo_rr_cxvii.mp3" data-chapter-title="CXVII. - IL CINQUE OTTOBRE">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/dumas/il_conte_di_montecristo/mp3/158_dumas_montecristo_rr_cxvii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

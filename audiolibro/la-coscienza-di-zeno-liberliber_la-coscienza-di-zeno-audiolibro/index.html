@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/001_svevo_la_cosc_sil_coper.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/001_svevo_la_cosc_sil_coper.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/001_svevo_la_cosc_sil_coper.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/001_svevo_la_cosc_sil_coper.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">1. Prefazione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/002_svevo_la_cosc_sil_cap1.mp3', '1. Prefazione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/002_svevo_la_cosc_sil_cap1.mp3" data-chapter-title="1. Prefazione">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/002_svevo_la_cosc_sil_cap1.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">2. Preambolo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/003_svevo_la_cosc_sil_cap2.mp3', '2. Preambolo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/003_svevo_la_cosc_sil_cap2.mp3" data-chapter-title="2. Preambolo">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/003_svevo_la_cosc_sil_cap2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">3. Il fumo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">51 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/004_svevo_la_cosc_sil_cap3.mp3', '3. Il fumo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/004_svevo_la_cosc_sil_cap3.mp3" data-chapter-title="3. Il fumo">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/004_svevo_la_cosc_sil_cap3.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">4. Morte del padre - a</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">36 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/005_svevo_la_cosc_sil_cap4a.mp3', '4. Morte del padre - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/005_svevo_la_cosc_sil_cap4a.mp3" data-chapter-title="4. Morte del padre - a">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/005_svevo_la_cosc_sil_cap4a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">4. Morte del padre - b</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">30 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/006_svevo_la_cosc_sil_cap4b.mp3', '4. Morte del padre - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/006_svevo_la_cosc_sil_cap4b.mp3" data-chapter-title="4. Morte del padre - b">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/006_svevo_la_cosc_sil_cap4b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">5. La storia del mio matrimonio - a</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">37 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/007_svevo_la_cosc_sil_cap5a.mp3', '5. La storia del mio matrimonio - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/007_svevo_la_cosc_sil_cap5a.mp3" data-chapter-title="5. La storia del mio matrimonio - a">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/007_svevo_la_cosc_sil_cap5a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">5. La storia del mio matrimonio - b</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">40 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/008_svevo_la_cosc_sil_cap5b.mp3', '5. La storia del mio matrimonio - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/008_svevo_la_cosc_sil_cap5b.mp3" data-chapter-title="5. La storia del mio matrimonio - b">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/008_svevo_la_cosc_sil_cap5b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">5. La storia del mio matrimonio - c</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">40 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/009_svevo_la_cosc_sil_cap5c.mp3', '5. La storia del mio matrimonio - c')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/009_svevo_la_cosc_sil_cap5c.mp3" data-chapter-title="5. La storia del mio matrimonio - c">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/009_svevo_la_cosc_sil_cap5c.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">5. La storia del mio matrimonio - d</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">44 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/010_svevo_la_cosc_sil_cap5d.mp3', '5. La storia del mio matrimonio - d')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/010_svevo_la_cosc_sil_cap5d.mp3" data-chapter-title="5. La storia del mio matrimonio - d">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/010_svevo_la_cosc_sil_cap5d.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">5. La storia del mio matrimonio - e</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">37 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/011_svevo_la_cosc_sil_cap5e.mp3', '5. La storia del mio matrimonio - e')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/011_svevo_la_cosc_sil_cap5e.mp3" data-chapter-title="5. La storia del mio matrimonio - e">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/011_svevo_la_cosc_sil_cap5e.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">6. La moglie e l&#x27;amante - a</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">45 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/012_svevo_la_cosc_sil_cap6a.mp3', '6. La moglie e l&#x27;amante - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/012_svevo_la_cosc_sil_cap6a.mp3" data-chapter-title="6. La moglie e l&#x27;amante - a">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/012_svevo_la_cosc_sil_cap6a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">6. La moglie e l&#x27;amante - b</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">43 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/013_svevo_la_cosc_sil_cap6b.mp3', '6. La moglie e l&#x27;amante - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/013_svevo_la_cosc_sil_cap6b.mp3" data-chapter-title="6. La moglie e l&#x27;amante - b">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/013_svevo_la_cosc_sil_cap6b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">6. La moglie e l&#x27;amante - c</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">39 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/014_svevo_la_cosc_sil_cap6c.mp3', '6. La moglie e l&#x27;amante - c')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/014_svevo_la_cosc_sil_cap6c.mp3" data-chapter-title="6. La moglie e l&#x27;amante - c">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/014_svevo_la_cosc_sil_cap6c.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">6. La moglie e l&#x27;amante - d</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">39 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/015_svevo_la_cosc_sil_cap6d.mp3', '6. La moglie e l&#x27;amante - d')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/015_svevo_la_cosc_sil_cap6d.mp3" data-chapter-title="6. La moglie e l&#x27;amante - d">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/015_svevo_la_cosc_sil_cap6d.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">6. La moglie e l&#x27;amante - e</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">35 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/016_svevo_la_cosc_sil_cap6e.mp3', '6. La moglie e l&#x27;amante - e')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/016_svevo_la_cosc_sil_cap6e.mp3" data-chapter-title="6. La moglie e l&#x27;amante - e">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/016_svevo_la_cosc_sil_cap6e.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">6. La moglie e l&#x27;amante - f</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">45 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/017_svevo_la_cosc_sil_cap6f.mp3', '6. La moglie e l&#x27;amante - f')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/017_svevo_la_cosc_sil_cap6f.mp3" data-chapter-title="6. La moglie e l&#x27;amante - f">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/017_svevo_la_cosc_sil_cap6f.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">7. Storia di un&#x27;associazione commerciale - a</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">45 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/018_svevo_la_cosc_sil_cap7a.mp3', '7. Storia di un&#x27;associazione commerciale - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/018_svevo_la_cosc_sil_cap7a.mp3" data-chapter-title="7. Storia di un&#x27;associazione commerciale - a">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/018_svevo_la_cosc_sil_cap7a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">7. Storia di un&#x27;associazione commerciale - b</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">47 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/019_svevo_la_cosc_sil_cap7b.mp3', '7. Storia di un&#x27;associazione commerciale - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/019_svevo_la_cosc_sil_cap7b.mp3" data-chapter-title="7. Storia di un&#x27;associazione commerciale - b">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/019_svevo_la_cosc_sil_cap7b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">7. Storia di un&#x27;associazione commerciale - c</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">46 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/020_svevo_la_cosc_sil_cap7c.mp3', '7. Storia di un&#x27;associazione commerciale - c')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/020_svevo_la_cosc_sil_cap7c.mp3" data-chapter-title="7. Storia di un&#x27;associazione commerciale - c">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/020_svevo_la_cosc_sil_cap7c.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">7. Storia di un&#x27;associazione commerciale - d</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">42 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/021_svevo_la_cosc_sil_cap7d.mp3', '7. Storia di un&#x27;associazione commerciale - d')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/021_svevo_la_cosc_sil_cap7d.mp3" data-chapter-title="7. Storia di un&#x27;associazione commerciale - d">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/021_svevo_la_cosc_sil_cap7d.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">7. Storia di un&#x27;associazione commerciale - e</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">47 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/022_svevo_la_cosc_sil_cap7e.mp3', '7. Storia di un&#x27;associazione commerciale - e')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/022_svevo_la_cosc_sil_cap7e.mp3" data-chapter-title="7. Storia di un&#x27;associazione commerciale - e">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/022_svevo_la_cosc_sil_cap7e.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">7. Storia di un&#x27;associazione commerciale - f</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">43 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/023_svevo_la_cosc_sil_cap7f.mp3', '7. Storia di un&#x27;associazione commerciale - f')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/023_svevo_la_cosc_sil_cap7f.mp3" data-chapter-title="7. Storia di un&#x27;associazione commerciale - f">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/023_svevo_la_cosc_sil_cap7f.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">8. Psico-analisi - a</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">36 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/024_svevo_la_cosc_sil_cap8a.mp3', '8. Psico-analisi - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/024_svevo_la_cosc_sil_cap8a.mp3" data-chapter-title="8. Psico-analisi - a">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/024_svevo_la_cosc_sil_cap8a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">8. Psico-analisi - b</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">42 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/025_svevo_la_cosc_sil_cap8b.mp3', '8. Psico-analisi - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/025_svevo_la_cosc_sil_cap8b.mp3" data-chapter-title="8. Psico-analisi - b">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/svevo/la_coscienza_di_zeno/mp3/025_svevo_la_cosc_sil_cap8b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

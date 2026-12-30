@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_01_alighieri_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">01 - Inferno, Primo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_01_alighieri_64kb.mp3', '01 - Inferno, Primo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_01_alighieri_64kb.mp3" data-chapter-title="01 - Inferno, Primo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_01_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">02 - Inferno, Second Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_02_alighieri_64kb.mp3', '02 - Inferno, Second Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_02_alighieri_64kb.mp3" data-chapter-title="02 - Inferno, Second Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_02_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">03 - Inferno, Terzo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_03_alighieri_64kb.mp3', '03 - Inferno, Terzo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_03_alighieri_64kb.mp3" data-chapter-title="03 - Inferno, Terzo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_03_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">04 - Inferno, Quarto Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_04_alighieri_64kb.mp3', '04 - Inferno, Quarto Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_04_alighieri_64kb.mp3" data-chapter-title="04 - Inferno, Quarto Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_04_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">05 - Inferno, Quinto Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_05_alighieri_64kb.mp3', '05 - Inferno, Quinto Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_05_alighieri_64kb.mp3" data-chapter-title="05 - Inferno, Quinto Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_05_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">06 - Inferno, Sesto Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_06_alighieri_64kb.mp3', '06 - Inferno, Sesto Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_06_alighieri_64kb.mp3" data-chapter-title="06 - Inferno, Sesto Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_06_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">07 - Inferno, Settimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_07_alighieri_64kb.mp3', '07 - Inferno, Settimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_07_alighieri_64kb.mp3" data-chapter-title="07 - Inferno, Settimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_07_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">08 - Inferno, Ottavo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_08_alighieri_64kb.mp3', '08 - Inferno, Ottavo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_08_alighieri_64kb.mp3" data-chapter-title="08 - Inferno, Ottavo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_08_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">09 - Inferno, Nono Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_09_alighieri_64kb.mp3', '09 - Inferno, Nono Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_09_alighieri_64kb.mp3" data-chapter-title="09 - Inferno, Nono Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_09_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">10 - Inferno, Decimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_10_alighieri_64kb.mp3', '10 - Inferno, Decimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_10_alighieri_64kb.mp3" data-chapter-title="10 - Inferno, Decimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_10_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">11 - Inferno, Undicesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_11_alighieri_64kb.mp3', '11 - Inferno, Undicesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_11_alighieri_64kb.mp3" data-chapter-title="11 - Inferno, Undicesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_11_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">12 - Inferno, Dodicesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_12_alighieri_64kb.mp3', '12 - Inferno, Dodicesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_12_alighieri_64kb.mp3" data-chapter-title="12 - Inferno, Dodicesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_12_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">13 - Inferno, Tredicesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_13_alighieri_64kb.mp3', '13 - Inferno, Tredicesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_13_alighieri_64kb.mp3" data-chapter-title="13 - Inferno, Tredicesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_13_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">14 - Inferno, Quattordicesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_14_alighieri_64kb.mp3', '14 - Inferno, Quattordicesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_14_alighieri_64kb.mp3" data-chapter-title="14 - Inferno, Quattordicesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_14_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">15 - Inferno, Qundicesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_15_alighieri_64kb.mp3', '15 - Inferno, Qundicesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_15_alighieri_64kb.mp3" data-chapter-title="15 - Inferno, Qundicesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_15_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">16 - Inferno, Sedicesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_16_alighieri_64kb.mp3', '16 - Inferno, Sedicesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_16_alighieri_64kb.mp3" data-chapter-title="16 - Inferno, Sedicesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_16_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">17 - Inferno, Diciassettesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_17_alighieri_64kb.mp3', '17 - Inferno, Diciassettesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_17_alighieri_64kb.mp3" data-chapter-title="17 - Inferno, Diciassettesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_17_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">18 - Inferno, Diciottesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_18_alighieri_64kb.mp3', '18 - Inferno, Diciottesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_18_alighieri_64kb.mp3" data-chapter-title="18 - Inferno, Diciottesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_18_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">19 - Inferno, Diciannovesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_19_alighieri_64kb.mp3', '19 - Inferno, Diciannovesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_19_alighieri_64kb.mp3" data-chapter-title="19 - Inferno, Diciannovesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_19_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">20 - Inferno, Ventesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_20_alighieri_64kb.mp3', '20 - Inferno, Ventesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_20_alighieri_64kb.mp3" data-chapter-title="20 - Inferno, Ventesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_20_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">21 - Inferno, Ventunesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_21_alighieri_64kb.mp3', '21 - Inferno, Ventunesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_21_alighieri_64kb.mp3" data-chapter-title="21 - Inferno, Ventunesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_21_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">22 - Inferno, Ventiduesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_22_alighieri_64kb.mp3', '22 - Inferno, Ventiduesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_22_alighieri_64kb.mp3" data-chapter-title="22 - Inferno, Ventiduesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_22_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">23 - Inferno, Ventitreesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_23_alighieri_64kb.mp3', '23 - Inferno, Ventitreesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_23_alighieri_64kb.mp3" data-chapter-title="23 - Inferno, Ventitreesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_23_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">24 - Inferno, Ventiquattresimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_24_alighieri_64kb.mp3', '24 - Inferno, Ventiquattresimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_24_alighieri_64kb.mp3" data-chapter-title="24 - Inferno, Ventiquattresimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_24_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">25 - Inferno, Venticinquesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_25_alighieri_64kb.mp3', '25 - Inferno, Venticinquesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_25_alighieri_64kb.mp3" data-chapter-title="25 - Inferno, Venticinquesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_25_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">26 - Inferno, Ventiseiesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_26_alighieri_64kb.mp3', '26 - Inferno, Ventiseiesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_26_alighieri_64kb.mp3" data-chapter-title="26 - Inferno, Ventiseiesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_26_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">27 - Inferno, Ventottesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_27_alighieri_64kb.mp3', '27 - Inferno, Ventottesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_27_alighieri_64kb.mp3" data-chapter-title="27 - Inferno, Ventottesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_27_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">28 - Inferno, Ventottesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_28_alighieri_64kb.mp3', '28 - Inferno, Ventottesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_28_alighieri_64kb.mp3" data-chapter-title="28 - Inferno, Ventottesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_28_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">29 - Inferno, Ventinovesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_29_alighieri_64kb.mp3', '29 - Inferno, Ventinovesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_29_alighieri_64kb.mp3" data-chapter-title="29 - Inferno, Ventinovesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_29_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">30 - Inferno, Trentesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_30_alighieri_64kb.mp3', '30 - Inferno, Trentesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_30_alighieri_64kb.mp3" data-chapter-title="30 - Inferno, Trentesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_30_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">31 - Inferno, Trentunesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_31_alighieri_64kb.mp3', '31 - Inferno, Trentunesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_31_alighieri_64kb.mp3" data-chapter-title="31 - Inferno, Trentunesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_31_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">32 - Inferno, Trentaduesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_32_alighieri_64kb.mp3', '32 - Inferno, Trentaduesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_32_alighieri_64kb.mp3" data-chapter-title="32 - Inferno, Trentaduesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_32_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">33 - Inferno, Trentatreesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_33_alighieri_64kb.mp3', '33 - Inferno, Trentatreesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_33_alighieri_64kb.mp3" data-chapter-title="33 - Inferno, Trentatreesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_33_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -499,7 +485,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">34 - Inferno, Trentaquattresimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_34_alighieri_64kb.mp3', '34 - Inferno, Trentaquattresimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_34_alighieri_64kb.mp3" data-chapter-title="34 - Inferno, Trentaquattresimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divina_commedia_inferno_2302_librivox/divinacommedialinferno_34_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

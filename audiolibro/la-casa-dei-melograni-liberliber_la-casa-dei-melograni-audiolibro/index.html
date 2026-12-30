@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://liberliber.eu/mediateca/audiolibri/w/wilde/la_casa_dei_melograni/mp3/001_wilde_melograni_mc_coper_etc.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wilde/la_casa_dei_melograni/mp3/001_wilde_melograni_mc_coper_etc.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wilde/la_casa_dei_melograni/mp3/001_wilde_melograni_mc_coper_etc.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wilde/la_casa_dei_melograni/mp3/001_wilde_melograni_mc_coper_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Prefazione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wilde/la_casa_dei_melograni/mp3/002_wilde_melograni_mc_prefa_etc.mp3', 'Prefazione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wilde/la_casa_dei_melograni/mp3/002_wilde_melograni_mc_prefa_etc.mp3" data-chapter-title="Prefazione">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wilde/la_casa_dei_melograni/mp3/002_wilde_melograni_mc_prefa_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">L’Adolescente Re</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">39 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wilde/la_casa_dei_melograni/mp3/003_wilde_melograni_mc_l_ado_etc.mp3', 'L’Adolescente Re')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wilde/la_casa_dei_melograni/mp3/003_wilde_melograni_mc_l_ado_etc.mp3" data-chapter-title="L’Adolescente Re">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wilde/la_casa_dei_melograni/mp3/003_wilde_melograni_mc_l_ado_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il Genetliaco dell&#x27;Infanta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">55 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wilde/la_casa_dei_melograni/mp3/004_wilde_melograni_mc_il_ge_etc.mp3', 'Il Genetliaco dell&#x27;Infanta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wilde/la_casa_dei_melograni/mp3/004_wilde_melograni_mc_il_ge_etc.mp3" data-chapter-title="Il Genetliaco dell&#x27;Infanta">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wilde/la_casa_dei_melograni/mp3/004_wilde_melograni_mc_il_ge_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il Pescatore e la sua Anima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 h 36 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wilde/la_casa_dei_melograni/mp3/005_wilde_melograni_mc_il_pe_etc.mp3', 'Il Pescatore e la sua Anima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wilde/la_casa_dei_melograni/mp3/005_wilde_melograni_mc_il_pe_etc.mp3" data-chapter-title="Il Pescatore e la sua Anima">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wilde/la_casa_dei_melograni/mp3/005_wilde_melograni_mc_il_pe_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">L&#x27;Astrofanciullo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">42 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wilde/la_casa_dei_melograni/mp3/006_wilde_melograni_mc_l_ast_etc.mp3', 'L&#x27;Astrofanciullo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wilde/la_casa_dei_melograni/mp3/006_wilde_melograni_mc_l_ast_etc.mp3" data-chapter-title="L&#x27;Astrofanciullo">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wilde/la_casa_dei_melograni/mp3/006_wilde_melograni_mc_l_ast_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">L&#x27;Usignuolo e la Rosa</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wilde/la_casa_dei_melograni/mp3/007_wilde_melograni_mc_l_usi_etc.mp3', 'L&#x27;Usignuolo e la Rosa')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wilde/la_casa_dei_melograni/mp3/007_wilde_melograni_mc_l_usi_etc.mp3" data-chapter-title="L&#x27;Usignuolo e la Rosa">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wilde/la_casa_dei_melograni/mp3/007_wilde_melograni_mc_l_usi_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il Maestro della Sapienza</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wilde/la_casa_dei_melograni/mp3/008_wilde_melograni_mc_il_ma_etc.mp3', 'Il Maestro della Sapienza')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wilde/la_casa_dei_melograni/mp3/008_wilde_melograni_mc_il_ma_etc.mp3" data-chapter-title="Il Maestro della Sapienza">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wilde/la_casa_dei_melograni/mp3/008_wilde_melograni_mc_il_ma_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

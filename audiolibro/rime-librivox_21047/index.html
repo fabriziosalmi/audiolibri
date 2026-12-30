@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://archive.org/download/rime_2412_librivox/rime_01_guinizelli_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">01 - Donna, l&#x27;amor me sforza</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_01_guinizelli_64kb.mp3', '01 - Donna, l&#x27;amor me sforza')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_01_guinizelli_64kb.mp3" data-chapter-title="01 - Donna, l&#x27;amor me sforza">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_01_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">02 - Lo fin pregio avanzato</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_02_guinizelli_64kb.mp3', '02 - Lo fin pregio avanzato')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_02_guinizelli_64kb.mp3" data-chapter-title="02 - Lo fin pregio avanzato">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_02_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">03 - In quanto la natura</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_03_guinizelli_64kb.mp3', '03 - In quanto la natura')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_03_guinizelli_64kb.mp3" data-chapter-title="03 - In quanto la natura">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_03_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">04 - Con gran disio pensando lungamente</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_04_guinizelli_64kb.mp3', '04 - Con gran disio pensando lungamente')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_04_guinizelli_64kb.mp3" data-chapter-title="04 - Con gran disio pensando lungamente">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_04_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">05 - Al cor gentil ripara sempre amore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_05_guinizelli_64kb.mp3', '05 - Al cor gentil ripara sempre amore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_05_guinizelli_64kb.mp3" data-chapter-title="05 - Al cor gentil ripara sempre amore">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_05_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">06 - Madonna, il fino amore ch&#x27;eo ve porto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_06_guinizelli_64kb.mp3', '06 - Madonna, il fino amore ch&#x27;eo ve porto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_06_guinizelli_64kb.mp3" data-chapter-title="06 - Madonna, il fino amore ch&#x27;eo ve porto">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_06_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">07 - Tegnol di folle impresa, a lo ver dire</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_07_guinizelli_64kb.mp3', '07 - Tegnol di folle impresa, a lo ver dire')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_07_guinizelli_64kb.mp3" data-chapter-title="07 - Tegnol di folle impresa, a lo ver dire">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_07_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">08 - Conoscer se, a voler esser grande</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_08_guinizelli_64kb.mp3', '08 - Conoscer se, a voler esser grande')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_08_guinizelli_64kb.mp3" data-chapter-title="08 - Conoscer se, a voler esser grande">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_08_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">09 - Donna, il cantar soave</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_09_guinizelli_64kb.mp3', '09 - Donna, il cantar soave')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_09_guinizelli_64kb.mp3" data-chapter-title="09 - Donna, il cantar soave">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_09_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">10 - C&#x27;eo core avesse me potea laudare</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_10_guinizelli_64kb.mp3', '10 - C&#x27;eo core avesse me potea laudare')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_10_guinizelli_64kb.mp3" data-chapter-title="10 - C&#x27;eo core avesse me potea laudare">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_10_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">11 - Gentil donzella, di pregio nomate</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_11_guinizelli_64kb.mp3', '11 - Gentil donzella, di pregio nomate')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_11_guinizelli_64kb.mp3" data-chapter-title="11 - Gentil donzella, di pregio nomate">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_11_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">12 - Lamentomi di mia disavventura</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_12_guinizelli_64kb.mp3', '12 - Lamentomi di mia disavventura')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_12_guinizelli_64kb.mp3" data-chapter-title="12 - Lamentomi di mia disavventura">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_12_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">13 - Lo vostro bel saluto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_13_guinizelli_64kb.mp3', '13 - Lo vostro bel saluto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_13_guinizelli_64kb.mp3" data-chapter-title="13 - Lo vostro bel saluto">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_13_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">14 - Vedut&#x27;ho la lucente stella diana</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_14_guinizelli_64kb.mp3', '14 - Vedut&#x27;ho la lucente stella diana')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_14_guinizelli_64kb.mp3" data-chapter-title="14 - Vedut&#x27;ho la lucente stella diana">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_14_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">15 - Dolente, lasso, già non m&#x27;assecuro</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_15_guinizelli_64kb.mp3', '15 - Dolente, lasso, già non m&#x27;assecuro')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_15_guinizelli_64kb.mp3" data-chapter-title="15 - Dolente, lasso, già non m&#x27;assecuro">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_15_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">16 - Voglio del ver la mia donna laudare</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_16_guinizelli_64kb.mp3', '16 - Voglio del ver la mia donna laudare')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_16_guinizelli_64kb.mp3" data-chapter-title="16 - Voglio del ver la mia donna laudare">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_16_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">17 - Sì sono angoscioso e pien di doglia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_17_guinizelli_64kb.mp3', '17 - Sì sono angoscioso e pien di doglia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_17_guinizelli_64kb.mp3" data-chapter-title="17 - Sì sono angoscioso e pien di doglia">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_17_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">18 - Pur a pensar me par gran meraviglia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_18_guinizelli_64kb.mp3', '18 - Pur a pensar me par gran meraviglia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_18_guinizelli_64kb.mp3" data-chapter-title="18 - Pur a pensar me par gran meraviglia">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_18_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">19 - Fra l&#x27;altre pene maggior credo sia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_19_guinizelli_64kb.mp3', '19 - Fra l&#x27;altre pene maggior credo sia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_19_guinizelli_64kb.mp3" data-chapter-title="19 - Fra l&#x27;altre pene maggior credo sia">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_19_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">20 - A fra Guittone d&#x27;Arezzo - O caro padre meo di vostra laude</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_20_guinizelli_64kb.mp3', '20 - A fra Guittone d&#x27;Arezzo - O caro padre meo di vostra laude')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_20_guinizelli_64kb.mp3" data-chapter-title="20 - A fra Guittone d&#x27;Arezzo - O caro padre meo di vostra laude">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_20_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">21 - A ser Bonagiunta Orbiciani da Lucca - Omo ch&#x27;è saggio non corre leggero</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_21_guinizelli_64kb.mp3', '21 - A ser Bonagiunta Orbiciani da Lucca - Omo ch&#x27;è saggio non corre leggero')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_21_guinizelli_64kb.mp3" data-chapter-title="21 - A ser Bonagiunta Orbiciani da Lucca - Omo ch&#x27;è saggio non corre leggero">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_21_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">22 - Chi vedesse a Lucia un var cappuzzo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_22_guinizelli_64kb.mp3', '22 - Chi vedesse a Lucia un var cappuzzo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_22_guinizelli_64kb.mp3" data-chapter-title="22 - Chi vedesse a Lucia un var cappuzzo">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_22_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">23 - Diavol te levi, vecchia rabbiosa</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_23_guinizelli_64kb.mp3', '23 - Diavol te levi, vecchia rabbiosa')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_23_guinizelli_64kb.mp3" data-chapter-title="23 - Diavol te levi, vecchia rabbiosa">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_23_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">24 - Spesso di gioia nasce et incomenza, attribuita a G. Guinizelli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_24_guinizelli_64kb.mp3', '24 - Spesso di gioia nasce et incomenza, attribuita a G. Guinizelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_24_guinizelli_64kb.mp3" data-chapter-title="24 - Spesso di gioia nasce et incomenza, attribuita a G. Guinizelli">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_24_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">25 - Contra lo meo volere, attribuita a G. Guinizelli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_25_guinizelli_64kb.mp3', '25 - Contra lo meo volere, attribuita a G. Guinizelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_25_guinizelli_64kb.mp3" data-chapter-title="25 - Contra lo meo volere, attribuita a G. Guinizelli">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_25_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">26 - La bella stella, che il tempo misura, attribuita a G. Guinizelli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_26_guinizelli_64kb.mp3', '26 - La bella stella, che il tempo misura, attribuita a G. Guinizelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_26_guinizelli_64kb.mp3" data-chapter-title="26 - La bella stella, che il tempo misura, attribuita a G. Guinizelli">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_26_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">27 - Madonna, dimostrare, attribuita a G. Guinizelli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_27_guinizelli_64kb.mp3', '27 - Madonna, dimostrare, attribuita a G. Guinizelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_27_guinizelli_64kb.mp3" data-chapter-title="27 - Madonna, dimostrare, attribuita a G. Guinizelli">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_27_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">28 - Avvegna i&#x27; m&#x27;abbia più volte per tempo, attribuita a G. Guinizelli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_28_guinizelli_64kb.mp3', '28 - Avvegna i&#x27; m&#x27;abbia più volte per tempo, attribuita a G. Guinizelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_28_guinizelli_64kb.mp3" data-chapter-title="28 - Avvegna i&#x27; m&#x27;abbia più volte per tempo, attribuita a G. Guinizelli">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_28_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">29 - Tanta paura m&#x27;è giunta d&#x27;amore, attribuita a G. Guinizelli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_29_guinizelli_64kb.mp3', '29 - Tanta paura m&#x27;è giunta d&#x27;amore, attribuita a G. Guinizelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_29_guinizelli_64kb.mp3" data-chapter-title="29 - Tanta paura m&#x27;è giunta d&#x27;amore, attribuita a G. Guinizelli">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_29_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">30 - Donna, lo fino amore, attribuita a G. Guinizelli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_30_guinizelli_64kb.mp3', '30 - Donna, lo fino amore, attribuita a G. Guinizelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_30_guinizelli_64kb.mp3" data-chapter-title="30 - Donna, lo fino amore, attribuita a G. Guinizelli">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_30_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">31 - La divina potente maestate, attribuita a G. Guinizelli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_31_guinizelli_64kb.mp3', '31 - La divina potente maestate, attribuita a G. Guinizelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_31_guinizelli_64kb.mp3" data-chapter-title="31 - La divina potente maestate, attribuita a G. Guinizelli">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_31_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">32 - In un bel prato di fiori e d&#x27;erbetta, attribuita a G. Guinizelli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_32_guinizelli_64kb.mp3', '32 - In un bel prato di fiori e d&#x27;erbetta, attribuita a G. Guinizelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_32_guinizelli_64kb.mp3" data-chapter-title="32 - In un bel prato di fiori e d&#x27;erbetta, attribuita a G. Guinizelli">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_32_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">33 - S&#x27;i&#x27; fosse in mia virtù, che i&#x27; potesse, attribuita a G. Guinizelli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_33_guinizelli_64kb.mp3', '33 - S&#x27;i&#x27; fosse in mia virtù, che i&#x27; potesse, attribuita a G. Guinizelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_33_guinizelli_64kb.mp3" data-chapter-title="33 - S&#x27;i&#x27; fosse in mia virtù, che i&#x27; potesse, attribuita a G. Guinizelli">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_33_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -499,7 +485,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">34 - A fra Guittone d&#x27;Arezzo - Alquanto scusa l&#x27;omo dicer fermo, attribuita a G. Guinizelli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_34_guinizelli_64kb.mp3', '34 - A fra Guittone d&#x27;Arezzo - Alquanto scusa l&#x27;omo dicer fermo, attribuita a G. Guinizelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_34_guinizelli_64kb.mp3" data-chapter-title="34 - A fra Guittone d&#x27;Arezzo - Alquanto scusa l&#x27;omo dicer fermo, attribuita a G. Guinizelli">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_34_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -508,7 +494,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">35 - Madonna mia, quel dì ch&#x27;amor consente, attribuita a G. Guinizelli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_2412_librivox/rime_35_guinizelli_64kb.mp3', '35 - Madonna mia, quel dì ch&#x27;amor consente, attribuita a G. Guinizelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_2412_librivox/rime_35_guinizelli_64kb.mp3" data-chapter-title="35 - Madonna mia, quel dì ch&#x27;amor consente, attribuita a G. Guinizelli">Ascolta</button>
                         <a href="https://archive.org/download/rime_2412_librivox/rime_35_guinizelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

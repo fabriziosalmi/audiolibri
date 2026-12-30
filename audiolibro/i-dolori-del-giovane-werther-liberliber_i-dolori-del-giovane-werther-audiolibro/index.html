@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/001_goethe_werther_lgr_copertina.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/001_goethe_werther_lgr_copertina.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/001_goethe_werther_lgr_copertina.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/001_goethe_werther_lgr_copertina.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PROLOGO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/002_goethe_werther_lgr_prologo.mp3', 'PROLOGO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/002_goethe_werther_lgr_prologo.mp3" data-chapter-title="PROLOGO">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/002_goethe_werther_lgr_prologo.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO PRIMO: 4 maggio 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/003_goethe_werther_lgr_0405_1771.mp3', 'LIBRO PRIMO: 4 maggio 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/003_goethe_werther_lgr_0405_1771.mp3" data-chapter-title="LIBRO PRIMO: 4 maggio 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/003_goethe_werther_lgr_0405_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO PRIMO: 10 maggio 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/004_goethe_werther_lgr_1005_1771.mp3', 'LIBRO PRIMO: 10 maggio 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/004_goethe_werther_lgr_1005_1771.mp3" data-chapter-title="LIBRO PRIMO: 10 maggio 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/004_goethe_werther_lgr_1005_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO PRIMO: 12 maggio 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/005_goethe_werther_lgr_1205_1771.mp3', 'LIBRO PRIMO: 12 maggio 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/005_goethe_werther_lgr_1205_1771.mp3" data-chapter-title="LIBRO PRIMO: 12 maggio 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/005_goethe_werther_lgr_1205_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO PRIMO: 13 maggio 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/006_goethe_werther_lgr_1305_1771.mp3', 'LIBRO PRIMO: 13 maggio 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/006_goethe_werther_lgr_1305_1771.mp3" data-chapter-title="LIBRO PRIMO: 13 maggio 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/006_goethe_werther_lgr_1305_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO PRIMO: 15 maggio 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/007_goethe_werther_lgr_1505_1771.mp3', 'LIBRO PRIMO: 15 maggio 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/007_goethe_werther_lgr_1505_1771.mp3" data-chapter-title="LIBRO PRIMO: 15 maggio 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/007_goethe_werther_lgr_1505_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO PRIMO: 17 maggio 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/008_goethe_werther_lgr_1705_1771.mp3', 'LIBRO PRIMO: 17 maggio 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/008_goethe_werther_lgr_1705_1771.mp3" data-chapter-title="LIBRO PRIMO: 17 maggio 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/008_goethe_werther_lgr_1705_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO PRIMO: 22 maggio 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/009_goethe_werther_lgr_2205_1771.mp3', 'LIBRO PRIMO: 22 maggio 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/009_goethe_werther_lgr_2205_1771.mp3" data-chapter-title="LIBRO PRIMO: 22 maggio 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/009_goethe_werther_lgr_2205_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO PRIMO: 26 maggio 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/010_goethe_werther_lgr_2605_1771.mp3', 'LIBRO PRIMO: 26 maggio 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/010_goethe_werther_lgr_2605_1771.mp3" data-chapter-title="LIBRO PRIMO: 26 maggio 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/010_goethe_werther_lgr_2605_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO PRIMO: 27 maggio 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/011_goethe_werther_lgr_2705_1771.mp3', 'LIBRO PRIMO: 27 maggio 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/011_goethe_werther_lgr_2705_1771.mp3" data-chapter-title="LIBRO PRIMO: 27 maggio 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/011_goethe_werther_lgr_2705_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO PRIMO: 30 maggio 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/012_goethe_werther_lgr_3005_1771.mp3', 'LIBRO PRIMO: 30 maggio 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/012_goethe_werther_lgr_3005_1771.mp3" data-chapter-title="LIBRO PRIMO: 30 maggio 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/012_goethe_werther_lgr_3005_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO PRIMO: 16 giugno 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/013_goethe_werther_lgr_1606_1771.mp3', 'LIBRO PRIMO: 16 giugno 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/013_goethe_werther_lgr_1606_1771.mp3" data-chapter-title="LIBRO PRIMO: 16 giugno 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/013_goethe_werther_lgr_1606_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO PRIMO: 19 giugno 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/014_goethe_werther_lgr_1906_1771.mp3', 'LIBRO PRIMO: 19 giugno 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/014_goethe_werther_lgr_1906_1771.mp3" data-chapter-title="LIBRO PRIMO: 19 giugno 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/014_goethe_werther_lgr_1906_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO PRIMO: 21 giugno 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/015_goethe_werther_lgr_2106_1771.mp3', 'LIBRO PRIMO: 21 giugno 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/015_goethe_werther_lgr_2106_1771.mp3" data-chapter-title="LIBRO PRIMO: 21 giugno 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/015_goethe_werther_lgr_2106_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO PRIMO: 29 giugno 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/016_goethe_werther_lgr_2906_1771.mp3', 'LIBRO PRIMO: 29 giugno 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/016_goethe_werther_lgr_2906_1771.mp3" data-chapter-title="LIBRO PRIMO: 29 giugno 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/016_goethe_werther_lgr_2906_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO PRIMO: 1 luglio 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/017_goethe_werther_lgr_0107_1771.mp3', 'LIBRO PRIMO: 1 luglio 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/017_goethe_werther_lgr_0107_1771.mp3" data-chapter-title="LIBRO PRIMO: 1 luglio 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/017_goethe_werther_lgr_0107_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO PRIMO: 6 luglio 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/018_goethe_werther_lgr_0607_1771.mp3', 'LIBRO PRIMO: 6 luglio 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/018_goethe_werther_lgr_0607_1771.mp3" data-chapter-title="LIBRO PRIMO: 6 luglio 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/018_goethe_werther_lgr_0607_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO PRIMO: 8 luglio 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/019_goethe_werther_lgr_0807_1771.mp3', 'LIBRO PRIMO: 8 luglio 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/019_goethe_werther_lgr_0807_1771.mp3" data-chapter-title="LIBRO PRIMO: 8 luglio 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/019_goethe_werther_lgr_0807_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO PRIMO: 10 luglio 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/020_goethe_werther_lgr_1007_1771.mp3', 'LIBRO PRIMO: 10 luglio 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/020_goethe_werther_lgr_1007_1771.mp3" data-chapter-title="LIBRO PRIMO: 10 luglio 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/020_goethe_werther_lgr_1007_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO PRIMO: 11 luglio 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/021_goethe_werther_lgr_1107_1771.mp3', 'LIBRO PRIMO: 11 luglio 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/021_goethe_werther_lgr_1107_1771.mp3" data-chapter-title="LIBRO PRIMO: 11 luglio 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/021_goethe_werther_lgr_1107_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO PRIMO: 13 luglio 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/022_goethe_werther_lgr_1307_1771.mp3', 'LIBRO PRIMO: 13 luglio 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/022_goethe_werther_lgr_1307_1771.mp3" data-chapter-title="LIBRO PRIMO: 13 luglio 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/022_goethe_werther_lgr_1307_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO PRIMO: 16 luglio 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/023_goethe_werther_lgr_1607_1771.mp3', 'LIBRO PRIMO: 16 luglio 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/023_goethe_werther_lgr_1607_1771.mp3" data-chapter-title="LIBRO PRIMO: 16 luglio 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/023_goethe_werther_lgr_1607_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO PRIMO: 18 luglio 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/024_goethe_werther_lgr_1807_1771.mp3', 'LIBRO PRIMO: 18 luglio 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/024_goethe_werther_lgr_1807_1771.mp3" data-chapter-title="LIBRO PRIMO: 18 luglio 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/024_goethe_werther_lgr_1807_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO PRIMO: 19 luglio 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/025_goethe_werther_lgr_1907_1771.mp3', 'LIBRO PRIMO: 19 luglio 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/025_goethe_werther_lgr_1907_1771.mp3" data-chapter-title="LIBRO PRIMO: 19 luglio 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/025_goethe_werther_lgr_1907_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 20 luglio 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/026_goethe_werther_lgr_2007_1771.mp3', 'LIBRO SECONDO: 20 luglio 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/026_goethe_werther_lgr_2007_1771.mp3" data-chapter-title="LIBRO SECONDO: 20 luglio 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/026_goethe_werther_lgr_2007_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 24 luglio 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/027_goethe_werther_lgr_2407_1771.mp3', 'LIBRO SECONDO: 24 luglio 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/027_goethe_werther_lgr_2407_1771.mp3" data-chapter-title="LIBRO SECONDO: 24 luglio 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/027_goethe_werther_lgr_2407_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 26 luglio1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/028_goethe_werther_lgr_2607_1771.mp3', 'LIBRO SECONDO: 26 luglio1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/028_goethe_werther_lgr_2607_1771.mp3" data-chapter-title="LIBRO SECONDO: 26 luglio1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/028_goethe_werther_lgr_2607_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 26 luglio 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/029_goethe_werther_lgr_2607_1771.mp3', 'LIBRO SECONDO: 26 luglio 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/029_goethe_werther_lgr_2607_1771.mp3" data-chapter-title="LIBRO SECONDO: 26 luglio 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/029_goethe_werther_lgr_2607_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 30 luglio 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/030_goethe_werther_lgr_3007_1771.mp3', 'LIBRO SECONDO: 30 luglio 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/030_goethe_werther_lgr_3007_1771.mp3" data-chapter-title="LIBRO SECONDO: 30 luglio 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/030_goethe_werther_lgr_3007_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 8 agosto 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/031_goethe_werther_lgr_0808_1771.mp3', 'LIBRO SECONDO: 8 agosto 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/031_goethe_werther_lgr_0808_1771.mp3" data-chapter-title="LIBRO SECONDO: 8 agosto 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/031_goethe_werther_lgr_0808_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 8 agosto 1771 - di sera</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/032_goethe_werther_lgr_0808_1771.mp3', 'LIBRO SECONDO: 8 agosto 1771 - di sera')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/032_goethe_werther_lgr_0808_1771.mp3" data-chapter-title="LIBRO SECONDO: 8 agosto 1771 - di sera">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/032_goethe_werther_lgr_0808_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 10 agosto 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/033_goethe_werther_lgr_1008_1771.mp3', 'LIBRO SECONDO: 10 agosto 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/033_goethe_werther_lgr_1008_1771.mp3" data-chapter-title="LIBRO SECONDO: 10 agosto 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/033_goethe_werther_lgr_1008_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -499,7 +485,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 12 agosto 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/034_goethe_werther_lgr_1208_1771.mp3', 'LIBRO SECONDO: 12 agosto 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/034_goethe_werther_lgr_1208_1771.mp3" data-chapter-title="LIBRO SECONDO: 12 agosto 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/034_goethe_werther_lgr_1208_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -508,7 +494,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 15 agosto 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/035_goethe_werther_lgr_1508_1771.mp3', 'LIBRO SECONDO: 15 agosto 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/035_goethe_werther_lgr_1508_1771.mp3" data-chapter-title="LIBRO SECONDO: 15 agosto 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/035_goethe_werther_lgr_1508_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -517,7 +503,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 18 agosto1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/036_goethe_werther_lgr_1808_1771.mp3', 'LIBRO SECONDO: 18 agosto1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/036_goethe_werther_lgr_1808_1771.mp3" data-chapter-title="LIBRO SECONDO: 18 agosto1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/036_goethe_werther_lgr_1808_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -526,7 +512,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 21 agosto 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/037_goethe_werther_lgr_2108_1771.mp3', 'LIBRO SECONDO: 21 agosto 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/037_goethe_werther_lgr_2108_1771.mp3" data-chapter-title="LIBRO SECONDO: 21 agosto 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/037_goethe_werther_lgr_2108_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -535,7 +521,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 22 agosto 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/038_goethe_werther_lgr_2208_1771.mp3', 'LIBRO SECONDO: 22 agosto 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/038_goethe_werther_lgr_2208_1771.mp3" data-chapter-title="LIBRO SECONDO: 22 agosto 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/038_goethe_werther_lgr_2208_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -544,7 +530,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 28 agosto 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/039_goethe_werther_lgr_2808_1771.mp3', 'LIBRO SECONDO: 28 agosto 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/039_goethe_werther_lgr_2808_1771.mp3" data-chapter-title="LIBRO SECONDO: 28 agosto 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/039_goethe_werther_lgr_2808_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -553,7 +539,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 30 agosto 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/040_goethe_werther_lgr_3008_1771.mp3', 'LIBRO SECONDO: 30 agosto 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/040_goethe_werther_lgr_3008_1771.mp3" data-chapter-title="LIBRO SECONDO: 30 agosto 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/040_goethe_werther_lgr_3008_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -562,7 +548,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 3 settembre1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/041_goethe_werther_lgr_0309_1771.mp3', 'LIBRO SECONDO: 3 settembre1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/041_goethe_werther_lgr_0309_1771.mp3" data-chapter-title="LIBRO SECONDO: 3 settembre1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/041_goethe_werther_lgr_0309_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -571,7 +557,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 10 settembre 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/042_goethe_werther_lgr_1009_1771.mp3', 'LIBRO SECONDO: 10 settembre 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/042_goethe_werther_lgr_1009_1771.mp3" data-chapter-title="LIBRO SECONDO: 10 settembre 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/042_goethe_werther_lgr_1009_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -580,7 +566,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 20 ottobre 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/043_goethe_werther_lgr_2010_1771.mp3', 'LIBRO SECONDO: 20 ottobre 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/043_goethe_werther_lgr_2010_1771.mp3" data-chapter-title="LIBRO SECONDO: 20 ottobre 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/043_goethe_werther_lgr_2010_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -589,7 +575,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 26 novembre 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/044_goethe_werther_lgr_2611_1771.mp3', 'LIBRO SECONDO: 26 novembre 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/044_goethe_werther_lgr_2611_1771.mp3" data-chapter-title="LIBRO SECONDO: 26 novembre 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/044_goethe_werther_lgr_2611_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -598,7 +584,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 24 dicembre 1771</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/045_goethe_werther_lgr_2412_1771.mp3', 'LIBRO SECONDO: 24 dicembre 1771')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/045_goethe_werther_lgr_2412_1771.mp3" data-chapter-title="LIBRO SECONDO: 24 dicembre 1771">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/045_goethe_werther_lgr_2412_1771.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -607,7 +593,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 8 gennaio 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/046_goethe_werther_lgr_0801_1772.mp3', 'LIBRO SECONDO: 8 gennaio 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/046_goethe_werther_lgr_0801_1772.mp3" data-chapter-title="LIBRO SECONDO: 8 gennaio 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/046_goethe_werther_lgr_0801_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -616,7 +602,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 20 gennaio 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/047_goethe_werther_lgr_2001_1772.mp3', 'LIBRO SECONDO: 20 gennaio 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/047_goethe_werther_lgr_2001_1772.mp3" data-chapter-title="LIBRO SECONDO: 20 gennaio 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/047_goethe_werther_lgr_2001_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -625,7 +611,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 8 febbraio 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/048_goethe_werther_lgr_0802_1772.mp3', 'LIBRO SECONDO: 8 febbraio 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/048_goethe_werther_lgr_0802_1772.mp3" data-chapter-title="LIBRO SECONDO: 8 febbraio 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/048_goethe_werther_lgr_0802_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -634,7 +620,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 17 febbraio 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/049_goethe_werther_lgr_1702_1772.mp3', 'LIBRO SECONDO: 17 febbraio 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/049_goethe_werther_lgr_1702_1772.mp3" data-chapter-title="LIBRO SECONDO: 17 febbraio 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/049_goethe_werther_lgr_1702_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -643,7 +629,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 20 febbraio 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/050_goethe_werther_lgr_2002_1772.mp3', 'LIBRO SECONDO: 20 febbraio 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/050_goethe_werther_lgr_2002_1772.mp3" data-chapter-title="LIBRO SECONDO: 20 febbraio 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/050_goethe_werther_lgr_2002_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -652,7 +638,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 15 marzo 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/051_goethe_werther_lgr_1503_1772.mp3', 'LIBRO SECONDO: 15 marzo 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/051_goethe_werther_lgr_1503_1772.mp3" data-chapter-title="LIBRO SECONDO: 15 marzo 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/051_goethe_werther_lgr_1503_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -661,7 +647,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 16 marzo1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/052_goethe_werther_lgr_1603_1772.mp3', 'LIBRO SECONDO: 16 marzo1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/052_goethe_werther_lgr_1603_1772.mp3" data-chapter-title="LIBRO SECONDO: 16 marzo1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/052_goethe_werther_lgr_1603_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -670,7 +656,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 24 marzo 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/053_goethe_werther_lgr_2403_1772.mp3', 'LIBRO SECONDO: 24 marzo 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/053_goethe_werther_lgr_2403_1772.mp3" data-chapter-title="LIBRO SECONDO: 24 marzo 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/053_goethe_werther_lgr_2403_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -679,7 +665,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 5 maggio1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/054_goethe_werther_lgr_0505_1772.mp3', 'LIBRO SECONDO: 5 maggio1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/054_goethe_werther_lgr_0505_1772.mp3" data-chapter-title="LIBRO SECONDO: 5 maggio1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/054_goethe_werther_lgr_0505_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -688,7 +674,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 9 maggio 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/055_goethe_werther_lgr_0905_1772.mp3', 'LIBRO SECONDO: 9 maggio 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/055_goethe_werther_lgr_0905_1772.mp3" data-chapter-title="LIBRO SECONDO: 9 maggio 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/055_goethe_werther_lgr_0905_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -697,7 +683,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 25 maggio 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/056_goethe_werther_lgr_2505_1772.mp3', 'LIBRO SECONDO: 25 maggio 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/056_goethe_werther_lgr_2505_1772.mp3" data-chapter-title="LIBRO SECONDO: 25 maggio 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/056_goethe_werther_lgr_2505_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -706,7 +692,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 11 giugno 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/057_goethe_werther_lgr_1106_1772.mp3', 'LIBRO SECONDO: 11 giugno 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/057_goethe_werther_lgr_1106_1772.mp3" data-chapter-title="LIBRO SECONDO: 11 giugno 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/057_goethe_werther_lgr_1106_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -715,7 +701,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 16 giugno 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/058_goethe_werther_lgr_1606_1772.mp3', 'LIBRO SECONDO: 16 giugno 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/058_goethe_werther_lgr_1606_1772.mp3" data-chapter-title="LIBRO SECONDO: 16 giugno 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/058_goethe_werther_lgr_1606_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -724,7 +710,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 18 giugno 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/059_goethe_werther_lgr_1806_1772.mp3', 'LIBRO SECONDO: 18 giugno 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/059_goethe_werther_lgr_1806_1772.mp3" data-chapter-title="LIBRO SECONDO: 18 giugno 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/059_goethe_werther_lgr_1806_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -733,7 +719,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 29 luglio 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/060_goethe_werther_lgr_2907_1772.mp3', 'LIBRO SECONDO: 29 luglio 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/060_goethe_werther_lgr_2907_1772.mp3" data-chapter-title="LIBRO SECONDO: 29 luglio 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/060_goethe_werther_lgr_2907_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -742,7 +728,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 4 agosto1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/061_goethe_werther_lgr_0408_1772.mp3', 'LIBRO SECONDO: 4 agosto1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/061_goethe_werther_lgr_0408_1772.mp3" data-chapter-title="LIBRO SECONDO: 4 agosto1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/061_goethe_werther_lgr_0408_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -751,7 +737,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 21 agosto1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/062_goethe_werther_lgr_2108_1772.mp3', 'LIBRO SECONDO: 21 agosto1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/062_goethe_werther_lgr_2108_1772.mp3" data-chapter-title="LIBRO SECONDO: 21 agosto1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/062_goethe_werther_lgr_2108_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -760,7 +746,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 3 settembre1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/063_goethe_werther_lgr_0309_1772.mp3', 'LIBRO SECONDO: 3 settembre1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/063_goethe_werther_lgr_0309_1772.mp3" data-chapter-title="LIBRO SECONDO: 3 settembre1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/063_goethe_werther_lgr_0309_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -769,7 +755,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 4 settembre 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/064_goethe_werther_lgr_0409_1772.mp3', 'LIBRO SECONDO: 4 settembre 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/064_goethe_werther_lgr_0409_1772.mp3" data-chapter-title="LIBRO SECONDO: 4 settembre 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/064_goethe_werther_lgr_0409_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -778,7 +764,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 5 settembre 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/065_goethe_werther_lgr_0509_1772.mp3', 'LIBRO SECONDO: 5 settembre 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/065_goethe_werther_lgr_0509_1772.mp3" data-chapter-title="LIBRO SECONDO: 5 settembre 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/065_goethe_werther_lgr_0509_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -787,7 +773,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 6 settembre 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/066_goethe_werther_lgr_0609_1772.mp3', 'LIBRO SECONDO: 6 settembre 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/066_goethe_werther_lgr_0609_1772.mp3" data-chapter-title="LIBRO SECONDO: 6 settembre 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/066_goethe_werther_lgr_0609_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -796,7 +782,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 12 settembre 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/067_goethe_werther_lgr_1209_1772.mp3', 'LIBRO SECONDO: 12 settembre 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/067_goethe_werther_lgr_1209_1772.mp3" data-chapter-title="LIBRO SECONDO: 12 settembre 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/067_goethe_werther_lgr_1209_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -805,7 +791,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 15 settembre 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/068_goethe_werther_lgr_1509_1772.mp3', 'LIBRO SECONDO: 15 settembre 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/068_goethe_werther_lgr_1509_1772.mp3" data-chapter-title="LIBRO SECONDO: 15 settembre 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/068_goethe_werther_lgr_1509_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -814,7 +800,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 10 ottobre 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/069_goethe_werther_lgr_1010_1772.mp3', 'LIBRO SECONDO: 10 ottobre 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/069_goethe_werther_lgr_1010_1772.mp3" data-chapter-title="LIBRO SECONDO: 10 ottobre 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/069_goethe_werther_lgr_1010_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -823,7 +809,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 12 ottobre 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/070_goethe_werther_lgr_1210_1772.mp3', 'LIBRO SECONDO: 12 ottobre 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/070_goethe_werther_lgr_1210_1772.mp3" data-chapter-title="LIBRO SECONDO: 12 ottobre 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/070_goethe_werther_lgr_1210_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -832,7 +818,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 19 ottobre 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/071_goethe_werther_lgr_1910_1772.mp3', 'LIBRO SECONDO: 19 ottobre 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/071_goethe_werther_lgr_1910_1772.mp3" data-chapter-title="LIBRO SECONDO: 19 ottobre 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/071_goethe_werther_lgr_1910_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -841,7 +827,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 26 ottobre 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/072_goethe_werther_lgr_2610_1772.mp3', 'LIBRO SECONDO: 26 ottobre 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/072_goethe_werther_lgr_2610_1772.mp3" data-chapter-title="LIBRO SECONDO: 26 ottobre 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/072_goethe_werther_lgr_2610_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -850,7 +836,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 27 ottobre 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/073_goethe_werther_lgr_2710_1772.mp3', 'LIBRO SECONDO: 27 ottobre 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/073_goethe_werther_lgr_2710_1772.mp3" data-chapter-title="LIBRO SECONDO: 27 ottobre 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/073_goethe_werther_lgr_2710_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -859,7 +845,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 30 ottobre 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/074_goethe_werther_lgr_3010_1772.mp3', 'LIBRO SECONDO: 30 ottobre 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/074_goethe_werther_lgr_3010_1772.mp3" data-chapter-title="LIBRO SECONDO: 30 ottobre 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/074_goethe_werther_lgr_3010_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -868,7 +854,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 3 novembre 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/075_goethe_werther_lgr_0311_1772.mp3', 'LIBRO SECONDO: 3 novembre 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/075_goethe_werther_lgr_0311_1772.mp3" data-chapter-title="LIBRO SECONDO: 3 novembre 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/075_goethe_werther_lgr_0311_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -877,7 +863,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 8 novembre1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/076_goethe_werther_lgr_0811_1772.mp3', 'LIBRO SECONDO: 8 novembre1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/076_goethe_werther_lgr_0811_1772.mp3" data-chapter-title="LIBRO SECONDO: 8 novembre1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/076_goethe_werther_lgr_0811_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -886,7 +872,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 15 novembre 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/077_goethe_werther_lgr_1511_1772.mp3', 'LIBRO SECONDO: 15 novembre 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/077_goethe_werther_lgr_1511_1772.mp3" data-chapter-title="LIBRO SECONDO: 15 novembre 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/077_goethe_werther_lgr_1511_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -895,7 +881,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 21 novembre 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/078_goethe_werther_lgr_2111_1772.mp3', 'LIBRO SECONDO: 21 novembre 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/078_goethe_werther_lgr_2111_1772.mp3" data-chapter-title="LIBRO SECONDO: 21 novembre 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/078_goethe_werther_lgr_2111_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -904,7 +890,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 22 novembre 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/079_goethe_werther_lgr_2211_1772.mp3', 'LIBRO SECONDO: 22 novembre 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/079_goethe_werther_lgr_2211_1772.mp3" data-chapter-title="LIBRO SECONDO: 22 novembre 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/079_goethe_werther_lgr_2211_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -913,7 +899,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 24 novembre 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/080_goethe_werther_lgr_2411_1772.mp3', 'LIBRO SECONDO: 24 novembre 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/080_goethe_werther_lgr_2411_1772.mp3" data-chapter-title="LIBRO SECONDO: 24 novembre 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/080_goethe_werther_lgr_2411_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -922,7 +908,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 26 novembre 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/081_goethe_werther_lgr_2611_1772.mp3', 'LIBRO SECONDO: 26 novembre 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/081_goethe_werther_lgr_2611_1772.mp3" data-chapter-title="LIBRO SECONDO: 26 novembre 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/081_goethe_werther_lgr_2611_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -931,7 +917,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 30 novembre 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/082_goethe_werther_lgr_3011_1772.mp3', 'LIBRO SECONDO: 30 novembre 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/082_goethe_werther_lgr_3011_1772.mp3" data-chapter-title="LIBRO SECONDO: 30 novembre 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/082_goethe_werther_lgr_3011_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -940,7 +926,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 1 dicembre 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/083_goethe_werther_lgr_0112_1772.mp3', 'LIBRO SECONDO: 1 dicembre 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/083_goethe_werther_lgr_0112_1772.mp3" data-chapter-title="LIBRO SECONDO: 1 dicembre 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/083_goethe_werther_lgr_0112_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -949,7 +935,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 4 dicembre 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/084_goethe_werther_lgr_0412_1772.mp3', 'LIBRO SECONDO: 4 dicembre 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/084_goethe_werther_lgr_0412_1772.mp3" data-chapter-title="LIBRO SECONDO: 4 dicembre 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/084_goethe_werther_lgr_0412_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -958,7 +944,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 6 dicembre 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/085_goethe_werther_lgr_0612_1772.mp3', 'LIBRO SECONDO: 6 dicembre 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/085_goethe_werther_lgr_0612_1772.mp3" data-chapter-title="LIBRO SECONDO: 6 dicembre 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/085_goethe_werther_lgr_0612_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -967,7 +953,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: L&#x27;editore al lettore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/086_goethe_werther_lgr_nota_edit.mp3', 'LIBRO SECONDO: L&#x27;editore al lettore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/086_goethe_werther_lgr_nota_edit.mp3" data-chapter-title="LIBRO SECONDO: L&#x27;editore al lettore">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/086_goethe_werther_lgr_nota_edit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -976,7 +962,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 12 dicembre 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/087_goethe_werther_lgr_1212_1772.mp3', 'LIBRO SECONDO: 12 dicembre 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/087_goethe_werther_lgr_1212_1772.mp3" data-chapter-title="LIBRO SECONDO: 12 dicembre 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/087_goethe_werther_lgr_1212_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -985,7 +971,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 14 dicembre 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/088_goethe_werther_lgr_1412_1772.mp3', 'LIBRO SECONDO: 14 dicembre 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/088_goethe_werther_lgr_1412_1772.mp3" data-chapter-title="LIBRO SECONDO: 14 dicembre 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/088_goethe_werther_lgr_1412_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -994,7 +980,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 20 dicembre 1772</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/089_goethe_werther_lgr_2012_1772.mp3', 'LIBRO SECONDO: 20 dicembre 1772')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/089_goethe_werther_lgr_2012_1772.mp3" data-chapter-title="LIBRO SECONDO: 20 dicembre 1772">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/089_goethe_werther_lgr_2012_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1003,7 +989,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 21 dicembre 1772 - 1</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/090_goethe_werther_lgr_2112_1772.mp3', 'LIBRO SECONDO: 21 dicembre 1772 - 1')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/090_goethe_werther_lgr_2112_1772.mp3" data-chapter-title="LIBRO SECONDO: 21 dicembre 1772 - 1">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/090_goethe_werther_lgr_2112_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1012,7 +998,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 21 dicembre 1772 - 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/091_goethe_werther_lgr_2112_1772.mp3', 'LIBRO SECONDO: 21 dicembre 1772 - 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/091_goethe_werther_lgr_2112_1772.mp3" data-chapter-title="LIBRO SECONDO: 21 dicembre 1772 - 2">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/091_goethe_werther_lgr_2112_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1021,7 +1007,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">LIBRO SECONDO: 21 dicembre 1772 - 3</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/092_goethe_werther_lgr_2212_1772.mp3', 'LIBRO SECONDO: 21 dicembre 1772 - 3')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/092_goethe_werther_lgr_2212_1772.mp3" data-chapter-title="LIBRO SECONDO: 21 dicembre 1772 - 3">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/goethe/i_dolori_del_giovane_werther/mp3/092_goethe_werther_lgr_2212_1772.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

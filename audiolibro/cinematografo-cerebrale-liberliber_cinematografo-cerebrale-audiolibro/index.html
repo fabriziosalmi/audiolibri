@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://liberliber.eu/mediateca/audiolibri/d/de_amicis/cinematografo_cerebrale/mp3/001_deamicis_cerebrale_fp_cover.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/de_amicis/cinematografo_cerebrale/mp3/001_deamicis_cerebrale_fp_cover.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/de_amicis/cinematografo_cerebrale/mp3/001_deamicis_cerebrale_fp_cover.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/de_amicis/cinematografo_cerebrale/mp3/001_deamicis_cerebrale_fp_cover.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Cinematografo cerebrale</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">31 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/de_amicis/cinematografo_cerebrale/mp3/002_deamicis_cerebrale_fp_c_etc.mp3', 'Cinematografo cerebrale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/de_amicis/cinematografo_cerebrale/mp3/002_deamicis_cerebrale_fp_c_etc.mp3" data-chapter-title="Cinematografo cerebrale">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/de_amicis/cinematografo_cerebrale/mp3/002_deamicis_cerebrale_fp_c_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Complimenti e convenevoli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">32 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/de_amicis/cinematografo_cerebrale/mp3/003_deamicis_cerebrale_fp_c_etc.mp3', 'Complimenti e convenevoli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/de_amicis/cinematografo_cerebrale/mp3/003_deamicis_cerebrale_fp_c_etc.mp3" data-chapter-title="Complimenti e convenevoli">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/de_amicis/cinematografo_cerebrale/mp3/003_deamicis_cerebrale_fp_c_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La faccia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/de_amicis/cinematografo_cerebrale/mp3/004_deamicis_cerebrale_fp_l_etc.mp3', 'La faccia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/de_amicis/cinematografo_cerebrale/mp3/004_deamicis_cerebrale_fp_l_etc.mp3" data-chapter-title="La faccia">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/de_amicis/cinematografo_cerebrale/mp3/004_deamicis_cerebrale_fp_l_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Fra due mosche</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/d/de_amicis/cinematografo_cerebrale/mp3/005_deamicis_cerebrale_fp_f_etc.mp3', 'Fra due mosche')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/d/de_amicis/cinematografo_cerebrale/mp3/005_deamicis_cerebrale_fp_f_etc.mp3" data-chapter-title="Fra due mosche">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/d/de_amicis/cinematografo_cerebrale/mp3/005_deamicis_cerebrale_fp_f_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

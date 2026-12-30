@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/001_doyle_holmes_rr_copertina.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/001_doyle_holmes_rr_copertina.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/001_doyle_holmes_rr_copertina.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/001_doyle_holmes_rr_copertina.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Le avventure di Sherlock Holmes. Capitolo I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/002_doyle_holmes_rr_capitolo_i.mp3', 'Le avventure di Sherlock Holmes. Capitolo I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/002_doyle_holmes_rr_capitolo_i.mp3" data-chapter-title="Le avventure di Sherlock Holmes. Capitolo I">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/002_doyle_holmes_rr_capitolo_i.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Le avventure di Sherlock Holmes. Capitolo II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/003_doyle_holmes_rr_capitolo_ii.mp3', 'Le avventure di Sherlock Holmes. Capitolo II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/003_doyle_holmes_rr_capitolo_ii.mp3" data-chapter-title="Le avventure di Sherlock Holmes. Capitolo II">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/003_doyle_holmes_rr_capitolo_ii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Le avventure di Sherlock Holmes. Capitolo III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/004_doyle_holmes_rr_capitolo_iii.mp3', 'Le avventure di Sherlock Holmes. Capitolo III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/004_doyle_holmes_rr_capitolo_iii.mp3" data-chapter-title="Le avventure di Sherlock Holmes. Capitolo III">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/004_doyle_holmes_rr_capitolo_iii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La lega dei Rouquins. Capitolo I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/005_doyle_holmes_rr_la_lega_i.mp3', 'La lega dei Rouquins. Capitolo I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/005_doyle_holmes_rr_la_lega_i.mp3" data-chapter-title="La lega dei Rouquins. Capitolo I">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/005_doyle_holmes_rr_la_lega_i.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La lega dei Rouquins. Capitolo II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/006_doyle_holmes_rr_la_lega_ii.mp3', 'La lega dei Rouquins. Capitolo II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/006_doyle_holmes_rr_la_lega_ii.mp3" data-chapter-title="La lega dei Rouquins. Capitolo II">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/006_doyle_holmes_rr_la_lega_ii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il cavallo di corsa. Parte I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/007_doyle_holmes_rr_il_caval_i.mp3', 'Il cavallo di corsa. Parte I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/007_doyle_holmes_rr_il_caval_i.mp3" data-chapter-title="Il cavallo di corsa. Parte I">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/007_doyle_holmes_rr_il_caval_i.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il cavallo di corsa. Parte II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/008_doyle_holmes_rr_il_caval_ii.mp3', 'Il cavallo di corsa. Parte II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/008_doyle_holmes_rr_il_caval_ii.mp3" data-chapter-title="Il cavallo di corsa. Parte II">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/008_doyle_holmes_rr_il_caval_ii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il cavallo di corsa. Parte III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/009_doyle_holmes_rr_il_caval_iii.mp3', 'Il cavallo di corsa. Parte III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/009_doyle_holmes_rr_il_caval_iii.mp3" data-chapter-title="Il cavallo di corsa. Parte III">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/009_doyle_holmes_rr_il_caval_iii.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Altri racconti. Natale in caserma</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/010_doyle_holmes_rr_natale_i_etc.mp3', 'Altri racconti. Natale in caserma')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/010_doyle_holmes_rr_natale_i_etc.mp3" data-chapter-title="Altri racconti. Natale in caserma">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/010_doyle_holmes_rr_natale_i_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Altri racconti. Il ritorno</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/011_doyle_holmes_rr_il_ritor_etc.mp3', 'Altri racconti. Il ritorno')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/011_doyle_holmes_rr_il_ritor_etc.mp3" data-chapter-title="Altri racconti. Il ritorno">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/011_doyle_holmes_rr_il_ritor_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Altri racconti. Il Natale del duca di Reichstadt</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/012_doyle_holmes_rr_il_natal_etc.mp3', 'Altri racconti. Il Natale del duca di Reichstadt')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/012_doyle_holmes_rr_il_natal_etc.mp3" data-chapter-title="Altri racconti. Il Natale del duca di Reichstadt">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/012_doyle_holmes_rr_il_natal_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Altri racconti. In quartiere!</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/013_doyle_holmes_rr_in_quart_etc.mp3', 'Altri racconti. In quartiere!')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/013_doyle_holmes_rr_in_quart_etc.mp3" data-chapter-title="Altri racconti. In quartiere!">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/013_doyle_holmes_rr_in_quart_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Altri racconti. Ciò che vide il portalettere</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/014_doyle_holmes_rr_cio_che__etc.mp3', 'Altri racconti. Ciò che vide il portalettere')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/014_doyle_holmes_rr_cio_che__etc.mp3" data-chapter-title="Altri racconti. Ciò che vide il portalettere">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/014_doyle_holmes_rr_cio_che__etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Altri racconti. Magro compenso</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/015_doyle_holmes_rr_magro_co_etc.mp3', 'Altri racconti. Magro compenso')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/015_doyle_holmes_rr_magro_co_etc.mp3" data-chapter-title="Altri racconti. Magro compenso">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/015_doyle_holmes_rr_magro_co_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Altri racconti. Ciccillo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/016_doyle_holmes_rr_ciccillo_etc.mp3', 'Altri racconti. Ciccillo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/016_doyle_holmes_rr_ciccillo_etc.mp3" data-chapter-title="Altri racconti. Ciccillo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/016_doyle_holmes_rr_ciccillo_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Altri racconti. Il segreto del ghiacciaio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/017_doyle_holmes_rr_il_segre_etc.mp3', 'Altri racconti. Il segreto del ghiacciaio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/017_doyle_holmes_rr_il_segre_etc.mp3" data-chapter-title="Altri racconti. Il segreto del ghiacciaio">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/doyle/le_avventure_di_sherlock_holmes/mp3/017_doyle_holmes_rr_il_segre_etc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

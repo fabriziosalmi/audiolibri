@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://archive.org/download/decameron1_2406_librivox/decameron1_01_boccaccio_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">01 - Proemio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/decameron1_2406_librivox/decameron1_01_boccaccio_64kb.mp3', '01 - Proemio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/decameron1_2406_librivox/decameron1_01_boccaccio_64kb.mp3" data-chapter-title="01 - Proemio">Ascolta</button>
                         <a href="https://archive.org/download/decameron1_2406_librivox/decameron1_01_boccaccio_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">02 - Introduzione parte prima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://archive.org/download/decameron1_2406_librivox/decameron1_02_boccaccio_64kb.mp3', '02 - Introduzione parte prima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/decameron1_2406_librivox/decameron1_02_boccaccio_64kb.mp3" data-chapter-title="02 - Introduzione parte prima">Ascolta</button>
                         <a href="https://archive.org/download/decameron1_2406_librivox/decameron1_02_boccaccio_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">03 - Introduzione parte seconda</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://archive.org/download/decameron1_2406_librivox/decameron1_03_boccaccio_64kb.mp3', '03 - Introduzione parte seconda')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/decameron1_2406_librivox/decameron1_03_boccaccio_64kb.mp3" data-chapter-title="03 - Introduzione parte seconda">Ascolta</button>
                         <a href="https://archive.org/download/decameron1_2406_librivox/decameron1_03_boccaccio_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">04 - Introduzione parte terza</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://archive.org/download/decameron1_2406_librivox/decameron1_04_boccaccio_64kb.mp3', '04 - Introduzione parte terza')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/decameron1_2406_librivox/decameron1_04_boccaccio_64kb.mp3" data-chapter-title="04 - Introduzione parte terza">Ascolta</button>
                         <a href="https://archive.org/download/decameron1_2406_librivox/decameron1_04_boccaccio_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">05 - Prima Novella parte prima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://archive.org/download/decameron1_2406_librivox/decameron1_05_boccaccio_64kb.mp3', '05 - Prima Novella parte prima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/decameron1_2406_librivox/decameron1_05_boccaccio_64kb.mp3" data-chapter-title="05 - Prima Novella parte prima">Ascolta</button>
                         <a href="https://archive.org/download/decameron1_2406_librivox/decameron1_05_boccaccio_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">06 - Prima Novella parte seconda</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://archive.org/download/decameron1_2406_librivox/decameron1_06_boccaccio_64kb.mp3', '06 - Prima Novella parte seconda')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/decameron1_2406_librivox/decameron1_06_boccaccio_64kb.mp3" data-chapter-title="06 - Prima Novella parte seconda">Ascolta</button>
                         <a href="https://archive.org/download/decameron1_2406_librivox/decameron1_06_boccaccio_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">07 - Seconda Novella</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://archive.org/download/decameron1_2406_librivox/decameron1_07_boccaccio_64kb.mp3', '07 - Seconda Novella')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/decameron1_2406_librivox/decameron1_07_boccaccio_64kb.mp3" data-chapter-title="07 - Seconda Novella">Ascolta</button>
                         <a href="https://archive.org/download/decameron1_2406_librivox/decameron1_07_boccaccio_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">08 - Terza Novella</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/decameron1_2406_librivox/decameron1_08_boccaccio_64kb.mp3', '08 - Terza Novella')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/decameron1_2406_librivox/decameron1_08_boccaccio_64kb.mp3" data-chapter-title="08 - Terza Novella">Ascolta</button>
                         <a href="https://archive.org/download/decameron1_2406_librivox/decameron1_08_boccaccio_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">09 - Quarta Novella</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/decameron1_2406_librivox/decameron1_09_boccaccio_64kb.mp3', '09 - Quarta Novella')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/decameron1_2406_librivox/decameron1_09_boccaccio_64kb.mp3" data-chapter-title="09 - Quarta Novella">Ascolta</button>
                         <a href="https://archive.org/download/decameron1_2406_librivox/decameron1_09_boccaccio_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">10 - Quinta Novella</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/decameron1_2406_librivox/decameron1_10_boccaccio_64kb.mp3', '10 - Quinta Novella')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/decameron1_2406_librivox/decameron1_10_boccaccio_64kb.mp3" data-chapter-title="10 - Quinta Novella">Ascolta</button>
                         <a href="https://archive.org/download/decameron1_2406_librivox/decameron1_10_boccaccio_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">11 - Sesta Novella</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/decameron1_2406_librivox/decameron1_11_boccaccio_64kb.mp3', '11 - Sesta Novella')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/decameron1_2406_librivox/decameron1_11_boccaccio_64kb.mp3" data-chapter-title="11 - Sesta Novella">Ascolta</button>
                         <a href="https://archive.org/download/decameron1_2406_librivox/decameron1_11_boccaccio_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">12 - Settima Novella</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://archive.org/download/decameron1_2406_librivox/decameron1_12_boccaccio_64kb.mp3', '12 - Settima Novella')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/decameron1_2406_librivox/decameron1_12_boccaccio_64kb.mp3" data-chapter-title="12 - Settima Novella">Ascolta</button>
                         <a href="https://archive.org/download/decameron1_2406_librivox/decameron1_12_boccaccio_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">13 - Ottava Novella</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/decameron1_2406_librivox/decameron1_13_boccaccio_64kb.mp3', '13 - Ottava Novella')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/decameron1_2406_librivox/decameron1_13_boccaccio_64kb.mp3" data-chapter-title="13 - Ottava Novella">Ascolta</button>
                         <a href="https://archive.org/download/decameron1_2406_librivox/decameron1_13_boccaccio_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">14 - Nona Novella</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/decameron1_2406_librivox/decameron1_14_boccaccio_64kb.mp3', '14 - Nona Novella')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/decameron1_2406_librivox/decameron1_14_boccaccio_64kb.mp3" data-chapter-title="14 - Nona Novella">Ascolta</button>
                         <a href="https://archive.org/download/decameron1_2406_librivox/decameron1_14_boccaccio_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">15 - Decima Novella</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/decameron1_2406_librivox/decameron1_15_boccaccio_64kb.mp3', '15 - Decima Novella')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/decameron1_2406_librivox/decameron1_15_boccaccio_64kb.mp3" data-chapter-title="15 - Decima Novella">Ascolta</button>
                         <a href="https://archive.org/download/decameron1_2406_librivox/decameron1_15_boccaccio_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">16 - Chiusa della Prima Giornata</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/decameron1_2406_librivox/decameron1_16_boccaccio_64kb.mp3', '16 - Chiusa della Prima Giornata')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/decameron1_2406_librivox/decameron1_16_boccaccio_64kb.mp3" data-chapter-title="16 - Chiusa della Prima Giornata">Ascolta</button>
                         <a href="https://archive.org/download/decameron1_2406_librivox/decameron1_16_boccaccio_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://archive.org/download/adpi_2107_librivox/adpi_1250_donzella_allastagion_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">01 - Alla stagion che il mondo foglia e fiora</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1250_donzella_allastagion_64kb.mp3', '01 - Alla stagion che il mondo foglia e fiora')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1250_donzella_allastagion_64kb.mp3" data-chapter-title="01 - Alla stagion che il mondo foglia e fiora">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1250_donzella_allastagion_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">02 - Lasciar vorría lo mondo, e Dio servire</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1250_donzella_lasciarvorria_64kb.mp3', '02 - Lasciar vorría lo mondo, e Dio servire')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1250_donzella_lasciarvorria_64kb.mp3" data-chapter-title="02 - Lasciar vorría lo mondo, e Dio servire">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1250_donzella_lasciarvorria_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">03 - Risposta a Dante da Majano che era di lei innamorato</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1290_siciliana_risposta_64kb.mp3', '03 - Risposta a Dante da Majano che era di lei innamorato')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1290_siciliana_risposta_64kb.mp3" data-chapter-title="03 - Risposta a Dante da Majano che era di lei innamorato">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1290_siciliana_risposta_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">04 - Biglietto a messer Cino</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1308_deselvaggi_biglietto_64kb.mp3', '04 - Biglietto a messer Cino')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1308_deselvaggi_biglietto_64kb.mp3" data-chapter-title="04 - Biglietto a messer Cino">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1308_deselvaggi_biglietto_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">05 - Dal suo infinito Amor sospinto Iddio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1350_leonoradellagenga_dalsuoinfinitoamor_64kb.mp3', '05 - Dal suo infinito Amor sospinto Iddio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1350_leonoradellagenga_dalsuoinfinitoamor_64kb.mp3" data-chapter-title="05 - Dal suo infinito Amor sospinto Iddio">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1350_leonoradellagenga_dalsuoinfinitoamor_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">06 - Io vorrei pur drizzar queste mie piume</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1350_leviperotti_iovorreipurdrizzar_64kb.mp3', '06 - Io vorrei pur drizzar queste mie piume')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1350_leviperotti_iovorreipurdrizzar_64kb.mp3" data-chapter-title="06 - Io vorrei pur drizzar queste mie piume">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1350_leviperotti_iovorreipurdrizzar_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">07 - Rivolgo gli occhi spesse volte in alto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1380_liviachiavelli_rivolgogliocchi_64kb.mp3', '07 - Rivolgo gli occhi spesse volte in alto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1380_liviachiavelli_rivolgogliocchi_64kb.mp3" data-chapter-title="07 - Rivolgo gli occhi spesse volte in alto">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1380_liviachiavelli_rivolgogliocchi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">08 - Cristo al limbo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1427_tornabuoni_cristoallimbo_64kb.mp3', '08 - Cristo al limbo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1427_tornabuoni_cristoallimbo_64kb.mp3" data-chapter-title="08 - Cristo al limbo">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1427_tornabuoni_cristoallimbo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">09 - Nel bel paese mio tosco gentile</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1470_corsi_nelbelpaesemiotosco_64kb.mp3', '09 - Nel bel paese mio tosco gentile')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1470_corsi_nelbelpaesemiotosco_64kb.mp3" data-chapter-title="09 - Nel bel paese mio tosco gentile">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1470_corsi_nelbelpaesemiotosco_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">10 - Benché lieta mi mostro nell’aspetto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1470_scarampa_benchelietamimostro_64kb.mp3', '10 - Benché lieta mi mostro nell’aspetto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1470_scarampa_benchelietamimostro_64kb.mp3" data-chapter-title="10 - Benché lieta mi mostro nell’aspetto">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1470_scarampa_benchelietamimostro_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">11 - Biasimi pur chi vuol la mia durezza</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1470_scarampa_biasimipur_64kb.mp3', '11 - Biasimi pur chi vuol la mia durezza')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1470_scarampa_biasimipur_64kb.mp3" data-chapter-title="11 - Biasimi pur chi vuol la mia durezza">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1470_scarampa_biasimipur_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">12 - Misera Italia, il ciel pur te minaccia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1470_scarampa_miseraitalia_64kb.mp3', '12 - Misera Italia, il ciel pur te minaccia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1470_scarampa_miseraitalia_64kb.mp3" data-chapter-title="12 - Misera Italia, il ciel pur te minaccia">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1470_scarampa_miseraitalia_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">13 - Sonetto in morte del marito statole ucciso da un rivale dopo tredici giorni di matrimonio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1475_torellistrozzi_sonetto_64kb.mp3', '13 - Sonetto in morte del marito statole ucciso da un rivale dopo tredici giorni di matrimonio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1475_torellistrozzi_sonetto_64kb.mp3" data-chapter-title="13 - Sonetto in morte del marito statole ucciso da un rivale dopo tredici giorni di matrimonio">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1475_torellistrozzi_sonetto_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">14 - Con quel caldo desio che nascer suole</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1485_gambara_conquelcaldodesio_64kb.mp3', '14 - Con quel caldo desio che nascer suole')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1485_gambara_conquelcaldodesio_64kb.mp3" data-chapter-title="14 - Con quel caldo desio che nascer suole">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1485_gambara_conquelcaldodesio_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">15 - Dal veder voi occhi sereni e chiari</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1485_gambara_dalvedervoi_64kb.mp3', '15 - Dal veder voi occhi sereni e chiari')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1485_gambara_dalvedervoi_64kb.mp3" data-chapter-title="15 - Dal veder voi occhi sereni e chiari">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1485_gambara_dalvedervoi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">16 - Donna gentil, che così largamente</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1485_gambara_donnagentilchecosilargamente_64kb.mp3', '16 - Donna gentil, che così largamente')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1485_gambara_donnagentilchecosilargamente_64kb.mp3" data-chapter-title="16 - Donna gentil, che così largamente">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1485_gambara_donnagentilchecosilargamente_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">17 - Nella secreta e più profonda parte</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1485_gambara_nellasecreta_64kb.mp3', '17 - Nella secreta e più profonda parte')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1485_gambara_nellasecreta_64kb.mp3" data-chapter-title="17 - Nella secreta e più profonda parte">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1485_gambara_nellasecreta_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">18 - Occhi lucenti e belli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1485_gambara_occhilucentiebelli_64kb.mp3', '18 - Occhi lucenti e belli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1485_gambara_occhilucentiebelli_64kb.mp3" data-chapter-title="18 - Occhi lucenti e belli">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1485_gambara_occhilucentiebelli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">19 - Oggi per mezzo tuo, Vergine pura</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1485_gambara_oggipermezzotuo_64kb.mp3', '19 - Oggi per mezzo tuo, Vergine pura')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1485_gambara_oggipermezzotuo_64kb.mp3" data-chapter-title="19 - Oggi per mezzo tuo, Vergine pura">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1485_gambara_oggipermezzotuo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">20 - Ombroso colle, amene e verdi piante</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1485_gambara_ombrosocolleameneeverdipiante_64kb.mp3', '20 - Ombroso colle, amene e verdi piante')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1485_gambara_ombrosocolleameneeverdipiante_64kb.mp3" data-chapter-title="20 - Ombroso colle, amene e verdi piante">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1485_gambara_ombrosocolleameneeverdipiante_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">21 - Riser gli spirti angelici e celesti (In morte del Bembo)</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1485_gambara_riserglispirtiangelici_64kb.mp3', '21 - Riser gli spirti angelici e celesti (In morte del Bembo)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1485_gambara_riserglispirtiangelici_64kb.mp3" data-chapter-title="21 - Riser gli spirti angelici e celesti (In morte del Bembo)">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1485_gambara_riserglispirtiangelici_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">22 - Vinca gli sdegni e l&#x27;odio vostro antico</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1485_gambara_vincaglisdegni_64kb.mp3', '22 - Vinca gli sdegni e l&#x27;odio vostro antico')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1485_gambara_vincaglisdegni_64kb.mp3" data-chapter-title="22 - Vinca gli sdegni e l&#x27;odio vostro antico">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1485_gambara_vincaglisdegni_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">23 - Epistola a Ferrante Fancesco D&#x27;Avalos, suo consorte, nella rotta di Ravenna</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_1eccelsomiosignor_64kb.mp3', '23 - Epistola a Ferrante Fancesco D&#x27;Avalos, suo consorte, nella rotta di Ravenna')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_1eccelsomiosignor_64kb.mp3" data-chapter-title="23 - Epistola a Ferrante Fancesco D&#x27;Avalos, suo consorte, nella rotta di Ravenna">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_1eccelsomiosignor_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">24 - Scrivo sol per sfogar l&#x27;interna doglia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_2scrivosol_64kb.mp3', '24 - Scrivo sol per sfogar l&#x27;interna doglia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_2scrivosol_64kb.mp3" data-chapter-title="24 - Scrivo sol per sfogar l&#x27;interna doglia">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_2scrivosol_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">25 - Il cieco amor del mondo un tempo tenne</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_ciecoamor_64kb.mp3', '25 - Il cieco amor del mondo un tempo tenne')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_ciecoamor_64kb.mp3" data-chapter-title="25 - Il cieco amor del mondo un tempo tenne">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_ciecoamor_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">26 - Di gioia in gioia, d&#x27;una in altra schiera</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_digioiaingioia_64kb.mp3', '26 - Di gioia in gioia, d&#x27;una in altra schiera')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_digioiaingioia_64kb.mp3" data-chapter-title="26 - Di gioia in gioia, d&#x27;una in altra schiera">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_digioiaingioia_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">27 - Oh che tranquillo mar, oh che chiare onde</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_ohchetranquillomar_64kb.mp3', '27 - Oh che tranquillo mar, oh che chiare onde')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_ohchetranquillomar_64kb.mp3" data-chapter-title="27 - Oh che tranquillo mar, oh che chiare onde">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_ohchetranquillomar_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">28 - Prego il Padre divin che tanta fiamma</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_pregoilpadre_64kb.mp3', '28 - Prego il Padre divin che tanta fiamma')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_pregoilpadre_64kb.mp3" data-chapter-title="28 - Prego il Padre divin che tanta fiamma">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_pregoilpadre_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">29 - Qual digiuno augellin, che vede ed ode</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_qualdigiunoaugellin_64kb.mp3', '29 - Qual digiuno augellin, che vede ed ode')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_qualdigiunoaugellin_64kb.mp3" data-chapter-title="29 - Qual digiuno augellin, che vede ed ode">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_qualdigiunoaugellin_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">30 - Quand&#x27;io dal caro scoglio miro intorno</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_quandiodalcaroscoglio_64kb.mp3', '30 - Quand&#x27;io dal caro scoglio miro intorno')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_quandiodalcaroscoglio_64kb.mp3" data-chapter-title="30 - Quand&#x27;io dal caro scoglio miro intorno">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_quandiodalcaroscoglio_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">31 - Quasi gemma del ciel, l&#x27;alto signore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_quasigemmadelciel_64kb.mp3', '31 - Quasi gemma del ciel, l&#x27;alto signore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_quasigemmadelciel_64kb.mp3" data-chapter-title="31 - Quasi gemma del ciel, l&#x27;alto signore">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_quasigemmadelciel_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">32 - Sogno felice! e man santa che sciolse</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_sognofelice_64kb.mp3', '32 - Sogno felice! e man santa che sciolse')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_sognofelice_64kb.mp3" data-chapter-title="32 - Sogno felice! e man santa che sciolse">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1492_colonna_sognofelice_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">33 - Se ben pietosa madre unico figlio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1501_daragona_sebenpietosamadre_64kb.mp3', '33 - Se ben pietosa madre unico figlio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1501_daragona_sebenpietosamadre_64kb.mp3" data-chapter-title="33 - Se ben pietosa madre unico figlio">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1501_daragona_sebenpietosamadre_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -499,7 +485,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">34 - Se forse per pietà del mio languire</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1501_daragona_seforseperpieta_64kb.mp3', '34 - Se forse per pietà del mio languire')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1501_daragona_seforseperpieta_64kb.mp3" data-chapter-title="34 - Se forse per pietà del mio languire">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1501_daragona_seforseperpieta_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -508,7 +494,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">35 - Ben so che per pietade io vedrei il viso</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1510_salvi_iosocheperpietade_64kb.mp3', '35 - Ben so che per pietade io vedrei il viso')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1510_salvi_iosocheperpietade_64kb.mp3" data-chapter-title="35 - Ben so che per pietade io vedrei il viso">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1510_salvi_iosocheperpietade_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -517,7 +503,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">36 - Se quel ch&#x27;amo di voi non è mortale</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1510_salvi_sequelchamodivoinonemortale_64kb.mp3', '36 - Se quel ch&#x27;amo di voi non è mortale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1510_salvi_sequelchamodivoinonemortale_64kb.mp3" data-chapter-title="36 - Se quel ch&#x27;amo di voi non è mortale">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1510_salvi_sequelchamodivoinonemortale_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -526,7 +512,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">37 - Dove sta il tuo valor, patria mia cara</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1511_petrucci_dovestailtuovalorpatriamiacara_64kb.mp3', '37 - Dove sta il tuo valor, patria mia cara')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1511_petrucci_dovestailtuovalorpatriamiacara_64kb.mp3" data-chapter-title="37 - Dove sta il tuo valor, patria mia cara">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1511_petrucci_dovestailtuovalorpatriamiacara_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -535,7 +521,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">38 - Il Maggio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1515_matraini_ilmaggio_64kb.mp3', '38 - Il Maggio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1515_matraini_ilmaggio_64kb.mp3" data-chapter-title="38 - Il Maggio">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1515_matraini_ilmaggio_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -544,7 +530,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">39 - Poi che l&#x27;antico Prometeo formata</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1515_matraini_prometeo_64kb.mp3', '39 - Poi che l&#x27;antico Prometeo formata')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1515_matraini_prometeo_64kb.mp3" data-chapter-title="39 - Poi che l&#x27;antico Prometeo formata">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1515_matraini_prometeo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -553,7 +539,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">40 - Lamenti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1519_terracina_lamenti_64kb.mp3', '40 - Lamenti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1519_terracina_lamenti_64kb.mp3" data-chapter-title="40 - Lamenti">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1519_terracina_lamenti_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -562,7 +548,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">41 - Lamento di Bradamante</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1519_terracina_lamentodibradamante_64kb.mp3', '41 - Lamento di Bradamante')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1519_terracina_lamentodibradamante_64kb.mp3" data-chapter-title="41 - Lamento di Bradamante">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1519_terracina_lamentodibradamante_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -571,7 +557,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">42 - Lamento di Rodomonte</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1519_terracina_lamentodirodomonte_64kb.mp3', '42 - Lamento di Rodomonte')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1519_terracina_lamentodirodomonte_64kb.mp3" data-chapter-title="42 - Lamento di Rodomonte">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1519_terracina_lamentodirodomonte_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -580,7 +566,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">43 - Lamento D&#x27;Isabella</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1519_terracina_lamentodisabella_64kb.mp3', '43 - Lamento D&#x27;Isabella')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1519_terracina_lamentodisabella_64kb.mp3" data-chapter-title="43 - Lamento D&#x27;Isabella">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1519_terracina_lamentodisabella_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -589,7 +575,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">44 - Non posso più soffrir tanto tormento</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1519_terracina_nonpossopiusoffrir_64kb.mp3', '44 - Non posso più soffrir tanto tormento')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1519_terracina_nonpossopiusoffrir_64kb.mp3" data-chapter-title="44 - Non posso più soffrir tanto tormento">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1519_terracina_nonpossopiusoffrir_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -598,7 +584,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">45 - Per l&#x27;Italia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1519_terracina_perlitalia_64kb.mp3', '45 - Per l&#x27;Italia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1519_terracina_perlitalia_64kb.mp3" data-chapter-title="45 - Per l&#x27;Italia">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1519_terracina_perlitalia_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -607,7 +593,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">46 - Più non mi giova disprezzar la vita</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1519_terracina_piunonmigiova_64kb.mp3', '46 - Più non mi giova disprezzar la vita')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1519_terracina_piunonmigiova_64kb.mp3" data-chapter-title="46 - Più non mi giova disprezzar la vita">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1519_terracina_piunonmigiova_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -616,7 +602,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">48 - Veggio il mondo fallir (ed. 1843)</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1519_terracina_veggioilmondo2_64kb.mp3', '48 - Veggio il mondo fallir (ed. 1843)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1519_terracina_veggioilmondo2_64kb.mp3" data-chapter-title="48 - Veggio il mondo fallir (ed. 1843)">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1519_terracina_veggioilmondo2_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -625,7 +611,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">47 - Veggio il mondo fallir (ed. 1560)</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1519_terracina_veggioilmondo_64kb.mp3', '47 - Veggio il mondo fallir (ed. 1560)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1519_terracina_veggioilmondo_64kb.mp3" data-chapter-title="47 - Veggio il mondo fallir (ed. 1560)">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1519_terracina_veggioilmondo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -634,7 +620,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">49 - Il Re Francesco I, prigione dell&#x27;Imperatore Carlo V</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1520_morra_1_ilrefrancescoi_64kb.mp3', '49 - Il Re Francesco I, prigione dell&#x27;Imperatore Carlo V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1520_morra_1_ilrefrancescoi_64kb.mp3" data-chapter-title="49 - Il Re Francesco I, prigione dell&#x27;Imperatore Carlo V">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1520_morra_1_ilrefrancescoi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -643,7 +629,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">50 - Alla Fortuna</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1520_morra_2_allafortuna_64kb.mp3', '50 - Alla Fortuna')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1520_morra_2_allafortuna_64kb.mp3" data-chapter-title="50 - Alla Fortuna">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1520_morra_2_allafortuna_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -652,7 +638,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">51 - I fieri assalti di crudel Fortuna</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1520_morra_3_ifieriassalti_64kb.mp3', '51 - I fieri assalti di crudel Fortuna')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1520_morra_3_ifieriassalti_64kb.mp3" data-chapter-title="51 - I fieri assalti di crudel Fortuna">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1520_morra_3_ifieriassalti_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -661,7 +647,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">52 - D&#x27;un alto monte dove si scorge il mare</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1520_morra_4_dunaltomonte_64kb.mp3', '52 - D&#x27;un alto monte dove si scorge il mare')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1520_morra_4_dunaltomonte_64kb.mp3" data-chapter-title="52 - D&#x27;un alto monte dove si scorge il mare">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1520_morra_4_dunaltomonte_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -670,7 +656,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">53 - Ecco che un&#x27;altra volta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1520_morra_5_eccoche_64kb.mp3', '53 - Ecco che un&#x27;altra volta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1520_morra_5_eccoche_64kb.mp3" data-chapter-title="53 - Ecco che un&#x27;altra volta">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1520_morra_5_eccoche_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -679,7 +665,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">54 - Torbido Siri, del mio mal superbo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1520_morra_6_torbidosiridelmiomalsuperbo_64kb.mp3', '54 - Torbido Siri, del mio mal superbo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1520_morra_6_torbidosiridelmiomalsuperbo_64kb.mp3" data-chapter-title="54 - Torbido Siri, del mio mal superbo">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1520_morra_6_torbidosiridelmiomalsuperbo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -688,7 +674,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">55 - Or, musa mia, lieta e sicura andrai</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1521_bertanidalloro_ormusamialietaesicuraandrai_64kb.mp3', '55 - Or, musa mia, lieta e sicura andrai')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1521_bertanidalloro_ormusamialietaesicuraandrai_64kb.mp3" data-chapter-title="55 - Or, musa mia, lieta e sicura andrai">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1521_bertanidalloro_ormusamialietaesicuraandrai_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -697,7 +683,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">57 - Quando dagli alti monti umida e bruna (Ottave)</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1523_battiferri_quandodaglialtimonti_64kb.mp3', '57 - Quando dagli alti monti umida e bruna (Ottave)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1523_battiferri_quandodaglialtimonti_64kb.mp3" data-chapter-title="57 - Quando dagli alti monti umida e bruna (Ottave)">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1523_battiferri_quandodaglialtimonti_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -706,7 +692,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">58 - Quando nell&#x27;Oceàn l&#x27;altera fronte</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1523_battiferri_quandonellocean_64kb.mp3', '58 - Quando nell&#x27;Oceàn l&#x27;altera fronte')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1523_battiferri_quandonellocean_64kb.mp3" data-chapter-title="58 - Quando nell&#x27;Oceàn l&#x27;altera fronte">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1523_battiferri_quandonellocean_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -715,7 +701,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">56 - Come padre pietoso, che l&#x27;amato</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1523_battiferro_comepadrepietoso_64kb.mp3', '56 - Come padre pietoso, che l&#x27;amato')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1523_battiferro_comepadrepietoso_64kb.mp3" data-chapter-title="56 - Come padre pietoso, che l&#x27;amato">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1523_battiferro_comepadrepietoso_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -724,7 +710,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">59 - Amor m&#x27;ha fatto tal ch&#x27;io vivo in foco</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_amormhafattotal_64kb.mp3', '59 - Amor m&#x27;ha fatto tal ch&#x27;io vivo in foco')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_amormhafattotal_64kb.mp3" data-chapter-title="59 - Amor m&#x27;ha fatto tal ch&#x27;io vivo in foco">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_amormhafattotal_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -733,7 +719,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">60 - Che cosa sia Amore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_checosasiaamore_64kb.mp3', '60 - Che cosa sia Amore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_checosasiaamore_64kb.mp3" data-chapter-title="60 - Che cosa sia Amore">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_checosasiaamore_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -742,7 +728,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">61 - Che farai alma? ove volgerai &#x27;l piede?</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_chefaraialma_64kb.mp3', '61 - Che farai alma? ove volgerai &#x27;l piede?')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_chefaraialma_64kb.mp3" data-chapter-title="61 - Che farai alma? ove volgerai &#x27;l piede?">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_chefaraialma_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -751,7 +737,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">62 - Chi&#x27;l crederia ? felice era il mio stato</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_chilcrederia_64kb.mp3', '62 - Chi&#x27;l crederia ? felice era il mio stato')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_chilcrederia_64kb.mp3" data-chapter-title="62 - Chi&#x27;l crederia ? felice era il mio stato">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_chilcrederia_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -760,7 +746,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">63 - Chi vuol conoscer, donne, il mio signore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_chivuolconoscer_64kb.mp3', '63 - Chi vuol conoscer, donne, il mio signore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_chivuolconoscer_64kb.mp3" data-chapter-title="63 - Chi vuol conoscer, donne, il mio signore">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_chivuolconoscer_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -769,7 +755,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">64 - Così senza aver vita vivo in pene</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_cosisenzaavervita_64kb.mp3', '64 - Così senza aver vita vivo in pene')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_cosisenzaavervita_64kb.mp3" data-chapter-title="64 - Così senza aver vita vivo in pene">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_cosisenzaavervita_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -778,7 +764,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">65 - Dura è la stella mia, maggior durezza</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_duraelastellamia_64kb.mp3', '65 - Dura è la stella mia, maggior durezza')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_duraelastellamia_64kb.mp3" data-chapter-title="65 - Dura è la stella mia, maggior durezza">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_duraelastellamia_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -787,7 +773,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">66 - L&#x27;empio tuo strale, Amore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_lempio_64kb.mp3', '66 - L&#x27;empio tuo strale, Amore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_lempio_64kb.mp3" data-chapter-title="66 - L&#x27;empio tuo strale, Amore">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_lempio_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -796,7 +782,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">67 - Mesta e pentita de&#x27; miei gravi errori</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_mestaepentita_64kb.mp3', '67 - Mesta e pentita de&#x27; miei gravi errori')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_mestaepentita_64kb.mp3" data-chapter-title="67 - Mesta e pentita de&#x27; miei gravi errori">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_mestaepentita_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -805,7 +791,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">68 - Piangete, donne, e con voi pianga Amore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_piangetedonne_64kb.mp3', '68 - Piangete, donne, e con voi pianga Amore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_piangetedonne_64kb.mp3" data-chapter-title="68 - Piangete, donne, e con voi pianga Amore">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_piangetedonne_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -814,7 +800,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">69 - Pommi ove il mar irato geme e frange</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_pommi_64kb.mp3', '69 - Pommi ove il mar irato geme e frange')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_pommi_64kb.mp3" data-chapter-title="69 - Pommi ove il mar irato geme e frange">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_pommi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -823,7 +809,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">70 - Se il cibo, onde i suoi servi nudre Amore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_seilcibo_64kb.mp3', '70 - Se il cibo, onde i suoi servi nudre Amore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_seilcibo_64kb.mp3" data-chapter-title="70 - Se il cibo, onde i suoi servi nudre Amore">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_seilcibo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -832,7 +818,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">71 - Signore, ite felice ove il desio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_signoreitefelice_64kb.mp3', '71 - Signore, ite felice ove il desio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_signoreitefelice_64kb.mp3" data-chapter-title="71 - Signore, ite felice ove il desio">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_signoreitefelice_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -841,7 +827,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">72 - Voi ch&#x27;ascoltate in queste meste rime</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_voichascoltate_64kb.mp3', '72 - Voi ch&#x27;ascoltate in queste meste rime')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_voichascoltate_64kb.mp3" data-chapter-title="72 - Voi ch&#x27;ascoltate in queste meste rime">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_voichascoltate_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -850,7 +836,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">73 - Voi, che in marmi, in colori, in bronzo, in cera</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_voicheinmarmi_64kb.mp3', '73 - Voi, che in marmi, in colori, in bronzo, in cera')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_voicheinmarmi_64kb.mp3" data-chapter-title="73 - Voi, che in marmi, in colori, in bronzo, in cera">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1523_stampa_voicheinmarmi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -859,7 +845,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">74 - Notte felice e lieta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1530_armani_nottefelice_64kb.mp3', '74 - Notte felice e lieta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1530_armani_nottefelice_64kb.mp3" data-chapter-title="74 - Notte felice e lieta">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1530_armani_nottefelice_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -868,7 +854,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">75 - Se ratta da noi fugge ogni bellezza</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1545_malipiero_serattadanoi_64kb.mp3', '75 - Se ratta da noi fugge ogni bellezza')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1545_malipiero_serattadanoi_64kb.mp3" data-chapter-title="75 - Se ratta da noi fugge ogni bellezza">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1545_malipiero_serattadanoi_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -877,7 +863,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">76 - Non più parole: ai fatti, in campo, a l&#x27;armi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1546_franco_nonpiuparole_64kb.mp3', '76 - Non più parole: ai fatti, in campo, a l&#x27;armi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1546_franco_nonpiuparole_64kb.mp3" data-chapter-title="76 - Non più parole: ai fatti, in campo, a l&#x27;armi">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1546_franco_nonpiuparole_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -886,7 +872,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">77 - Pargolette beate, alme innocenti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1550_castellani_pargolettebeate_64kb.mp3', '77 - Pargolette beate, alme innocenti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1550_castellani_pargolettebeate_64kb.mp3" data-chapter-title="77 - Pargolette beate, alme innocenti">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1550_castellani_pargolettebeate_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -895,7 +881,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">78 - Solo sperando, i suoi fecondi campi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1550_colao_solosperando_64kb.mp3', '78 - Solo sperando, i suoi fecondi campi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1550_colao_solosperando_64kb.mp3" data-chapter-title="78 - Solo sperando, i suoi fecondi campi">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1550_colao_solosperando_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -904,7 +890,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">79 - Signor, se per amor, per pianger molto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1553_campiglia_signorseperamor_64kb.mp3', '79 - Signor, se per amor, per pianger molto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1553_campiglia_signorseperamor_64kb.mp3" data-chapter-title="79 - Signor, se per amor, per pianger molto">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1553_campiglia_signorseperamor_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -913,7 +899,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">80 - Al letto della sua fanciullezza</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1553_turina_allettodellasuafanciullezza_64kb.mp3', '80 - Al letto della sua fanciullezza')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1553_turina_allettodellasuafanciullezza_64kb.mp3" data-chapter-title="80 - Al letto della sua fanciullezza">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1553_turina_allettodellasuafanciullezza_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -922,7 +908,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">81 - Di dominio, di aver, d&#x27;opre, di onore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1553_turina_didominio_64kb.mp3', '81 - Di dominio, di aver, d&#x27;opre, di onore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1553_turina_didominio_64kb.mp3" data-chapter-title="81 - Di dominio, di aver, d&#x27;opre, di onore">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1553_turina_didominio_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -931,7 +917,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">82 - Viscere del mio sen, cara pupilla</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1553_turina_visceremiosen_64kb.mp3', '82 - Viscere del mio sen, cara pupilla')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1553_turina_visceremiosen_64kb.mp3" data-chapter-title="82 - Viscere del mio sen, cara pupilla">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1553_turina_visceremiosen_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -940,7 +926,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">83 - Se pur fin su negli stellanti chiostri</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1559_bernardi_sepurfin_64kb.mp3', '83 - Se pur fin su negli stellanti chiostri')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1559_bernardi_sepurfin_64kb.mp3" data-chapter-title="83 - Se pur fin su negli stellanti chiostri">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1559_bernardi_sepurfin_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -949,7 +935,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">84 - Alma beata, che già al mondo involta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1559_pii_almabeata_64kb.mp3', '84 - Alma beata, che già al mondo involta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1559_pii_almabeata_64kb.mp3" data-chapter-title="84 - Alma beata, che già al mondo involta">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1559_pii_almabeata_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -958,7 +944,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">85 - La difesa contro amore (Canzonetta)</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1562_andreini_ladifesacontroamore_64kb.mp3', '85 - La difesa contro amore (Canzonetta)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1562_andreini_ladifesacontroamore_64kb.mp3" data-chapter-title="85 - La difesa contro amore (Canzonetta)">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1562_andreini_ladifesacontroamore_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -967,7 +953,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">86 - S&#x27;alcun fia mai che i versi miei negletti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1562_andreini_salcunfiamai_64kb.mp3', '86 - S&#x27;alcun fia mai che i versi miei negletti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1562_andreini_salcunfiamai_64kb.mp3" data-chapter-title="86 - S&#x27;alcun fia mai che i versi miei negletti">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1562_andreini_salcunfiamai_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -976,7 +962,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">87 - Era tranquillo il mare e l&#x27;aër chiaro (Canzone)</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1578_marcello_eratranquilloilmare_64kb.mp3', '87 - Era tranquillo il mare e l&#x27;aër chiaro (Canzone)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1578_marcello_eratranquilloilmare_64kb.mp3" data-chapter-title="87 - Era tranquillo il mare e l&#x27;aër chiaro (Canzone)">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1578_marcello_eratranquilloilmare_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -985,7 +971,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">88 - Di sdegnoso furor tutto ripieno</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1686_riccoboni_disdegnosofuror_64kb.mp3', '88 - Di sdegnoso furor tutto ripieno')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1686_riccoboni_disdegnosofuror_64kb.mp3" data-chapter-title="88 - Di sdegnoso furor tutto ripieno">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1686_riccoboni_disdegnosofuror_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -994,7 +980,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">89 - Sopra le continue sventure</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/adpi_2107_librivox/adpi_1725_buonaccorsi_sopralecontinuesventure_64kb.mp3', '89 - Sopra le continue sventure')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/adpi_2107_librivox/adpi_1725_buonaccorsi_sopralecontinuesventure_64kb.mp3" data-chapter-title="89 - Sopra le continue sventure">Ascolta</button>
                         <a href="https://archive.org/download/adpi_2107_librivox/adpi_1725_buonaccorsi_sopralecontinuesventure_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/p/poe/una_discesa_nel_maelstrom/mp3/001_poe_una_discesa_nel_bm_cover.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/poe/una_discesa_nel_maelstrom/mp3/001_poe_una_discesa_nel_bm_cover.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/poe/una_discesa_nel_maelstrom/mp3/001_poe_una_discesa_nel_bm_cover.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/poe/una_discesa_nel_maelstrom/mp3/001_poe_una_discesa_nel_bm_cover.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Una discesa nel Maelstrom</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">51 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/poe/una_discesa_nel_maelstrom/mp3/002_poe_una_discesa_nel_bm_testo.mp3', 'Una discesa nel Maelstrom')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/poe/una_discesa_nel_maelstrom/mp3/002_poe_una_discesa_nel_bm_testo.mp3" data-chapter-title="Una discesa nel Maelstrom">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/poe/una_discesa_nel_maelstrom/mp3/002_poe_una_discesa_nel_bm_testo.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

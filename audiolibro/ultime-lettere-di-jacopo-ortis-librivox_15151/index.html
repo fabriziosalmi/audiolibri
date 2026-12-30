@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://archive.org/download/ultime_lettere_jacopo_ortis_2007_librivox/ultimeletteredijacopoortis_1_foscolo_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">01 - Parte 1, sezione 1</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">37 min</span>
-                        <button onclick="playChapter('https://archive.org/download/ultime_lettere_jacopo_ortis_2007_librivox/ultimeletteredijacopoortis_1_foscolo_64kb.mp3', '01 - Parte 1, sezione 1')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/ultime_lettere_jacopo_ortis_2007_librivox/ultimeletteredijacopoortis_1_foscolo_64kb.mp3" data-chapter-title="01 - Parte 1, sezione 1">Ascolta</button>
                         <a href="https://archive.org/download/ultime_lettere_jacopo_ortis_2007_librivox/ultimeletteredijacopoortis_1_foscolo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">02 - Parte 1, sezione 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">31 min</span>
-                        <button onclick="playChapter('https://archive.org/download/ultime_lettere_jacopo_ortis_2007_librivox/ultimeletteredijacopoortis_2_foscolo_64kb.mp3', '02 - Parte 1, sezione 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/ultime_lettere_jacopo_ortis_2007_librivox/ultimeletteredijacopoortis_2_foscolo_64kb.mp3" data-chapter-title="02 - Parte 1, sezione 2">Ascolta</button>
                         <a href="https://archive.org/download/ultime_lettere_jacopo_ortis_2007_librivox/ultimeletteredijacopoortis_2_foscolo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">03 - Parte 1, sezione 3</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">35 min</span>
-                        <button onclick="playChapter('https://archive.org/download/ultime_lettere_jacopo_ortis_2007_librivox/ultimeletteredijacopoortis_3_foscolo_64kb.mp3', '03 - Parte 1, sezione 3')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/ultime_lettere_jacopo_ortis_2007_librivox/ultimeletteredijacopoortis_3_foscolo_64kb.mp3" data-chapter-title="03 - Parte 1, sezione 3">Ascolta</button>
                         <a href="https://archive.org/download/ultime_lettere_jacopo_ortis_2007_librivox/ultimeletteredijacopoortis_3_foscolo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">04 - Parte 1, sezione 4</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">33 min</span>
-                        <button onclick="playChapter('https://archive.org/download/ultime_lettere_jacopo_ortis_2007_librivox/ultimeletteredijacopoortis_4_foscolo_64kb.mp3', '04 - Parte 1, sezione 4')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/ultime_lettere_jacopo_ortis_2007_librivox/ultimeletteredijacopoortis_4_foscolo_64kb.mp3" data-chapter-title="04 - Parte 1, sezione 4">Ascolta</button>
                         <a href="https://archive.org/download/ultime_lettere_jacopo_ortis_2007_librivox/ultimeletteredijacopoortis_4_foscolo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">05 - Parte 1, sezione 5</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">30 min</span>
-                        <button onclick="playChapter('https://archive.org/download/ultime_lettere_jacopo_ortis_2007_librivox/ultimeletteredijacopoortis_5_foscolo_64kb.mp3', '05 - Parte 1, sezione 5')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/ultime_lettere_jacopo_ortis_2007_librivox/ultimeletteredijacopoortis_5_foscolo_64kb.mp3" data-chapter-title="05 - Parte 1, sezione 5">Ascolta</button>
                         <a href="https://archive.org/download/ultime_lettere_jacopo_ortis_2007_librivox/ultimeletteredijacopoortis_5_foscolo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">06 - Parte 2, sezione 1</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">38 min</span>
-                        <button onclick="playChapter('https://archive.org/download/ultime_lettere_jacopo_ortis_2007_librivox/ultimeletteredijacopoortis_6_foscolo_64kb.mp3', '06 - Parte 2, sezione 1')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/ultime_lettere_jacopo_ortis_2007_librivox/ultimeletteredijacopoortis_6_foscolo_64kb.mp3" data-chapter-title="06 - Parte 2, sezione 1">Ascolta</button>
                         <a href="https://archive.org/download/ultime_lettere_jacopo_ortis_2007_librivox/ultimeletteredijacopoortis_6_foscolo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">07 - Parte 2, sezione 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">39 min</span>
-                        <button onclick="playChapter('https://archive.org/download/ultime_lettere_jacopo_ortis_2007_librivox/ultimeletteredijacopoortis_7_foscolo_64kb.mp3', '07 - Parte 2, sezione 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/ultime_lettere_jacopo_ortis_2007_librivox/ultimeletteredijacopoortis_7_foscolo_64kb.mp3" data-chapter-title="07 - Parte 2, sezione 2">Ascolta</button>
                         <a href="https://archive.org/download/ultime_lettere_jacopo_ortis_2007_librivox/ultimeletteredijacopoortis_7_foscolo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">08 - Parte 2, sezione 3</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">31 min</span>
-                        <button onclick="playChapter('https://archive.org/download/ultime_lettere_jacopo_ortis_2007_librivox/ultimeletteredijacopoortis_8_foscolo_64kb.mp3', '08 - Parte 2, sezione 3')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/ultime_lettere_jacopo_ortis_2007_librivox/ultimeletteredijacopoortis_8_foscolo_64kb.mp3" data-chapter-title="08 - Parte 2, sezione 3">Ascolta</button>
                         <a href="https://archive.org/download/ultime_lettere_jacopo_ortis_2007_librivox/ultimeletteredijacopoortis_8_foscolo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">09 - Parte 2, sezione 4</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">28 min</span>
-                        <button onclick="playChapter('https://archive.org/download/ultime_lettere_jacopo_ortis_2007_librivox/ultimeletteredijacopoortis_9_foscolo_64kb.mp3', '09 - Parte 2, sezione 4')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/ultime_lettere_jacopo_ortis_2007_librivox/ultimeletteredijacopoortis_9_foscolo_64kb.mp3" data-chapter-title="09 - Parte 2, sezione 4">Ascolta</button>
                         <a href="https://archive.org/download/ultime_lettere_jacopo_ortis_2007_librivox/ultimeletteredijacopoortis_9_foscolo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

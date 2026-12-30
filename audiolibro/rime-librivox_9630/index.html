@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://archive.org/download/rime_1901_librivox/rime_001_alighieri_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">001 - A ciascun&#x27;alma presa e gentil core</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_001_alighieri_64kb.mp3', '001 - A ciascun&#x27;alma presa e gentil core')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_001_alighieri_64kb.mp3" data-chapter-title="001 - A ciascun&#x27;alma presa e gentil core">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_001_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">002 - O voi che per la via d&#x27;Amor passate</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_002_alighieri_64kb.mp3', '002 - O voi che per la via d&#x27;Amor passate')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_002_alighieri_64kb.mp3" data-chapter-title="002 - O voi che per la via d&#x27;Amor passate">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_002_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">003 - Piangete amanti poichè piange Amore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_003_alighieri_64kb.mp3', '003 - Piangete amanti poichè piange Amore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_003_alighieri_64kb.mp3" data-chapter-title="003 - Piangete amanti poichè piange Amore">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_003_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">004 - Morte villana e di pietà nemica</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_004_alighieri_64kb.mp3', '004 - Morte villana e di pietà nemica')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_004_alighieri_64kb.mp3" data-chapter-title="004 - Morte villana e di pietà nemica">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_004_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">005 - Calvalcando l&#x27;altr&#x27;ier per un cammino</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_005_alighieri_64kb.mp3', '005 - Calvalcando l&#x27;altr&#x27;ier per un cammino')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_005_alighieri_64kb.mp3" data-chapter-title="005 - Calvalcando l&#x27;altr&#x27;ier per un cammino">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_005_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">006 - Ballata io vo&#x27; che tu ritrovi Amore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_006_alighieri_64kb.mp3', '006 - Ballata io vo&#x27; che tu ritrovi Amore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_006_alighieri_64kb.mp3" data-chapter-title="006 - Ballata io vo&#x27; che tu ritrovi Amore">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_006_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">007 - Tutti li miei pensier parlan d&#x27;amore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_007_alighieri_64kb.mp3', '007 - Tutti li miei pensier parlan d&#x27;amore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_007_alighieri_64kb.mp3" data-chapter-title="007 - Tutti li miei pensier parlan d&#x27;amore">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_007_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">008 - Con l&#x27;altre donne mia vista gabbate</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_008_alighieri_64kb.mp3', '008 - Con l&#x27;altre donne mia vista gabbate')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_008_alighieri_64kb.mp3" data-chapter-title="008 - Con l&#x27;altre donne mia vista gabbate">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_008_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">009 - Ciò che m’incontra nella mente muore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_009_alighieri_64kb.mp3', '009 - Ciò che m’incontra nella mente muore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_009_alighieri_64kb.mp3" data-chapter-title="009 - Ciò che m’incontra nella mente muore">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_009_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">010 - Spesse fiate vengommi alla mente</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_010_alighieri_64kb.mp3', '010 - Spesse fiate vengommi alla mente')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_010_alighieri_64kb.mp3" data-chapter-title="010 - Spesse fiate vengommi alla mente">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_010_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">011 - Donne ch&#x27;avete intelletto d&#x27;amore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_011_alighieri_64kb.mp3', '011 - Donne ch&#x27;avete intelletto d&#x27;amore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_011_alighieri_64kb.mp3" data-chapter-title="011 - Donne ch&#x27;avete intelletto d&#x27;amore">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_011_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">012 - Amore e &#x27;l cor gentil sono una cosa</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_012_alighieri_64kb.mp3', '012 - Amore e &#x27;l cor gentil sono una cosa')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_012_alighieri_64kb.mp3" data-chapter-title="012 - Amore e &#x27;l cor gentil sono una cosa">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_012_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">013 - Negli occhi porta la mia donna Amore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_013_alighieri_64kb.mp3', '013 - Negli occhi porta la mia donna Amore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_013_alighieri_64kb.mp3" data-chapter-title="013 - Negli occhi porta la mia donna Amore">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_013_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">014 - Voi che portate la sembianza umile</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_014_alighieri_64kb.mp3', '014 - Voi che portate la sembianza umile')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_014_alighieri_64kb.mp3" data-chapter-title="014 - Voi che portate la sembianza umile">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_014_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">015 - Se&#x27; tu colui c&#x27;hai trattato sovente</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_015_alighieri_64kb.mp3', '015 - Se&#x27; tu colui c&#x27;hai trattato sovente')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_015_alighieri_64kb.mp3" data-chapter-title="015 - Se&#x27; tu colui c&#x27;hai trattato sovente">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_015_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">016 - Donna pietosa e di novella etate</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_016_alighieri_64kb.mp3', '016 - Donna pietosa e di novella etate')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_016_alighieri_64kb.mp3" data-chapter-title="016 - Donna pietosa e di novella etate">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_016_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">017 - Io mi senti&#x27; svegliar dentro dal core</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_017_alighieri_64kb.mp3', '017 - Io mi senti&#x27; svegliar dentro dal core')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_017_alighieri_64kb.mp3" data-chapter-title="017 - Io mi senti&#x27; svegliar dentro dal core">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_017_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">018 - Tanto gentile e tanto onesta pare</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_018_alighieri_64kb.mp3', '018 - Tanto gentile e tanto onesta pare')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_018_alighieri_64kb.mp3" data-chapter-title="018 - Tanto gentile e tanto onesta pare">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_018_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">019 - Vede perfettamente ogni salute</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_019_alighieri_64kb.mp3', '019 - Vede perfettamente ogni salute')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_019_alighieri_64kb.mp3" data-chapter-title="019 - Vede perfettamente ogni salute">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_019_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">020 - Si lungamente m&#x27;ha tenuto Amore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_020_alighieri_64kb.mp3', '020 - Si lungamente m&#x27;ha tenuto Amore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_020_alighieri_64kb.mp3" data-chapter-title="020 - Si lungamente m&#x27;ha tenuto Amore">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_020_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">021 - Gli occhi dolenti per pietà del core</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_021_alighieri_64kb.mp3', '021 - Gli occhi dolenti per pietà del core')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_021_alighieri_64kb.mp3" data-chapter-title="021 - Gli occhi dolenti per pietà del core">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_021_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">022 - Venite a internder li sospiri miei</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_022_alighieri_64kb.mp3', '022 - Venite a internder li sospiri miei')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_022_alighieri_64kb.mp3" data-chapter-title="022 - Venite a internder li sospiri miei">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_022_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">023 - Quantunque volte lasso mi rimembra</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_023_alighieri_64kb.mp3', '023 - Quantunque volte lasso mi rimembra')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_023_alighieri_64kb.mp3" data-chapter-title="023 - Quantunque volte lasso mi rimembra">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_023_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">024 - Era venuta nella mente mia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_024_alighieri_64kb.mp3', '024 - Era venuta nella mente mia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_024_alighieri_64kb.mp3" data-chapter-title="024 - Era venuta nella mente mia">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_024_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">025 - Videro gli occhi miei quanta pietate</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_025_alighieri_64kb.mp3', '025 - Videro gli occhi miei quanta pietate')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_025_alighieri_64kb.mp3" data-chapter-title="025 - Videro gli occhi miei quanta pietate">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_025_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">026 - Color d’amor e di pietà sembianti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_026_alighieri_64kb.mp3', '026 - Color d’amor e di pietà sembianti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_026_alighieri_64kb.mp3" data-chapter-title="026 - Color d’amor e di pietà sembianti">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_026_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">027 - L&#x27;amaro lagrimar che voi faceste</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_027_alighieri_64kb.mp3', '027 - L&#x27;amaro lagrimar che voi faceste')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_027_alighieri_64kb.mp3" data-chapter-title="027 - L&#x27;amaro lagrimar che voi faceste">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_027_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">028 - Gentil pensiero che parla di voi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_028_alighieri_64kb.mp3', '028 - Gentil pensiero che parla di voi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_028_alighieri_64kb.mp3" data-chapter-title="028 - Gentil pensiero che parla di voi">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_028_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">029 - Lasso per forza de&#x27; molti sospiri</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_029_alighieri_64kb.mp3', '029 - Lasso per forza de&#x27; molti sospiri')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_029_alighieri_64kb.mp3" data-chapter-title="029 - Lasso per forza de&#x27; molti sospiri">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_029_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">030 - Deh pellegrini che pensosi andate</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_030_alighieri_64kb.mp3', '030 - Deh pellegrini che pensosi andate')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_030_alighieri_64kb.mp3" data-chapter-title="030 - Deh pellegrini che pensosi andate">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_030_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">031 - Oltre la spera che più larga gira</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_031_alighieri_64kb.mp3', '031 - Oltre la spera che più larga gira')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_031_alighieri_64kb.mp3" data-chapter-title="031 - Oltre la spera che più larga gira">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_031_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">032 - Fresca rosa novella (di Guido Calvalcanti)</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_032_alighieri_64kb.mp3', '032 - Fresca rosa novella (di Guido Calvalcanti)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_032_alighieri_64kb.mp3" data-chapter-title="032 - Fresca rosa novella (di Guido Calvalcanti)">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_032_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">033 - Parole mie che per lo mondo siete</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_033_alighieri_64kb.mp3', '033 - Parole mie che per lo mondo siete')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_033_alighieri_64kb.mp3" data-chapter-title="033 - Parole mie che per lo mondo siete">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_033_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -499,7 +485,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">034 - O dolci rime che parlando andate</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_034_alighieri_64kb.mp3', '034 - O dolci rime che parlando andate')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_034_alighieri_64kb.mp3" data-chapter-title="034 - O dolci rime che parlando andate">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_034_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -508,7 +494,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">035 - Questa donna ch&#x27;andar mi fa pensoso</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_035_alighieri_64kb.mp3', '035 - Questa donna ch&#x27;andar mi fa pensoso')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_035_alighieri_64kb.mp3" data-chapter-title="035 - Questa donna ch&#x27;andar mi fa pensoso">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_035_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -517,7 +503,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">036 - Chi guarderà giammai senza paura</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_036_alighieri_64kb.mp3', '036 - Chi guarderà giammai senza paura')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_036_alighieri_64kb.mp3" data-chapter-title="036 - Chi guarderà giammai senza paura">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_036_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -526,7 +512,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">037 - Dagli occhi della mia donna si muove</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_037_alighieri_64kb.mp3', '037 - Dagli occhi della mia donna si muove')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_037_alighieri_64kb.mp3" data-chapter-title="037 - Dagli occhi della mia donna si muove">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_037_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -535,7 +521,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">038 - Lo fin piacer di quello adorno viso</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_038_alighieri_64kb.mp3', '038 - Lo fin piacer di quello adorno viso')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_038_alighieri_64kb.mp3" data-chapter-title="038 - Lo fin piacer di quello adorno viso">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_038_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -544,7 +530,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">039 - Poichè sazair non posso gli occhi miei</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_039_alighieri_64kb.mp3', '039 - Poichè sazair non posso gli occhi miei')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_039_alighieri_64kb.mp3" data-chapter-title="039 - Poichè sazair non posso gli occhi miei">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_039_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -553,7 +539,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">040 - Io son pargoletta bella e nova</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_040_alighieri_64kb.mp3', '040 - Io son pargoletta bella e nova')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_040_alighieri_64kb.mp3" data-chapter-title="040 - Io son pargoletta bella e nova">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_040_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -562,7 +548,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">041 - E’ non è legno di sì forti nocchi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_041_alighieri_64kb.mp3', '041 - E’ non è legno di sì forti nocchi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_041_alighieri_64kb.mp3" data-chapter-title="041 - E’ non è legno di sì forti nocchi">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_041_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -571,7 +557,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">042 - Ben dico certo che non è riparo (Cino da Pistoia)</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_042_alighieri_64kb.mp3', '042 - Ben dico certo che non è riparo (Cino da Pistoia)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_042_alighieri_64kb.mp3" data-chapter-title="042 - Ben dico certo che non è riparo (Cino da Pistoia)">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_042_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -580,7 +566,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">043 - Io son sì vago della bella luce</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_043_alighieri_64kb.mp3', '043 - Io son sì vago della bella luce')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_043_alighieri_64kb.mp3" data-chapter-title="043 - Io son sì vago della bella luce">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_043_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -589,7 +575,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">044 - Io maledico il dì ch’io vidi imprima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_044_alighieri_64kb.mp3', '044 - Io maledico il dì ch’io vidi imprima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_044_alighieri_64kb.mp3" data-chapter-title="044 - Io maledico il dì ch’io vidi imprima">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_044_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -598,7 +584,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">045 - Nelle man vostre o gentil donna mia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_045_alighieri_64kb.mp3', '045 - Nelle man vostre o gentil donna mia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_045_alighieri_64kb.mp3" data-chapter-title="045 - Nelle man vostre o gentil donna mia">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_045_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -607,7 +593,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">046 - Non v&#x27;accorgete voi d&#x27;un che si muore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_046_alighieri_64kb.mp3', '046 - Non v&#x27;accorgete voi d&#x27;un che si muore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_046_alighieri_64kb.mp3" data-chapter-title="046 - Non v&#x27;accorgete voi d&#x27;un che si muore">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_046_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -616,7 +602,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">047 - Deh nuvoletta che n&#x27;ombra d&#x27;Amore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_047_alighieri_64kb.mp3', '047 - Deh nuvoletta che n&#x27;ombra d&#x27;Amore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_047_alighieri_64kb.mp3" data-chapter-title="047 - Deh nuvoletta che n&#x27;ombra d&#x27;Amore">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_047_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -625,7 +611,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">048 - Io non domando Amore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_048_alighieri_64kb.mp3', '048 - Io non domando Amore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_048_alighieri_64kb.mp3" data-chapter-title="048 - Io non domando Amore">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_048_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -634,7 +620,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">049 - Se vedi gli occhi miei di pianger vaghi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_049_alighieri_64kb.mp3', '049 - Se vedi gli occhi miei di pianger vaghi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_049_alighieri_64kb.mp3" data-chapter-title="049 - Se vedi gli occhi miei di pianger vaghi">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_049_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -643,7 +629,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">050 - Molti volendo dir che fosse Amore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_050_alighieri_64kb.mp3', '050 - Molti volendo dir che fosse Amore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_050_alighieri_64kb.mp3" data-chapter-title="050 - Molti volendo dir che fosse Amore">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_050_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -652,7 +638,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">051 - Per quella via che la bellezza corre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_051_alighieri_64kb.mp3', '051 - Per quella via che la bellezza corre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_051_alighieri_64kb.mp3" data-chapter-title="051 - Per quella via che la bellezza corre">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_051_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -661,7 +647,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">052 - Dagli occhi belli di questa mia dama</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_052_alighieri_64kb.mp3', '052 - Dagli occhi belli di questa mia dama')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_052_alighieri_64kb.mp3" data-chapter-title="052 - Dagli occhi belli di questa mia dama">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_052_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -670,7 +656,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">053 - Da quella luce che &#x27;l suo corso gira (Cristoforo da Monte)</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_053_alighieri_64kb.mp3', '053 - Da quella luce che &#x27;l suo corso gira (Cristoforo da Monte)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_053_alighieri_64kb.mp3" data-chapter-title="053 - Da quella luce che &#x27;l suo corso gira (Cristoforo da Monte)">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_053_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -679,7 +665,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">054 - Ahi lasso ch&#x27;io credea trovar pietate (Cino da Pistoia)</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_054_alighieri_64kb.mp3', '054 - Ahi lasso ch&#x27;io credea trovar pietate (Cino da Pistoia)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_054_alighieri_64kb.mp3" data-chapter-title="054 - Ahi lasso ch&#x27;io credea trovar pietate (Cino da Pistoia)">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_054_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -688,7 +674,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">055 - Donne io non so di che mi preghi Amore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_055_alighieri_64kb.mp3', '055 - Donne io non so di che mi preghi Amore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_055_alighieri_64kb.mp3" data-chapter-title="055 - Donne io non so di che mi preghi Amore">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_055_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -697,7 +683,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">056 - Voi che sapete ragionar d&#x27;Amore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_056_alighieri_64kb.mp3', '056 - Voi che sapete ragionar d&#x27;Amore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_056_alighieri_64kb.mp3" data-chapter-title="056 - Voi che sapete ragionar d&#x27;Amore">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_056_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -706,7 +692,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">057 - Madonne deh vedeste voi l&#x27;altr&#x27;ieri</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_057_alighieri_64kb.mp3', '057 - Madonne deh vedeste voi l&#x27;altr&#x27;ieri')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_057_alighieri_64kb.mp3" data-chapter-title="057 - Madonne deh vedeste voi l&#x27;altr&#x27;ieri">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_057_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -715,7 +701,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">058 - Voi donne che pietoso atto mostrate</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_058_alighieri_64kb.mp3', '058 - Voi donne che pietoso atto mostrate')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_058_alighieri_64kb.mp3" data-chapter-title="058 - Voi donne che pietoso atto mostrate">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_058_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -724,7 +710,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">059 - Onde venite voi così pensose</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_059_alighieri_64kb.mp3', '059 - Onde venite voi così pensose')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_059_alighieri_64kb.mp3" data-chapter-title="059 - Onde venite voi così pensose">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_059_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -733,7 +719,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">060 - Morte poich&#x27;io non truovo a cui mi doglia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_060_alighieri_64kb.mp3', '060 - Morte poich&#x27;io non truovo a cui mi doglia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_060_alighieri_64kb.mp3" data-chapter-title="060 - Morte poich&#x27;io non truovo a cui mi doglia">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_060_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -742,7 +728,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">061 - Ahi faulz ris per qe trai haves</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_061_alighieri_64kb.mp3', '061 - Ahi faulz ris per qe trai haves')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_061_alighieri_64kb.mp3" data-chapter-title="061 - Ahi faulz ris per qe trai haves">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_061_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -751,7 +737,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">062 - Così nel mio parlar voglio esser aspro</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_062_alighieri_64kb.mp3', '062 - Così nel mio parlar voglio esser aspro')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_062_alighieri_64kb.mp3" data-chapter-title="062 - Così nel mio parlar voglio esser aspro">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_062_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -760,7 +746,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">063 - Amor che muovi tua vertù dal cielo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_063_alighieri_64kb.mp3', '063 - Amor che muovi tua vertù dal cielo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_063_alighieri_64kb.mp3" data-chapter-title="063 - Amor che muovi tua vertù dal cielo">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_063_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -769,7 +755,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">064 - Io sento sì d’Amor la gran possanza</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_064_alighieri_64kb.mp3', '064 - Io sento sì d’Amor la gran possanza')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_064_alighieri_64kb.mp3" data-chapter-title="064 - Io sento sì d’Amor la gran possanza">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_064_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -778,7 +764,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">065 - E’m’incresce di me sì malamente</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_065_alighieri_64kb.mp3', '065 - E’m’incresce di me sì malamente')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_065_alighieri_64kb.mp3" data-chapter-title="065 - E’m’incresce di me sì malamente">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_065_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -787,7 +773,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">066 - La dispietata mente che pur mira</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_066_alighieri_64kb.mp3', '066 - La dispietata mente che pur mira')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_066_alighieri_64kb.mp3" data-chapter-title="066 - La dispietata mente che pur mira">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_066_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -796,7 +782,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">067 - Amor dacchè convien pur ch’io mi doglia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_067_alighieri_64kb.mp3', '067 - Amor dacchè convien pur ch’io mi doglia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_067_alighieri_64kb.mp3" data-chapter-title="067 - Amor dacchè convien pur ch’io mi doglia">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_067_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -805,7 +791,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">068 - Al poco giorno ed al gran cerchio d&#x27;ombra</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_068_alighieri_64kb.mp3', '068 - Al poco giorno ed al gran cerchio d&#x27;ombra')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_068_alighieri_64kb.mp3" data-chapter-title="068 - Al poco giorno ed al gran cerchio d&#x27;ombra">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_068_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -814,7 +800,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">069 - Io son venuto al punto della rota</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_069_alighieri_64kb.mp3', '069 - Io son venuto al punto della rota')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_069_alighieri_64kb.mp3" data-chapter-title="069 - Io son venuto al punto della rota">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_069_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -823,7 +809,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">070 - Amor tu vedi ben che questa donna</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_070_alighieri_64kb.mp3', '070 - Amor tu vedi ben che questa donna')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_070_alighieri_64kb.mp3" data-chapter-title="070 - Amor tu vedi ben che questa donna">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_070_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -832,7 +818,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">071 - Voi che intendendo il terzo ciel movete</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_071_alighieri_64kb.mp3', '071 - Voi che intendendo il terzo ciel movete')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_071_alighieri_64kb.mp3" data-chapter-title="071 - Voi che intendendo il terzo ciel movete">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_071_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -841,7 +827,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">072 - Amor che nella mente mi ragiona</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_072_alighieri_64kb.mp3', '072 - Amor che nella mente mi ragiona')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_072_alighieri_64kb.mp3" data-chapter-title="072 - Amor che nella mente mi ragiona">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_072_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -850,7 +836,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">073 - Le dolci rime d&#x27;amor ch&#x27;io solia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_073_alighieri_64kb.mp3', '073 - Le dolci rime d&#x27;amor ch&#x27;io solia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_073_alighieri_64kb.mp3" data-chapter-title="073 - Le dolci rime d&#x27;amor ch&#x27;io solia">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_073_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -859,7 +845,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">074 - Poscia ch&#x27;amor del tutto m&#x27;ha lasciato</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_074_alighieri_64kb.mp3', '074 - Poscia ch&#x27;amor del tutto m&#x27;ha lasciato')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_074_alighieri_64kb.mp3" data-chapter-title="074 - Poscia ch&#x27;amor del tutto m&#x27;ha lasciato">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_074_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -868,7 +854,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">075 - Doglia mi reca nel core ardire</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_075_alighieri_64kb.mp3', '075 - Doglia mi reca nel core ardire')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_075_alighieri_64kb.mp3" data-chapter-title="075 - Doglia mi reca nel core ardire">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_075_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -877,7 +863,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">076 - Tre donne intorno al cuor mi son venute</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_076_alighieri_64kb.mp3', '076 - Tre donne intorno al cuor mi son venute')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_076_alighieri_64kb.mp3" data-chapter-title="076 - Tre donne intorno al cuor mi son venute">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_076_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -886,7 +872,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">077 - O Madre di virtute luce eterna</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_077_alighieri_64kb.mp3', '077 - O Madre di virtute luce eterna')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_077_alighieri_64kb.mp3" data-chapter-title="077 - O Madre di virtute luce eterna">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_077_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -895,7 +881,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">078 - Di donne io vidi una gentile schiera</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_078_alighieri_64kb.mp3', '078 - Di donne io vidi una gentile schiera')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_078_alighieri_64kb.mp3" data-chapter-title="078 - Di donne io vidi una gentile schiera">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_078_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -904,7 +890,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">079 - Quando il consiglio degli augei si tenne</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_079_alighieri_64kb.mp3', '079 - Quando il consiglio degli augei si tenne')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_079_alighieri_64kb.mp3" data-chapter-title="079 - Quando il consiglio degli augei si tenne">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_079_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -913,7 +899,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">080 - Un dì si venne a me melanconia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_080_alighieri_64kb.mp3', '080 - Un dì si venne a me melanconia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_080_alighieri_64kb.mp3" data-chapter-title="080 - Un dì si venne a me melanconia">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_080_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -922,7 +908,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">081 - Messer Brunetto questa pulzelletta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_081_alighieri_64kb.mp3', '081 - Messer Brunetto questa pulzelletta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_081_alighieri_64kb.mp3" data-chapter-title="081 - Messer Brunetto questa pulzelletta">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_081_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -931,7 +917,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">082 - Io miro i crespi e gli biondi capegli (Fazio degli Uberti)</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_082_alighieri_64kb.mp3', '082 - Io miro i crespi e gli biondi capegli (Fazio degli Uberti)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_082_alighieri_64kb.mp3" data-chapter-title="082 - Io miro i crespi e gli biondi capegli (Fazio degli Uberti)">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_082_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -940,7 +926,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">083 - La bella stella che il tempo misura</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_083_alighieri_64kb.mp3', '083 - La bella stella che il tempo misura')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_083_alighieri_64kb.mp3" data-chapter-title="083 - La bella stella che il tempo misura">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_083_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -949,7 +935,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">084 - Perchè nel tempo rio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_084_alighieri_64kb.mp3', '084 - Perchè nel tempo rio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_084_alighieri_64kb.mp3" data-chapter-title="084 - Perchè nel tempo rio">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_084_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -958,7 +944,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">085 - Giovene donna dentro al cor mi siede</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_085_alighieri_64kb.mp3', '085 - Giovene donna dentro al cor mi siede')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_085_alighieri_64kb.mp3" data-chapter-title="085 - Giovene donna dentro al cor mi siede">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_085_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -967,7 +953,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">086 - Dacchè ti piace Amore ch’io ritorni</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_086_alighieri_64kb.mp3', '086 - Dacchè ti piace Amore ch’io ritorni')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_086_alighieri_64kb.mp3" data-chapter-title="086 - Dacchè ti piace Amore ch’io ritorni">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_086_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -976,7 +962,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">087 - L’uom che conosce è degno ch’aggia ardire</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_087_alighieri_64kb.mp3', '087 - L’uom che conosce è degno ch’aggia ardire')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_087_alighieri_64kb.mp3" data-chapter-title="087 - L’uom che conosce è degno ch’aggia ardire">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_087_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -985,7 +971,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">088 - Io non pensava che lo cor giammai (Guido Calvalcanti)</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_088_alighieri_64kb.mp3', '088 - Io non pensava che lo cor giammai (Guido Calvalcanti)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_088_alighieri_64kb.mp3" data-chapter-title="088 - Io non pensava che lo cor giammai (Guido Calvalcanti)">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_088_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -994,7 +980,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">089 - L&#x27;alta speranza che mi reca Amore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_089_alighieri_64kb.mp3', '089 - L&#x27;alta speranza che mi reca Amore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_089_alighieri_64kb.mp3" data-chapter-title="089 - L&#x27;alta speranza che mi reca Amore">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_089_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1003,7 +989,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">090 - Oimè lasso quelle trecce bionde</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_090_alighieri_64kb.mp3', '090 - Oimè lasso quelle trecce bionde')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_090_alighieri_64kb.mp3" data-chapter-title="090 - Oimè lasso quelle trecce bionde">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_090_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1012,7 +998,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">091 - O patria degna di trionfal fama</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_091_alighieri_64kb.mp3', '091 - O patria degna di trionfal fama')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_091_alighieri_64kb.mp3" data-chapter-title="091 - O patria degna di trionfal fama">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_091_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1021,7 +1007,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">092 - Io mi credea del tutto esser partito</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_092_alighieri_64kb.mp3', '092 - Io mi credea del tutto esser partito')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_092_alighieri_64kb.mp3" data-chapter-title="092 - Io mi credea del tutto esser partito">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_092_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1030,7 +1016,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">093 - Guido vorrei che tu e Lappo ed io</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_093_alighieri_64kb.mp3', '093 - Guido vorrei che tu e Lappo ed io')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_093_alighieri_64kb.mp3" data-chapter-title="093 - Guido vorrei che tu e Lappo ed io">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_093_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1039,7 +1025,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">094 - Qual che voi siate amico vostro manto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_094_alighieri_64kb.mp3', '094 - Qual che voi siate amico vostro manto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_094_alighieri_64kb.mp3" data-chapter-title="094 - Qual che voi siate amico vostro manto">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_094_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1048,7 +1034,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">095 - Non conoscendo amico vostro nome</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_095_alighieri_64kb.mp3', '095 - Non conoscendo amico vostro nome')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_095_alighieri_64kb.mp3" data-chapter-title="095 - Non conoscendo amico vostro nome">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_095_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1057,7 +1043,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">096 - Savere e cortesia ingegno e arte</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_096_alighieri_64kb.mp3', '096 - Savere e cortesia ingegno e arte')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_096_alighieri_64kb.mp3" data-chapter-title="096 - Savere e cortesia ingegno e arte">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_096_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1066,7 +1052,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">097 - Savete giudicar vostra ragione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_097_alighieri_64kb.mp3', '097 - Savete giudicar vostra ragione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_097_alighieri_64kb.mp3" data-chapter-title="097 - Savete giudicar vostra ragione">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_097_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1075,7 +1061,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">098 - Madonna quel signor che voi portate</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_098_alighieri_64kb.mp3', '098 - Madonna quel signor che voi portate')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_098_alighieri_64kb.mp3" data-chapter-title="098 - Madonna quel signor che voi portate">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_098_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1084,7 +1070,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">099 - Perch&#x27;io non trovo chi meco ragioni</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_099_alighieri_64kb.mp3', '099 - Perch&#x27;io non trovo chi meco ragioni')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_099_alighieri_64kb.mp3" data-chapter-title="099 - Perch&#x27;io non trovo chi meco ragioni">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_099_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1093,7 +1079,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">100 - Deh ragioniamo un poco insieme Amore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_100_alighieri_64kb.mp3', '100 - Deh ragioniamo un poco insieme Amore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_100_alighieri_64kb.mp3" data-chapter-title="100 - Deh ragioniamo un poco insieme Amore">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_100_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1102,7 +1088,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">101 - Per una ghirlandetta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_101_alighieri_64kb.mp3', '101 - Per una ghirlandetta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_101_alighieri_64kb.mp3" data-chapter-title="101 - Per una ghirlandetta">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_101_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1111,7 +1097,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">102 - Sonetto se Meuccio t’è mostrato</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_102_alighieri_64kb.mp3', '102 - Sonetto se Meuccio t’è mostrato')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_102_alighieri_64kb.mp3" data-chapter-title="102 - Sonetto se Meuccio t’è mostrato">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_102_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1120,7 +1106,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">103 - Chi udisse tossir la mia fatata</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_103_alighieri_64kb.mp3', '103 - Chi udisse tossir la mia fatata')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_103_alighieri_64kb.mp3" data-chapter-title="103 - Chi udisse tossir la mia fatata">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_103_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1129,7 +1115,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">104 - Bicci novel figliuol di non so cui</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_104_alighieri_64kb.mp3', '104 - Bicci novel figliuol di non so cui')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_104_alighieri_64kb.mp3" data-chapter-title="104 - Bicci novel figliuol di non so cui">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_104_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1138,7 +1124,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">105 - Omè Comun come conciar ti veggio (Antonio Pucci)</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_105_alighieri_64kb.mp3', '105 - Omè Comun come conciar ti veggio (Antonio Pucci)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_105_alighieri_64kb.mp3" data-chapter-title="105 - Omè Comun come conciar ti veggio (Antonio Pucci)">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_105_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1147,7 +1133,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">106 - Se nel mio ben ciascun fosse leale (Antonio Pucci)</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_106_alighieri_64kb.mp3', '106 - Se nel mio ben ciascun fosse leale (Antonio Pucci)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_106_alighieri_64kb.mp3" data-chapter-title="106 - Se nel mio ben ciascun fosse leale (Antonio Pucci)">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_106_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1156,7 +1142,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">107 - Volgete gli occhi a veder chi mi tira</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_107_alighieri_64kb.mp3', '107 - Volgete gli occhi a veder chi mi tira')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_107_alighieri_64kb.mp3" data-chapter-title="107 - Volgete gli occhi a veder chi mi tira">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_107_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1165,7 +1151,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">108 - Tu che stampi lo colle ombroso e fresco</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_108_alighieri_64kb.mp3', '108 - Tu che stampi lo colle ombroso e fresco')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_108_alighieri_64kb.mp3" data-chapter-title="108 - Tu che stampi lo colle ombroso e fresco">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_108_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1174,7 +1160,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">109 - Due donne in cima de la mente mia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/rime_1901_librivox/rime_109_alighieri_64kb.mp3', '109 - Due donne in cima de la mente mia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/rime_1901_librivox/rime_109_alighieri_64kb.mp3" data-chapter-title="109 - Due donne in cima de la mente mia">Ascolta</button>
                         <a href="https://archive.org/download/rime_1901_librivox/rime_109_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

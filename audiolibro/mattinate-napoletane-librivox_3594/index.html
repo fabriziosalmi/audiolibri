@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_01_digiacomo_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Cap. 01 - Vulite &#x27;o vasillo?</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_01_digiacomo_64kb.mp3', 'Cap. 01 - Vulite &#x27;o vasillo?')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_01_digiacomo_64kb.mp3" data-chapter-title="Cap. 01 - Vulite &#x27;o vasillo?">Ascolta</button>
                         <a href="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_01_digiacomo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Cap. 02 - Serafina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_02_digiacomo_64kb.mp3', 'Cap. 02 - Serafina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_02_digiacomo_64kb.mp3" data-chapter-title="Cap. 02 - Serafina">Ascolta</button>
                         <a href="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_02_digiacomo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Cap. 03 - L&#x27;Abbandonato</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_03_digiacomo_64kb.mp3', 'Cap. 03 - L&#x27;Abbandonato')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_03_digiacomo_64kb.mp3" data-chapter-title="Cap. 03 - L&#x27;Abbandonato">Ascolta</button>
                         <a href="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_03_digiacomo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Cap. 04 - Gli Amici</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_04_digiacomo_64kb.mp3', 'Cap. 04 - Gli Amici')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_04_digiacomo_64kb.mp3" data-chapter-title="Cap. 04 - Gli Amici">Ascolta</button>
                         <a href="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_04_digiacomo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Cap. 05 - Fortunata La Fiorista</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_05_digiacomo_64kb.mp3', 'Cap. 05 - Fortunata La Fiorista')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_05_digiacomo_64kb.mp3" data-chapter-title="Cap. 05 - Fortunata La Fiorista">Ascolta</button>
                         <a href="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_05_digiacomo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Cap. 06 - L&#x27;amico Richter</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_06_digiacomo_64kb.mp3', 'Cap. 06 - L&#x27;amico Richter')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_06_digiacomo_64kb.mp3" data-chapter-title="Cap. 06 - L&#x27;amico Richter">Ascolta</button>
                         <a href="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_06_digiacomo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Cap. 07 - Senza Vederlo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_07_digiacomo_64kb.mp3', 'Cap. 07 - Senza Vederlo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_07_digiacomo_64kb.mp3" data-chapter-title="Cap. 07 - Senza Vederlo">Ascolta</button>
                         <a href="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_07_digiacomo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Cap. 08 - La Regina Di Mezzocannone</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_08_digiacomo_64kb.mp3', 'Cap. 08 - La Regina Di Mezzocannone')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_08_digiacomo_64kb.mp3" data-chapter-title="Cap. 08 - La Regina Di Mezzocannone">Ascolta</button>
                         <a href="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_08_digiacomo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Cap. 09 - L&#x27;Impazzito Per L&#x27;Acqua</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_09_digiacomo_64kb.mp3', 'Cap. 09 - L&#x27;Impazzito Per L&#x27;Acqua')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_09_digiacomo_64kb.mp3" data-chapter-title="Cap. 09 - L&#x27;Impazzito Per L&#x27;Acqua">Ascolta</button>
                         <a href="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_09_digiacomo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Cap. 10 - Notte Della Befana</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_10_digiacomo_64kb.mp3', 'Cap. 10 - Notte Della Befana')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_10_digiacomo_64kb.mp3" data-chapter-title="Cap. 10 - Notte Della Befana">Ascolta</button>
                         <a href="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_10_digiacomo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Cap. 11 - Scirocco</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_11_digiacomo_64kb.mp3', 'Cap. 11 - Scirocco')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_11_digiacomo_64kb.mp3" data-chapter-title="Cap. 11 - Scirocco">Ascolta</button>
                         <a href="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_11_digiacomo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Cap. 12 - Suor Carmelina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_12_digiacomo_64kb.mp3', 'Cap. 12 - Suor Carmelina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_12_digiacomo_64kb.mp3" data-chapter-title="Cap. 12 - Suor Carmelina">Ascolta</button>
                         <a href="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_12_digiacomo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Cap. 13 - Documenti Umani</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_13_digiacomo_64kb.mp3', 'Cap. 13 - Documenti Umani')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_13_digiacomo_64kb.mp3" data-chapter-title="Cap. 13 - Documenti Umani">Ascolta</button>
                         <a href="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_13_digiacomo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Cap. 14 - Le Bevitrici di Sangue</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_14_digiacomo_64kb.mp3', 'Cap. 14 - Le Bevitrici di Sangue')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_14_digiacomo_64kb.mp3" data-chapter-title="Cap. 14 - Le Bevitrici di Sangue">Ascolta</button>
                         <a href="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_14_digiacomo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Cap. 15 - Alba</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_15_digiacomo_64kb.mp3', 'Cap. 15 - Alba')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_15_digiacomo_64kb.mp3" data-chapter-title="Cap. 15 - Alba">Ascolta</button>
                         <a href="https://archive.org/download/mattinate_napoletane_dl_librivox/mattinatenapoletane_15_digiacomo_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

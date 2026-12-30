@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://archive.org/download/la_locandiera_1109_librivox/lalocandiera_0_goldoni_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">0 - Elenco dei personaggi e L&#x27;autore a chi legge</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/la_locandiera_1109_librivox/lalocandiera_0_goldoni_64kb.mp3', '0 - Elenco dei personaggi e L&#x27;autore a chi legge')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/la_locandiera_1109_librivox/lalocandiera_0_goldoni_64kb.mp3" data-chapter-title="0 - Elenco dei personaggi e L&#x27;autore a chi legge">Ascolta</button>
                         <a href="https://archive.org/download/la_locandiera_1109_librivox/lalocandiera_0_goldoni_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">1 - Primo Atto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 h</span>
-                        <button onclick="playChapter('https://archive.org/download/la_locandiera_1109_librivox/lalocandiera_1_goldoni_64kb.mp3', '1 - Primo Atto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/la_locandiera_1109_librivox/lalocandiera_1_goldoni_64kb.mp3" data-chapter-title="1 - Primo Atto">Ascolta</button>
                         <a href="https://archive.org/download/la_locandiera_1109_librivox/lalocandiera_1_goldoni_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">2 - Secondo Atto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">47 min</span>
-                        <button onclick="playChapter('https://archive.org/download/la_locandiera_1109_librivox/lalocandiera_2_goldoni_64kb.mp3', '2 - Secondo Atto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/la_locandiera_1109_librivox/lalocandiera_2_goldoni_64kb.mp3" data-chapter-title="2 - Secondo Atto">Ascolta</button>
                         <a href="https://archive.org/download/la_locandiera_1109_librivox/lalocandiera_2_goldoni_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">3 - Terzo Atto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">52 min</span>
-                        <button onclick="playChapter('https://archive.org/download/la_locandiera_1109_librivox/lalocandiera_3_goldoni_64kb.mp3', '3 - Terzo Atto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/la_locandiera_1109_librivox/lalocandiera_3_goldoni_64kb.mp3" data-chapter-title="3 - Terzo Atto">Ascolta</button>
                         <a href="https://archive.org/download/la_locandiera_1109_librivox/lalocandiera_3_goldoni_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

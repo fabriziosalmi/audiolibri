@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://archive.org/download/antologia1_2201_librivox/antologia1_01_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">01 - Al cor gentil ripara sempre Amore, di Guido Guinizelli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_01_64kb.mp3', '01 - Al cor gentil ripara sempre Amore, di Guido Guinizelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_01_64kb.mp3" data-chapter-title="01 - Al cor gentil ripara sempre Amore, di Guido Guinizelli">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_01_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">02 - Con gran disio pensando lungamente, di Guido Guinizelli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_02_64kb.mp3', '02 - Con gran disio pensando lungamente, di Guido Guinizelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_02_64kb.mp3" data-chapter-title="02 - Con gran disio pensando lungamente, di Guido Guinizelli">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_02_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">03 - Vedut&#x27;ho la lucente stella diana, di Guido Guinicelli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_03_64kb.mp3', '03 - Vedut&#x27;ho la lucente stella diana, di Guido Guinicelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_03_64kb.mp3" data-chapter-title="03 - Vedut&#x27;ho la lucente stella diana, di Guido Guinicelli">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_03_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">04 - Vogl&#x27;io, del ver, la mia donna laudare, di Guido Guinizelli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_04_64kb.mp3', '04 - Vogl&#x27;io, del ver, la mia donna laudare, di Guido Guinizelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_04_64kb.mp3" data-chapter-title="04 - Vogl&#x27;io, del ver, la mia donna laudare, di Guido Guinizelli">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_04_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">05 - Diavol te levi, vecchia rabbïosa, di Guido Guinizelli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_05_64kb.mp3', '05 - Diavol te levi, vecchia rabbïosa, di Guido Guinizelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_05_64kb.mp3" data-chapter-title="05 - Diavol te levi, vecchia rabbïosa, di Guido Guinizelli">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_05_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">06 - La partenza, che fo dolorosa, di Onesto da Bologna</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_06_64kb.mp3', '06 - La partenza, che fo dolorosa, di Onesto da Bologna')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_06_64kb.mp3" data-chapter-title="06 - La partenza, che fo dolorosa, di Onesto da Bologna">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_06_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">07 - Lasciar voria lo mondo, e Dio servire, di Compiuta Donzella</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_07_64kb.mp3', '07 - Lasciar voria lo mondo, e Dio servire, di Compiuta Donzella')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_07_64kb.mp3" data-chapter-title="07 - Lasciar voria lo mondo, e Dio servire, di Compiuta Donzella">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_07_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">08 - Audite nova pazia, di Jacopone da Todi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_08_64kb.mp3', '08 - Audite nova pazia, di Jacopone da Todi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_08_64kb.mp3" data-chapter-title="08 - Audite nova pazia, di Jacopone da Todi">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_08_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">09 - Che farai, fra Iacopone? di Jacopone da Todi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_09_64kb.mp3', '09 - Che farai, fra Iacopone? di Jacopone da Todi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_09_64kb.mp3" data-chapter-title="09 - Che farai, fra Iacopone? di Jacopone da Todi">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_09_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">10 - O Papa Bonifazio, di Jacopone da Todi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_10_64kb.mp3', '10 - O Papa Bonifazio, di Jacopone da Todi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_10_64kb.mp3" data-chapter-title="10 - O Papa Bonifazio, di Jacopone da Todi">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_10_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">11 - S&#x27;io fossi fuoco, arderei lo mondo, di Cecco Angiolieri</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_11_64kb.mp3', '11 - S&#x27;io fossi fuoco, arderei lo mondo, di Cecco Angiolieri')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_11_64kb.mp3" data-chapter-title="11 - S&#x27;io fossi fuoco, arderei lo mondo, di Cecco Angiolieri">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_11_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">12 - Dante Alighier, s&#x27;io son buon begolardo, di Cecco Angiolieri</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_12_64kb.mp3', '12 - Dante Alighier, s&#x27;io son buon begolardo, di Cecco Angiolieri')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_12_64kb.mp3" data-chapter-title="12 - Dante Alighier, s&#x27;io son buon begolardo, di Cecco Angiolieri">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_12_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">13 - D&#x27;April vi dono la gentil campagna, di Folgóre da San Gimignano</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_13_64kb.mp3', '13 - D&#x27;April vi dono la gentil campagna, di Folgóre da San Gimignano')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_13_64kb.mp3" data-chapter-title="13 - D&#x27;April vi dono la gentil campagna, di Folgóre da San Gimignano">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_13_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">14 - Di Aprile vi do vita senza lagna, di Cene da la Chitarra</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_14_64kb.mp3', '14 - Di Aprile vi do vita senza lagna, di Cene da la Chitarra')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_14_64kb.mp3" data-chapter-title="14 - Di Aprile vi do vita senza lagna, di Cene da la Chitarra">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_14_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">15 - Fra l&#x27;altre cose non lievi a portare, di Bindo Bonichi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_15_64kb.mp3', '15 - Fra l&#x27;altre cose non lievi a portare, di Bindo Bonichi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_15_64kb.mp3" data-chapter-title="15 - Fra l&#x27;altre cose non lievi a portare, di Bindo Bonichi">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_15_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">16 - Il calzolai&#x27; fa &#x27;l suo figliuol barbiere, di Bindo Bonichi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_16_64kb.mp3', '16 - Il calzolai&#x27; fa &#x27;l suo figliuol barbiere, di Bindo Bonichi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_16_64kb.mp3" data-chapter-title="16 - Il calzolai&#x27; fa &#x27;l suo figliuol barbiere, di Bindo Bonichi">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_16_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">17 - E piccoli fiorin d&#x27;argento e d&#x27;oro, di Pieraccio Tedaldi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_17_64kb.mp3', '17 - E piccoli fiorin d&#x27;argento e d&#x27;oro, di Pieraccio Tedaldi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_17_64kb.mp3" data-chapter-title="17 - E piccoli fiorin d&#x27;argento e d&#x27;oro, di Pieraccio Tedaldi">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_17_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">18 - O me, che io mi sento sì smarrito, di Pieraccio Tedaldi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_18_64kb.mp3', '18 - O me, che io mi sento sì smarrito, di Pieraccio Tedaldi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_18_64kb.mp3" data-chapter-title="18 - O me, che io mi sento sì smarrito, di Pieraccio Tedaldi">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_18_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">19 - Deh, vergine Maria, che incarnasti, di Pieraccio Tedaldi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_19_64kb.mp3', '19 - Deh, vergine Maria, che incarnasti, di Pieraccio Tedaldi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_19_64kb.mp3" data-chapter-title="19 - Deh, vergine Maria, che incarnasti, di Pieraccio Tedaldi">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_19_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">20 - Il proemio del poema &quot;L&#x27;Intelligenza&quot;, di Dino Compagni</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_20_64kb.mp3', '20 - Il proemio del poema &quot;L&#x27;Intelligenza&quot;, di Dino Compagni')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_20_64kb.mp3" data-chapter-title="20 - Il proemio del poema &quot;L&#x27;Intelligenza&quot;, di Dino Compagni">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_20_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">21 - Fresca rosa novella, di Guido Cavalcanti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_21_64kb.mp3', '21 - Fresca rosa novella, di Guido Cavalcanti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_21_64kb.mp3" data-chapter-title="21 - Fresca rosa novella, di Guido Cavalcanti">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_21_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">22 - Avete &#x27;n vo&#x27; li fior e la verdura, di Guido Cavalcanti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_22_64kb.mp3', '22 - Avete &#x27;n vo&#x27; li fior e la verdura, di Guido Cavalcanti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_22_64kb.mp3" data-chapter-title="22 - Avete &#x27;n vo&#x27; li fior e la verdura, di Guido Cavalcanti">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_22_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">23 - Una giovane donna di Tolosa, di Guido Cavalcanti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_23_64kb.mp3', '23 - Una giovane donna di Tolosa, di Guido Cavalcanti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_23_64kb.mp3" data-chapter-title="23 - Una giovane donna di Tolosa, di Guido Cavalcanti">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_23_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">24 - Era in penser d&#x27;amor quand&#x27;i&#x27; trovai, di Guido Cavalcanti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_24_64kb.mp3', '24 - Era in penser d&#x27;amor quand&#x27;i&#x27; trovai, di Guido Cavalcanti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_24_64kb.mp3" data-chapter-title="24 - Era in penser d&#x27;amor quand&#x27;i&#x27; trovai, di Guido Cavalcanti">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_24_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">25 - Perch&#x27;i&#x27; no spero di tornar giammai, di Guido Cavalcanti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_25_64kb.mp3', '25 - Perch&#x27;i&#x27; no spero di tornar giammai, di Guido Cavalcanti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_25_64kb.mp3" data-chapter-title="25 - Perch&#x27;i&#x27; no spero di tornar giammai, di Guido Cavalcanti">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_25_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">26 - Ballatetta dolente, di Gianni Alfani</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_26_64kb.mp3', '26 - Ballatetta dolente, di Gianni Alfani')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_26_64kb.mp3" data-chapter-title="26 - Ballatetta dolente, di Gianni Alfani">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_26_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">27 - Dolce è &#x27;l pensier che mi nutrica il core, di Lapo Gianni</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_27_64kb.mp3', '27 - Dolce è &#x27;l pensier che mi nutrica il core, di Lapo Gianni')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_27_64kb.mp3" data-chapter-title="27 - Dolce è &#x27;l pensier che mi nutrica il core, di Lapo Gianni">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_27_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">28 - Un sol pensier, che mi vien nella mente, di Dino Frescobaldi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_28_64kb.mp3', '28 - Un sol pensier, che mi vien nella mente, di Dino Frescobaldi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_28_64kb.mp3" data-chapter-title="28 - Un sol pensier, che mi vien nella mente, di Dino Frescobaldi">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_28_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">29 - Come per Beatrice si svegli Amore, dalla Vita Nuova di Dante Alighieri</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_29_64kb.mp3', '29 - Come per Beatrice si svegli Amore, dalla Vita Nuova di Dante Alighieri')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_29_64kb.mp3" data-chapter-title="29 - Come per Beatrice si svegli Amore, dalla Vita Nuova di Dante Alighieri">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_29_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">30 - Effetti del veder Beatrice, dalla Vita Nuova di Dante Alighieri</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_30_64kb.mp3', '30 - Effetti del veder Beatrice, dalla Vita Nuova di Dante Alighieri')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_30_64kb.mp3" data-chapter-title="30 - Effetti del veder Beatrice, dalla Vita Nuova di Dante Alighieri">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_30_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">31 - Come la virtù di Beatrice operi nelle altre donne, dalla Vita Nuova di Dante Alighieri</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_31_64kb.mp3', '31 - Come la virtù di Beatrice operi nelle altre donne, dalla Vita Nuova di Dante Alighieri')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_31_64kb.mp3" data-chapter-title="31 - Come la virtù di Beatrice operi nelle altre donne, dalla Vita Nuova di Dante Alighieri">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_31_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">32 - L&#x27;incontro dei pellegrini dopo la morte di Beatrice, dalla Vita Nuova di Dante Alighieri</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_32_64kb.mp3', '32 - L&#x27;incontro dei pellegrini dopo la morte di Beatrice, dalla Vita Nuova di Dante Alighieri')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_32_64kb.mp3" data-chapter-title="32 - L&#x27;incontro dei pellegrini dopo la morte di Beatrice, dalla Vita Nuova di Dante Alighieri">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_32_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">33 - In abito di saggia messaggera, di Dante Alighieri</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_33_64kb.mp3', '33 - In abito di saggia messaggera, di Dante Alighieri')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_33_64kb.mp3" data-chapter-title="33 - In abito di saggia messaggera, di Dante Alighieri">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_33_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -499,7 +485,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">34 - Al poco giorno ed al gran cerchio d&#x27;ombra, di Dante Alighieri</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_34_64kb.mp3', '34 - Al poco giorno ed al gran cerchio d&#x27;ombra, di Dante Alighieri')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_34_64kb.mp3" data-chapter-title="34 - Al poco giorno ed al gran cerchio d&#x27;ombra, di Dante Alighieri">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_34_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -508,7 +494,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">35 - Amor, che nella mente mi ragiona, di Dante Alighieri</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_35_64kb.mp3', '35 - Amor, che nella mente mi ragiona, di Dante Alighieri')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_35_64kb.mp3" data-chapter-title="35 - Amor, che nella mente mi ragiona, di Dante Alighieri">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_35_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -517,7 +503,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">36 - Francesca da Rimini, dalla Divina Commedia di Dante Alighieri</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_36_64kb.mp3', '36 - Francesca da Rimini, dalla Divina Commedia di Dante Alighieri')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_36_64kb.mp3" data-chapter-title="36 - Francesca da Rimini, dalla Divina Commedia di Dante Alighieri">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_36_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -526,7 +512,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">37 - Farinata degli Uberti e Cavalcante Cavalcanti, dalla Divina Commedia di Dante Alighieri</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_37_64kb.mp3', '37 - Farinata degli Uberti e Cavalcante Cavalcanti, dalla Divina Commedia di Dante Alighieri')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_37_64kb.mp3" data-chapter-title="37 - Farinata degli Uberti e Cavalcante Cavalcanti, dalla Divina Commedia di Dante Alighieri">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_37_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -535,7 +521,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">38 - Il conte Ugolino, dalla Divina Commedia di Dante Alighieri</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_38_64kb.mp3', '38 - Il conte Ugolino, dalla Divina Commedia di Dante Alighieri')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_38_64kb.mp3" data-chapter-title="38 - Il conte Ugolino, dalla Divina Commedia di Dante Alighieri">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_38_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -544,7 +530,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">39 - Buonconte di Montefeltro e la Pia di Siena, dalla Divina Commedia di Dante Alighieri</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_39_64kb.mp3', '39 - Buonconte di Montefeltro e la Pia di Siena, dalla Divina Commedia di Dante Alighieri')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_39_64kb.mp3" data-chapter-title="39 - Buonconte di Montefeltro e la Pia di Siena, dalla Divina Commedia di Dante Alighieri">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_39_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -553,7 +539,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">40 - Preghiera di S. Bernardo, dalla Divina Commedia di Dante Alighieri</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_40_64kb.mp3', '40 - Preghiera di S. Bernardo, dalla Divina Commedia di Dante Alighieri')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_40_64kb.mp3" data-chapter-title="40 - Preghiera di S. Bernardo, dalla Divina Commedia di Dante Alighieri">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_40_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -562,7 +548,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">41 - Frammento dal Reggimento e Costumi di Donna, di Francesco da Barberino</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_41_64kb.mp3', '41 - Frammento dal Reggimento e Costumi di Donna, di Francesco da Barberino')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_41_64kb.mp3" data-chapter-title="41 - Frammento dal Reggimento e Costumi di Donna, di Francesco da Barberino">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_41_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -571,7 +557,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">42 - Vuo&#x27; tu moglier pigliare? di Francesco da Barberino</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_42_64kb.mp3', '42 - Vuo&#x27; tu moglier pigliare? di Francesco da Barberino')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_42_64kb.mp3" data-chapter-title="42 - Vuo&#x27; tu moglier pigliare? di Francesco da Barberino">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_42_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -580,7 +566,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">43 - Voi gite molto arditi a far la mostra, di Ser Pietro de Faytinelli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_43_64kb.mp3', '43 - Voi gite molto arditi a far la mostra, di Ser Pietro de Faytinelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_43_64kb.mp3" data-chapter-title="43 - Voi gite molto arditi a far la mostra, di Ser Pietro de Faytinelli">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_43_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -589,7 +575,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">44 - S&#x27;io veggo in Lucca bella &#x27;l mio ritorno, di Ser Pietro de Faytinelli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_44_64kb.mp3', '44 - S&#x27;io veggo in Lucca bella &#x27;l mio ritorno, di Ser Pietro de Faytinelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_44_64kb.mp3" data-chapter-title="44 - S&#x27;io veggo in Lucca bella &#x27;l mio ritorno, di Ser Pietro de Faytinelli">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_44_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -598,7 +584,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">45 - Superbia non è altro che volere, di Cecco d&#x27;Ascoli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_45_64kb.mp3', '45 - Superbia non è altro che volere, di Cecco d&#x27;Ascoli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_45_64kb.mp3" data-chapter-title="45 - Superbia non è altro che volere, di Cecco d&#x27;Ascoli">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_45_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -607,7 +593,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">46 - Oh amorosi spiriti del mondo! di Cecco d&#x27;Ascoli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_46_64kb.mp3', '46 - Oh amorosi spiriti del mondo! di Cecco d&#x27;Ascoli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_46_64kb.mp3" data-chapter-title="46 - Oh amorosi spiriti del mondo! di Cecco d&#x27;Ascoli">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_46_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -616,7 +602,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">47 - La dolce vista e &#x27;l bel guardo soave, di Cino da Pistoia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_47_64kb.mp3', '47 - La dolce vista e &#x27;l bel guardo soave, di Cino da Pistoia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_47_64kb.mp3" data-chapter-title="47 - La dolce vista e &#x27;l bel guardo soave, di Cino da Pistoia">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_47_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -625,7 +611,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">48 - Io fui &#x27;n su l&#x27;alto e &#x27;n sul beato monte, di Cino da Pistoia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_48_64kb.mp3', '48 - Io fui &#x27;n su l&#x27;alto e &#x27;n sul beato monte, di Cino da Pistoia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_48_64kb.mp3" data-chapter-title="48 - Io fui &#x27;n su l&#x27;alto e &#x27;n sul beato monte, di Cino da Pistoia">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_48_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -634,7 +620,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">49 - Tutto ch&#x27;altrui aggrada, a me disgrada, di Cino da Pistoia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_49_64kb.mp3', '49 - Tutto ch&#x27;altrui aggrada, a me disgrada, di Cino da Pistoia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_49_64kb.mp3" data-chapter-title="49 - Tutto ch&#x27;altrui aggrada, a me disgrada, di Cino da Pistoia">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_49_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -643,7 +629,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">50 - A che, Roma superba, tante leggi, di Cino da Pistoia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_50_64kb.mp3', '50 - A che, Roma superba, tante leggi, di Cino da Pistoia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_50_64kb.mp3" data-chapter-title="50 - A che, Roma superba, tante leggi, di Cino da Pistoia">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_50_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -652,7 +638,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">51 - In morte di Arrigo VII di Luzimburgo imperatore, di Cino da Pistoia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_51_64kb.mp3', '51 - In morte di Arrigo VII di Luzimburgo imperatore, di Cino da Pistoia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_51_64kb.mp3" data-chapter-title="51 - In morte di Arrigo VII di Luzimburgo imperatore, di Cino da Pistoia">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_51_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -661,7 +647,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">52 - Accorr&#x27;uomo, accorr&#x27;uomo! i&#x27; son rubato! di Matteo Frescobaldi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_52_64kb.mp3', '52 - Accorr&#x27;uomo, accorr&#x27;uomo! i&#x27; son rubato! di Matteo Frescobaldi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_52_64kb.mp3" data-chapter-title="52 - Accorr&#x27;uomo, accorr&#x27;uomo! i&#x27; son rubato! di Matteo Frescobaldi">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_52_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -670,7 +656,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">53 - Io veggo il tempo della primavera, di Matteo Frescobaldi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_53_64kb.mp3', '53 - Io veggo il tempo della primavera, di Matteo Frescobaldi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_53_64kb.mp3" data-chapter-title="53 - Io veggo il tempo della primavera, di Matteo Frescobaldi">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_53_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -679,7 +665,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">54 - Cara Fiorenza mia, se l&#x27;alto Iddio, di Matteo Frescobaldi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_54_64kb.mp3', '54 - Cara Fiorenza mia, se l&#x27;alto Iddio, di Matteo Frescobaldi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_54_64kb.mp3" data-chapter-title="54 - Cara Fiorenza mia, se l&#x27;alto Iddio, di Matteo Frescobaldi">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_54_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -688,7 +674,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">55 - Era nell&#x27;ora che la dolce stella, di Sennuccio del Bene</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_55_64kb.mp3', '55 - Era nell&#x27;ora che la dolce stella, di Sennuccio del Bene')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_55_64kb.mp3" data-chapter-title="55 - Era nell&#x27;ora che la dolce stella, di Sennuccio del Bene">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_55_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -697,7 +683,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">56 - Nel tempo che s&#x27;infiora e cuopre d&#x27;erba, di Fazio degli Uberti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_56_64kb.mp3', '56 - Nel tempo che s&#x27;infiora e cuopre d&#x27;erba, di Fazio degli Uberti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_56_64kb.mp3" data-chapter-title="56 - Nel tempo che s&#x27;infiora e cuopre d&#x27;erba, di Fazio degli Uberti">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_56_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -706,7 +692,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">57 - Chiare fresche e dolci acque, di Francesco Petrarca</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_57_64kb.mp3', '57 - Chiare fresche e dolci acque, di Francesco Petrarca')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_57_64kb.mp3" data-chapter-title="57 - Chiare fresche e dolci acque, di Francesco Petrarca">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_57_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -715,7 +701,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">58 - Italia mia, benché &#x27;l parlar sia indarno, di Francesco Petrarca</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_58_64kb.mp3', '58 - Italia mia, benché &#x27;l parlar sia indarno, di Francesco Petrarca')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_58_64kb.mp3" data-chapter-title="58 - Italia mia, benché &#x27;l parlar sia indarno, di Francesco Petrarca">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_58_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -724,7 +710,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">59 - Che debb&#x27;io far? che mi consigli, Amore? di Francesco Petrarca</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_59_64kb.mp3', '59 - Che debb&#x27;io far? che mi consigli, Amore? di Francesco Petrarca')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_59_64kb.mp3" data-chapter-title="59 - Che debb&#x27;io far? che mi consigli, Amore? di Francesco Petrarca">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_59_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -733,7 +719,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">60 - Levommi il mio penser in parte, ov&#x27;era, di Francesco Petrarca</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_60_64kb.mp3', '60 - Levommi il mio penser in parte, ov&#x27;era, di Francesco Petrarca')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_60_64kb.mp3" data-chapter-title="60 - Levommi il mio penser in parte, ov&#x27;era, di Francesco Petrarca">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_60_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -742,7 +728,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">61 - Io dico che giunt&#x27;era l&#x27;ora estrema, di Francesco Petrarca</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_61_64kb.mp3', '61 - Io dico che giunt&#x27;era l&#x27;ora estrema, di Francesco Petrarca')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_61_64kb.mp3" data-chapter-title="61 - Io dico che giunt&#x27;era l&#x27;ora estrema, di Francesco Petrarca">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_61_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -751,7 +737,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">62 - Io mi son giovinetta, e volentieri, di Giovanni Boccaccio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_62_64kb.mp3', '62 - Io mi son giovinetta, e volentieri, di Giovanni Boccaccio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_62_64kb.mp3" data-chapter-title="62 - Io mi son giovinetta, e volentieri, di Giovanni Boccaccio">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_62_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -760,7 +746,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">63 - Dormendo un giorno, in sonno mi parea, di Giovanni Boccaccio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_63_64kb.mp3', '63 - Dormendo un giorno, in sonno mi parea, di Giovanni Boccaccio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_63_64kb.mp3" data-chapter-title="63 - Dormendo un giorno, in sonno mi parea, di Giovanni Boccaccio">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_63_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -769,7 +755,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">64 - Se Dante piange, dove ch&#x27;el si sia, di Giovanni Boccaccio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_64_64kb.mp3', '64 - Se Dante piange, dove ch&#x27;el si sia, di Giovanni Boccaccio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_64_64kb.mp3" data-chapter-title="64 - Se Dante piange, dove ch&#x27;el si sia, di Giovanni Boccaccio">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_64_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -778,7 +764,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">65 - Or sei salito, caro signor mio, di Giovanni Boccaccio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_65_64kb.mp3', '65 - Or sei salito, caro signor mio, di Giovanni Boccaccio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_65_64kb.mp3" data-chapter-title="65 - Or sei salito, caro signor mio, di Giovanni Boccaccio">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_65_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -787,7 +773,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">66 - Io muoio, e già mi sento intorno al core, di Giovanni Boccaccio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_66_64kb.mp3', '66 - Io muoio, e già mi sento intorno al core, di Giovanni Boccaccio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_66_64kb.mp3" data-chapter-title="66 - Io muoio, e già mi sento intorno al core, di Giovanni Boccaccio">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_66_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -796,7 +782,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">67 - Contra insolenciam Venetorum inferentium guerram Domino Padue, di Giovanni Dondi dell&#x27;Orologio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_67_64kb.mp3', '67 - Contra insolenciam Venetorum inferentium guerram Domino Padue, di Giovanni Dondi dell&#x27;Orologio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_67_64kb.mp3" data-chapter-title="67 - Contra insolenciam Venetorum inferentium guerram Domino Padue, di Giovanni Dondi dell&#x27;Orologio">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_67_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -805,7 +791,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">68 - Altera donna et gentil per natura, di Giovanni Dondi dell&#x27;Orologio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_68_64kb.mp3', '68 - Altera donna et gentil per natura, di Giovanni Dondi dell&#x27;Orologio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_68_64kb.mp3" data-chapter-title="68 - Altera donna et gentil per natura, di Giovanni Dondi dell&#x27;Orologio">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_68_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -814,7 +800,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">69 - Erano i mie&#x27; pensier ristretti al core, di Buonaccorso da Montemagno</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_69_64kb.mp3', '69 - Erano i mie&#x27; pensier ristretti al core, di Buonaccorso da Montemagno')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_69_64kb.mp3" data-chapter-title="69 - Erano i mie&#x27; pensier ristretti al core, di Buonaccorso da Montemagno">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_69_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -823,7 +809,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">70 - Deh fammi una canzon, fammi un sonetto, di Antonio Pucci</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_70_64kb.mp3', '70 - Deh fammi una canzon, fammi un sonetto, di Antonio Pucci')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_70_64kb.mp3" data-chapter-title="70 - Deh fammi una canzon, fammi un sonetto, di Antonio Pucci">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_70_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -832,7 +818,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">71 - O vaghe montanine pasturelle, di Franco Sacchetti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_71_64kb.mp3', '71 - O vaghe montanine pasturelle, di Franco Sacchetti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_71_64kb.mp3" data-chapter-title="71 - O vaghe montanine pasturelle, di Franco Sacchetti">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_71_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -841,7 +827,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">72 - Passando con pensier per un boschetto, di Franco Sacchetti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/antologia1_2201_librivox/antologia1_72_64kb.mp3', '72 - Passando con pensier per un boschetto, di Franco Sacchetti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/antologia1_2201_librivox/antologia1_72_64kb.mp3" data-chapter-title="72 - Passando con pensier per un boschetto, di Franco Sacchetti">Ascolta</button>
                         <a href="https://archive.org/download/antologia1_2201_librivox/antologia1_72_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/001_alcott_piccole_sil_coper.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/001_alcott_piccole_sil_coper.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/001_alcott_piccole_sil_coper.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/001_alcott_piccole_sil_coper.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo I: Il giuoco dei pellegrini</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/002_alcott_piccole_sil_cap01.mp3', 'Capitolo I: Il giuoco dei pellegrini')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/002_alcott_piccole_sil_cap01.mp3" data-chapter-title="Capitolo I: Il giuoco dei pellegrini">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/002_alcott_piccole_sil_cap01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo II: Un Natale felice</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">26 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/003_alcott_piccole_sil_cap02.mp3', 'Capitolo II: Un Natale felice')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/003_alcott_piccole_sil_cap02.mp3" data-chapter-title="Capitolo II: Un Natale felice">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/003_alcott_piccole_sil_cap02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo III: Il ragazzo Laurence</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/004_alcott_piccole_sil_cap03.mp3', 'Capitolo III: Il ragazzo Laurence')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/004_alcott_piccole_sil_cap03.mp3" data-chapter-title="Capitolo III: Il ragazzo Laurence">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/004_alcott_piccole_sil_cap03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo IV: Pesi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">29 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/005_alcott_piccole_sil_cap04.mp3', 'Capitolo IV: Pesi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/005_alcott_piccole_sil_cap04.mp3" data-chapter-title="Capitolo IV: Pesi">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/005_alcott_piccole_sil_cap04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo V: Vicini e conoscenti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/006_alcott_piccole_sil_cap05.mp3', 'Capitolo V: Vicini e conoscenti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/006_alcott_piccole_sil_cap05.mp3" data-chapter-title="Capitolo V: Vicini e conoscenti">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/006_alcott_piccole_sil_cap05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo VI: Beth trova &quot;il palazzo della felicità&quot;</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/007_alcott_piccole_sil_cap06.mp3', 'Capitolo VI: Beth trova &quot;il palazzo della felicità&quot;')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/007_alcott_piccole_sil_cap06.mp3" data-chapter-title="Capitolo VI: Beth trova &quot;il palazzo della felicità&quot;">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/007_alcott_piccole_sil_cap06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo VII: La valle dell&#x27;umiliazione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/008_alcott_piccole_sil_cap07.mp3', 'Capitolo VII: La valle dell&#x27;umiliazione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/008_alcott_piccole_sil_cap07.mp3" data-chapter-title="Capitolo VII: La valle dell&#x27;umiliazione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/008_alcott_piccole_sil_cap07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo VIII: Jo incontra Apollo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/009_alcott_piccole_sil_cap08.mp3', 'Capitolo VIII: Jo incontra Apollo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/009_alcott_piccole_sil_cap08.mp3" data-chapter-title="Capitolo VIII: Jo incontra Apollo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/009_alcott_piccole_sil_cap08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo IX: Meg va alla &quot;fiera delle vanità&quot;</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">35 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/010_alcott_piccole_sil_cap09.mp3', 'Capitolo IX: Meg va alla &quot;fiera delle vanità&quot;')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/010_alcott_piccole_sil_cap09.mp3" data-chapter-title="Capitolo IX: Meg va alla &quot;fiera delle vanità&quot;">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/010_alcott_piccole_sil_cap09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo X: Esperimenti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/011_alcott_piccole_sil_cap10.mp3', 'Capitolo X: Esperimenti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/011_alcott_piccole_sil_cap10.mp3" data-chapter-title="Capitolo X: Esperimenti">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/011_alcott_piccole_sil_cap10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XI: Il campo Laurence</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">33 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/012_alcott_piccole_sil_cap11.mp3', 'Capitolo XI: Il campo Laurence')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/012_alcott_piccole_sil_cap11.mp3" data-chapter-title="Capitolo XI: Il campo Laurence">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/012_alcott_piccole_sil_cap11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XII: Segreti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/013_alcott_piccole_sil_cap12.mp3', 'Capitolo XII: Segreti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/013_alcott_piccole_sil_cap12.mp3" data-chapter-title="Capitolo XII: Segreti">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/013_alcott_piccole_sil_cap12.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XIII: Un telegramma</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/014_alcott_piccole_sil_cap13.mp3', 'Capitolo XIII: Un telegramma')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/014_alcott_piccole_sil_cap13.mp3" data-chapter-title="Capitolo XIII: Un telegramma">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/014_alcott_piccole_sil_cap13.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XIV: La piccola martire</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">26 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/015_alcott_piccole_sil_cap14.mp3', 'Capitolo XIV: La piccola martire')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/015_alcott_piccole_sil_cap14.mp3" data-chapter-title="Capitolo XIV: La piccola martire">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/015_alcott_piccole_sil_cap14.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XV: Giorni tristi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/016_alcott_piccole_sil_cap15.mp3', 'Capitolo XV: Giorni tristi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/016_alcott_piccole_sil_cap15.mp3" data-chapter-title="Capitolo XV: Giorni tristi">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/016_alcott_piccole_sil_cap15.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XVI: Le volontà di Amy</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/017_alcott_piccole_sil_cap16.mp3', 'Capitolo XVI: Le volontà di Amy')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/017_alcott_piccole_sil_cap16.mp3" data-chapter-title="Capitolo XVI: Le volontà di Amy">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/017_alcott_piccole_sil_cap16.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XVII: Confidenze</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/018_alcott_piccole_sil_cap17.mp3', 'Capitolo XVII: Confidenze')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/018_alcott_piccole_sil_cap17.mp3" data-chapter-title="Capitolo XVII: Confidenze">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/018_alcott_piccole_sil_cap17.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XVIII: Laurie fa malanni e Jo fa la pace</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/019_alcott_piccole_sil_cap18.mp3', 'Capitolo XVIII: Laurie fa malanni e Jo fa la pace')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/019_alcott_piccole_sil_cap18.mp3" data-chapter-title="Capitolo XVIII: Laurie fa malanni e Jo fa la pace">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/019_alcott_piccole_sil_cap18.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XIX: Prati fioriti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/020_alcott_piccole_sil_cap19.mp3', 'Capitolo XIX: Prati fioriti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/020_alcott_piccole_sil_cap19.mp3" data-chapter-title="Capitolo XIX: Prati fioriti">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/020_alcott_piccole_sil_cap19.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XX: La zia March risolve la questione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">28 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/021_alcott_piccole_sil_cap20.mp3', 'Capitolo XX: La zia March risolve la questione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/021_alcott_piccole_sil_cap20.mp3" data-chapter-title="Capitolo XX: La zia March risolve la questione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alcott/piccole_donne/mp3/021_alcott_piccole_sil_cap20.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

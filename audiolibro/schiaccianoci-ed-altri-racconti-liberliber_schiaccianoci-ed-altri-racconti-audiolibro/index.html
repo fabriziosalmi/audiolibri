@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://liberliber.eu/mediateca/audiolibri/c/capuana/schiaccianoci_ed_altri_racconti/mp3/001_capuana_schiaccianoci_fp_cover.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/c/capuana/schiaccianoci_ed_altri_racconti/mp3/001_capuana_schiaccianoci_fp_cover.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/c/capuana/schiaccianoci_ed_altri_racconti/mp3/001_capuana_schiaccianoci_fp_cover.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/c/capuana/schiaccianoci_ed_altri_racconti/mp3/001_capuana_schiaccianoci_fp_cover.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">54 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/c/capuana/schiaccianoci_ed_altri_racconti/mp3/002_capuana_schiaccianoci_fp_pt_a.mp3', 'Parte prima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/c/capuana/schiaccianoci_ed_altri_racconti/mp3/002_capuana_schiaccianoci_fp_pt_a.mp3" data-chapter-title="Parte prima">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/c/capuana/schiaccianoci_ed_altri_racconti/mp3/002_capuana_schiaccianoci_fp_pt_a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 h 1 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/c/capuana/schiaccianoci_ed_altri_racconti/mp3/003_capuana_schiaccianoci_fp_pt_b.mp3', 'Parte seconda')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/c/capuana/schiaccianoci_ed_altri_racconti/mp3/003_capuana_schiaccianoci_fp_pt_b.mp3" data-chapter-title="Parte seconda">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/c/capuana/schiaccianoci_ed_altri_racconti/mp3/003_capuana_schiaccianoci_fp_pt_b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 h 2 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/c/capuana/schiaccianoci_ed_altri_racconti/mp3/004_capuana_schiaccianoci_fp_pt_c.mp3', 'Parte terza')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/c/capuana/schiaccianoci_ed_altri_racconti/mp3/004_capuana_schiaccianoci_fp_pt_c.mp3" data-chapter-title="Parte terza">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/c/capuana/schiaccianoci_ed_altri_racconti/mp3/004_capuana_schiaccianoci_fp_pt_c.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte quarta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">59 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/c/capuana/schiaccianoci_ed_altri_racconti/mp3/005_capuana_schiaccianoci_fp_pt_d.mp3', 'Parte quarta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/c/capuana/schiaccianoci_ed_altri_racconti/mp3/005_capuana_schiaccianoci_fp_pt_d.mp3" data-chapter-title="Parte quarta">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/c/capuana/schiaccianoci_ed_altri_racconti/mp3/005_capuana_schiaccianoci_fp_pt_d.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

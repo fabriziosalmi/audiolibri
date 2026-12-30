@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/g/gramsci/l_albero_del_riccio/mp3/001_gramsci_l_albero_sil_coper.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/gramsci/l_albero_del_riccio/mp3/001_gramsci_l_albero_sil_coper.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/gramsci/l_albero_del_riccio/mp3/001_gramsci_l_albero_sil_coper.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/gramsci/l_albero_del_riccio/mp3/001_gramsci_l_albero_sil_coper.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Lettere 01-13</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">34 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/gramsci/l_albero_del_riccio/mp3/002_gramsci_l_albero_sil_let_01-13.mp3', 'Lettere 01-13')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/gramsci/l_albero_del_riccio/mp3/002_gramsci_l_albero_sil_let_01-13.mp3" data-chapter-title="Lettere 01-13">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/gramsci/l_albero_del_riccio/mp3/002_gramsci_l_albero_sil_let_01-13.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Lettere 14 -42</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">34 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/gramsci/l_albero_del_riccio/mp3/003_gramsci_l_albero_sil_let_14-42.mp3', 'Lettere 14 -42')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/gramsci/l_albero_del_riccio/mp3/003_gramsci_l_albero_sil_let_14-42.mp3" data-chapter-title="Lettere 14 -42">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/gramsci/l_albero_del_riccio/mp3/003_gramsci_l_albero_sil_let_14-42.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Lettere 43-60</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">31 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/gramsci/l_albero_del_riccio/mp3/004_gramsci_l_albero_sil_let_43-60.mp3', 'Lettere 43-60')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/gramsci/l_albero_del_riccio/mp3/004_gramsci_l_albero_sil_let_43-60.mp3" data-chapter-title="Lettere 43-60">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/gramsci/l_albero_del_riccio/mp3/004_gramsci_l_albero_sil_let_43-60.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/001_erasmus_elogio_lgr_copertina.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/001_erasmus_elogio_lgr_copertina.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/001_erasmus_elogio_lgr_copertina.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/001_erasmus_elogio_lgr_copertina.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">PROLOGO</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/002_erasmus_elogio_lgr_prologo.mp3', 'PROLOGO')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/002_erasmus_elogio_lgr_prologo.mp3" data-chapter-title="PROLOGO">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/002_erasmus_elogio_lgr_prologo.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CAPITOLI 1-10</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/003_erasmus_elogio_lgr_cap_01_10.mp3', 'CAPITOLI 1-10')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/003_erasmus_elogio_lgr_cap_01_10.mp3" data-chapter-title="CAPITOLI 1-10">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/003_erasmus_elogio_lgr_cap_01_10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CAPITOLI 11-15</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/004_erasmus_elogio_lgr_cap_11_15.mp3', 'CAPITOLI 11-15')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/004_erasmus_elogio_lgr_cap_11_15.mp3" data-chapter-title="CAPITOLI 11-15">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/004_erasmus_elogio_lgr_cap_11_15.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CAPITOLI 16-22</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/005_erasmus_elogio_lgr_cap_16_22.mp3', 'CAPITOLI 16-22')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/005_erasmus_elogio_lgr_cap_16_22.mp3" data-chapter-title="CAPITOLI 16-22">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/005_erasmus_elogio_lgr_cap_16_22.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CAPITOLI 23-28</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/006_erasmus_elogio_lgr_cap_23_28.mp3', 'CAPITOLI 23-28')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/006_erasmus_elogio_lgr_cap_23_28.mp3" data-chapter-title="CAPITOLI 23-28">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/006_erasmus_elogio_lgr_cap_23_28.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CAPITOLI 29-36</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">32 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/007_erasmus_elogio_lgr_cap_29_36.mp3', 'CAPITOLI 29-36')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/007_erasmus_elogio_lgr_cap_29_36.mp3" data-chapter-title="CAPITOLI 29-36">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/007_erasmus_elogio_lgr_cap_29_36.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CAPITOLI 37-44</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">28 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/008_erasmus_elogio_lgr_cap_37_44.mp3', 'CAPITOLI 37-44')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/008_erasmus_elogio_lgr_cap_37_44.mp3" data-chapter-title="CAPITOLI 37-44">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/008_erasmus_elogio_lgr_cap_37_44.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CAPITOLI 45-49</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/009_erasmus_elogio_lgr_cap_45_49.mp3', 'CAPITOLI 45-49')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/009_erasmus_elogio_lgr_cap_45_49.mp3" data-chapter-title="CAPITOLI 45-49">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/009_erasmus_elogio_lgr_cap_45_49.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CAPITOLI 50-53</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/010_erasmus_elogio_lgr_cap_50_53.mp3', 'CAPITOLI 50-53')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/010_erasmus_elogio_lgr_cap_50_53.mp3" data-chapter-title="CAPITOLI 50-53">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/010_erasmus_elogio_lgr_cap_50_53.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CAPITOLO 54</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/011_erasmus_elogio_lgr_cap_54.mp3', 'CAPITOLO 54')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/011_erasmus_elogio_lgr_cap_54.mp3" data-chapter-title="CAPITOLO 54">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/011_erasmus_elogio_lgr_cap_54.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CAPITOLI 55-56</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/012_erasmus_elogio_lgr_cap_55_56.mp3', 'CAPITOLI 55-56')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/012_erasmus_elogio_lgr_cap_55_56.mp3" data-chapter-title="CAPITOLI 55-56">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/012_erasmus_elogio_lgr_cap_55_56.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CAPITOLI 57-61</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/013_erasmus_elogio_lgr_cap_57_61.mp3', 'CAPITOLI 57-61')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/013_erasmus_elogio_lgr_cap_57_61.mp3" data-chapter-title="CAPITOLI 57-61">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/013_erasmus_elogio_lgr_cap_57_61.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CAPITOLI 62-64</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/014_erasmus_elogio_lgr_cap_62_64.mp3', 'CAPITOLI 62-64')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/014_erasmus_elogio_lgr_cap_62_64.mp3" data-chapter-title="CAPITOLI 62-64">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/014_erasmus_elogio_lgr_cap_62_64.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">CAPITOLI 65-68</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">25 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/015_erasmus_elogio_lgr_cap_65_68.mp3', 'CAPITOLI 65-68')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/015_erasmus_elogio_lgr_cap_65_68.mp3" data-chapter-title="CAPITOLI 65-68">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/e/erasmus_roterodamus/elogio_della_follia/mp3/015_erasmus_elogio_lgr_cap_65_68.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

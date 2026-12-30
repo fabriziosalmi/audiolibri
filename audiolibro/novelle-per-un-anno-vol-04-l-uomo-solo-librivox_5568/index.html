@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://archive.org/download/novelle_04_1111_librivox/novelle04_00_pirandello_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">00 - Avvertenza</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_00_pirandello_64kb.mp3', '00 - Avvertenza')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/novelle_04_1111_librivox/novelle04_00_pirandello_64kb.mp3" data-chapter-title="00 - Avvertenza">Ascolta</button>
                         <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_00_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">01 - L&#x27;Uomo Solo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_01_pirandello_64kb.mp3', '01 - L&#x27;Uomo Solo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/novelle_04_1111_librivox/novelle04_01_pirandello_64kb.mp3" data-chapter-title="01 - L&#x27;Uomo Solo">Ascolta</button>
                         <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_01_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">02 - La Cassa Riposta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">29 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_02_pirandello_64kb.mp3', '02 - La Cassa Riposta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/novelle_04_1111_librivox/novelle04_02_pirandello_64kb.mp3" data-chapter-title="02 - La Cassa Riposta">Ascolta</button>
                         <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_02_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">03 - Il Treno ha Fischiato...</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_03_pirandello_64kb.mp3', '03 - Il Treno ha Fischiato...')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/novelle_04_1111_librivox/novelle04_03_pirandello_64kb.mp3" data-chapter-title="03 - Il Treno ha Fischiato...">Ascolta</button>
                         <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_03_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">04 - Zia Michelina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">27 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_04_pirandello_64kb.mp3', '04 - Zia Michelina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/novelle_04_1111_librivox/novelle04_04_pirandello_64kb.mp3" data-chapter-title="04 - Zia Michelina">Ascolta</button>
                         <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_04_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">05 - Il Professor Terremoto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_05_pirandello_64kb.mp3', '05 - Il Professor Terremoto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/novelle_04_1111_librivox/novelle04_05_pirandello_64kb.mp3" data-chapter-title="05 - Il Professor Terremoto">Ascolta</button>
                         <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_05_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">06 - La Veste Lunga</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">36 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_06_pirandello_64kb.mp3', '06 - La Veste Lunga')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/novelle_04_1111_librivox/novelle04_06_pirandello_64kb.mp3" data-chapter-title="06 - La Veste Lunga">Ascolta</button>
                         <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_06_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">07 - I Nostri Ricordi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_07_pirandello_64kb.mp3', '07 - I Nostri Ricordi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/novelle_04_1111_librivox/novelle04_07_pirandello_64kb.mp3" data-chapter-title="07 - I Nostri Ricordi">Ascolta</button>
                         <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_07_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">08 - Di Guardia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">27 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_08_pirandello_64kb.mp3', '08 - Di Guardia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/novelle_04_1111_librivox/novelle04_08_pirandello_64kb.mp3" data-chapter-title="08 - Di Guardia">Ascolta</button>
                         <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_08_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">09 - Dono della Vergine Maria</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">31 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_09_pirandello_64kb.mp3', '09 - Dono della Vergine Maria')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/novelle_04_1111_librivox/novelle04_09_pirandello_64kb.mp3" data-chapter-title="09 - Dono della Vergine Maria">Ascolta</button>
                         <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_09_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">10 - La Verit</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_10_pirandello_64kb.mp3', '10 - La Verit')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/novelle_04_1111_librivox/novelle04_10_pirandello_64kb.mp3" data-chapter-title="10 - La Verit">Ascolta</button>
                         <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_10_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">11 - Volare</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">25 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_11_pirandello_64kb.mp3', '11 - Volare')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/novelle_04_1111_librivox/novelle04_11_pirandello_64kb.mp3" data-chapter-title="11 - Volare">Ascolta</button>
                         <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_11_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">12 - Il Coppo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_12_pirandello_64kb.mp3', '12 - Il Coppo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/novelle_04_1111_librivox/novelle04_12_pirandello_64kb.mp3" data-chapter-title="12 - Il Coppo">Ascolta</button>
                         <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_12_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">13 - La Trappola</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_13_pirandello_64kb.mp3', '13 - La Trappola')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/novelle_04_1111_librivox/novelle04_13_pirandello_64kb.mp3" data-chapter-title="13 - La Trappola">Ascolta</button>
                         <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_13_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">14 - Notizie del Mondo (prima parte)</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">26 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_14_pirandello_64kb.mp3', '14 - Notizie del Mondo (prima parte)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/novelle_04_1111_librivox/novelle04_14_pirandello_64kb.mp3" data-chapter-title="14 - Notizie del Mondo (prima parte)">Ascolta</button>
                         <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_14_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">15 - Notizie del Mondo (seconda parte)</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_15_pirandello_64kb.mp3', '15 - Notizie del Mondo (seconda parte)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/novelle_04_1111_librivox/novelle04_15_pirandello_64kb.mp3" data-chapter-title="15 - Notizie del Mondo (seconda parte)">Ascolta</button>
                         <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_15_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">16 - Notizie del Mondo (terza parte)</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_16_pirandello_64kb.mp3', '16 - Notizie del Mondo (terza parte)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/novelle_04_1111_librivox/novelle04_16_pirandello_64kb.mp3" data-chapter-title="16 - Notizie del Mondo (terza parte)">Ascolta</button>
                         <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_16_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">17 - La Tragedia d&#x27;un Personaggio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://archive.org/download/novelle_04_1111_librivox/novelle04_17_pirandello_64kb.mp3', '17 - La Tragedia d&#x27;un Personaggio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/novelle_04_1111_librivox/novelle04_17_pirandello_64kb.mp3" data-chapter-title="17 - La Tragedia d&#x27;un Personaggio">Ascolta</button>
                         <a href="https://archive.org/download/novelle_04_1111_librivox/novelle04_17_pirandello_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

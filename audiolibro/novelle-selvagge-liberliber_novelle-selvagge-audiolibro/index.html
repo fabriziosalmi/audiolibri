@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/001_paolieri_nov_selv_sil_coper.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/001_paolieri_nov_selv_sil_coper.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/001_paolieri_nov_selv_sil_coper.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/001_paolieri_nov_selv_sil_coper.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Delusioni</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/002_paolieri_nov_selv_sil_delus.mp3', 'Delusioni')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/002_paolieri_nov_selv_sil_delus.mp3" data-chapter-title="Delusioni">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/002_paolieri_nov_selv_sil_delus.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Astuzia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/003_paolieri_nov_selv_sil_astu.mp3', 'Astuzia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/003_paolieri_nov_selv_sil_astu.mp3" data-chapter-title="Astuzia">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/003_paolieri_nov_selv_sil_astu.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il confidente</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/004_paolieri_nov_selv_sil_il_con.mp3', 'Il confidente')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/004_paolieri_nov_selv_sil_il_con.mp3" data-chapter-title="Il confidente">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/004_paolieri_nov_selv_sil_il_con.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il pantano</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/005_paolieri_nov_selv_sil_il_pan.mp3', 'Il pantano')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/005_paolieri_nov_selv_sil_il_pan.mp3" data-chapter-title="Il pantano">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/005_paolieri_nov_selv_sil_il_pan.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il vento</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/006_paolieri_nov_selv_sil_il_ven.mp3', 'Il vento')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/006_paolieri_nov_selv_sil_il_ven.mp3" data-chapter-title="Il vento">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/006_paolieri_nov_selv_sil_il_ven.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">L&#x27;ultimo fuoruscito</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/007_paolieri_nov_selv_sil_l_ulti.mp3', 'L&#x27;ultimo fuoruscito')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/007_paolieri_nov_selv_sil_l_ulti.mp3" data-chapter-title="L&#x27;ultimo fuoruscito">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/007_paolieri_nov_selv_sil_l_ulti.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Lo sposalizio di Fiamma</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/008_paolieri_nov_selv_sil_lo_spo.mp3', 'Lo sposalizio di Fiamma')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/008_paolieri_nov_selv_sil_lo_spo.mp3" data-chapter-title="Lo sposalizio di Fiamma">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/008_paolieri_nov_selv_sil_lo_spo.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Leone</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/009_paolieri_nov_selv_sil_leone.mp3', 'Leone')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/009_paolieri_nov_selv_sil_leone.mp3" data-chapter-title="Leone">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/009_paolieri_nov_selv_sil_leone.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La camera rossa</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/010_paolieri_nov_selv_sil_la_cam.mp3', 'La camera rossa')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/010_paolieri_nov_selv_sil_la_cam.mp3" data-chapter-title="La camera rossa">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/010_paolieri_nov_selv_sil_la_cam.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Baleno</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/011_paolieri_nov_selv_sil_baleno.mp3', 'Baleno')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/011_paolieri_nov_selv_sil_baleno.mp3" data-chapter-title="Baleno">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/011_paolieri_nov_selv_sil_baleno.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il giustiziere</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/012_paolieri_nov_selv_sil_il_giu.mp3', 'Il giustiziere')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/012_paolieri_nov_selv_sil_il_giu.mp3" data-chapter-title="Il giustiziere">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/012_paolieri_nov_selv_sil_il_giu.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La faina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/013_paolieri_nov_selv_sil_la_fai.mp3', 'La faina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/013_paolieri_nov_selv_sil_la_fai.mp3" data-chapter-title="La faina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/013_paolieri_nov_selv_sil_la_fai.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il banchetto di Pasqua</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/014_paolieri_nov_selv_sil_il_ban.mp3', 'Il banchetto di Pasqua')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/014_paolieri_nov_selv_sil_il_ban.mp3" data-chapter-title="Il banchetto di Pasqua">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/014_paolieri_nov_selv_sil_il_ban.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I gabbiani</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/015_paolieri_nov_selv_sil_il_gab.mp3', 'I gabbiani')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/015_paolieri_nov_selv_sil_il_gab.mp3" data-chapter-title="I gabbiani">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/015_paolieri_nov_selv_sil_il_gab.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Vendetta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/016_paolieri_nov_selv_sil_vendet.mp3', 'Vendetta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/016_paolieri_nov_selv_sil_vendet.mp3" data-chapter-title="Vendetta">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_selvagge/mp3/016_paolieri_nov_selv_sil_vendet.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

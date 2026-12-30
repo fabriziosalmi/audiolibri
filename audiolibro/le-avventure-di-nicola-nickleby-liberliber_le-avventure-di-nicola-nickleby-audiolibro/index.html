@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/001_dickens_le_avv_sil_coper.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/001_dickens_le_avv_sil_coper.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/001_dickens_le_avv_sil_coper.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/001_dickens_le_avv_sil_coper.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/002_dickens_le_avv_sil_cap_01.mp3', 'Capitolo I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/002_dickens_le_avv_sil_cap_01.mp3" data-chapter-title="Capitolo I">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/002_dickens_le_avv_sil_cap_01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">33 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/003_dickens_le_avv_sil_cap_02.mp3', 'Capitolo II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/003_dickens_le_avv_sil_cap_02.mp3" data-chapter-title="Capitolo II">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/003_dickens_le_avv_sil_cap_02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">32 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/004_dickens_le_avv_sil_cap_03.mp3', 'Capitolo III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/004_dickens_le_avv_sil_cap_03.mp3" data-chapter-title="Capitolo III">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/004_dickens_le_avv_sil_cap_03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo IV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">33 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/005_dickens_le_avv_sil_cap_04.mp3', 'Capitolo IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/005_dickens_le_avv_sil_cap_04.mp3" data-chapter-title="Capitolo IV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/005_dickens_le_avv_sil_cap_04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo V</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">28 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/006_dickens_le_avv_sil_cap_05.mp3', 'Capitolo V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/006_dickens_le_avv_sil_cap_05.mp3" data-chapter-title="Capitolo V">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/006_dickens_le_avv_sil_cap_05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo VI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">59 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/007_dickens_le_avv_sil_cap_06.mp3', 'Capitolo VI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/007_dickens_le_avv_sil_cap_06.mp3" data-chapter-title="Capitolo VI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/007_dickens_le_avv_sil_cap_06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo VII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/008_dickens_le_avv_sil_cap_07.mp3', 'Capitolo VII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/008_dickens_le_avv_sil_cap_07.mp3" data-chapter-title="Capitolo VII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/008_dickens_le_avv_sil_cap_07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo VIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">32 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/009_dickens_le_avv_sil_cap_08.mp3', 'Capitolo VIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/009_dickens_le_avv_sil_cap_08.mp3" data-chapter-title="Capitolo VIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/009_dickens_le_avv_sil_cap_08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo IX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">39 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/010_dickens_le_avv_sil_cap_09.mp3', 'Capitolo IX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/010_dickens_le_avv_sil_cap_09.mp3" data-chapter-title="Capitolo IX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/010_dickens_le_avv_sil_cap_09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo X</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">34 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/011_dickens_le_avv_sil_cap_10.mp3', 'Capitolo X')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/011_dickens_le_avv_sil_cap_10.mp3" data-chapter-title="Capitolo X">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/011_dickens_le_avv_sil_cap_10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/012_dickens_le_avv_sil_cap_11.mp3', 'Capitolo XI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/012_dickens_le_avv_sil_cap_11.mp3" data-chapter-title="Capitolo XI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/012_dickens_le_avv_sil_cap_11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">30 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/013_dickens_le_avv_sil_cap_12.mp3', 'Capitolo XII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/013_dickens_le_avv_sil_cap_12.mp3" data-chapter-title="Capitolo XII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/013_dickens_le_avv_sil_cap_12.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">34 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/014_dickens_le_avv_sil_cap_13.mp3', 'Capitolo XIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/014_dickens_le_avv_sil_cap_13.mp3" data-chapter-title="Capitolo XIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/014_dickens_le_avv_sil_cap_13.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XIV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">30 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/015_dickens_le_avv_sil_cap_14.mp3', 'Capitolo XIV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/015_dickens_le_avv_sil_cap_14.mp3" data-chapter-title="Capitolo XIV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/015_dickens_le_avv_sil_cap_14.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">33 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/016_dickens_le_avv_sil_cap_15.mp3', 'Capitolo XV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/016_dickens_le_avv_sil_cap_15.mp3" data-chapter-title="Capitolo XV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/016_dickens_le_avv_sil_cap_15.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XVI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">50 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/017_dickens_le_avv_sil_cap_16.mp3', 'Capitolo XVI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/017_dickens_le_avv_sil_cap_16.mp3" data-chapter-title="Capitolo XVI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/017_dickens_le_avv_sil_cap_16.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XVII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/018_dickens_le_avv_sil_cap_17.mp3', 'Capitolo XVII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/018_dickens_le_avv_sil_cap_17.mp3" data-chapter-title="Capitolo XVII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/018_dickens_le_avv_sil_cap_17.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XVIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">34 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/019_dickens_le_avv_sil_cap_18.mp3', 'Capitolo XVIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/019_dickens_le_avv_sil_cap_18.mp3" data-chapter-title="Capitolo XVIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/019_dickens_le_avv_sil_cap_18.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XIX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">42 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/020_dickens_le_avv_sil_cap_19.mp3', 'Capitolo XIX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/020_dickens_le_avv_sil_cap_19.mp3" data-chapter-title="Capitolo XIX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/020_dickens_le_avv_sil_cap_19.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">32 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/021_dickens_le_avv_sil_cap_20.mp3', 'Capitolo XX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/021_dickens_le_avv_sil_cap_20.mp3" data-chapter-title="Capitolo XX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/021_dickens_le_avv_sil_cap_20.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XXI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">33 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/022_dickens_le_avv_sil_cap_21.mp3', 'Capitolo XXI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/022_dickens_le_avv_sil_cap_21.mp3" data-chapter-title="Capitolo XXI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/022_dickens_le_avv_sil_cap_21.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XXII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">38 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/023_dickens_le_avv_sil_cap_22.mp3', 'Capitolo XXII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/023_dickens_le_avv_sil_cap_22.mp3" data-chapter-title="Capitolo XXII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/023_dickens_le_avv_sil_cap_22.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XXIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">33 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/024_dickens_le_avv_sil_cap_23.mp3', 'Capitolo XXIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/024_dickens_le_avv_sil_cap_23.mp3" data-chapter-title="Capitolo XXIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/024_dickens_le_avv_sil_cap_23.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XXIV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">41 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/025_dickens_le_avv_sil_cap_24.mp3', 'Capitolo XXIV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/025_dickens_le_avv_sil_cap_24.mp3" data-chapter-title="Capitolo XXIV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/025_dickens_le_avv_sil_cap_24.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XXV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">33 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/026_dickens_le_avv_sil_cap_25.mp3', 'Capitolo XXV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/026_dickens_le_avv_sil_cap_25.mp3" data-chapter-title="Capitolo XXV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/026_dickens_le_avv_sil_cap_25.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XXVI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">28 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/027_dickens_le_avv_sil_cap_26.mp3', 'Capitolo XXVI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/027_dickens_le_avv_sil_cap_26.mp3" data-chapter-title="Capitolo XXVI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/027_dickens_le_avv_sil_cap_26.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XXVII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">38 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/028_dickens_le_avv_sil_cap_27.mp3', 'Capitolo XXVII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/028_dickens_le_avv_sil_cap_27.mp3" data-chapter-title="Capitolo XXVII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/028_dickens_le_avv_sil_cap_27.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XXVIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">43 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/029_dickens_le_avv_sil_cap_28.mp3', 'Capitolo XXVIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/029_dickens_le_avv_sil_cap_28.mp3" data-chapter-title="Capitolo XXVIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/029_dickens_le_avv_sil_cap_28.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XXIX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/030_dickens_le_avv_sil_cap_29.mp3', 'Capitolo XXIX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/030_dickens_le_avv_sil_cap_29.mp3" data-chapter-title="Capitolo XXIX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/030_dickens_le_avv_sil_cap_29.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XXX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">40 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/031_dickens_le_avv_sil_cap_30.mp3', 'Capitolo XXX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/031_dickens_le_avv_sil_cap_30.mp3" data-chapter-title="Capitolo XXX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/031_dickens_le_avv_sil_cap_30.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XXXI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/032_dickens_le_avv_sil_cap_31.mp3', 'Capitolo XXXI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/032_dickens_le_avv_sil_cap_31.mp3" data-chapter-title="Capitolo XXXI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/032_dickens_le_avv_sil_cap_31.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XXXII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">26 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/033_dickens_le_avv_sil_cap_32.mp3', 'Capitolo XXXII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/033_dickens_le_avv_sil_cap_32.mp3" data-chapter-title="Capitolo XXXII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/033_dickens_le_avv_sil_cap_32.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -499,7 +485,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XXXIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/034_dickens_le_avv_sil_cap_33.mp3', 'Capitolo XXXIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/034_dickens_le_avv_sil_cap_33.mp3" data-chapter-title="Capitolo XXXIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/034_dickens_le_avv_sil_cap_33.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -508,7 +494,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XXXIV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">41 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/035_dickens_le_avv_sil_cap_34.mp3', 'Capitolo XXXIV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/035_dickens_le_avv_sil_cap_34.mp3" data-chapter-title="Capitolo XXXIV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/035_dickens_le_avv_sil_cap_34.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -517,7 +503,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XXXV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">41 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/036_dickens_le_avv_sil_cap_35.mp3', 'Capitolo XXXV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/036_dickens_le_avv_sil_cap_35.mp3" data-chapter-title="Capitolo XXXV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/036_dickens_le_avv_sil_cap_35.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -526,7 +512,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XXXVI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/037_dickens_le_avv_sil_cap_36.mp3', 'Capitolo XXXVI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/037_dickens_le_avv_sil_cap_36.mp3" data-chapter-title="Capitolo XXXVI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/037_dickens_le_avv_sil_cap_36.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -535,7 +521,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XXXVII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">44 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/038_dickens_le_avv_sil_cap_37.mp3', 'Capitolo XXXVII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/038_dickens_le_avv_sil_cap_37.mp3" data-chapter-title="Capitolo XXXVII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/038_dickens_le_avv_sil_cap_37.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -544,7 +530,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XXXVIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">37 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/039_dickens_le_avv_sil_cap_38.mp3', 'Capitolo XXXVIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/039_dickens_le_avv_sil_cap_38.mp3" data-chapter-title="Capitolo XXXVIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/039_dickens_le_avv_sil_cap_38.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -553,7 +539,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XXXIX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/040_dickens_le_avv_sil_cap_39.mp3', 'Capitolo XXXIX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/040_dickens_le_avv_sil_cap_39.mp3" data-chapter-title="Capitolo XXXIX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/040_dickens_le_avv_sil_cap_39.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -562,7 +548,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XL</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">43 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/041_dickens_le_avv_sil_cap_40.mp3', 'Capitolo XL')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/041_dickens_le_avv_sil_cap_40.mp3" data-chapter-title="Capitolo XL">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/041_dickens_le_avv_sil_cap_40.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -571,7 +557,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XLI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">31 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/042_dickens_le_avv_sil_cap_41.mp3', 'Capitolo XLI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/042_dickens_le_avv_sil_cap_41.mp3" data-chapter-title="Capitolo XLI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/042_dickens_le_avv_sil_cap_41.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -580,7 +566,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XLII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">28 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/043_dickens_le_avv_sil_cap_42.mp3', 'Capitolo XLII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/043_dickens_le_avv_sil_cap_42.mp3" data-chapter-title="Capitolo XLII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/043_dickens_le_avv_sil_cap_42.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -589,7 +575,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XLIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">36 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/044_dickens_le_avv_sil_cap_43.mp3', 'Capitolo XLIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/044_dickens_le_avv_sil_cap_43.mp3" data-chapter-title="Capitolo XLIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/044_dickens_le_avv_sil_cap_43.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -598,7 +584,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XLIV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">38 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/045_dickens_le_avv_sil_cap_44.mp3', 'Capitolo XLIV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/045_dickens_le_avv_sil_cap_44.mp3" data-chapter-title="Capitolo XLIV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/045_dickens_le_avv_sil_cap_44.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -607,7 +593,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XLV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">32 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/046_dickens_le_avv_sil_cap_45.mp3', 'Capitolo XLV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/046_dickens_le_avv_sil_cap_45.mp3" data-chapter-title="Capitolo XLV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/046_dickens_le_avv_sil_cap_45.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -616,7 +602,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XLVI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">36 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/047_dickens_le_avv_sil_cap_46.mp3', 'Capitolo XLVI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/047_dickens_le_avv_sil_cap_46.mp3" data-chapter-title="Capitolo XLVI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/047_dickens_le_avv_sil_cap_46.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -625,7 +611,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XLVII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">41 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/048_dickens_le_avv_sil_cap_47.mp3', 'Capitolo XLVII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/048_dickens_le_avv_sil_cap_47.mp3" data-chapter-title="Capitolo XLVII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/048_dickens_le_avv_sil_cap_47.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -634,7 +620,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XLVIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">29 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/049_dickens_le_avv_sil_cap_48.mp3', 'Capitolo XLVIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/049_dickens_le_avv_sil_cap_48.mp3" data-chapter-title="Capitolo XLVIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/049_dickens_le_avv_sil_cap_48.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -643,7 +629,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo XLIX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">39 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/050_dickens_le_avv_sil_cap_49.mp3', 'Capitolo XLIX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/050_dickens_le_avv_sil_cap_49.mp3" data-chapter-title="Capitolo XLIX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/050_dickens_le_avv_sil_cap_49.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -652,7 +638,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo L</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">38 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/051_dickens_le_avv_sil_cap_50.mp3', 'Capitolo L')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/051_dickens_le_avv_sil_cap_50.mp3" data-chapter-title="Capitolo L">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/051_dickens_le_avv_sil_cap_50.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -661,7 +647,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo LI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">30 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/052_dickens_le_avv_sil_cap_51.mp3', 'Capitolo LI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/052_dickens_le_avv_sil_cap_51.mp3" data-chapter-title="Capitolo LI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/052_dickens_le_avv_sil_cap_51.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -670,7 +656,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo LII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">34 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/053_dickens_le_avv_sil_cap_52.mp3', 'Capitolo LII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/053_dickens_le_avv_sil_cap_52.mp3" data-chapter-title="Capitolo LII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/053_dickens_le_avv_sil_cap_52.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -679,7 +665,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo LIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">45 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/054_dickens_le_avv_sil_cap_53.mp3', 'Capitolo LIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/054_dickens_le_avv_sil_cap_53.mp3" data-chapter-title="Capitolo LIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/054_dickens_le_avv_sil_cap_53.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -688,7 +674,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo LIV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">31 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/055_dickens_le_avv_sil_cap_54.mp3', 'Capitolo LIV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/055_dickens_le_avv_sil_cap_54.mp3" data-chapter-title="Capitolo LIV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/055_dickens_le_avv_sil_cap_54.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -697,7 +683,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo LV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">31 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/056_dickens_le_avv_sil_cap_55.mp3', 'Capitolo LV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/056_dickens_le_avv_sil_cap_55.mp3" data-chapter-title="Capitolo LV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/056_dickens_le_avv_sil_cap_55.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -706,7 +692,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo LVI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">35 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/057_dickens_le_avv_sil_cap_56.mp3', 'Capitolo LVI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/057_dickens_le_avv_sil_cap_56.mp3" data-chapter-title="Capitolo LVI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/057_dickens_le_avv_sil_cap_56.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -715,7 +701,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo LVII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">29 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/058_dickens_le_avv_sil_cap_57.mp3', 'Capitolo LVII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/058_dickens_le_avv_sil_cap_57.mp3" data-chapter-title="Capitolo LVII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/058_dickens_le_avv_sil_cap_57.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -724,7 +710,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo LVIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/059_dickens_le_avv_sil_cap_58.mp3', 'Capitolo LVIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/059_dickens_le_avv_sil_cap_58.mp3" data-chapter-title="Capitolo LVIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/059_dickens_le_avv_sil_cap_58.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -733,7 +719,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo LIX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">39 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/060_dickens_le_avv_sil_cap_59.mp3', 'Capitolo LIX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/060_dickens_le_avv_sil_cap_59.mp3" data-chapter-title="Capitolo LIX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/060_dickens_le_avv_sil_cap_59.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -742,7 +728,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo LX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">32 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/061_dickens_le_avv_sil_cap_60.mp3', 'Capitolo LX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/061_dickens_le_avv_sil_cap_60.mp3" data-chapter-title="Capitolo LX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/061_dickens_le_avv_sil_cap_60.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -751,7 +737,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo LXI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/062_dickens_le_avv_sil_cap_61.mp3', 'Capitolo LXI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/062_dickens_le_avv_sil_cap_61.mp3" data-chapter-title="Capitolo LXI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/062_dickens_le_avv_sil_cap_61.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -760,7 +746,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo LXII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/063_dickens_le_avv_sil_cap_62.mp3', 'Capitolo LXII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/063_dickens_le_avv_sil_cap_62.mp3" data-chapter-title="Capitolo LXII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/063_dickens_le_avv_sil_cap_62.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -769,7 +755,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo LXIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/064_dickens_le_avv_sil_cap_63.mp3', 'Capitolo LXIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/064_dickens_le_avv_sil_cap_63.mp3" data-chapter-title="Capitolo LXIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/064_dickens_le_avv_sil_cap_63.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -778,7 +764,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo LXIV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/065_dickens_le_avv_sil_cap_64.mp3', 'Capitolo LXIV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/065_dickens_le_avv_sil_cap_64.mp3" data-chapter-title="Capitolo LXIV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/065_dickens_le_avv_sil_cap_64.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -787,7 +773,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo LXV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/066_dickens_le_avv_sil_cap_65.mp3', 'Capitolo LXV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/066_dickens_le_avv_sil_cap_65.mp3" data-chapter-title="Capitolo LXV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/le_avventure_di_nicola_nickleby/mp3/066_dickens_le_avv_sil_cap_65.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

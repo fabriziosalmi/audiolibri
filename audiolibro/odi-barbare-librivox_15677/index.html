@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_01_carducci_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">01 - Preludio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/odi_barbare_2011_librivox/odibarbare_01_carducci_64kb.mp3', '01 - Preludio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_01_carducci_64kb.mp3" data-chapter-title="01 - Preludio">Ascolta</button>
                         <a href="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_01_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">02 - Ideale</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/odi_barbare_2011_librivox/odibarbare_02_carducci_64kb.mp3', '02 - Ideale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_02_carducci_64kb.mp3" data-chapter-title="02 - Ideale">Ascolta</button>
                         <a href="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_02_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">03 - Fantasia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/odi_barbare_2011_librivox/odibarbare_03_carducci_64kb.mp3', '03 - Fantasia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_03_carducci_64kb.mp3" data-chapter-title="03 - Fantasia">Ascolta</button>
                         <a href="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_03_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">04 - In una chiesa gotica</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/odi_barbare_2011_librivox/odibarbare_04_carducci_64kb.mp3', '04 - In una chiesa gotica')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_04_carducci_64kb.mp3" data-chapter-title="04 - In una chiesa gotica">Ascolta</button>
                         <a href="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_04_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">05 - Nella piazza di san Petronio in una sera di inverno</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/odi_barbare_2011_librivox/odibarbare_05_carducci_64kb.mp3', '05 - Nella piazza di san Petronio in una sera di inverno')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_05_carducci_64kb.mp3" data-chapter-title="05 - Nella piazza di san Petronio in una sera di inverno">Ascolta</button>
                         <a href="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_05_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">06 - Su l&#x27;Adda</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/odi_barbare_2011_librivox/odibarbare_06_carducci_64kb.mp3', '06 - Su l&#x27;Adda')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_06_carducci_64kb.mp3" data-chapter-title="06 - Su l&#x27;Adda">Ascolta</button>
                         <a href="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_06_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">07 - Alla stazione in una mattina d&#x27;autunno</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/odi_barbare_2011_librivox/odibarbare_07_carducci_64kb.mp3', '07 - Alla stazione in una mattina d&#x27;autunno')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_07_carducci_64kb.mp3" data-chapter-title="07 - Alla stazione in una mattina d&#x27;autunno">Ascolta</button>
                         <a href="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_07_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">08 - Ruit hora</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/odi_barbare_2011_librivox/odibarbare_08_carducci_64kb.mp3', '08 - Ruit hora')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_08_carducci_64kb.mp3" data-chapter-title="08 - Ruit hora">Ascolta</button>
                         <a href="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_08_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">09 - Mors (nell&#x27;epidemia difteritica)</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/odi_barbare_2011_librivox/odibarbare_09_carducci_64kb.mp3', '09 - Mors (nell&#x27;epidemia difteritica)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_09_carducci_64kb.mp3" data-chapter-title="09 - Mors (nell&#x27;epidemia difteritica)">Ascolta</button>
                         <a href="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_09_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">10 - La torre di Nerone</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/odi_barbare_2011_librivox/odibarbare_10_carducci_64kb.mp3', '10 - La torre di Nerone')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_10_carducci_64kb.mp3" data-chapter-title="10 - La torre di Nerone">Ascolta</button>
                         <a href="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_10_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">11 - Alle fonti del Clitumno</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/odi_barbare_2011_librivox/odibarbare_11_carducci_64kb.mp3', '11 - Alle fonti del Clitumno')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_11_carducci_64kb.mp3" data-chapter-title="11 - Alle fonti del Clitumno">Ascolta</button>
                         <a href="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_11_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">12 - Alla Vittoria (tra le rovine del tempio di Vespasiano in Brescia)</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/odi_barbare_2011_librivox/odibarbare_12_carducci_64kb.mp3', '12 - Alla Vittoria (tra le rovine del tempio di Vespasiano in Brescia)')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_12_carducci_64kb.mp3" data-chapter-title="12 - Alla Vittoria (tra le rovine del tempio di Vespasiano in Brescia)">Ascolta</button>
                         <a href="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_12_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">13 - Dinanzi alle terme di Caracalla</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/odi_barbare_2011_librivox/odibarbare_13_carducci_64kb.mp3', '13 - Dinanzi alle terme di Caracalla')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_13_carducci_64kb.mp3" data-chapter-title="13 - Dinanzi alle terme di Caracalla">Ascolta</button>
                         <a href="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_13_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">14 - Nel XXI d&#x27;Aprile dell&#x27;anno MMDCXXX dalla fondazione di Roma</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/odi_barbare_2011_librivox/odibarbare_14_carducci_64kb.mp3', '14 - Nel XXI d&#x27;Aprile dell&#x27;anno MMDCXXX dalla fondazione di Roma')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_14_carducci_64kb.mp3" data-chapter-title="14 - Nel XXI d&#x27;Aprile dell&#x27;anno MMDCXXX dalla fondazione di Roma">Ascolta</button>
                         <a href="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_14_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">15 - Appendice - Dai Carmina di Ludovico Ariosto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/odi_barbare_2011_librivox/odibarbare_15_carducci_64kb.mp3', '15 - Appendice - Dai Carmina di Ludovico Ariosto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_15_carducci_64kb.mp3" data-chapter-title="15 - Appendice - Dai Carmina di Ludovico Ariosto">Ascolta</button>
                         <a href="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_15_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">16 - Congedo - Alla rima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/odi_barbare_2011_librivox/odibarbare_16_carducci_64kb.mp3', '16 - Congedo - Alla rima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_16_carducci_64kb.mp3" data-chapter-title="16 - Congedo - Alla rima">Ascolta</button>
                         <a href="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_16_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">17 - Nota di Giosuè Carducci</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/odi_barbare_2011_librivox/odibarbare_17_carducci_64kb.mp3', '17 - Nota di Giosuè Carducci')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_17_carducci_64kb.mp3" data-chapter-title="17 - Nota di Giosuè Carducci">Ascolta</button>
                         <a href="https://archive.org/download/odi_barbare_2011_librivox/odibarbare_17_carducci_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

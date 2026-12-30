@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/001_de_rober_i_vicere_sil_copert.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/001_de_rober_i_vicere_sil_copert.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/001_de_rober_i_vicere_sil_copert.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/001_de_rober_i_vicere_sil_copert.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: 1 - a</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">36 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/002_de_rober_i_vicere_sil_p1_1a.mp3', 'Parte prima: 1 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/002_de_rober_i_vicere_sil_p1_1a.mp3" data-chapter-title="Parte prima: 1 - a">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/002_de_rober_i_vicere_sil_p1_1a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: 1 - b</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">30 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/003_de_rober_i_vicere_sil_p1_1b.mp3', 'Parte prima: 1 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/003_de_rober_i_vicere_sil_p1_1b.mp3" data-chapter-title="Parte prima: 1 - b">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/003_de_rober_i_vicere_sil_p1_1b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: 2 - a</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/004_de_rober_i_vicere_sil_p1_2a.mp3', 'Parte prima: 2 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/004_de_rober_i_vicere_sil_p1_2a.mp3" data-chapter-title="Parte prima: 2 - a">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/004_de_rober_i_vicere_sil_p1_2a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: 2 - b</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/005_de_rober_i_vicere_sil_p1_2b.mp3', 'Parte prima: 2 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/005_de_rober_i_vicere_sil_p1_2b.mp3" data-chapter-title="Parte prima: 2 - b">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/005_de_rober_i_vicere_sil_p1_2b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: 3 - a</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">36 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/006_de_rober_i_vicere_sil_p1_3a.mp3', 'Parte prima: 3 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/006_de_rober_i_vicere_sil_p1_3a.mp3" data-chapter-title="Parte prima: 3 - a">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/006_de_rober_i_vicere_sil_p1_3a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: 3 - b</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/007_de_rober_i_vicere_sil_p1_3b.mp3', 'Parte prima: 3 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/007_de_rober_i_vicere_sil_p1_3b.mp3" data-chapter-title="Parte prima: 3 - b">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/007_de_rober_i_vicere_sil_p1_3b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: 3 - c</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">35 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/008_de_rober_i_vicere_sil_p1_3c.mp3', 'Parte prima: 3 - c')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/008_de_rober_i_vicere_sil_p1_3c.mp3" data-chapter-title="Parte prima: 3 - c">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/008_de_rober_i_vicere_sil_p1_3c.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: 3 - d</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/009_de_rober_i_vicere_sil_p1_3d.mp3', 'Parte prima: 3 - d')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/009_de_rober_i_vicere_sil_p1_3d.mp3" data-chapter-title="Parte prima: 3 - d">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/009_de_rober_i_vicere_sil_p1_3d.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: 4 - a</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">29 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/010_de_rober_i_vicere_sil_p1_4a.mp3', 'Parte prima: 4 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/010_de_rober_i_vicere_sil_p1_4a.mp3" data-chapter-title="Parte prima: 4 - a">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/010_de_rober_i_vicere_sil_p1_4a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: 4 - b</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">31 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/011_de_rober_i_vicere_sil_p1_4b.mp3', 'Parte prima: 4 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/011_de_rober_i_vicere_sil_p1_4b.mp3" data-chapter-title="Parte prima: 4 - b">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/011_de_rober_i_vicere_sil_p1_4b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: 5 - a</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">35 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/012_de_rober_i_vicere_sil_p1_5a.mp3', 'Parte prima: 5 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/012_de_rober_i_vicere_sil_p1_5a.mp3" data-chapter-title="Parte prima: 5 - a">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/012_de_rober_i_vicere_sil_p1_5a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: 5 - b</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">35 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/013_de_rober_i_vicere_sil_p1_5b.mp3', 'Parte prima: 5 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/013_de_rober_i_vicere_sil_p1_5b.mp3" data-chapter-title="Parte prima: 5 - b">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/013_de_rober_i_vicere_sil_p1_5b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: 6 - a</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">33 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/014_de_rober_i_vicere_sil_p1_6a.mp3', 'Parte prima: 6 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/014_de_rober_i_vicere_sil_p1_6a.mp3" data-chapter-title="Parte prima: 6 - a">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/014_de_rober_i_vicere_sil_p1_6a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: 6 - b</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/015_de_rober_i_vicere_sil_p1_6b.mp3', 'Parte prima: 6 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/015_de_rober_i_vicere_sil_p1_6b.mp3" data-chapter-title="Parte prima: 6 - b">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/015_de_rober_i_vicere_sil_p1_6b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: 7 - a</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">32 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/016_de_rober_i_vicere_sil_p1_7a.mp3', 'Parte prima: 7 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/016_de_rober_i_vicere_sil_p1_7a.mp3" data-chapter-title="Parte prima: 7 - a">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/016_de_rober_i_vicere_sil_p1_7a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: 7 - b</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">33 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/017_de_rober_i_vicere_sil_p1_7b.mp3', 'Parte prima: 7 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/017_de_rober_i_vicere_sil_p1_7b.mp3" data-chapter-title="Parte prima: 7 - b">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/017_de_rober_i_vicere_sil_p1_7b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: 8 - a</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/018_de_rober_i_vicere_sil_p1_8a.mp3', 'Parte prima: 8 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/018_de_rober_i_vicere_sil_p1_8a.mp3" data-chapter-title="Parte prima: 8 - a">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/018_de_rober_i_vicere_sil_p1_8a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: 8 - b</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">36 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/019_de_rober_i_vicere_sil_p1_8b.mp3', 'Parte prima: 8 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/019_de_rober_i_vicere_sil_p1_8b.mp3" data-chapter-title="Parte prima: 8 - b">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/019_de_rober_i_vicere_sil_p1_8b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: 9 - a</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/020_de_rober_i_vicere_sil_p1_9a.mp3', 'Parte prima: 9 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/020_de_rober_i_vicere_sil_p1_9a.mp3" data-chapter-title="Parte prima: 9 - a">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/020_de_rober_i_vicere_sil_p1_9a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: 9 - b</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/021_de_rober_i_vicere_sil_p1_9b.mp3', 'Parte prima: 9 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/021_de_rober_i_vicere_sil_p1_9b.mp3" data-chapter-title="Parte prima: 9 - b">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/021_de_rober_i_vicere_sil_p1_9b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: 1</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">39 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/022_de_rober_i_vicere_sil_p2_1.mp3', 'Parte seconda: 1')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/022_de_rober_i_vicere_sil_p2_1.mp3" data-chapter-title="Parte seconda: 1">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/022_de_rober_i_vicere_sil_p2_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: 2 - a</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/023_de_rober_i_vicere_sil_p2_2a.mp3', 'Parte seconda: 2 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/023_de_rober_i_vicere_sil_p2_2a.mp3" data-chapter-title="Parte seconda: 2 - a">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/023_de_rober_i_vicere_sil_p2_2a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: 2 - b</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/024_de_rober_i_vicere_sil_p2_2b.mp3', 'Parte seconda: 2 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/024_de_rober_i_vicere_sil_p2_2b.mp3" data-chapter-title="Parte seconda: 2 - b">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/024_de_rober_i_vicere_sil_p2_2b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: 3 - a</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/025_de_rober_i_vicere_sil_p2_3a.mp3', 'Parte seconda: 3 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/025_de_rober_i_vicere_sil_p2_3a.mp3" data-chapter-title="Parte seconda: 3 - a">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/025_de_rober_i_vicere_sil_p2_3a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: 3 - b</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/026_de_rober_i_vicere_sil_p2_3b.mp3', 'Parte seconda: 3 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/026_de_rober_i_vicere_sil_p2_3b.mp3" data-chapter-title="Parte seconda: 3 - b">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/026_de_rober_i_vicere_sil_p2_3b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: 4 - a</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">30 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/027_de_rober_i_vicere_sil_p2_4a.mp3', 'Parte seconda: 4 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/027_de_rober_i_vicere_sil_p2_4a.mp3" data-chapter-title="Parte seconda: 4 - a">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/027_de_rober_i_vicere_sil_p2_4a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: 4 - b</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">28 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/028_de_rober_i_vicere_sil_p2_4b.mp3', 'Parte seconda: 4 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/028_de_rober_i_vicere_sil_p2_4b.mp3" data-chapter-title="Parte seconda: 4 - b">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/028_de_rober_i_vicere_sil_p2_4b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: 5 - a</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">25 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/029_de_rober_i_vicere_sil_p2_5a.mp3', 'Parte seconda: 5 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/029_de_rober_i_vicere_sil_p2_5a.mp3" data-chapter-title="Parte seconda: 5 - a">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/029_de_rober_i_vicere_sil_p2_5a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: 5 - b</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/030_de_rober_i_vicere_sil_p2_5b.mp3', 'Parte seconda: 5 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/030_de_rober_i_vicere_sil_p2_5b.mp3" data-chapter-title="Parte seconda: 5 - b">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/030_de_rober_i_vicere_sil_p2_5b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: 6 - a</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/031_de_rober_i_vicere_sil_p2_6a.mp3', 'Parte seconda: 6 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/031_de_rober_i_vicere_sil_p2_6a.mp3" data-chapter-title="Parte seconda: 6 - a">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/031_de_rober_i_vicere_sil_p2_6a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: 6 - b</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/032_de_rober_i_vicere_sil_p2_6b.mp3', 'Parte seconda: 6 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/032_de_rober_i_vicere_sil_p2_6b.mp3" data-chapter-title="Parte seconda: 6 - b">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/032_de_rober_i_vicere_sil_p2_6b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: 7 - a</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/033_de_rober_i_vicere_sil_p2_7a.mp3', 'Parte seconda: 7 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/033_de_rober_i_vicere_sil_p2_7a.mp3" data-chapter-title="Parte seconda: 7 - a">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/033_de_rober_i_vicere_sil_p2_7a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -499,7 +485,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: 7 - b</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">26 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/034_de_rober_i_vicere_sil_p2_7b.mp3', 'Parte seconda: 7 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/034_de_rober_i_vicere_sil_p2_7b.mp3" data-chapter-title="Parte seconda: 7 - b">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/034_de_rober_i_vicere_sil_p2_7b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -508,7 +494,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: 8 - a</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/035_de_rober_i_vicere_sil_p2_8a.mp3', 'Parte seconda: 8 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/035_de_rober_i_vicere_sil_p2_8a.mp3" data-chapter-title="Parte seconda: 8 - a">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/035_de_rober_i_vicere_sil_p2_8a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -517,7 +503,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: 8 - b</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/036_de_rober_i_vicere_sil_p2_8b.mp3', 'Parte seconda: 8 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/036_de_rober_i_vicere_sil_p2_8b.mp3" data-chapter-title="Parte seconda: 8 - b">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/036_de_rober_i_vicere_sil_p2_8b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -526,7 +512,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: 9</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/037_de_rober_i_vicere_sil_p2_9.mp3', 'Parte seconda: 9')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/037_de_rober_i_vicere_sil_p2_9.mp3" data-chapter-title="Parte seconda: 9">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/037_de_rober_i_vicere_sil_p2_9.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -535,7 +521,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza: 1</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/038_de_rober_i_vicere_sil_p3_1.mp3', 'Parte terza: 1')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/038_de_rober_i_vicere_sil_p3_1.mp3" data-chapter-title="Parte terza: 1">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/038_de_rober_i_vicere_sil_p3_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -544,7 +530,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza: 2 - a</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/039_de_rober_i_vicere_sil_p3_2a.mp3', 'Parte terza: 2 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/039_de_rober_i_vicere_sil_p3_2a.mp3" data-chapter-title="Parte terza: 2 - a">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/039_de_rober_i_vicere_sil_p3_2a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -553,7 +539,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza: 2 - b</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/040_de_rober_i_vicere_sil_p3_2b.mp3', 'Parte terza: 2 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/040_de_rober_i_vicere_sil_p3_2b.mp3" data-chapter-title="Parte terza: 2 - b">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/040_de_rober_i_vicere_sil_p3_2b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -562,7 +548,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza: 3 - a</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">26 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/041_de_rober_i_vicere_sil_p3_3a.mp3', 'Parte terza: 3 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/041_de_rober_i_vicere_sil_p3_3a.mp3" data-chapter-title="Parte terza: 3 - a">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/041_de_rober_i_vicere_sil_p3_3a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -571,7 +557,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza: 3 - b</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/042_de_rober_i_vicere_sil_p3_3b.mp3', 'Parte terza: 3 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/042_de_rober_i_vicere_sil_p3_3b.mp3" data-chapter-title="Parte terza: 3 - b">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/042_de_rober_i_vicere_sil_p3_3b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -580,7 +566,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza: 4 - a</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/043_de_rober_i_vicere_sil_p3_4a.mp3', 'Parte terza: 4 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/043_de_rober_i_vicere_sil_p3_4a.mp3" data-chapter-title="Parte terza: 4 - a">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/043_de_rober_i_vicere_sil_p3_4a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -589,7 +575,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza: 4 - b</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/044_de_rober_i_vicere_sil_p3_4b.mp3', 'Parte terza: 4 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/044_de_rober_i_vicere_sil_p3_4b.mp3" data-chapter-title="Parte terza: 4 - b">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/044_de_rober_i_vicere_sil_p3_4b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -598,7 +584,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza: 5 - a</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/045_de_rober_i_vicere_sil_p3_5a.mp3', 'Parte terza: 5 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/045_de_rober_i_vicere_sil_p3_5a.mp3" data-chapter-title="Parte terza: 5 - a">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/045_de_rober_i_vicere_sil_p3_5a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -607,7 +593,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza: 5 - b</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/046_de_rober_i_vicere_sil_p3_5b.mp3', 'Parte terza: 5 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/046_de_rober_i_vicere_sil_p3_5b.mp3" data-chapter-title="Parte terza: 5 - b">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/046_de_rober_i_vicere_sil_p3_5b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -616,7 +602,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza: 6</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">31 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/047_de_rober_i_vicere_sil_p3_6.mp3', 'Parte terza: 6')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/047_de_rober_i_vicere_sil_p3_6.mp3" data-chapter-title="Parte terza: 6">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/047_de_rober_i_vicere_sil_p3_6.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -625,7 +611,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza: 7 - a</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">32 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/048_de_rober_i_vicere_sil_p3_7a.mp3', 'Parte terza: 7 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/048_de_rober_i_vicere_sil_p3_7a.mp3" data-chapter-title="Parte terza: 7 - a">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/048_de_rober_i_vicere_sil_p3_7a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -634,7 +620,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza: 7 - b</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">34 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/049_de_rober_i_vicere_sil_p3_7b.mp3', 'Parte terza: 7 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/049_de_rober_i_vicere_sil_p3_7b.mp3" data-chapter-title="Parte terza: 7 - b">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/049_de_rober_i_vicere_sil_p3_7b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -643,7 +629,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza: 8</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">31 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/050_de_rober_i_vicere_sil_p3_8.mp3', 'Parte terza: 8')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/050_de_rober_i_vicere_sil_p3_8.mp3" data-chapter-title="Parte terza: 8">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/050_de_rober_i_vicere_sil_p3_8.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -652,7 +638,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza: 9 - a</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">30 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/051_de_rober_i_vicere_sil_p3_9a.mp3', 'Parte terza: 9 - a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/051_de_rober_i_vicere_sil_p3_9a.mp3" data-chapter-title="Parte terza: 9 - a">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/051_de_rober_i_vicere_sil_p3_9a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -661,7 +647,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza: 9 - b</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">37 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/052_de_rober_i_vicere_sil_p3_9b.mp3', 'Parte terza: 9 - b')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/052_de_rober_i_vicere_sil_p3_9b.mp3" data-chapter-title="Parte terza: 9 - b">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/052_de_rober_i_vicere_sil_p3_9b.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -670,7 +656,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza: 9 - c</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">25 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/053_de_rober_i_vicere_sil_p3_9c.mp3', 'Parte terza: 9 - c')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/053_de_rober_i_vicere_sil_p3_9c.mp3" data-chapter-title="Parte terza: 9 - c">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_roberto/i_vicere/mp3/053_de_rober_i_vicere_sil_p3_9c.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

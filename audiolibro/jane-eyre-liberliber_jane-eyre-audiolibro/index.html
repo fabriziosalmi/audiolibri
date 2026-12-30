@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/001_bronte_jane_eyre_sil_coper.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/001_bronte_jane_eyre_sil_coper.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/001_bronte_jane_eyre_sil_coper.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/001_bronte_jane_eyre_sil_coper.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: capitolo I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/002_bronte_jane_eyre_sil_p1_01.mp3', 'Parte prima: capitolo I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/002_bronte_jane_eyre_sil_p1_01.mp3" data-chapter-title="Parte prima: capitolo I">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/002_bronte_jane_eyre_sil_p1_01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: capitolo II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/003_bronte_jane_eyre_sil_p1_02.mp3', 'Parte prima: capitolo II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/003_bronte_jane_eyre_sil_p1_02.mp3" data-chapter-title="Parte prima: capitolo II">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/003_bronte_jane_eyre_sil_p1_02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: capitolo III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/004_bronte_jane_eyre_sil_p1_03.mp3', 'Parte prima: capitolo III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/004_bronte_jane_eyre_sil_p1_03.mp3" data-chapter-title="Parte prima: capitolo III">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/004_bronte_jane_eyre_sil_p1_03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: capitolo IV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">32 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/005_bronte_jane_eyre_sil_p1_04.mp3', 'Parte prima: capitolo IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/005_bronte_jane_eyre_sil_p1_04.mp3" data-chapter-title="Parte prima: capitolo IV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/005_bronte_jane_eyre_sil_p1_04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: capitolo V</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">26 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/006_bronte_jane_eyre_sil_p1_05.mp3', 'Parte prima: capitolo V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/006_bronte_jane_eyre_sil_p1_05.mp3" data-chapter-title="Parte prima: capitolo V">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/006_bronte_jane_eyre_sil_p1_05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: capitolo VI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/007_bronte_jane_eyre_sil_p1_06.mp3', 'Parte prima: capitolo VI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/007_bronte_jane_eyre_sil_p1_06.mp3" data-chapter-title="Parte prima: capitolo VI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/007_bronte_jane_eyre_sil_p1_06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: capitolo VII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/008_bronte_jane_eyre_sil_p1_07.mp3', 'Parte prima: capitolo VII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/008_bronte_jane_eyre_sil_p1_07.mp3" data-chapter-title="Parte prima: capitolo VII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/008_bronte_jane_eyre_sil_p1_07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: capitolo VIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/009_bronte_jane_eyre_sil_p1_08.mp3', 'Parte prima: capitolo VIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/009_bronte_jane_eyre_sil_p1_08.mp3" data-chapter-title="Parte prima: capitolo VIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/009_bronte_jane_eyre_sil_p1_08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: capitolo IX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/010_bronte_jane_eyre_sil_p1_09.mp3', 'Parte prima: capitolo IX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/010_bronte_jane_eyre_sil_p1_09.mp3" data-chapter-title="Parte prima: capitolo IX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/010_bronte_jane_eyre_sil_p1_09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: capitolo X</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/011_bronte_jane_eyre_sil_p1_10.mp3', 'Parte prima: capitolo X')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/011_bronte_jane_eyre_sil_p1_10.mp3" data-chapter-title="Parte prima: capitolo X">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/011_bronte_jane_eyre_sil_p1_10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: capitolo XI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">30 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/012_bronte_jane_eyre_sil_p1_11.mp3', 'Parte prima: capitolo XI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/012_bronte_jane_eyre_sil_p1_11.mp3" data-chapter-title="Parte prima: capitolo XI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/012_bronte_jane_eyre_sil_p1_11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: capitolo XII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/013_bronte_jane_eyre_sil_p1_12.mp3', 'Parte prima: capitolo XII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/013_bronte_jane_eyre_sil_p1_12.mp3" data-chapter-title="Parte prima: capitolo XII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/013_bronte_jane_eyre_sil_p1_12.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: capitolo XIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/014_bronte_jane_eyre_sil_p1_13.mp3', 'Parte prima: capitolo XIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/014_bronte_jane_eyre_sil_p1_13.mp3" data-chapter-title="Parte prima: capitolo XIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/014_bronte_jane_eyre_sil_p1_13.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: capitolo XIV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">25 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/015_bronte_jane_eyre_sil_p1_14.mp3', 'Parte prima: capitolo XIV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/015_bronte_jane_eyre_sil_p1_14.mp3" data-chapter-title="Parte prima: capitolo XIV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/015_bronte_jane_eyre_sil_p1_14.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: capitolo XV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/016_bronte_jane_eyre_sil_p1_15.mp3', 'Parte prima: capitolo XV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/016_bronte_jane_eyre_sil_p1_15.mp3" data-chapter-title="Parte prima: capitolo XV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/016_bronte_jane_eyre_sil_p1_15.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: capitolo XVI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/017_bronte_jane_eyre_sil_p1_16.mp3', 'Parte prima: capitolo XVI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/017_bronte_jane_eyre_sil_p1_16.mp3" data-chapter-title="Parte prima: capitolo XVI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/017_bronte_jane_eyre_sil_p1_16.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: capitolo XVII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">39 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/018_bronte_jane_eyre_sil_p1_17.mp3', 'Parte prima: capitolo XVII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/018_bronte_jane_eyre_sil_p1_17.mp3" data-chapter-title="Parte prima: capitolo XVII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/018_bronte_jane_eyre_sil_p1_17.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: capitolo XVIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">29 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/019_bronte_jane_eyre_sil_p1_18.mp3', 'Parte prima: capitolo XVIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/019_bronte_jane_eyre_sil_p1_18.mp3" data-chapter-title="Parte prima: capitolo XVIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/019_bronte_jane_eyre_sil_p1_18.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: capitolo XIX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/020_bronte_jane_eyre_sil_p1_19.mp3', 'Parte prima: capitolo XIX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/020_bronte_jane_eyre_sil_p1_19.mp3" data-chapter-title="Parte prima: capitolo XIX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/020_bronte_jane_eyre_sil_p1_19.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima: capitolo XX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">32 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/021_bronte_jane_eyre_sil_p1_20.mp3', 'Parte prima: capitolo XX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/021_bronte_jane_eyre_sil_p1_20.mp3" data-chapter-title="Parte prima: capitolo XX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/021_bronte_jane_eyre_sil_p1_20.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: capitolo I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">48 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/022_bronte_jane_eyre_sil_p2_01.mp3', 'Parte seconda: capitolo I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/022_bronte_jane_eyre_sil_p2_01.mp3" data-chapter-title="Parte seconda: capitolo I">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/022_bronte_jane_eyre_sil_p2_01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: capitolo II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/023_bronte_jane_eyre_sil_p2_02.mp3', 'Parte seconda: capitolo II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/023_bronte_jane_eyre_sil_p2_02.mp3" data-chapter-title="Parte seconda: capitolo II">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/023_bronte_jane_eyre_sil_p2_02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: capitolo III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/024_bronte_jane_eyre_sil_p2_03.mp3', 'Parte seconda: capitolo III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/024_bronte_jane_eyre_sil_p2_03.mp3" data-chapter-title="Parte seconda: capitolo III">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/024_bronte_jane_eyre_sil_p2_03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: capitolo IV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">42 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/025_bronte_jane_eyre_sil_p2_04.mp3', 'Parte seconda: capitolo IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/025_bronte_jane_eyre_sil_p2_04.mp3" data-chapter-title="Parte seconda: capitolo IV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/025_bronte_jane_eyre_sil_p2_04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: capitolo V</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">30 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/026_bronte_jane_eyre_sil_p2_05.mp3', 'Parte seconda: capitolo V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/026_bronte_jane_eyre_sil_p2_05.mp3" data-chapter-title="Parte seconda: capitolo V">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/026_bronte_jane_eyre_sil_p2_05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: capitolo VI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">29 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/027_bronte_jane_eyre_sil_p2_06.mp3', 'Parte seconda: capitolo VI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/027_bronte_jane_eyre_sil_p2_06.mp3" data-chapter-title="Parte seconda: capitolo VI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/027_bronte_jane_eyre_sil_p2_06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: capitolo VII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 h 9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/028_bronte_jane_eyre_sil_p2_07.mp3', 'Parte seconda: capitolo VII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/028_bronte_jane_eyre_sil_p2_07.mp3" data-chapter-title="Parte seconda: capitolo VII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/028_bronte_jane_eyre_sil_p2_07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: capitolo VIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">43 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/029_bronte_jane_eyre_sil_p2_08.mp3', 'Parte seconda: capitolo VIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/029_bronte_jane_eyre_sil_p2_08.mp3" data-chapter-title="Parte seconda: capitolo VIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/029_bronte_jane_eyre_sil_p2_08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: capitolo IX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/030_bronte_jane_eyre_sil_p2_09.mp3', 'Parte seconda: capitolo IX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/030_bronte_jane_eyre_sil_p2_09.mp3" data-chapter-title="Parte seconda: capitolo IX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/030_bronte_jane_eyre_sil_p2_09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: capitolo X</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/031_bronte_jane_eyre_sil_p2_10.mp3', 'Parte seconda: capitolo X')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/031_bronte_jane_eyre_sil_p2_10.mp3" data-chapter-title="Parte seconda: capitolo X">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/031_bronte_jane_eyre_sil_p2_10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: capitolo XI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/032_bronte_jane_eyre_sil_p2_11.mp3', 'Parte seconda: capitolo XI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/032_bronte_jane_eyre_sil_p2_11.mp3" data-chapter-title="Parte seconda: capitolo XI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/032_bronte_jane_eyre_sil_p2_11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: capitolo XII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/033_bronte_jane_eyre_sil_p2_12.mp3', 'Parte seconda: capitolo XII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/033_bronte_jane_eyre_sil_p2_12.mp3" data-chapter-title="Parte seconda: capitolo XII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/033_bronte_jane_eyre_sil_p2_12.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -499,7 +485,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: capitolo XIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/034_bronte_jane_eyre_sil_p2_13.mp3', 'Parte seconda: capitolo XIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/034_bronte_jane_eyre_sil_p2_13.mp3" data-chapter-title="Parte seconda: capitolo XIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/034_bronte_jane_eyre_sil_p2_13.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -508,7 +494,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: capitolo XIV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">43 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/035_bronte_jane_eyre_sil_p2_14.mp3', 'Parte seconda: capitolo XIV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/035_bronte_jane_eyre_sil_p2_14.mp3" data-chapter-title="Parte seconda: capitolo XIV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/035_bronte_jane_eyre_sil_p2_14.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -517,7 +503,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: capitolo XV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/036_bronte_jane_eyre_sil_p2_15.mp3', 'Parte seconda: capitolo XV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/036_bronte_jane_eyre_sil_p2_15.mp3" data-chapter-title="Parte seconda: capitolo XV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/036_bronte_jane_eyre_sil_p2_15.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -526,7 +512,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: capitolo XVI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/037_bronte_jane_eyre_sil_p2_16.mp3', 'Parte seconda: capitolo XVI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/037_bronte_jane_eyre_sil_p2_16.mp3" data-chapter-title="Parte seconda: capitolo XVI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/037_bronte_jane_eyre_sil_p2_16.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -535,7 +521,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: capitolo XVII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">43 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/038_bronte_jane_eyre_sil_p2_17.mp3', 'Parte seconda: capitolo XVII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/038_bronte_jane_eyre_sil_p2_17.mp3" data-chapter-title="Parte seconda: capitolo XVII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/038_bronte_jane_eyre_sil_p2_17.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -544,7 +530,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda: capitolo XVIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/039_bronte_jane_eyre_sil_p2_18.mp3', 'Parte seconda: capitolo XVIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/039_bronte_jane_eyre_sil_p2_18.mp3" data-chapter-title="Parte seconda: capitolo XVIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/b/bronte/jane_eyre/mp3/039_bronte_jane_eyre_sil_p2_18.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

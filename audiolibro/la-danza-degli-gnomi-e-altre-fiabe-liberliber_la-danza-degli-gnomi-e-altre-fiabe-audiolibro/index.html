@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/001_gozzano_la_dan_coper.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/001_gozzano_la_dan_coper.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/001_gozzano_la_dan_coper.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/001_gozzano_la_dan_coper.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Piumadoro e Piombofino</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/002_gozzano_la_dan_piuma.mp3', 'Piumadoro e Piombofino')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/002_gozzano_la_dan_piuma.mp3" data-chapter-title="Piumadoro e Piombofino">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/002_gozzano_la_dan_piuma.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il Re porcaro</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/003_gozzano_la_dan_il_re.mp3', 'Il Re porcaro')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/003_gozzano_la_dan_il_re.mp3" data-chapter-title="Il Re porcaro">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/003_gozzano_la_dan_il_re.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il reuccio gamberino</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/004_gozzano_la_dan_il_reuc.mp3', 'Il reuccio gamberino')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/004_gozzano_la_dan_il_reuc.mp3" data-chapter-title="Il reuccio gamberino">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/004_gozzano_la_dan_il_reuc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La danza degli gnomi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/005_gozzano_la_dan_la_dan.mp3', 'La danza degli gnomi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/005_gozzano_la_dan_la_dan.mp3" data-chapter-title="La danza degli gnomi">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/005_gozzano_la_dan_la_dan.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I tre talismani</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/006_gozzano_la_dan_i_tre.mp3', 'I tre talismani')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/006_gozzano_la_dan_i_tre.mp3" data-chapter-title="I tre talismani">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/006_gozzano_la_dan_i_tre.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La fiaccola dei desideri</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/007_gozzano_la_dan_la_fiac.mp3', 'La fiaccola dei desideri')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/007_gozzano_la_dan_la_fiac.mp3" data-chapter-title="La fiaccola dei desideri">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/007_gozzano_la_dan_la_fiac.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La lepre d&#x27;argento</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/008_gozzano_la_dan_la_lepre.mp3', 'La lepre d&#x27;argento')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/008_gozzano_la_dan_la_lepre.mp3" data-chapter-title="La lepre d&#x27;argento">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/008_gozzano_la_dan_la_lepre.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Nonsò</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/009_gozzano_la_dan_nonso.mp3', 'Nonsò')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/009_gozzano_la_dan_nonso.mp3" data-chapter-title="Nonsò">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/009_gozzano_la_dan_nonso.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La leggenda dei sei compagni</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/010_gozzano_la_dan_la_legg.mp3', 'La leggenda dei sei compagni')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/010_gozzano_la_dan_la_legg.mp3" data-chapter-title="La leggenda dei sei compagni">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/010_gozzano_la_dan_la_legg.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La camicia della trisavola</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/011_gozzano_la_dan_la_cam.mp3', 'La camicia della trisavola')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/011_gozzano_la_dan_la_cam.mp3" data-chapter-title="La camicia della trisavola">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/011_gozzano_la_dan_la_cam.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La cavallina del negromante</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/012_gozzano_la_dan_la_cav.mp3', 'La cavallina del negromante')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/012_gozzano_la_dan_la_cav.mp3" data-chapter-title="La cavallina del negromante">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/012_gozzano_la_dan_la_cav.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Nevina e Fiordaprile</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/013_gozzano_la_dan_nevina.mp3', 'Nevina e Fiordaprile')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/013_gozzano_la_dan_nevina.mp3" data-chapter-title="Nevina e Fiordaprile">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/g/gozzano/la_danza_degli_gnomi_e_altre_fiabe/mp3/013_gozzano_la_dan_nevina.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

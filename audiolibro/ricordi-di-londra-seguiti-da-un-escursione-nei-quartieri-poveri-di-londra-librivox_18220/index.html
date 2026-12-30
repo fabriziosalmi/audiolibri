@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://archive.org/download/ricordi_di_londra_2210_librivox/ricordidilondra_00_deamicis_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">00 - Introduzione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/ricordi_di_londra_2210_librivox/ricordidilondra_00_deamicis_64kb.mp3', '00 - Introduzione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/ricordi_di_londra_2210_librivox/ricordidilondra_00_deamicis_64kb.mp3" data-chapter-title="00 - Introduzione">Ascolta</button>
                         <a href="https://archive.org/download/ricordi_di_londra_2210_librivox/ricordidilondra_00_deamicis_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">01 - Ricordi di Londra. Capitolo I.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://archive.org/download/ricordi_di_londra_2210_librivox/ricordidilondra_01_deamicis_64kb.mp3', '01 - Ricordi di Londra. Capitolo I.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/ricordi_di_londra_2210_librivox/ricordidilondra_01_deamicis_64kb.mp3" data-chapter-title="01 - Ricordi di Londra. Capitolo I.">Ascolta</button>
                         <a href="https://archive.org/download/ricordi_di_londra_2210_librivox/ricordidilondra_01_deamicis_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">02 - Ricordi di Londra. Capitolo II.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://archive.org/download/ricordi_di_londra_2210_librivox/ricordidilondra_02_deamicis_64kb.mp3', '02 - Ricordi di Londra. Capitolo II.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/ricordi_di_londra_2210_librivox/ricordidilondra_02_deamicis_64kb.mp3" data-chapter-title="02 - Ricordi di Londra. Capitolo II.">Ascolta</button>
                         <a href="https://archive.org/download/ricordi_di_londra_2210_librivox/ricordidilondra_02_deamicis_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">03 - Ricordi di Londra. Capitolo III.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://archive.org/download/ricordi_di_londra_2210_librivox/ricordidilondra_03_deamicis_64kb.mp3', '03 - Ricordi di Londra. Capitolo III.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/ricordi_di_londra_2210_librivox/ricordidilondra_03_deamicis_64kb.mp3" data-chapter-title="03 - Ricordi di Londra. Capitolo III.">Ascolta</button>
                         <a href="https://archive.org/download/ricordi_di_londra_2210_librivox/ricordidilondra_03_deamicis_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">04 - Ricordi di Londra. Capitolo IV.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://archive.org/download/ricordi_di_londra_2210_librivox/ricordidilondra_04_deamicis_64kb.mp3', '04 - Ricordi di Londra. Capitolo IV.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/ricordi_di_londra_2210_librivox/ricordidilondra_04_deamicis_64kb.mp3" data-chapter-title="04 - Ricordi di Londra. Capitolo IV.">Ascolta</button>
                         <a href="https://archive.org/download/ricordi_di_londra_2210_librivox/ricordidilondra_04_deamicis_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">05 - Un&#x27; escursione nei quartieri poveri di Londra. Capitolo I.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://archive.org/download/ricordi_di_londra_2210_librivox/ricordidilondra_05_deamicis_64kb.mp3', '05 - Un&#x27; escursione nei quartieri poveri di Londra. Capitolo I.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/ricordi_di_londra_2210_librivox/ricordidilondra_05_deamicis_64kb.mp3" data-chapter-title="05 - Un&#x27; escursione nei quartieri poveri di Londra. Capitolo I.">Ascolta</button>
                         <a href="https://archive.org/download/ricordi_di_londra_2210_librivox/ricordidilondra_05_deamicis_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">06 - Un&#x27; escursione nei quartieri poveri di Londra. Capitolo II.</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">47 min</span>
-                        <button onclick="playChapter('https://archive.org/download/ricordi_di_londra_2210_librivox/ricordidilondra_06_deamicis_64kb.mp3', '06 - Un&#x27; escursione nei quartieri poveri di Londra. Capitolo II.')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/ricordi_di_londra_2210_librivox/ricordidilondra_06_deamicis_64kb.mp3" data-chapter-title="06 - Un&#x27; escursione nei quartieri poveri di Londra. Capitolo II.">Ascolta</button>
                         <a href="https://archive.org/download/ricordi_di_londra_2210_librivox/ricordidilondra_06_deamicis_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

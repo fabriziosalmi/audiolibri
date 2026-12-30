@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_00_galilei_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">00 - Dedica</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_00_galilei_64kb.mp3', '00 - Dedica')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_00_galilei_64kb.mp3" data-chapter-title="00 - Dedica">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_00_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">01 - Premessa</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_01_galilei_64kb.mp3', '01 - Premessa')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_01_galilei_64kb.mp3" data-chapter-title="01 - Premessa">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_01_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">02 - Giornata prima parte prima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_02_galilei_64kb.mp3', '02 - Giornata prima parte prima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_02_galilei_64kb.mp3" data-chapter-title="02 - Giornata prima parte prima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_02_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">03 - Giornata prima parte seconda</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">26 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_03_galilei_64kb.mp3', '03 - Giornata prima parte seconda')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_03_galilei_64kb.mp3" data-chapter-title="03 - Giornata prima parte seconda">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_03_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">04 - Giornata prima parte terza</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">31 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_04_galilei_64kb.mp3', '04 - Giornata prima parte terza')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_04_galilei_64kb.mp3" data-chapter-title="04 - Giornata prima parte terza">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_04_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">05 - Giornata prima parte quarta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_05_galilei_64kb.mp3', '05 - Giornata prima parte quarta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_05_galilei_64kb.mp3" data-chapter-title="05 - Giornata prima parte quarta">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_05_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">06 - Giornata prima parte quinta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_06_galilei_64kb.mp3', '06 - Giornata prima parte quinta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_06_galilei_64kb.mp3" data-chapter-title="06 - Giornata prima parte quinta">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_06_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">07 - Giornata prima parte sesta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_07_galilei_64kb.mp3', '07 - Giornata prima parte sesta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_07_galilei_64kb.mp3" data-chapter-title="07 - Giornata prima parte sesta">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_07_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">08 - Giornata prima parte settima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">31 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_08_galilei_64kb.mp3', '08 - Giornata prima parte settima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_08_galilei_64kb.mp3" data-chapter-title="08 - Giornata prima parte settima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_08_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">09 - Giornata prima parte ottava</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">28 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_09_galilei_64kb.mp3', '09 - Giornata prima parte ottava')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_09_galilei_64kb.mp3" data-chapter-title="09 - Giornata prima parte ottava">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_09_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">10 - Giornata prima parte nona</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">31 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_10_galilei_64kb.mp3', '10 - Giornata prima parte nona')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_10_galilei_64kb.mp3" data-chapter-title="10 - Giornata prima parte nona">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_10_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">11 - Giornata prima parte decima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_11_galilei_64kb.mp3', '11 - Giornata prima parte decima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_11_galilei_64kb.mp3" data-chapter-title="11 - Giornata prima parte decima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_11_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">12 - Giornata prima parte undicesima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_12_galilei_64kb.mp3', '12 - Giornata prima parte undicesima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_12_galilei_64kb.mp3" data-chapter-title="12 - Giornata prima parte undicesima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_12_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">13 - Giornata prima parte dodicesima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_13_galilei_64kb.mp3', '13 - Giornata prima parte dodicesima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_13_galilei_64kb.mp3" data-chapter-title="13 - Giornata prima parte dodicesima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_13_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">14 - Giornata prima parte tredicesima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_14_galilei_64kb.mp3', '14 - Giornata prima parte tredicesima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_14_galilei_64kb.mp3" data-chapter-title="14 - Giornata prima parte tredicesima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_14_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">15 - Giornata seconda parte prima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_15_galilei_64kb.mp3', '15 - Giornata seconda parte prima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_15_galilei_64kb.mp3" data-chapter-title="15 - Giornata seconda parte prima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_15_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">16 - Giornata seconda parte seconda</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_16_galilei_64kb.mp3', '16 - Giornata seconda parte seconda')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_16_galilei_64kb.mp3" data-chapter-title="16 - Giornata seconda parte seconda">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_16_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">17 - Giornata seconda parte terza</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">25 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_17_galilei_64kb.mp3', '17 - Giornata seconda parte terza')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_17_galilei_64kb.mp3" data-chapter-title="17 - Giornata seconda parte terza">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_17_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">18 - Giornata seconda parte quarta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_18_galilei_64kb.mp3', '18 - Giornata seconda parte quarta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_18_galilei_64kb.mp3" data-chapter-title="18 - Giornata seconda parte quarta">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_18_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">19 - Giornata seconda parte quinta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">26 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_19_galilei_64kb.mp3', '19 - Giornata seconda parte quinta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_19_galilei_64kb.mp3" data-chapter-title="19 - Giornata seconda parte quinta">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_19_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">20 - Giornata seconda parte sesta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">30 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_20_galilei_64kb.mp3', '20 - Giornata seconda parte sesta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_20_galilei_64kb.mp3" data-chapter-title="20 - Giornata seconda parte sesta">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_20_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">21 - Giornata seconda parte settima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_21_galilei_64kb.mp3', '21 - Giornata seconda parte settima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_21_galilei_64kb.mp3" data-chapter-title="21 - Giornata seconda parte settima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_21_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">22 - Giornata seconda parte ottava</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_22_galilei_64kb.mp3', '22 - Giornata seconda parte ottava')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_22_galilei_64kb.mp3" data-chapter-title="22 - Giornata seconda parte ottava">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_22_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">23 - Giornata seconda parte nona</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">26 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_23_galilei_64kb.mp3', '23 - Giornata seconda parte nona')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_23_galilei_64kb.mp3" data-chapter-title="23 - Giornata seconda parte nona">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_23_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">24 - Giornata seconda parte decima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">28 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_24_galilei_64kb.mp3', '24 - Giornata seconda parte decima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_24_galilei_64kb.mp3" data-chapter-title="24 - Giornata seconda parte decima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_24_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">25 - Giornata seconda parte undicesima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">28 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_25_galilei_64kb.mp3', '25 - Giornata seconda parte undicesima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_25_galilei_64kb.mp3" data-chapter-title="25 - Giornata seconda parte undicesima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_25_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">26 - Giornata seconda parte dodicesima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">28 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_26_galilei_64kb.mp3', '26 - Giornata seconda parte dodicesima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_26_galilei_64kb.mp3" data-chapter-title="26 - Giornata seconda parte dodicesima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_26_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">27 - Giornata seconda parte tredicesima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">28 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_27_galilei_64kb.mp3', '27 - Giornata seconda parte tredicesima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_27_galilei_64kb.mp3" data-chapter-title="27 - Giornata seconda parte tredicesima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_27_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">28 - Giornata seconda parte quattordicesima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">34 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_28_galilei_64kb.mp3', '28 - Giornata seconda parte quattordicesima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_28_galilei_64kb.mp3" data-chapter-title="28 - Giornata seconda parte quattordicesima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_28_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">29 - Giornata seconda parte quindicesima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_29_galilei_64kb.mp3', '29 - Giornata seconda parte quindicesima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_29_galilei_64kb.mp3" data-chapter-title="29 - Giornata seconda parte quindicesima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_29_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">30 - Giornata seconda parte sedicesima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">32 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_30_galilei_64kb.mp3', '30 - Giornata seconda parte sedicesima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_30_galilei_64kb.mp3" data-chapter-title="30 - Giornata seconda parte sedicesima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_30_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">31 - Giornata seconda parte diciassettesima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">28 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_31_galilei_64kb.mp3', '31 - Giornata seconda parte diciassettesima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_31_galilei_64kb.mp3" data-chapter-title="31 - Giornata seconda parte diciassettesima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_31_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">32 - Giornata seconda parte diciottesima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">35 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_32_galilei_64kb.mp3', '32 - Giornata seconda parte diciottesima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_32_galilei_64kb.mp3" data-chapter-title="32 - Giornata seconda parte diciottesima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_32_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -499,7 +485,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">33 - Giornata seconda parte diciannovesima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">31 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_33_galilei_64kb.mp3', '33 - Giornata seconda parte diciannovesima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_33_galilei_64kb.mp3" data-chapter-title="33 - Giornata seconda parte diciannovesima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_33_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -508,7 +494,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">34 - Giornata seconda parte ventesima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">30 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_34_galilei_64kb.mp3', '34 - Giornata seconda parte ventesima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_34_galilei_64kb.mp3" data-chapter-title="34 - Giornata seconda parte ventesima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_34_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -517,7 +503,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">35 - Giornata seconda parte ventunesima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">29 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_35_galilei_64kb.mp3', '35 - Giornata seconda parte ventunesima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_35_galilei_64kb.mp3" data-chapter-title="35 - Giornata seconda parte ventunesima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_35_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -526,7 +512,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">36 - Giornata terza parte prima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">34 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_36_galilei_64kb.mp3', '36 - Giornata terza parte prima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_36_galilei_64kb.mp3" data-chapter-title="36 - Giornata terza parte prima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_36_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -535,7 +521,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">37 - Giornata terza parte seconda</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_37_galilei_64kb.mp3', '37 - Giornata terza parte seconda')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_37_galilei_64kb.mp3" data-chapter-title="37 - Giornata terza parte seconda">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_37_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -544,7 +530,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">38 - Giornata terza parte terza</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">28 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_38_galilei_64kb.mp3', '38 - Giornata terza parte terza')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_38_galilei_64kb.mp3" data-chapter-title="38 - Giornata terza parte terza">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_38_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -553,7 +539,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">39 - Giornata terza parte quarta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_39_galilei_64kb.mp3', '39 - Giornata terza parte quarta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_39_galilei_64kb.mp3" data-chapter-title="39 - Giornata terza parte quarta">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_39_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -562,7 +548,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">40 - Giornata terza parte Quinta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">35 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_40_galilei_64kb.mp3', '40 - Giornata terza parte Quinta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_40_galilei_64kb.mp3" data-chapter-title="40 - Giornata terza parte Quinta">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_40_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -571,7 +557,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">41 - Giornata terza parte sesta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">30 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_41_galilei_64kb.mp3', '41 - Giornata terza parte sesta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_41_galilei_64kb.mp3" data-chapter-title="41 - Giornata terza parte sesta">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_41_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -580,7 +566,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">42 - Giornata terza parte settima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">25 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_42_galilei_64kb.mp3', '42 - Giornata terza parte settima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_42_galilei_64kb.mp3" data-chapter-title="42 - Giornata terza parte settima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_42_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -589,7 +575,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">43 - Giornata terza parte ottava</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_43_galilei_64kb.mp3', '43 - Giornata terza parte ottava')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_43_galilei_64kb.mp3" data-chapter-title="43 - Giornata terza parte ottava">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_43_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -598,7 +584,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">44 - Giornata terza parte nona</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">35 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_44_galilei_64kb.mp3', '44 - Giornata terza parte nona')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_44_galilei_64kb.mp3" data-chapter-title="44 - Giornata terza parte nona">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_44_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -607,7 +593,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">45 - Gornata terza parte decima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_45_galilei_64kb.mp3', '45 - Gornata terza parte decima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_45_galilei_64kb.mp3" data-chapter-title="45 - Gornata terza parte decima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_45_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -616,7 +602,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">46 - Giornata terza parte undicesima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">28 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_46_galilei_64kb.mp3', '46 - Giornata terza parte undicesima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_46_galilei_64kb.mp3" data-chapter-title="46 - Giornata terza parte undicesima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_46_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -625,7 +611,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">47 - Giornata terza parte dodicesima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">28 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_47_galilei_64kb.mp3', '47 - Giornata terza parte dodicesima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_47_galilei_64kb.mp3" data-chapter-title="47 - Giornata terza parte dodicesima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_47_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -634,7 +620,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">48 - Giornata terza parte tredicesima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">29 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_48_galilei_64kb.mp3', '48 - Giornata terza parte tredicesima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_48_galilei_64kb.mp3" data-chapter-title="48 - Giornata terza parte tredicesima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_48_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -643,7 +629,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">49 - Giornata terza parte quattordicesima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_49_galilei_64kb.mp3', '49 - Giornata terza parte quattordicesima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_49_galilei_64kb.mp3" data-chapter-title="49 - Giornata terza parte quattordicesima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_49_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -652,7 +638,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">50 - Giornata terza parte quindicesima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">30 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_50_galilei_64kb.mp3', '50 - Giornata terza parte quindicesima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_50_galilei_64kb.mp3" data-chapter-title="50 - Giornata terza parte quindicesima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_50_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -661,7 +647,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">51 - Giornata terza parte sedicesima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">28 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_51_galilei_64kb.mp3', '51 - Giornata terza parte sedicesima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_51_galilei_64kb.mp3" data-chapter-title="51 - Giornata terza parte sedicesima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_51_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -670,7 +656,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">52 - Giornata terza parte diciassettesima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">32 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_52_galilei_64kb.mp3', '52 - Giornata terza parte diciassettesima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_52_galilei_64kb.mp3" data-chapter-title="52 - Giornata terza parte diciassettesima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_52_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -679,7 +665,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">53 - Giornata quarta parte prima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">30 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_53_galilei_64kb.mp3', '53 - Giornata quarta parte prima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_53_galilei_64kb.mp3" data-chapter-title="53 - Giornata quarta parte prima">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_53_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -688,7 +674,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">54 - Giornata quarta parte seconda</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">31 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_54_galilei_64kb.mp3', '54 - Giornata quarta parte seconda')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_54_galilei_64kb.mp3" data-chapter-title="54 - Giornata quarta parte seconda">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_54_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -697,7 +683,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">55 - Giornata quarta parte terza</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">36 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_55_galilei_64kb.mp3', '55 - Giornata quarta parte terza')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_55_galilei_64kb.mp3" data-chapter-title="55 - Giornata quarta parte terza">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_55_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -706,7 +692,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">56 - Giornata quarta parte quarta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">34 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_56_galilei_64kb.mp3', '56 - Giornata quarta parte quarta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_56_galilei_64kb.mp3" data-chapter-title="56 - Giornata quarta parte quarta">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_56_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -715,7 +701,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">57 - Giornata quarta parte quinta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_57_galilei_64kb.mp3', '57 - Giornata quarta parte quinta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_57_galilei_64kb.mp3" data-chapter-title="57 - Giornata quarta parte quinta">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_57_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -724,7 +710,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">58 - Giornata quarta parte sesta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">26 min</span>
-                        <button onclick="playChapter('https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_58_galilei_64kb.mp3', '58 - Giornata quarta parte sesta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_58_galilei_64kb.mp3" data-chapter-title="58 - Giornata quarta parte sesta">Ascolta</button>
                         <a href="https://archive.org/download/dialogo_dei_massimi_sistemi_2009_librivox/dialogomassimisistemi_58_galilei_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

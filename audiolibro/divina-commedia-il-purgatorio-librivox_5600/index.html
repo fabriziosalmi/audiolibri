@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_01_alighieri_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">01 - Purgatorio, Primo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_01_alighieri_64kb.mp3', '01 - Purgatorio, Primo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_01_alighieri_64kb.mp3" data-chapter-title="01 - Purgatorio, Primo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_01_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">02 - Purgatorio, Secondo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_02_alighieri_64kb.mp3', '02 - Purgatorio, Secondo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_02_alighieri_64kb.mp3" data-chapter-title="02 - Purgatorio, Secondo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_02_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">03 - Purgatorio, Terzo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_03_alighieri_64kb.mp3', '03 - Purgatorio, Terzo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_03_alighieri_64kb.mp3" data-chapter-title="03 - Purgatorio, Terzo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_03_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">04 - Purgatorio, Quarto Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_04_alighieri_64kb.mp3', '04 - Purgatorio, Quarto Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_04_alighieri_64kb.mp3" data-chapter-title="04 - Purgatorio, Quarto Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_04_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">05 - Purgatorio, Quinto Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_05_alighieri_64kb.mp3', '05 - Purgatorio, Quinto Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_05_alighieri_64kb.mp3" data-chapter-title="05 - Purgatorio, Quinto Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_05_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">06 - Purgatorio, Sesto Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_06_alighieri_64kb.mp3', '06 - Purgatorio, Sesto Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_06_alighieri_64kb.mp3" data-chapter-title="06 - Purgatorio, Sesto Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_06_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">07 - Purgatorio, Settimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_07_alighieri_64kb.mp3', '07 - Purgatorio, Settimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_07_alighieri_64kb.mp3" data-chapter-title="07 - Purgatorio, Settimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_07_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">08 - Purgatorio, Ottavo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_08_alighieri_64kb.mp3', '08 - Purgatorio, Ottavo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_08_alighieri_64kb.mp3" data-chapter-title="08 - Purgatorio, Ottavo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_08_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">09 - Purgatorio, Nono Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_09_alighieri_64kb.mp3', '09 - Purgatorio, Nono Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_09_alighieri_64kb.mp3" data-chapter-title="09 - Purgatorio, Nono Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_09_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">10 - Purgatorio, Decimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_10_alighieri_64kb.mp3', '10 - Purgatorio, Decimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_10_alighieri_64kb.mp3" data-chapter-title="10 - Purgatorio, Decimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_10_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">11 - Purgatorio, Undicesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_11_alighieri_64kb.mp3', '11 - Purgatorio, Undicesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_11_alighieri_64kb.mp3" data-chapter-title="11 - Purgatorio, Undicesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_11_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">12 - Purgatorio, Dodicesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_12_alighieri_64kb.mp3', '12 - Purgatorio, Dodicesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_12_alighieri_64kb.mp3" data-chapter-title="12 - Purgatorio, Dodicesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_12_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">13 - Purgatorio, Tredicesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_13_alighieri_64kb.mp3', '13 - Purgatorio, Tredicesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_13_alighieri_64kb.mp3" data-chapter-title="13 - Purgatorio, Tredicesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_13_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">14 - Purgatorio, Quattordicesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_14_alighieri_64kb.mp3', '14 - Purgatorio, Quattordicesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_14_alighieri_64kb.mp3" data-chapter-title="14 - Purgatorio, Quattordicesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_14_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">15 - Purgatorio, Quindicesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_15_alighieri_64kb.mp3', '15 - Purgatorio, Quindicesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_15_alighieri_64kb.mp3" data-chapter-title="15 - Purgatorio, Quindicesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_15_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">16 - Purgatorio, Sedicesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_16_alighieri_64kb.mp3', '16 - Purgatorio, Sedicesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_16_alighieri_64kb.mp3" data-chapter-title="16 - Purgatorio, Sedicesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_16_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">17 - Purgatorio, Diciassettesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_17_alighieri_64kb.mp3', '17 - Purgatorio, Diciassettesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_17_alighieri_64kb.mp3" data-chapter-title="17 - Purgatorio, Diciassettesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_17_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">18 - Purgatorio, Diciottesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_18_alighieri_64kb.mp3', '18 - Purgatorio, Diciottesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_18_alighieri_64kb.mp3" data-chapter-title="18 - Purgatorio, Diciottesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_18_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">19 - Purgatorio, Diciannovesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_19_alighieri_64kb.mp3', '19 - Purgatorio, Diciannovesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_19_alighieri_64kb.mp3" data-chapter-title="19 - Purgatorio, Diciannovesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_19_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">20 - Purgatorio, Ventesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_20_alighieri_64kb.mp3', '20 - Purgatorio, Ventesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_20_alighieri_64kb.mp3" data-chapter-title="20 - Purgatorio, Ventesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_20_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">21 - Purgatorio, Ventunesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_21_alighieri_64kb.mp3', '21 - Purgatorio, Ventunesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_21_alighieri_64kb.mp3" data-chapter-title="21 - Purgatorio, Ventunesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_21_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">22 - Purgatorio, Ventiduesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_22_alighieri_64kb.mp3', '22 - Purgatorio, Ventiduesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_22_alighieri_64kb.mp3" data-chapter-title="22 - Purgatorio, Ventiduesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_22_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">23 - Purgatorio, Ventitreesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_23_alighieri_64kb.mp3', '23 - Purgatorio, Ventitreesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_23_alighieri_64kb.mp3" data-chapter-title="23 - Purgatorio, Ventitreesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_23_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">24 - Purgatorio, Ventiquattresimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_24_alighieri_64kb.mp3', '24 - Purgatorio, Ventiquattresimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_24_alighieri_64kb.mp3" data-chapter-title="24 - Purgatorio, Ventiquattresimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_24_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">25 - Purgatorio, Venticinquesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_25_alighieri_64kb.mp3', '25 - Purgatorio, Venticinquesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_25_alighieri_64kb.mp3" data-chapter-title="25 - Purgatorio, Venticinquesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_25_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">26 - Purgatorio, Ventiseiesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_26_alighieri_64kb.mp3', '26 - Purgatorio, Ventiseiesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_26_alighieri_64kb.mp3" data-chapter-title="26 - Purgatorio, Ventiseiesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_26_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">27 - Purgatorio, Ventisettesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_27_alighieri_64kb.mp3', '27 - Purgatorio, Ventisettesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_27_alighieri_64kb.mp3" data-chapter-title="27 - Purgatorio, Ventisettesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_27_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">28 - Purgatorio, Ventottesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_28_alighieri_64kb.mp3', '28 - Purgatorio, Ventottesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_28_alighieri_64kb.mp3" data-chapter-title="28 - Purgatorio, Ventottesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_28_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">29 - Purgatorio, Ventinovesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_29_alighieri_64kb.mp3', '29 - Purgatorio, Ventinovesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_29_alighieri_64kb.mp3" data-chapter-title="29 - Purgatorio, Ventinovesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_29_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">30 - Purgatorio, Trentesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_30_alighieri_64kb.mp3', '30 - Purgatorio, Trentesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_30_alighieri_64kb.mp3" data-chapter-title="30 - Purgatorio, Trentesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_30_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">31 - Purgatorio, Trentunesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_31_alighieri_64kb.mp3', '31 - Purgatorio, Trentunesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_31_alighieri_64kb.mp3" data-chapter-title="31 - Purgatorio, Trentunesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_31_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">32 - Purgatorio, Trentaduesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_32_alighieri_64kb.mp3', '32 - Purgatorio, Trentaduesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_32_alighieri_64kb.mp3" data-chapter-title="32 - Purgatorio, Trentaduesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_32_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">33 - Purgatorio, Trentatreesimo Canto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_33_alighieri_64kb.mp3', '33 - Purgatorio, Trentatreesimo Canto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_33_alighieri_64kb.mp3" data-chapter-title="33 - Purgatorio, Trentatreesimo Canto">Ascolta</button>
                         <a href="https://archive.org/download/divinacommediailpurgatorio_2406_librivox/divinacommediailpurgatorio_33_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

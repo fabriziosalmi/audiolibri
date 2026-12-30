@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://liberliber.eu/mediateca/audiolibri/s/serao/cristina/mp3/001_serao_cristina_rm_copertina.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/serao/cristina/mp3/001_serao_cristina_rm_copertina.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/serao/cristina/mp3/001_serao_cristina_rm_copertina.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/serao/cristina/mp3/001_serao_cristina_rm_copertina.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">25 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/serao/cristina/mp3/002_serao_cristina_rm_capitolo01.mp3', 'Capitolo I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/serao/cristina/mp3/002_serao_cristina_rm_capitolo01.mp3" data-chapter-title="Capitolo I">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/serao/cristina/mp3/002_serao_cristina_rm_capitolo01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/serao/cristina/mp3/003_serao_cristina_rm_capitolo02.mp3', 'Capitolo II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/serao/cristina/mp3/003_serao_cristina_rm_capitolo02.mp3" data-chapter-title="Capitolo II">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/serao/cristina/mp3/003_serao_cristina_rm_capitolo02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/serao/cristina/mp3/004_serao_cristina_rm_capitolo03.mp3', 'Capitolo III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/serao/cristina/mp3/004_serao_cristina_rm_capitolo03.mp3" data-chapter-title="Capitolo III">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/serao/cristina/mp3/004_serao_cristina_rm_capitolo03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Sacrilegio. Parte I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/serao/cristina/mp3/005_serao_cristina_rm_capitolo04.mp3', 'Sacrilegio. Parte I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/serao/cristina/mp3/005_serao_cristina_rm_capitolo04.mp3" data-chapter-title="Sacrilegio. Parte I">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/serao/cristina/mp3/005_serao_cristina_rm_capitolo04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Sacrilegio. Parte II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/serao/cristina/mp3/006_serao_cristina_rm_capitolo05.mp3', 'Sacrilegio. Parte II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/serao/cristina/mp3/006_serao_cristina_rm_capitolo05.mp3" data-chapter-title="Sacrilegio. Parte II">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/s/serao/cristina/mp3/006_serao_cristina_rm_capitolo05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

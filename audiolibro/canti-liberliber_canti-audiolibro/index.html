@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/001_leopardi_canti_mb_cover.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/001_leopardi_canti_mb_cover.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/001_leopardi_canti_mb_cover.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/001_leopardi_canti_mb_cover.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">All&#x27;Italia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/002_leopardi_canti_mb.mp3', 'All&#x27;Italia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/002_leopardi_canti_mb.mp3" data-chapter-title="All&#x27;Italia">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/002_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Sopra il monumento di Dante che si preparava in Firenze</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/003_leopardi_canti_mb.mp3', 'Sopra il monumento di Dante che si preparava in Firenze')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/003_leopardi_canti_mb.mp3" data-chapter-title="Sopra il monumento di Dante che si preparava in Firenze">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/003_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Ad Angelo Mai quand&#x27;ebbe trovato i libri di Cicerone della Repubblica</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/004_leopardi_canti_mb.mp3', 'Ad Angelo Mai quand&#x27;ebbe trovato i libri di Cicerone della Repubblica')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/004_leopardi_canti_mb.mp3" data-chapter-title="Ad Angelo Mai quand&#x27;ebbe trovato i libri di Cicerone della Repubblica">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/004_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Nelle nozze della sorella Paolina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/005_leopardi_canti_mb.mp3', 'Nelle nozze della sorella Paolina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/005_leopardi_canti_mb.mp3" data-chapter-title="Nelle nozze della sorella Paolina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/005_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">A un vincitore nel pallone</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/006_leopardi_canti_mb.mp3', 'A un vincitore nel pallone')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/006_leopardi_canti_mb.mp3" data-chapter-title="A un vincitore nel pallone">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/006_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Bruto minore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/007_leopardi_canti_mb.mp3', 'Bruto minore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/007_leopardi_canti_mb.mp3" data-chapter-title="Bruto minore">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/007_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Alla Primavera o Delle favole antiche</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/008_leopardi_canti_mb.mp3', 'Alla Primavera o Delle favole antiche')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/008_leopardi_canti_mb.mp3" data-chapter-title="Alla Primavera o Delle favole antiche">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/008_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inno ai patriarchi o De&#x27; princípi del genere umano</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/009_leopardi_canti_mb.mp3', 'Inno ai patriarchi o De&#x27; princípi del genere umano')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/009_leopardi_canti_mb.mp3" data-chapter-title="Inno ai patriarchi o De&#x27; princípi del genere umano">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/009_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Ultimo canto di Saffo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/010_leopardi_canti_mb.mp3', 'Ultimo canto di Saffo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/010_leopardi_canti_mb.mp3" data-chapter-title="Ultimo canto di Saffo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/010_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il primo amore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/011_leopardi_canti_mb.mp3', 'Il primo amore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/011_leopardi_canti_mb.mp3" data-chapter-title="Il primo amore">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/011_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il passero solitario</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/012_leopardi_canti_mb.mp3', 'Il passero solitario')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/012_leopardi_canti_mb.mp3" data-chapter-title="Il passero solitario">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/012_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">L&#x27;infinito</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/013_leopardi_canti_mb.mp3', 'L&#x27;infinito')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/013_leopardi_canti_mb.mp3" data-chapter-title="L&#x27;infinito">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/013_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La sera del dì di festa</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/014_leopardi_canti_mb.mp3', 'La sera del dì di festa')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/014_leopardi_canti_mb.mp3" data-chapter-title="La sera del dì di festa">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/014_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Alla luna</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/015_leopardi_canti_mb.mp3', 'Alla luna')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/015_leopardi_canti_mb.mp3" data-chapter-title="Alla luna">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/015_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il sogno</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/016_leopardi_canti_mb.mp3', 'Il sogno')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/016_leopardi_canti_mb.mp3" data-chapter-title="Il sogno">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/016_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La vita solitaria</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/017_leopardi_canti_mb.mp3', 'La vita solitaria')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/017_leopardi_canti_mb.mp3" data-chapter-title="La vita solitaria">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/017_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Consalvo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/018_leopardi_canti_mb.mp3', 'Consalvo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/018_leopardi_canti_mb.mp3" data-chapter-title="Consalvo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/018_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Alla sua donna</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/019_leopardi_canti_mb.mp3', 'Alla sua donna')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/019_leopardi_canti_mb.mp3" data-chapter-title="Alla sua donna">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/019_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Al Conte Pepoli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/020_leopardi_canti_mb.mp3', 'Al Conte Pepoli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/020_leopardi_canti_mb.mp3" data-chapter-title="Al Conte Pepoli">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/020_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il Risorgimento</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/021_leopardi_canti_mb.mp3', 'Il Risorgimento')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/021_leopardi_canti_mb.mp3" data-chapter-title="Il Risorgimento">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/021_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">A Silvia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/022_leopardi_canti_mb.mp3', 'A Silvia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/022_leopardi_canti_mb.mp3" data-chapter-title="A Silvia">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/022_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Le ricordanze</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/023_leopardi_canti_mb.mp3', 'Le ricordanze')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/023_leopardi_canti_mb.mp3" data-chapter-title="Le ricordanze">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/023_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Canto notturno di un pastore errante dell&#x27;Asia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/024_leopardi_canti_mb.mp3', 'Canto notturno di un pastore errante dell&#x27;Asia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/024_leopardi_canti_mb.mp3" data-chapter-title="Canto notturno di un pastore errante dell&#x27;Asia">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/024_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La quiete dopo la tempesta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/025_leopardi_canti_mb.mp3', 'La quiete dopo la tempesta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/025_leopardi_canti_mb.mp3" data-chapter-title="La quiete dopo la tempesta">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/025_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il sabato del villaggio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/026_leopardi_canti_mb.mp3', 'Il sabato del villaggio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/026_leopardi_canti_mb.mp3" data-chapter-title="Il sabato del villaggio">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/026_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il pensiero dominante</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/027_leopardi_canti_mb.mp3', 'Il pensiero dominante')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/027_leopardi_canti_mb.mp3" data-chapter-title="Il pensiero dominante">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/027_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Amore e Morte</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/028_leopardi_canti_mb.mp3', 'Amore e Morte')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/028_leopardi_canti_mb.mp3" data-chapter-title="Amore e Morte">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/028_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">A sè stesso</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/029_leopardi_canti_mb.mp3', 'A sè stesso')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/029_leopardi_canti_mb.mp3" data-chapter-title="A sè stesso">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/029_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Aspasia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/030_leopardi_canti_mb.mp3', 'Aspasia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/030_leopardi_canti_mb.mp3" data-chapter-title="Aspasia">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/030_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Sopra un bassorilievo antico sepolcrale</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/031_leopardi_canti_mb.mp3', 'Sopra un bassorilievo antico sepolcrale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/031_leopardi_canti_mb.mp3" data-chapter-title="Sopra un bassorilievo antico sepolcrale">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/031_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Sopra il ritratto di una bella donna scolpito nel monumento sepolcrale della medesima</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/032_leopardi_canti_mb.mp3', 'Sopra il ritratto di una bella donna scolpito nel monumento sepolcrale della medesima')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/032_leopardi_canti_mb.mp3" data-chapter-title="Sopra il ritratto di una bella donna scolpito nel monumento sepolcrale della medesima">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/032_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Palinodia al Marchese Gino Capponi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/033_leopardi_canti_mb.mp3', 'Palinodia al Marchese Gino Capponi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/033_leopardi_canti_mb.mp3" data-chapter-title="Palinodia al Marchese Gino Capponi">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/033_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -499,7 +485,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il tramonto della luna</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/034_leopardi_canti_mb.mp3', 'Il tramonto della luna')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/034_leopardi_canti_mb.mp3" data-chapter-title="Il tramonto della luna">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/034_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -508,7 +494,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La ginestra o il fiore del deserto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/035_leopardi_canti_mb.mp3', 'La ginestra o il fiore del deserto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/035_leopardi_canti_mb.mp3" data-chapter-title="La ginestra o il fiore del deserto">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/035_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -517,7 +503,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Imitazione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/036_leopardi_canti_mb.mp3', 'Imitazione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/036_leopardi_canti_mb.mp3" data-chapter-title="Imitazione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/036_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -526,7 +512,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Scherzo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/037_leopardi_canti_mb.mp3', 'Scherzo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/037_leopardi_canti_mb.mp3" data-chapter-title="Scherzo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/037_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -535,7 +521,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Frammento</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/038_leopardi_canti_mb.mp3', 'Frammento')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/038_leopardi_canti_mb.mp3" data-chapter-title="Frammento">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/038_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -544,7 +530,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Frammento</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/039_leopardi_canti_mb.mp3', 'Frammento')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/039_leopardi_canti_mb.mp3" data-chapter-title="Frammento">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/039_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -553,7 +539,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Frammento</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/040_leopardi_canti_mb.mp3', 'Frammento')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/040_leopardi_canti_mb.mp3" data-chapter-title="Frammento">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/040_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -562,7 +548,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Frammento dal greco di Simonide</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/041_leopardi_canti_mb.mp3', 'Frammento dal greco di Simonide')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/041_leopardi_canti_mb.mp3" data-chapter-title="Frammento dal greco di Simonide">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/041_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -571,7 +557,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Frammento dello stesso</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/042_leopardi_canti_mb.mp3', 'Frammento dello stesso')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/042_leopardi_canti_mb.mp3" data-chapter-title="Frammento dello stesso">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/l/leopardi/canti/mp3/042_leopardi_canti_mb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

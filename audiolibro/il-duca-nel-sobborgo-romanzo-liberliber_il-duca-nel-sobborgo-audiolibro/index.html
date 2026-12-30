@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/001_wallace_duca_sobborgo_zc.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/001_wallace_duca_sobborgo_zc.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/001_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/001_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Apologia dello scrittore / Parte prima, il duca arriva, I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/002_wallace_duca_sobborgo_zc.mp3', 'Apologia dello scrittore / Parte prima, il duca arriva, I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/002_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Apologia dello scrittore / Parte prima, il duca arriva, I">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/002_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima, il duca arriva, II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/003_wallace_duca_sobborgo_zc.mp3', 'Parte prima, il duca arriva, II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/003_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte prima, il duca arriva, II">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/003_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima, il duca arriva, III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/004_wallace_duca_sobborgo_zc.mp3', 'Parte prima, il duca arriva, III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/004_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte prima, il duca arriva, III">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/004_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima, il duca arriva, IV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/005_wallace_duca_sobborgo_zc.mp3', 'Parte prima, il duca arriva, IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/005_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte prima, il duca arriva, IV">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/005_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima, il duca arriva, V</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/006_wallace_duca_sobborgo_zc.mp3', 'Parte prima, il duca arriva, V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/006_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte prima, il duca arriva, V">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/006_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima, il duca arriva, VI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/007_wallace_duca_sobborgo_zc.mp3', 'Parte prima, il duca arriva, VI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/007_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte prima, il duca arriva, VI">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/007_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima, il duca arriva, VII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/008_wallace_duca_sobborgo_zc.mp3', 'Parte prima, il duca arriva, VII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/008_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte prima, il duca arriva, VII">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/008_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima, il duca arriva, VIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/009_wallace_duca_sobborgo_zc.mp3', 'Parte prima, il duca arriva, VIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/009_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte prima, il duca arriva, VIII">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/009_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda, il duca parte, I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/010_wallace_duca_sobborgo_zc.mp3', 'Parte seconda, il duca parte, I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/010_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte seconda, il duca parte, I">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/010_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda, il duca parte, II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/011_wallace_duca_sobborgo_zc.mp3', 'Parte seconda, il duca parte, II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/011_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte seconda, il duca parte, II">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/011_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda, il duca parte, III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/012_wallace_duca_sobborgo_zc.mp3', 'Parte seconda, il duca parte, III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/012_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte seconda, il duca parte, III">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/012_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda, il duca parte, IV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/013_wallace_duca_sobborgo_zc.mp3', 'Parte seconda, il duca parte, IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/013_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte seconda, il duca parte, IV">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/013_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda, il duca parte, V</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/014_wallace_duca_sobborgo_zc.mp3', 'Parte seconda, il duca parte, V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/014_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte seconda, il duca parte, V">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/014_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda, il duca parte, VI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/015_wallace_duca_sobborgo_zc.mp3', 'Parte seconda, il duca parte, VI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/015_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte seconda, il duca parte, VI">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/015_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda, il duca parte, VII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/016_wallace_duca_sobborgo_zc.mp3', 'Parte seconda, il duca parte, VII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/016_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte seconda, il duca parte, VII">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/016_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda, il duca parte, VIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/017_wallace_duca_sobborgo_zc.mp3', 'Parte seconda, il duca parte, VIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/017_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte seconda, il duca parte, VIII">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/017_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda, il duca parte, IX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/018_wallace_duca_sobborgo_zc.mp3', 'Parte seconda, il duca parte, IX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/018_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte seconda, il duca parte, IX">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/018_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda, il duca parte, X</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/019_wallace_duca_sobborgo_zc.mp3', 'Parte seconda, il duca parte, X')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/019_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte seconda, il duca parte, X">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/019_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda, il duca parte, XI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/020_wallace_duca_sobborgo_zc.mp3', 'Parte seconda, il duca parte, XI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/020_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte seconda, il duca parte, XI">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/020_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda, il duca parte, XII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/021_wallace_duca_sobborgo_zc.mp3', 'Parte seconda, il duca parte, XII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/021_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte seconda, il duca parte, XII">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/021_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza, il duca ritorna, I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/022_wallace_duca_sobborgo_zc.mp3', 'Parte terza, il duca ritorna, I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/022_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte terza, il duca ritorna, I">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/022_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza, il duca ritorna, II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/023_wallace_duca_sobborgo_zc.mp3', 'Parte terza, il duca ritorna, II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/023_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte terza, il duca ritorna, II">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/023_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza, il duca ritorna, III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/024_wallace_duca_sobborgo_zc.mp3', 'Parte terza, il duca ritorna, III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/024_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte terza, il duca ritorna, III">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/024_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza, il duca ritorna, IV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/025_wallace_duca_sobborgo_zc.mp3', 'Parte terza, il duca ritorna, IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/025_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte terza, il duca ritorna, IV">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/025_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza, il duca ritorna, V</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/026_wallace_duca_sobborgo_zc.mp3', 'Parte terza, il duca ritorna, V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/026_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte terza, il duca ritorna, V">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/026_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza, il duca ritorna, VI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/027_wallace_duca_sobborgo_zc.mp3', 'Parte terza, il duca ritorna, VI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/027_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte terza, il duca ritorna, VI">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/027_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza, il duca ritorna, VII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/028_wallace_duca_sobborgo_zc.mp3', 'Parte terza, il duca ritorna, VII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/028_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte terza, il duca ritorna, VII">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/028_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza, il duca ritorna, VIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/029_wallace_duca_sobborgo_zc.mp3', 'Parte terza, il duca ritorna, VIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/029_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte terza, il duca ritorna, VIII">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/029_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza, il duca ritorna, IX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/030_wallace_duca_sobborgo_zc.mp3', 'Parte terza, il duca ritorna, IX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/030_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte terza, il duca ritorna, IX">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/030_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza, il duca ritorna, X</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/031_wallace_duca_sobborgo_zc.mp3', 'Parte terza, il duca ritorna, X')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/031_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte terza, il duca ritorna, X">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/031_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte quarta, il duca rimane, I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/032_wallace_duca_sobborgo_zc.mp3', 'Parte quarta, il duca rimane, I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/032_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte quarta, il duca rimane, I">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/032_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte quarta, il duca rimane, II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/033_wallace_duca_sobborgo_zc.mp3', 'Parte quarta, il duca rimane, II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/033_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte quarta, il duca rimane, II">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/033_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -499,7 +485,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte quarta, il duca rimane, III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/034_wallace_duca_sobborgo_zc.mp3', 'Parte quarta, il duca rimane, III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/034_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte quarta, il duca rimane, III">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/034_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -508,7 +494,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte quarta, il duca rimane, IV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/035_wallace_duca_sobborgo_zc.mp3', 'Parte quarta, il duca rimane, IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/035_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte quarta, il duca rimane, IV">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/035_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -517,7 +503,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte quarta, il duca rimane, V</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/036_wallace_duca_sobborgo_zc.mp3', 'Parte quarta, il duca rimane, V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/036_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte quarta, il duca rimane, V">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/036_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -526,7 +512,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte quarta, il duca rimane, VI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/037_wallace_duca_sobborgo_zc.mp3', 'Parte quarta, il duca rimane, VI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/037_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte quarta, il duca rimane, VI">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/037_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -535,7 +521,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte quarta, il duca rimane, VII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/038_wallace_duca_sobborgo_zc.mp3', 'Parte quarta, il duca rimane, VII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/038_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte quarta, il duca rimane, VII">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/038_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -544,7 +530,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte quinta, le avventure del duca, I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/039_wallace_duca_sobborgo_zc.mp3', 'Parte quinta, le avventure del duca, I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/039_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte quinta, le avventure del duca, I">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/039_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -553,7 +539,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte quinta, le avventure del duca, II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/040_wallace_duca_sobborgo_zc.mp3', 'Parte quinta, le avventure del duca, II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/040_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte quinta, le avventure del duca, II">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/040_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -562,7 +548,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte quinta, le avventure del duca, III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/041_wallace_duca_sobborgo_zc.mp3', 'Parte quinta, le avventure del duca, III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/041_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte quinta, le avventure del duca, III">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/041_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -571,7 +557,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte quinta, le avventure del duca, IV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/042_wallace_duca_sobborgo_zc.mp3', 'Parte quinta, le avventure del duca, IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/042_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte quinta, le avventure del duca, IV">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/042_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -580,7 +566,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte quinta, le avventure del duca, V</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/043_wallace_duca_sobborgo_zc.mp3', 'Parte quinta, le avventure del duca, V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/043_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte quinta, le avventure del duca, V">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/043_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -589,7 +575,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte quinta, le avventure del duca, VI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/044_wallace_duca_sobborgo_zc.mp3', 'Parte quinta, le avventure del duca, VI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/044_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte quinta, le avventure del duca, VI">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/044_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -598,7 +584,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte quinta, le avventure del duca, VII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/045_wallace_duca_sobborgo_zc.mp3', 'Parte quinta, le avventure del duca, VII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/045_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte quinta, le avventure del duca, VII">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/045_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -607,7 +593,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte quinta, le avventure del duca, VIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/046_wallace_duca_sobborgo_zc.mp3', 'Parte quinta, le avventure del duca, VIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/046_wallace_duca_sobborgo_zc.mp3" data-chapter-title="Parte quinta, le avventure del duca, VIII">Ascolta</button>
                         <a href="https://liberliber.eu/mediateca/audiolibri/w/wallace_edgar/il_duca_nel_sobborgo/mp3/046_wallace_duca_sobborgo_zc.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

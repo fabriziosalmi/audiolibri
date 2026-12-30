@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://archive.org/download/myricae_sb_librivox1/myricae_01_pascoli_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">01 - Il giorno dei morti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_01_pascoli_64kb.mp3', '01 - Il giorno dei morti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_01_pascoli_64kb.mp3" data-chapter-title="01 - Il giorno dei morti">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_01_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">02 - Dall&#x27;alba al tramonto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_02_pascoli_64kb.mp3', '02 - Dall&#x27;alba al tramonto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_02_pascoli_64kb.mp3" data-chapter-title="02 - Dall&#x27;alba al tramonto">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_02_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">03 - Ricordi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_03_pascoli_64kb.mp3', '03 - Ricordi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_03_pascoli_64kb.mp3" data-chapter-title="03 - Ricordi">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_03_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">04 - Pensieri</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_04_pascoli_64kb.mp3', '04 - Pensieri')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_04_pascoli_64kb.mp3" data-chapter-title="04 - Pensieri">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_04_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">05 - Creature</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_05_pascoli_64kb.mp3', '05 - Creature')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_05_pascoli_64kb.mp3" data-chapter-title="05 - Creature">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_05_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">06 - La civetta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_06_pascoli_64kb.mp3', '06 - La civetta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_06_pascoli_64kb.mp3" data-chapter-title="06 - La civetta">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_06_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">07 - Le pene del poeta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_07_pascoli_64kb.mp3', '07 - Le pene del poeta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_07_pascoli_64kb.mp3" data-chapter-title="07 - Le pene del poeta">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_07_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">08 - L&#x27;ultima passeggiata</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_08_pascoli_64kb.mp3', '08 - L&#x27;ultima passeggiata')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_08_pascoli_64kb.mp3" data-chapter-title="08 - L&#x27;ultima passeggiata">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_08_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">09 - Dialogo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_09_pascoli_64kb.mp3', '09 - Dialogo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_09_pascoli_64kb.mp3" data-chapter-title="09 - Dialogo">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_09_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">10 - Nozze</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_10_pascoli_64kb.mp3', '10 - Nozze')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_10_pascoli_64kb.mp3" data-chapter-title="10 - Nozze">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_10_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">11 - Le gioie del poeta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_11_pascoli_64kb.mp3', '11 - Le gioie del poeta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_11_pascoli_64kb.mp3" data-chapter-title="11 - Le gioie del poeta">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_11_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">12 - Finestra illuminata</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_12_pascoli_64kb.mp3', '12 - Finestra illuminata')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_12_pascoli_64kb.mp3" data-chapter-title="12 - Finestra illuminata">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_12_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">13 - Solitudine</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_13_pascoli_64kb.mp3', '13 - Solitudine')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_13_pascoli_64kb.mp3" data-chapter-title="13 - Solitudine">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_13_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">14 - Campane a sera</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_14_pascoli_64kb.mp3', '14 - Campane a sera')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_14_pascoli_64kb.mp3" data-chapter-title="14 - Campane a sera">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_14_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">15 - Elegie</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_15_pascoli_64kb.mp3', '15 - Elegie')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_15_pascoli_64kb.mp3" data-chapter-title="15 - Elegie">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_15_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">16 - Ida e Maria</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_16_pascoli_64kb.mp3', '16 - Ida e Maria')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_16_pascoli_64kb.mp3" data-chapter-title="16 - Ida e Maria">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_16_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">17 - In campagna</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_17_pascoli_64kb.mp3', '17 - In campagna')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_17_pascoli_64kb.mp3" data-chapter-title="17 - In campagna">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_17_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">18 - Primavera</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_18_pascoli_64kb.mp3', '18 - Primavera')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_18_pascoli_64kb.mp3" data-chapter-title="18 - Primavera">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_18_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">19 - Germoglio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_19_pascoli_64kb.mp3', '19 - Germoglio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_19_pascoli_64kb.mp3" data-chapter-title="19 - Germoglio">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_19_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">20 - Docezze</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_20_pascoli_64kb.mp3', '20 - Docezze')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_20_pascoli_64kb.mp3" data-chapter-title="20 - Docezze">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_20_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">21 - Tristezze</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_21_pascoli_64kb.mp3', '21 - Tristezze')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_21_pascoli_64kb.mp3" data-chapter-title="21 - Tristezze">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_21_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">22 - Il bacio del morto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_22_pascoli_64kb.mp3', '22 - Il bacio del morto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_22_pascoli_64kb.mp3" data-chapter-title="22 - Il bacio del morto">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_22_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">23 - La notte dei morti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_23_pascoli_64kb.mp3', '23 - La notte dei morti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_23_pascoli_64kb.mp3" data-chapter-title="23 - La notte dei morti">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_23_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">24 - I due cugini</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_24_pascoli_64kb.mp3', '24 - I due cugini')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_24_pascoli_64kb.mp3" data-chapter-title="24 - I due cugini">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_24_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">25 - Placido</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_25_pascoli_64kb.mp3', '25 - Placido')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_25_pascoli_64kb.mp3" data-chapter-title="25 - Placido">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_25_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">26 - Tramonti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_26_pascoli_64kb.mp3', '26 - Tramonti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_26_pascoli_64kb.mp3" data-chapter-title="26 - Tramonti">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_26_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">27 - Il cuore del cipresso</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_27_pascoli_64kb.mp3', '27 - Il cuore del cipresso')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_27_pascoli_64kb.mp3" data-chapter-title="27 - Il cuore del cipresso">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_27_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">28 - Alberi e fiori</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_28_pascoli_64kb.mp3', '28 - Alberi e fiori')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_28_pascoli_64kb.mp3" data-chapter-title="28 - Alberi e fiori">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_28_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">29 - Colloquio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_29_pascoli_64kb.mp3', '29 - Colloquio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_29_pascoli_64kb.mp3" data-chapter-title="29 - Colloquio">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_29_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">30 - In cammino</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_30_pascoli_64kb.mp3', '30 - In cammino')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_30_pascoli_64kb.mp3" data-chapter-title="30 - In cammino">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_30_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">31 - Ultimo sogno</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/myricae_sb_librivox1/myricae_31_pascoli_64kb.mp3', '31 - Ultimo sogno')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/myricae_sb_librivox1/myricae_31_pascoli_64kb.mp3" data-chapter-title="31 - Ultimo sogno">Ascolta</button>
                         <a href="https://archive.org/download/myricae_sb_librivox1/myricae_31_pascoli_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

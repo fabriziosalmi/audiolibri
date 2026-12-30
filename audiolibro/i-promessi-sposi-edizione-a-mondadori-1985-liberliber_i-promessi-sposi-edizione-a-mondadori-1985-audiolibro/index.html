@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/001_manzoni_i_promes_sil_coper.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/001_manzoni_i_promes_sil_coper.mp3', 'I Promessi Sposi: Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/001_manzoni_i_promes_sil_coper.mp3" data-chapter-title="I Promessi Sposi: Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/001_manzoni_i_promes_sil_coper.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: Introduzione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/002_manzoni_i_promes_sil_intro.mp3', 'I Promessi Sposi: Introduzione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/002_manzoni_i_promes_sil_intro.mp3" data-chapter-title="I Promessi Sposi: Introduzione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/002_manzoni_i_promes_sil_intro.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I promessi Sposi: capitolo 01</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">43 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/003_manzoni_i_promes_sil_cap01.mp3', 'I promessi Sposi: capitolo 01')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/003_manzoni_i_promes_sil_cap01.mp3" data-chapter-title="I promessi Sposi: capitolo 01">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/003_manzoni_i_promes_sil_cap01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 02</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">28 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/004_manzoni_i_promes_sil_cap02.mp3', 'I Promessi Sposi: capitolo 02')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/004_manzoni_i_promes_sil_cap02.mp3" data-chapter-title="I Promessi Sposi: capitolo 02">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/004_manzoni_i_promes_sil_cap02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 03</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">36 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/005_manzoni_i_promes_sil_cap03.mp3', 'I Promessi Sposi: capitolo 03')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/005_manzoni_i_promes_sil_cap03.mp3" data-chapter-title="I Promessi Sposi: capitolo 03">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/005_manzoni_i_promes_sil_cap03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 04</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">36 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/006_manzoni_i_promes_sil_cap04.mp3', 'I Promessi Sposi: capitolo 04')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/006_manzoni_i_promes_sil_cap04.mp3" data-chapter-title="I Promessi Sposi: capitolo 04">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/006_manzoni_i_promes_sil_cap04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 05</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">35 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/007_manzoni_i_promes_sil_cap05.mp3', 'I Promessi Sposi: capitolo 05')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/007_manzoni_i_promes_sil_cap05.mp3" data-chapter-title="I Promessi Sposi: capitolo 05">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/007_manzoni_i_promes_sil_cap05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 06</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">33 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/008_manzoni_i_promes_sil_cap06.mp3', 'I Promessi Sposi: capitolo 06')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/008_manzoni_i_promes_sil_cap06.mp3" data-chapter-title="I Promessi Sposi: capitolo 06">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/008_manzoni_i_promes_sil_cap06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 07</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">43 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/009_manzoni_i_promes_sil_cap07.mp3', 'I Promessi Sposi: capitolo 07')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/009_manzoni_i_promes_sil_cap07.mp3" data-chapter-title="I Promessi Sposi: capitolo 07">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/009_manzoni_i_promes_sil_cap07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 08</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">51 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/010_manzoni_i_promes_sil_cap08.mp3', 'I Promessi Sposi: capitolo 08')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/010_manzoni_i_promes_sil_cap08.mp3" data-chapter-title="I Promessi Sposi: capitolo 08">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/010_manzoni_i_promes_sil_cap08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 09</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">49 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/011_manzoni_i_promes_sil_cap09.mp3', 'I Promessi Sposi: capitolo 09')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/011_manzoni_i_promes_sil_cap09.mp3" data-chapter-title="I Promessi Sposi: capitolo 09">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/011_manzoni_i_promes_sil_cap09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 10</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">53 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/012_manzoni_i_promes_sil_cap10.mp3', 'I Promessi Sposi: capitolo 10')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/012_manzoni_i_promes_sil_cap10.mp3" data-chapter-title="I Promessi Sposi: capitolo 10">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/012_manzoni_i_promes_sil_cap10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 11</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">45 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/013_manzoni_i_promes_sil_cap11.mp3', 'I Promessi Sposi: capitolo 11')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/013_manzoni_i_promes_sil_cap11.mp3" data-chapter-title="I Promessi Sposi: capitolo 11">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/013_manzoni_i_promes_sil_cap11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 12</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">32 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/014_manzoni_i_promes_sil_cap12.mp3', 'I Promessi Sposi: capitolo 12')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/014_manzoni_i_promes_sil_cap12.mp3" data-chapter-title="I Promessi Sposi: capitolo 12">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/014_manzoni_i_promes_sil_cap12.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 13</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">35 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/015_manzoni_i_promes_sil_cap13.mp3', 'I Promessi Sposi: capitolo 13')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/015_manzoni_i_promes_sil_cap13.mp3" data-chapter-title="I Promessi Sposi: capitolo 13">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/015_manzoni_i_promes_sil_cap13.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 14</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">35 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/016_manzoni_i_promes_sil_cap14.mp3', 'I Promessi Sposi: capitolo 14')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/016_manzoni_i_promes_sil_cap14.mp3" data-chapter-title="I Promessi Sposi: capitolo 14">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/016_manzoni_i_promes_sil_cap14.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 15</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">36 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/017_manzoni_i_promes_sil_cap15.mp3', 'I Promessi Sposi: capitolo 15')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/017_manzoni_i_promes_sil_cap15.mp3" data-chapter-title="I Promessi Sposi: capitolo 15">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/017_manzoni_i_promes_sil_cap15.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 16</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">33 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/018_manzoni_i_promes_sil_cap16.mp3', 'I Promessi Sposi: capitolo 16')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/018_manzoni_i_promes_sil_cap16.mp3" data-chapter-title="I Promessi Sposi: capitolo 16">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/018_manzoni_i_promes_sil_cap16.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 17</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">36 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/019_manzoni_i_promes_sil_cap17.mp3', 'I Promessi Sposi: capitolo 17')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/019_manzoni_i_promes_sil_cap17.mp3" data-chapter-title="I Promessi Sposi: capitolo 17">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/019_manzoni_i_promes_sil_cap17.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 18</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">34 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/020_manzoni_i_promes_sil_cap18.mp3', 'I Promessi Sposi: capitolo 18')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/020_manzoni_i_promes_sil_cap18.mp3" data-chapter-title="I Promessi Sposi: capitolo 18">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/020_manzoni_i_promes_sil_cap18.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 19</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">36 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/021_manzoni_i_promes_sil_cap19.mp3', 'I Promessi Sposi: capitolo 19')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/021_manzoni_i_promes_sil_cap19.mp3" data-chapter-title="I Promessi Sposi: capitolo 19">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/021_manzoni_i_promes_sil_cap19.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 20</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">33 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/022_manzoni_i_promes_sil_cap20.mp3', 'I Promessi Sposi: capitolo 20')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/022_manzoni_i_promes_sil_cap20.mp3" data-chapter-title="I Promessi Sposi: capitolo 20">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/022_manzoni_i_promes_sil_cap20.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 21</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">37 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/023_manzoni_i_promes_sil_cap21.mp3', 'I Promessi Sposi: capitolo 21')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/023_manzoni_i_promes_sil_cap21.mp3" data-chapter-title="I Promessi Sposi: capitolo 21">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/023_manzoni_i_promes_sil_cap21.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 22</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">29 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/024_manzoni_i_promes_sil_cap22.mp3', 'I Promessi Sposi: capitolo 22')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/024_manzoni_i_promes_sil_cap22.mp3" data-chapter-title="I Promessi Sposi: capitolo 22">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/024_manzoni_i_promes_sil_cap22.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 23</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">43 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/025_manzoni_i_promes_sil_cap23.mp3', 'I Promessi Sposi: capitolo 23')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/025_manzoni_i_promes_sil_cap23.mp3" data-chapter-title="I Promessi Sposi: capitolo 23">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/025_manzoni_i_promes_sil_cap23.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 24</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">57 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/026_manzoni_i_promes_sil_cap24.mp3', 'I Promessi Sposi: capitolo 24')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/026_manzoni_i_promes_sil_cap24.mp3" data-chapter-title="I Promessi Sposi: capitolo 24">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/026_manzoni_i_promes_sil_cap24.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 25</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">31 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/027_manzoni_i_promes_sil_cap25.mp3', 'I Promessi Sposi: capitolo 25')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/027_manzoni_i_promes_sil_cap25.mp3" data-chapter-title="I Promessi Sposi: capitolo 25">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/027_manzoni_i_promes_sil_cap25.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 26</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">34 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/028_manzoni_i_promes_sil_cap26.mp3', 'I Promessi Sposi: capitolo 26')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/028_manzoni_i_promes_sil_cap26.mp3" data-chapter-title="I Promessi Sposi: capitolo 26">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/028_manzoni_i_promes_sil_cap26.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 27</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">34 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/029_manzoni_i_promes_sil_cap27.mp3', 'I Promessi Sposi: capitolo 27')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/029_manzoni_i_promes_sil_cap27.mp3" data-chapter-title="I Promessi Sposi: capitolo 27">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/029_manzoni_i_promes_sil_cap27.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 28</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">48 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/030_manzoni_i_promes_sil_cap28.mp3', 'I Promessi Sposi: capitolo 28')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/030_manzoni_i_promes_sil_cap28.mp3" data-chapter-title="I Promessi Sposi: capitolo 28">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/030_manzoni_i_promes_sil_cap28.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 29</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">31 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/031_manzoni_i_promes_sil_cap29.mp3', 'I Promessi Sposi: capitolo 29')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/031_manzoni_i_promes_sil_cap29.mp3" data-chapter-title="I Promessi Sposi: capitolo 29">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/031_manzoni_i_promes_sil_cap29.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 30</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">26 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/032_manzoni_i_promes_sil_cap30.mp3', 'I Promessi Sposi: capitolo 30')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/032_manzoni_i_promes_sil_cap30.mp3" data-chapter-title="I Promessi Sposi: capitolo 30">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/032_manzoni_i_promes_sil_cap30.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 31</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">40 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/033_manzoni_i_promes_sil_cap31.mp3', 'I Promessi Sposi: capitolo 31')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/033_manzoni_i_promes_sil_cap31.mp3" data-chapter-title="I Promessi Sposi: capitolo 31">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/033_manzoni_i_promes_sil_cap31.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -499,7 +485,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 32</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">42 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/034_manzoni_i_promes_sil_cap32.mp3', 'I Promessi Sposi: capitolo 32')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/034_manzoni_i_promes_sil_cap32.mp3" data-chapter-title="I Promessi Sposi: capitolo 32">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/034_manzoni_i_promes_sil_cap32.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -508,7 +494,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 33</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">44 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/035_manzoni_i_promes_sil_cap33.mp3', 'I Promessi Sposi: capitolo 33')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/035_manzoni_i_promes_sil_cap33.mp3" data-chapter-title="I Promessi Sposi: capitolo 33">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/035_manzoni_i_promes_sil_cap33.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -517,7 +503,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 34</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">46 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/036_manzoni_i_promes_sil_cap34.mp3', 'I Promessi Sposi: capitolo 34')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/036_manzoni_i_promes_sil_cap34.mp3" data-chapter-title="I Promessi Sposi: capitolo 34">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/036_manzoni_i_promes_sil_cap34.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -526,7 +512,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 35</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">29 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/037_manzoni_i_promes_sil_cap35.mp3', 'I Promessi Sposi: capitolo 35')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/037_manzoni_i_promes_sil_cap35.mp3" data-chapter-title="I Promessi Sposi: capitolo 35">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/037_manzoni_i_promes_sil_cap35.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -535,7 +521,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 36</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">41 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/038_manzoni_i_promes_sil_cap36.mp3', 'I Promessi Sposi: capitolo 36')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/038_manzoni_i_promes_sil_cap36.mp3" data-chapter-title="I Promessi Sposi: capitolo 36">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/038_manzoni_i_promes_sil_cap36.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -544,7 +530,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 37</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">29 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/039_manzoni_i_promes_sil_cap37.mp3', 'I Promessi Sposi: capitolo 37')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/039_manzoni_i_promes_sil_cap37.mp3" data-chapter-title="I Promessi Sposi: capitolo 37">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/039_manzoni_i_promes_sil_cap37.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -553,7 +539,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I Promessi Sposi: capitolo 38</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">38 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/040_manzoni_i_promes_sil_cap38.mp3', 'I Promessi Sposi: capitolo 38')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/040_manzoni_i_promes_sil_cap38.mp3" data-chapter-title="I Promessi Sposi: capitolo 38">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/i_promessi_sposi/mp3/040_manzoni_i_promes_sil_cap38.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

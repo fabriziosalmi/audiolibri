@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/001_paolieri_novelle_sil.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/001_paolieri_novelle_sil.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/001_paolieri_novelle_sil.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/001_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La villa degli spiriti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">37 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/002_paolieri_novelle_sil.mp3', 'La villa degli spiriti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/002_paolieri_novelle_sil.mp3" data-chapter-title="La villa degli spiriti">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/002_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I forzaioli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/003_paolieri_novelle_sil.mp3', 'I forzaioli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/003_paolieri_novelle_sil.mp3" data-chapter-title="I forzaioli">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/003_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il rimedio pei topi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/004_paolieri_novelle_sil.mp3', 'Il rimedio pei topi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/004_paolieri_novelle_sil.mp3" data-chapter-title="Il rimedio pei topi">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/004_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il fico</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/005_paolieri_novelle_sil.mp3', 'Il fico')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/005_paolieri_novelle_sil.mp3" data-chapter-title="Il fico">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/005_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Giannaccio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/006_paolieri_novelle_sil.mp3', 'Giannaccio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/006_paolieri_novelle_sil.mp3" data-chapter-title="Giannaccio">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/006_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il brigante malato</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/007_paolieri_novelle_sil.mp3', 'Il brigante malato')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/007_paolieri_novelle_sil.mp3" data-chapter-title="Il brigante malato">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/007_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">L&#x27;aquila</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/008_paolieri_novelle_sil.mp3', 'L&#x27;aquila')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/008_paolieri_novelle_sil.mp3" data-chapter-title="L&#x27;aquila">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/008_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Stellino</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/009_paolieri_novelle_sil.mp3', 'Stellino')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/009_paolieri_novelle_sil.mp3" data-chapter-title="Stellino">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/009_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il ritorno</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/010_paolieri_novelle_sil.mp3', 'Il ritorno')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/010_paolieri_novelle_sil.mp3" data-chapter-title="Il ritorno">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/010_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La galoppata</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/011_paolieri_novelle_sil.mp3', 'La galoppata')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/011_paolieri_novelle_sil.mp3" data-chapter-title="La galoppata">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/011_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">L&#x27;occhio di Martino</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/012_paolieri_novelle_sil.mp3', 'L&#x27;occhio di Martino')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/012_paolieri_novelle_sil.mp3" data-chapter-title="L&#x27;occhio di Martino">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/012_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il diritto del cane</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/013_paolieri_novelle_sil.mp3', 'Il diritto del cane')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/013_paolieri_novelle_sil.mp3" data-chapter-title="Il diritto del cane">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/013_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il Natale di Granfialunga</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/014_paolieri_novelle_sil.mp3', 'Il Natale di Granfialunga')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/014_paolieri_novelle_sil.mp3" data-chapter-title="Il Natale di Granfialunga">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/014_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La morte della strega</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/015_paolieri_novelle_sil.mp3', 'La morte della strega')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/015_paolieri_novelle_sil.mp3" data-chapter-title="La morte della strega">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/015_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">L&#x27;ultima caccia dell&#x27;aquila</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/016_paolieri_novelle_sil.mp3', 'L&#x27;ultima caccia dell&#x27;aquila')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/016_paolieri_novelle_sil.mp3" data-chapter-title="L&#x27;ultima caccia dell&#x27;aquila">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/016_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La quercia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/017_paolieri_novelle_sil.mp3', 'La quercia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/017_paolieri_novelle_sil.mp3" data-chapter-title="La quercia">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/017_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La cornacchia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/018_paolieri_novelle_sil.mp3', 'La cornacchia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/018_paolieri_novelle_sil.mp3" data-chapter-title="La cornacchia">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/018_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il giogo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/019_paolieri_novelle_sil.mp3', 'Il giogo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/019_paolieri_novelle_sil.mp3" data-chapter-title="Il giogo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/019_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il Dodolo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/020_paolieri_novelle_sil.mp3', 'Il Dodolo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/020_paolieri_novelle_sil.mp3" data-chapter-title="Il Dodolo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/020_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I corvi impazziti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/021_paolieri_novelle_sil.mp3', 'I corvi impazziti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/021_paolieri_novelle_sil.mp3" data-chapter-title="I corvi impazziti">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/021_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il concerto musicale</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/022_paolieri_novelle_sil.mp3', 'Il concerto musicale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/022_paolieri_novelle_sil.mp3" data-chapter-title="Il concerto musicale">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/paolieri/novelle_toscane/mp3/022_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

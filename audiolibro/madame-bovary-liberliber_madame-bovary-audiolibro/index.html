@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/001_flaubert_bovary_mc_copertina.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/001_flaubert_bovary_mc_copertina.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/001_flaubert_bovary_mc_copertina.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/001_flaubert_bovary_mc_copertina.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Note critiche a cura di Laura Barberi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/002_flaubert_bovary_mc_note_crit.mp3', 'Note critiche a cura di Laura Barberi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/002_flaubert_bovary_mc_note_crit.mp3" data-chapter-title="Note critiche a cura di Laura Barberi">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/002_flaubert_bovary_mc_note_crit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima - I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">25 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/003_flaubert_bovary_mc_p_01_c_01.mp3', 'Parte prima - I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/003_flaubert_bovary_mc_p_01_c_01.mp3" data-chapter-title="Parte prima - I">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/003_flaubert_bovary_mc_p_01_c_01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima - II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/004_flaubert_bovary_mc_p_01_c_02.mp3', 'Parte prima - II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/004_flaubert_bovary_mc_p_01_c_02.mp3" data-chapter-title="Parte prima - II">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/004_flaubert_bovary_mc_p_01_c_02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima - III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/005_flaubert_bovary_mc_p_01_c_03.mp3', 'Parte prima - III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/005_flaubert_bovary_mc_p_01_c_03.mp3" data-chapter-title="Parte prima - III">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/005_flaubert_bovary_mc_p_01_c_03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima - IV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/006_flaubert_bovary_mc_p_01_c_04.mp3', 'Parte prima - IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/006_flaubert_bovary_mc_p_01_c_04.mp3" data-chapter-title="Parte prima - IV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/006_flaubert_bovary_mc_p_01_c_04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima - V</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/007_flaubert_bovary_mc_p_01_c_05.mp3', 'Parte prima - V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/007_flaubert_bovary_mc_p_01_c_05.mp3" data-chapter-title="Parte prima - V">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/007_flaubert_bovary_mc_p_01_c_05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima - VI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/008_flaubert_bovary_mc_p_01_c_06.mp3', 'Parte prima - VI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/008_flaubert_bovary_mc_p_01_c_06.mp3" data-chapter-title="Parte prima - VI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/008_flaubert_bovary_mc_p_01_c_06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima - VII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/009_flaubert_bovary_mc_p_01_c_07.mp3', 'Parte prima - VII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/009_flaubert_bovary_mc_p_01_c_07.mp3" data-chapter-title="Parte prima - VII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/009_flaubert_bovary_mc_p_01_c_07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima - VIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/010_flaubert_bovary_mc_p_01_c_08.mp3', 'Parte prima - VIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/010_flaubert_bovary_mc_p_01_c_08.mp3" data-chapter-title="Parte prima - VIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/010_flaubert_bovary_mc_p_01_c_08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte prima - IX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">32 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/011_flaubert_bovary_mc_p_01_c_09.mp3', 'Parte prima - IX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/011_flaubert_bovary_mc_p_01_c_09.mp3" data-chapter-title="Parte prima - IX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/011_flaubert_bovary_mc_p_01_c_09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda - I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">25 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/012_flaubert_bovary_mc_p_02_c_01.mp3', 'Parte seconda - I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/012_flaubert_bovary_mc_p_02_c_01.mp3" data-chapter-title="Parte seconda - I">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/012_flaubert_bovary_mc_p_02_c_01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda - II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/013_flaubert_bovary_mc_p_02_c_02.mp3', 'Parte seconda - II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/013_flaubert_bovary_mc_p_02_c_02.mp3" data-chapter-title="Parte seconda - II">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/013_flaubert_bovary_mc_p_02_c_02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda - III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">27 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/014_flaubert_bovary_mc_p_02_c_03.mp3', 'Parte seconda - III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/014_flaubert_bovary_mc_p_02_c_03.mp3" data-chapter-title="Parte seconda - III">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/014_flaubert_bovary_mc_p_02_c_03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda - IV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/015_flaubert_bovary_mc_p_02_c_04.mp3', 'Parte seconda - IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/015_flaubert_bovary_mc_p_02_c_04.mp3" data-chapter-title="Parte seconda - IV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/015_flaubert_bovary_mc_p_02_c_04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda - V</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/016_flaubert_bovary_mc_p_02_c_05.mp3', 'Parte seconda - V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/016_flaubert_bovary_mc_p_02_c_05.mp3" data-chapter-title="Parte seconda - V">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/016_flaubert_bovary_mc_p_02_c_05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda - VI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">31 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/017_flaubert_bovary_mc_p_02_c_06.mp3', 'Parte seconda - VI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/017_flaubert_bovary_mc_p_02_c_06.mp3" data-chapter-title="Parte seconda - VI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/017_flaubert_bovary_mc_p_02_c_06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda - VII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/018_flaubert_bovary_mc_p_02_c_07.mp3', 'Parte seconda - VII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/018_flaubert_bovary_mc_p_02_c_07.mp3" data-chapter-title="Parte seconda - VII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/018_flaubert_bovary_mc_p_02_c_07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda - VIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">59 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/019_flaubert_bovary_mc_p_02_c_08.mp3', 'Parte seconda - VIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/019_flaubert_bovary_mc_p_02_c_08.mp3" data-chapter-title="Parte seconda - VIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/019_flaubert_bovary_mc_p_02_c_08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda - IX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">26 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/020_flaubert_bovary_mc_p_02_c_09.mp3', 'Parte seconda - IX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/020_flaubert_bovary_mc_p_02_c_09.mp3" data-chapter-title="Parte seconda - IX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/020_flaubert_bovary_mc_p_02_c_09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda - X</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/021_flaubert_bovary_mc_p_02_c_10.mp3', 'Parte seconda - X')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/021_flaubert_bovary_mc_p_02_c_10.mp3" data-chapter-title="Parte seconda - X">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/021_flaubert_bovary_mc_p_02_c_10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda - XI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">33 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/022_flaubert_bovary_mc_p_02_c_11.mp3', 'Parte seconda - XI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/022_flaubert_bovary_mc_p_02_c_11.mp3" data-chapter-title="Parte seconda - XI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/022_flaubert_bovary_mc_p_02_c_11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda - XII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">35 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/023_flaubert_bovary_mc_p_02_c_12.mp3', 'Parte seconda - XII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/023_flaubert_bovary_mc_p_02_c_12.mp3" data-chapter-title="Parte seconda - XII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/023_flaubert_bovary_mc_p_02_c_12.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda - XIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">25 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/024_flaubert_bovary_mc_p_02_c_13.mp3', 'Parte seconda - XIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/024_flaubert_bovary_mc_p_02_c_13.mp3" data-chapter-title="Parte seconda - XIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/024_flaubert_bovary_mc_p_02_c_13.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda - XIV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">29 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/025_flaubert_bovary_mc_p_02_c_14.mp3', 'Parte seconda - XIV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/025_flaubert_bovary_mc_p_02_c_14.mp3" data-chapter-title="Parte seconda - XIV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/025_flaubert_bovary_mc_p_02_c_14.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte seconda - XV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/026_flaubert_bovary_mc_p_02_c_15.mp3', 'Parte seconda - XV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/026_flaubert_bovary_mc_p_02_c_15.mp3" data-chapter-title="Parte seconda - XV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/026_flaubert_bovary_mc_p_02_c_15.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza - I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">37 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/027_flaubert_bovary_mc_p_03_c_01.mp3', 'Parte terza - I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/027_flaubert_bovary_mc_p_03_c_01.mp3" data-chapter-title="Parte terza - I">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/027_flaubert_bovary_mc_p_03_c_01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza - II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/028_flaubert_bovary_mc_p_03_c_02.mp3', 'Parte terza - II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/028_flaubert_bovary_mc_p_03_c_02.mp3" data-chapter-title="Parte terza - II">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/028_flaubert_bovary_mc_p_03_c_02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza - III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/029_flaubert_bovary_mc_p_03_c_03.mp3', 'Parte terza - III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/029_flaubert_bovary_mc_p_03_c_03.mp3" data-chapter-title="Parte terza - III">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/029_flaubert_bovary_mc_p_03_c_03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza - IV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/030_flaubert_bovary_mc_p_03_c_04.mp3', 'Parte terza - IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/030_flaubert_bovary_mc_p_03_c_04.mp3" data-chapter-title="Parte terza - IV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/030_flaubert_bovary_mc_p_03_c_04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza - V</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">44 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/031_flaubert_bovary_mc_p_03_c_05.mp3', 'Parte terza - V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/031_flaubert_bovary_mc_p_03_c_05.mp3" data-chapter-title="Parte terza - V">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/031_flaubert_bovary_mc_p_03_c_05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza - VI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">44 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/032_flaubert_bovary_mc_p_03_c_06.mp3', 'Parte terza - VI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/032_flaubert_bovary_mc_p_03_c_06.mp3" data-chapter-title="Parte terza - VI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/032_flaubert_bovary_mc_p_03_c_06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza - VII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">33 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/033_flaubert_bovary_mc_p_03_c_07.mp3', 'Parte terza - VII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/033_flaubert_bovary_mc_p_03_c_07.mp3" data-chapter-title="Parte terza - VII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/033_flaubert_bovary_mc_p_03_c_07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -499,7 +485,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza - VIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">44 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/034_flaubert_bovary_mc_p_03_c_08.mp3', 'Parte terza - VIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/034_flaubert_bovary_mc_p_03_c_08.mp3" data-chapter-title="Parte terza - VIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/034_flaubert_bovary_mc_p_03_c_08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -508,7 +494,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza - IX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/035_flaubert_bovary_mc_p_03_c_09.mp3', 'Parte terza - IX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/035_flaubert_bovary_mc_p_03_c_09.mp3" data-chapter-title="Parte terza - IX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/035_flaubert_bovary_mc_p_03_c_09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -517,7 +503,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza - X</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/036_flaubert_bovary_mc_p_03_c_10.mp3', 'Parte terza - X')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/036_flaubert_bovary_mc_p_03_c_10.mp3" data-chapter-title="Parte terza - X">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/036_flaubert_bovary_mc_p_03_c_10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -526,7 +512,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Parte terza - XI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/037_flaubert_bovary_mc_p_03_c_11.mp3', 'Parte terza - XI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/037_flaubert_bovary_mc_p_03_c_11.mp3" data-chapter-title="Parte terza - XI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/f/flaubert/madame_bovary/mp3/037_flaubert_bovary_mc_p_03_c_11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

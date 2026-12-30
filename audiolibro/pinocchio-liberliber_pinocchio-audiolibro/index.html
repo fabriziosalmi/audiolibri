@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/001_collodi_pinocchi_sil_coper.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/001_collodi_pinocchi_sil_coper.mp3', 'Pinocchio - Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/001_collodi_pinocchi_sil_coper.mp3" data-chapter-title="Pinocchio - Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/001_collodi_pinocchi_sil_coper.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 1</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/002_collodi_pinocchi_sil_cap01.mp3', 'Pinocchio - Capitolo 1')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/002_collodi_pinocchi_sil_cap01.mp3" data-chapter-title="Pinocchio - Capitolo 1">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/002_collodi_pinocchi_sil_cap01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/003_collodi_pinocchi_sil_cap02.mp3', 'Pinocchio - Capitolo 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/003_collodi_pinocchi_sil_cap02.mp3" data-chapter-title="Pinocchio - Capitolo 2">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/003_collodi_pinocchi_sil_cap02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 3</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/004_collodi_pinocchi_sil_cap03.mp3', 'Pinocchio - Capitolo 3')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/004_collodi_pinocchi_sil_cap03.mp3" data-chapter-title="Pinocchio - Capitolo 3">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/004_collodi_pinocchi_sil_cap03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 4</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/005_collodi_pinocchi_sil_cap04.mp3', 'Pinocchio - Capitolo 4')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/005_collodi_pinocchi_sil_cap04.mp3" data-chapter-title="Pinocchio - Capitolo 4">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/005_collodi_pinocchi_sil_cap04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 5</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/006_collodi_pinocchi_sil_cap05.mp3', 'Pinocchio - Capitolo 5')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/006_collodi_pinocchi_sil_cap05.mp3" data-chapter-title="Pinocchio - Capitolo 5">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/006_collodi_pinocchi_sil_cap05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 6</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/007_collodi_pinocchi_sil_cap06.mp3', 'Pinocchio - Capitolo 6')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/007_collodi_pinocchi_sil_cap06.mp3" data-chapter-title="Pinocchio - Capitolo 6">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/007_collodi_pinocchi_sil_cap06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 7</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/008_collodi_pinocchi_sil_cap07.mp3', 'Pinocchio - Capitolo 7')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/008_collodi_pinocchi_sil_cap07.mp3" data-chapter-title="Pinocchio - Capitolo 7">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/008_collodi_pinocchi_sil_cap07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 8</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/009_collodi_pinocchi_sil_cap08.mp3', 'Pinocchio - Capitolo 8')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/009_collodi_pinocchi_sil_cap08.mp3" data-chapter-title="Pinocchio - Capitolo 8">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/009_collodi_pinocchi_sil_cap08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 9</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/010_collodi_pinocchi_sil_cap09.mp3', 'Pinocchio - Capitolo 9')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/010_collodi_pinocchi_sil_cap09.mp3" data-chapter-title="Pinocchio - Capitolo 9">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/010_collodi_pinocchi_sil_cap09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 10</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/011_collodi_pinocchi_sil_cap10.mp3', 'Pinocchio - Capitolo 10')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/011_collodi_pinocchi_sil_cap10.mp3" data-chapter-title="Pinocchio - Capitolo 10">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/011_collodi_pinocchi_sil_cap10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 11</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/012_collodi_pinocchi_sil_cap11.mp3', 'Pinocchio - Capitolo 11')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/012_collodi_pinocchi_sil_cap11.mp3" data-chapter-title="Pinocchio - Capitolo 11">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/012_collodi_pinocchi_sil_cap11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 12</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/013_collodi_pinocchi_sil_cap12.mp3', 'Pinocchio - Capitolo 12')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/013_collodi_pinocchi_sil_cap12.mp3" data-chapter-title="Pinocchio - Capitolo 12">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/013_collodi_pinocchi_sil_cap12.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 13</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/014_collodi_pinocchi_sil_cap13.mp3', 'Pinocchio - Capitolo 13')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/014_collodi_pinocchi_sil_cap13.mp3" data-chapter-title="Pinocchio - Capitolo 13">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/014_collodi_pinocchi_sil_cap13.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 14</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/015_collodi_pinocchi_sil_cap14.mp3', 'Pinocchio - Capitolo 14')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/015_collodi_pinocchi_sil_cap14.mp3" data-chapter-title="Pinocchio - Capitolo 14">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/015_collodi_pinocchi_sil_cap14.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 15</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/016_collodi_pinocchi_sil_cap15.mp3', 'Pinocchio - Capitolo 15')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/016_collodi_pinocchi_sil_cap15.mp3" data-chapter-title="Pinocchio - Capitolo 15">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/016_collodi_pinocchi_sil_cap15.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 16</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/017_collodi_pinocchi_sil_cap16.mp3', 'Pinocchio - Capitolo 16')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/017_collodi_pinocchi_sil_cap16.mp3" data-chapter-title="Pinocchio - Capitolo 16">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/017_collodi_pinocchi_sil_cap16.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 17</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/018_collodi_pinocchi_sil_cap17.mp3', 'Pinocchio - Capitolo 17')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/018_collodi_pinocchi_sil_cap17.mp3" data-chapter-title="Pinocchio - Capitolo 17">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/018_collodi_pinocchi_sil_cap17.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 18</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/019_collodi_pinocchi_sil_cap18.mp3', 'Pinocchio - Capitolo 18')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/019_collodi_pinocchi_sil_cap18.mp3" data-chapter-title="Pinocchio - Capitolo 18">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/019_collodi_pinocchi_sil_cap18.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 19</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/020_collodi_pinocchi_sil_cap19.mp3', 'Pinocchio - Capitolo 19')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/020_collodi_pinocchi_sil_cap19.mp3" data-chapter-title="Pinocchio - Capitolo 19">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/020_collodi_pinocchi_sil_cap19.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 20</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/021_collodi_pinocchi_sil_cap20.mp3', 'Pinocchio - Capitolo 20')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/021_collodi_pinocchi_sil_cap20.mp3" data-chapter-title="Pinocchio - Capitolo 20">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/021_collodi_pinocchi_sil_cap20.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 21</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/022_collodi_pinocchi_sil_cap21.mp3', 'Pinocchio - Capitolo 21')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/022_collodi_pinocchi_sil_cap21.mp3" data-chapter-title="Pinocchio - Capitolo 21">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/022_collodi_pinocchi_sil_cap21.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 22</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/023_collodi_pinocchi_sil_cap22.mp3', 'Pinocchio - Capitolo 22')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/023_collodi_pinocchi_sil_cap22.mp3" data-chapter-title="Pinocchio - Capitolo 22">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/023_collodi_pinocchi_sil_cap22.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 23</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/024_collodi_pinocchi_sil_cap23.mp3', 'Pinocchio - Capitolo 23')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/024_collodi_pinocchi_sil_cap23.mp3" data-chapter-title="Pinocchio - Capitolo 23">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/024_collodi_pinocchi_sil_cap23.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 24</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/025_collodi_pinocchi_sil_cap24.mp3', 'Pinocchio - Capitolo 24')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/025_collodi_pinocchi_sil_cap24.mp3" data-chapter-title="Pinocchio - Capitolo 24">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/025_collodi_pinocchi_sil_cap24.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 25</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/026_collodi_pinocchi_sil_cap25.mp3', 'Pinocchio - Capitolo 25')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/026_collodi_pinocchi_sil_cap25.mp3" data-chapter-title="Pinocchio - Capitolo 25">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/026_collodi_pinocchi_sil_cap25.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 26</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/027_collodi_pinocchi_sil_cap26.mp3', 'Pinocchio - Capitolo 26')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/027_collodi_pinocchi_sil_cap26.mp3" data-chapter-title="Pinocchio - Capitolo 26">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/027_collodi_pinocchi_sil_cap26.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 27</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/028_collodi_pinocchi_sil_cap27.mp3', 'Pinocchio - Capitolo 27')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/028_collodi_pinocchi_sil_cap27.mp3" data-chapter-title="Pinocchio - Capitolo 27">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/028_collodi_pinocchi_sil_cap27.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 28</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/029_collodi_pinocchi_sil_cap28.mp3', 'Pinocchio - Capitolo 28')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/029_collodi_pinocchi_sil_cap28.mp3" data-chapter-title="Pinocchio - Capitolo 28">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/029_collodi_pinocchi_sil_cap28.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 29</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/030_collodi_pinocchi_sil_cap29.mp3', 'Pinocchio - Capitolo 29')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/030_collodi_pinocchi_sil_cap29.mp3" data-chapter-title="Pinocchio - Capitolo 29">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/030_collodi_pinocchi_sil_cap29.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 30</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/031_collodi_pinocchi_sil_cap30.mp3', 'Pinocchio - Capitolo 30')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/031_collodi_pinocchi_sil_cap30.mp3" data-chapter-title="Pinocchio - Capitolo 30">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/031_collodi_pinocchi_sil_cap30.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 31</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/032_collodi_pinocchi_sil_cap31.mp3', 'Pinocchio - Capitolo 31')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/032_collodi_pinocchi_sil_cap31.mp3" data-chapter-title="Pinocchio - Capitolo 31">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/032_collodi_pinocchi_sil_cap31.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 32</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/033_collodi_pinocchi_sil_cap32.mp3', 'Pinocchio - Capitolo 32')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/033_collodi_pinocchi_sil_cap32.mp3" data-chapter-title="Pinocchio - Capitolo 32">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/033_collodi_pinocchi_sil_cap32.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -499,7 +485,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 33</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/034_collodi_pinocchi_sil_cap33.mp3', 'Pinocchio - Capitolo 33')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/034_collodi_pinocchi_sil_cap33.mp3" data-chapter-title="Pinocchio - Capitolo 33">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/034_collodi_pinocchi_sil_cap33.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -508,7 +494,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 34</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/035_collodi_pinocchi_sil_cap34.mp3', 'Pinocchio - Capitolo 34')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/035_collodi_pinocchi_sil_cap34.mp3" data-chapter-title="Pinocchio - Capitolo 34">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/035_collodi_pinocchi_sil_cap34.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -517,7 +503,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 35</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/036_collodi_pinocchi_sil_cap35.mp3', 'Pinocchio - Capitolo 35')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/036_collodi_pinocchi_sil_cap35.mp3" data-chapter-title="Pinocchio - Capitolo 35">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/036_collodi_pinocchi_sil_cap35.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -526,7 +512,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pinocchio - Capitolo 36</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/037_collodi_pinocchi_sil_cap36.mp3', 'Pinocchio - Capitolo 36')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/037_collodi_pinocchi_sil_cap36.mp3" data-chapter-title="Pinocchio - Capitolo 36">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/c/collodi/pinocchio/mp3/037_collodi_pinocchi_sil_cap36.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

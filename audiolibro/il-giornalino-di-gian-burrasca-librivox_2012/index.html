@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_001_vamba_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">001 - 20 settembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_001_vamba_64kb.mp3', '001 - 20 settembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_001_vamba_64kb.mp3" data-chapter-title="001 - 20 settembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_001_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">002 - 21 settembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_002_vamba_64kb.mp3', '002 - 21 settembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_002_vamba_64kb.mp3" data-chapter-title="002 - 21 settembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_002_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">003 - 6 ottobre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_003_vamba_64kb.mp3', '003 - 6 ottobre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_003_vamba_64kb.mp3" data-chapter-title="003 - 6 ottobre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_003_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">004 - 7 ottobre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_004_vamba_64kb.mp3', '004 - 7 ottobre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_004_vamba_64kb.mp3" data-chapter-title="004 - 7 ottobre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_004_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">005 - 8 ottobre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_005_vamba_64kb.mp3', '005 - 8 ottobre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_005_vamba_64kb.mp3" data-chapter-title="005 - 8 ottobre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_005_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">006 - 9 ottobre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_006_vamba_64kb.mp3', '006 - 9 ottobre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_006_vamba_64kb.mp3" data-chapter-title="006 - 9 ottobre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_006_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">007 - 12 ottobre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_007_vamba_64kb.mp3', '007 - 12 ottobre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_007_vamba_64kb.mp3" data-chapter-title="007 - 12 ottobre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_007_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">008 - 15 ottobre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_008_vamba_64kb.mp3', '008 - 15 ottobre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_008_vamba_64kb.mp3" data-chapter-title="008 - 15 ottobre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_008_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">009 - 16 ottobre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_009_vamba_64kb.mp3', '009 - 16 ottobre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_009_vamba_64kb.mp3" data-chapter-title="009 - 16 ottobre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_009_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">010 - 17 ottobre -a</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">31 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_010_vamba_64kb.mp3', '010 - 17 ottobre -a')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_010_vamba_64kb.mp3" data-chapter-title="010 - 17 ottobre -a">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_010_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">011 - 17 ottobre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_011_vamba_64kb.mp3', '011 - 17 ottobre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_011_vamba_64kb.mp3" data-chapter-title="011 - 17 ottobre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_011_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">012 - 18 ottobre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_012_vamba_64kb.mp3', '012 - 18 ottobre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_012_vamba_64kb.mp3" data-chapter-title="012 - 18 ottobre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_012_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">013 - 19 ottobre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_013_vamba_64kb.mp3', '013 - 19 ottobre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_013_vamba_64kb.mp3" data-chapter-title="013 - 19 ottobre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_013_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">014 - 24 ottobre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_014_vamba_64kb.mp3', '014 - 24 ottobre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_014_vamba_64kb.mp3" data-chapter-title="014 - 24 ottobre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_014_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">015 - 25 ottobre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_015_vamba_64kb.mp3', '015 - 25 ottobre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_015_vamba_64kb.mp3" data-chapter-title="015 - 25 ottobre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_015_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">016 - 26 ottobre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_016_vamba_64kb.mp3', '016 - 26 ottobre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_016_vamba_64kb.mp3" data-chapter-title="016 - 26 ottobre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_016_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">017 - 29 ottobre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_017_vamba_64kb.mp3', '017 - 29 ottobre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_017_vamba_64kb.mp3" data-chapter-title="017 - 29 ottobre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_017_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">018 - 30 ottobre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_018_vamba_64kb.mp3', '018 - 30 ottobre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_018_vamba_64kb.mp3" data-chapter-title="018 - 30 ottobre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_018_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">019 - 31 ottobre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_019_vamba_64kb.mp3', '019 - 31 ottobre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_019_vamba_64kb.mp3" data-chapter-title="019 - 31 ottobre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_019_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">020 - 1 novembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_020_vamba_64kb.mp3', '020 - 1 novembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_020_vamba_64kb.mp3" data-chapter-title="020 - 1 novembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_020_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">021 - 2 novembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_021_vamba_64kb.mp3', '021 - 2 novembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_021_vamba_64kb.mp3" data-chapter-title="021 - 2 novembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_021_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">022 - 5 novembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_022_vamba_64kb.mp3', '022 - 5 novembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_022_vamba_64kb.mp3" data-chapter-title="022 - 5 novembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_022_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">023 - 6 novembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_023_vamba_64kb.mp3', '023 - 6 novembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_023_vamba_64kb.mp3" data-chapter-title="023 - 6 novembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_023_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">024 - 7 novembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_024_vamba_64kb.mp3', '024 - 7 novembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_024_vamba_64kb.mp3" data-chapter-title="024 - 7 novembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_024_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">025 - 9 novembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_025_vamba_64kb.mp3', '025 - 9 novembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_025_vamba_64kb.mp3" data-chapter-title="025 - 9 novembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_025_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">026 - 15 novembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_026_vamba_64kb.mp3', '026 - 15 novembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_026_vamba_64kb.mp3" data-chapter-title="026 - 15 novembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_026_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">027 - 16 novembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_027_vamba_64kb.mp3', '027 - 16 novembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_027_vamba_64kb.mp3" data-chapter-title="027 - 16 novembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_027_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">028 - 18 novembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_028_vamba_64kb.mp3', '028 - 18 novembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_028_vamba_64kb.mp3" data-chapter-title="028 - 18 novembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_028_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">029 - 19 novembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_029_vamba_64kb.mp3', '029 - 19 novembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_029_vamba_64kb.mp3" data-chapter-title="029 - 19 novembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_029_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">030 - 20 novembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_030_vamba_64kb.mp3', '030 - 20 novembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_030_vamba_64kb.mp3" data-chapter-title="030 - 20 novembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_030_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">031 - 22 novembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_031_vamba_64kb.mp3', '031 - 22 novembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_031_vamba_64kb.mp3" data-chapter-title="031 - 22 novembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_031_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">032 - 23 novembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_032_vamba_64kb.mp3', '032 - 23 novembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_032_vamba_64kb.mp3" data-chapter-title="032 - 23 novembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_032_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">033 - 24 novembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_033_vamba_64kb.mp3', '033 - 24 novembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_033_vamba_64kb.mp3" data-chapter-title="033 - 24 novembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_033_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -499,7 +485,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">034 - 28 novembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_034_vamba_64kb.mp3', '034 - 28 novembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_034_vamba_64kb.mp3" data-chapter-title="034 - 28 novembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_034_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -508,7 +494,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">035 - 29 novembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_035_vamba_64kb.mp3', '035 - 29 novembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_035_vamba_64kb.mp3" data-chapter-title="035 - 29 novembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_035_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -517,7 +503,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">036 - 30 novembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_036_vamba_64kb.mp3', '036 - 30 novembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_036_vamba_64kb.mp3" data-chapter-title="036 - 30 novembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_036_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -526,7 +512,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">037 - 1 dicembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_037_vamba_64kb.mp3', '037 - 1 dicembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_037_vamba_64kb.mp3" data-chapter-title="037 - 1 dicembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_037_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -535,7 +521,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">038 - 2 dicembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_038_vamba_64kb.mp3', '038 - 2 dicembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_038_vamba_64kb.mp3" data-chapter-title="038 - 2 dicembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_038_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -544,7 +530,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">039 - 3 dicembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_039_vamba_64kb.mp3', '039 - 3 dicembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_039_vamba_64kb.mp3" data-chapter-title="039 - 3 dicembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_039_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -553,7 +539,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">040 - 4 dicembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_040_vamba_64kb.mp3', '040 - 4 dicembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_040_vamba_64kb.mp3" data-chapter-title="040 - 4 dicembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_040_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -562,7 +548,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">041 - 5 dicembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_041_vamba_64kb.mp3', '041 - 5 dicembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_041_vamba_64kb.mp3" data-chapter-title="041 - 5 dicembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_041_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -571,7 +557,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">042 - 6 dicembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_042_vamba_64kb.mp3', '042 - 6 dicembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_042_vamba_64kb.mp3" data-chapter-title="042 - 6 dicembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_042_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -580,7 +566,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">043 - 7 dicembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_043_vamba_64kb.mp3', '043 - 7 dicembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_043_vamba_64kb.mp3" data-chapter-title="043 - 7 dicembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_043_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -589,7 +575,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">044 - 9 dicembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_044_vamba_64kb.mp3', '044 - 9 dicembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_044_vamba_64kb.mp3" data-chapter-title="044 - 9 dicembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_044_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -598,7 +584,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">045 - 10 dicembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_045_vamba_64kb.mp3', '045 - 10 dicembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_045_vamba_64kb.mp3" data-chapter-title="045 - 10 dicembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_045_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -607,7 +593,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">046 - 12 dicembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_046_vamba_64kb.mp3', '046 - 12 dicembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_046_vamba_64kb.mp3" data-chapter-title="046 - 12 dicembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_046_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -616,7 +602,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">047 - 13 dicembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_047_vamba_64kb.mp3', '047 - 13 dicembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_047_vamba_64kb.mp3" data-chapter-title="047 - 13 dicembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_047_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -625,7 +611,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">048 - 14 dicembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_048_vamba_64kb.mp3', '048 - 14 dicembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_048_vamba_64kb.mp3" data-chapter-title="048 - 14 dicembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_048_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -634,7 +620,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">049 - 15 dicembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_049_vamba_64kb.mp3', '049 - 15 dicembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_049_vamba_64kb.mp3" data-chapter-title="049 - 15 dicembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_049_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -643,7 +629,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">050 - 16 dicembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_050_vamba_64kb.mp3', '050 - 16 dicembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_050_vamba_64kb.mp3" data-chapter-title="050 - 16 dicembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_050_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -652,7 +638,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">051 - 17 dicembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_051_vamba_64kb.mp3', '051 - 17 dicembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_051_vamba_64kb.mp3" data-chapter-title="051 - 17 dicembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_051_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -661,7 +647,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">052 - 23 dicembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_052_vamba_64kb.mp3', '052 - 23 dicembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_052_vamba_64kb.mp3" data-chapter-title="052 - 23 dicembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_052_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -670,7 +656,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">053 - 24 dicembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_053_vamba_64kb.mp3', '053 - 24 dicembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_053_vamba_64kb.mp3" data-chapter-title="053 - 24 dicembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_053_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -679,7 +665,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">054 - 25 dicembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_054_vamba_64kb.mp3', '054 - 25 dicembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_054_vamba_64kb.mp3" data-chapter-title="054 - 25 dicembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_054_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -688,7 +674,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">055 - 26 dicembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_055_vamba_64kb.mp3', '055 - 26 dicembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_055_vamba_64kb.mp3" data-chapter-title="055 - 26 dicembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_055_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -697,7 +683,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">056 - 27 dicembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_056_vamba_64kb.mp3', '056 - 27 dicembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_056_vamba_64kb.mp3" data-chapter-title="056 - 27 dicembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_056_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -706,7 +692,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">057 - 28 dicembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_057_vamba_64kb.mp3', '057 - 28 dicembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_057_vamba_64kb.mp3" data-chapter-title="057 - 28 dicembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_057_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -715,7 +701,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">058 - 29 dicembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_058_vamba_64kb.mp3', '058 - 29 dicembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_058_vamba_64kb.mp3" data-chapter-title="058 - 29 dicembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_058_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -724,7 +710,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">059 - 30 dicembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_059_vamba_64kb.mp3', '059 - 30 dicembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_059_vamba_64kb.mp3" data-chapter-title="059 - 30 dicembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_059_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -733,7 +719,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">060 - 31 dicembre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_060_vamba_64kb.mp3', '060 - 31 dicembre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_060_vamba_64kb.mp3" data-chapter-title="060 - 31 dicembre">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_060_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -742,7 +728,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">061 - 2 gennaio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_061_vamba_64kb.mp3', '061 - 2 gennaio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_061_vamba_64kb.mp3" data-chapter-title="061 - 2 gennaio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_061_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -751,7 +737,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">062 - 3 gennaio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_062_vamba_64kb.mp3', '062 - 3 gennaio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_062_vamba_64kb.mp3" data-chapter-title="062 - 3 gennaio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_062_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -760,7 +746,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">063 - 4 gennaio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_063_vamba_64kb.mp3', '063 - 4 gennaio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_063_vamba_64kb.mp3" data-chapter-title="063 - 4 gennaio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_063_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -769,7 +755,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">064 - 5 gennaio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_064_vamba_64kb.mp3', '064 - 5 gennaio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_064_vamba_64kb.mp3" data-chapter-title="064 - 5 gennaio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_064_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -778,7 +764,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">065 - 6 gennaio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_065_vamba_64kb.mp3', '065 - 6 gennaio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_065_vamba_64kb.mp3" data-chapter-title="065 - 6 gennaio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_065_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -787,7 +773,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">066 - 8gennaio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_066_vamba_64kb.mp3', '066 - 8gennaio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_066_vamba_64kb.mp3" data-chapter-title="066 - 8gennaio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_066_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -796,7 +782,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">067 - 9 gennaio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_067_vamba_64kb.mp3', '067 - 9 gennaio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_067_vamba_64kb.mp3" data-chapter-title="067 - 9 gennaio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_067_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -805,7 +791,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">068 - 10 gennaio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_068_vamba_64kb.mp3', '068 - 10 gennaio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_068_vamba_64kb.mp3" data-chapter-title="068 - 10 gennaio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_068_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -814,7 +800,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">069 - 13 gennaio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_069_vamba_64kb.mp3', '069 - 13 gennaio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_069_vamba_64kb.mp3" data-chapter-title="069 - 13 gennaio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_069_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -823,7 +809,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">070 - 14 gennaio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_070_vamba_64kb.mp3', '070 - 14 gennaio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_070_vamba_64kb.mp3" data-chapter-title="070 - 14 gennaio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_070_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -832,7 +818,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">071 - 15 gennaio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_071_vamba_64kb.mp3', '071 - 15 gennaio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_071_vamba_64kb.mp3" data-chapter-title="071 - 15 gennaio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_071_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -841,7 +827,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">072 - 16 gennaio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_072_vamba_64kb.mp3', '072 - 16 gennaio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_072_vamba_64kb.mp3" data-chapter-title="072 - 16 gennaio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_072_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -850,7 +836,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">073 - 17 gennaio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_073_vamba_64kb.mp3', '073 - 17 gennaio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_073_vamba_64kb.mp3" data-chapter-title="073 - 17 gennaio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_073_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -859,7 +845,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">074 - 18 gennaio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_074_vamba_64kb.mp3', '074 - 18 gennaio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_074_vamba_64kb.mp3" data-chapter-title="074 - 18 gennaio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_074_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -868,7 +854,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">075 - 19 gennaio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_075_vamba_64kb.mp3', '075 - 19 gennaio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_075_vamba_64kb.mp3" data-chapter-title="075 - 19 gennaio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_075_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -877,7 +863,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">076 - 20 gennaio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_076_vamba_64kb.mp3', '076 - 20 gennaio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_076_vamba_64kb.mp3" data-chapter-title="076 - 20 gennaio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_076_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -886,7 +872,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">077 - 21 gennaio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_077_vamba_64kb.mp3', '077 - 21 gennaio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_077_vamba_64kb.mp3" data-chapter-title="077 - 21 gennaio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_077_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -895,7 +881,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">078 - 22 gennaio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_078_vamba_64kb.mp3', '078 - 22 gennaio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_078_vamba_64kb.mp3" data-chapter-title="078 - 22 gennaio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_078_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -904,7 +890,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">079 - 29 gennaio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_079_vamba_64kb.mp3', '079 - 29 gennaio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_079_vamba_64kb.mp3" data-chapter-title="079 - 29 gennaio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_079_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -913,7 +899,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">080 - 1 febbraio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_080_vamba_64kb.mp3', '080 - 1 febbraio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_080_vamba_64kb.mp3" data-chapter-title="080 - 1 febbraio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_080_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -922,7 +908,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">081 - 2 febbraio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_081_vamba_64kb.mp3', '081 - 2 febbraio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_081_vamba_64kb.mp3" data-chapter-title="081 - 2 febbraio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_081_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -931,7 +917,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">082 - 3 febbraio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_082_vamba_64kb.mp3', '082 - 3 febbraio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_082_vamba_64kb.mp3" data-chapter-title="082 - 3 febbraio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_082_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -940,7 +926,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">083 - 4 febbraio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_083_vamba_64kb.mp3', '083 - 4 febbraio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_083_vamba_64kb.mp3" data-chapter-title="083 - 4 febbraio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_083_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -949,7 +935,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">084 - 5 febbraio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_084_vamba_64kb.mp3', '084 - 5 febbraio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_084_vamba_64kb.mp3" data-chapter-title="084 - 5 febbraio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_084_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -958,7 +944,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">085 - 6 febbraio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_085_vamba_64kb.mp3', '085 - 6 febbraio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_085_vamba_64kb.mp3" data-chapter-title="085 - 6 febbraio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_085_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -967,7 +953,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">086 - 7 febbraio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_086_vamba_64kb.mp3', '086 - 7 febbraio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_086_vamba_64kb.mp3" data-chapter-title="086 - 7 febbraio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_086_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -976,7 +962,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">087 - 8 febbraio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_087_vamba_64kb.mp3', '087 - 8 febbraio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_087_vamba_64kb.mp3" data-chapter-title="087 - 8 febbraio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_087_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -985,7 +971,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">088 - 9 febbraio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">28 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_088_vamba_64kb.mp3', '088 - 9 febbraio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_088_vamba_64kb.mp3" data-chapter-title="088 - 9 febbraio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_088_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -994,7 +980,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">089 - 11 febbraio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_089_vamba_64kb.mp3', '089 - 11 febbraio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_089_vamba_64kb.mp3" data-chapter-title="089 - 11 febbraio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_089_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1003,7 +989,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">090 - 12 febbraio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_090_vamba_64kb.mp3', '090 - 12 febbraio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_090_vamba_64kb.mp3" data-chapter-title="090 - 12 febbraio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_090_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1012,7 +998,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">091 - 13 febbraio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_091_vamba_64kb.mp3', '091 - 13 febbraio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_091_vamba_64kb.mp3" data-chapter-title="091 - 13 febbraio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_091_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1021,7 +1007,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">092 - 14 febbraio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_092_vamba_64kb.mp3', '092 - 14 febbraio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_092_vamba_64kb.mp3" data-chapter-title="092 - 14 febbraio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_092_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1030,7 +1016,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">093 - 20 febbraio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_093_vamba_64kb.mp3', '093 - 20 febbraio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_093_vamba_64kb.mp3" data-chapter-title="093 - 20 febbraio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_093_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1039,7 +1025,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">094 - 21 febbraio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_094_vamba_64kb.mp3', '094 - 21 febbraio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_094_vamba_64kb.mp3" data-chapter-title="094 - 21 febbraio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_094_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1048,7 +1034,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">095 - 23 febbraio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_095_vamba_64kb.mp3', '095 - 23 febbraio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_095_vamba_64kb.mp3" data-chapter-title="095 - 23 febbraio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_095_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1057,7 +1043,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">096 - 24 febbraio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_096_vamba_64kb.mp3', '096 - 24 febbraio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_096_vamba_64kb.mp3" data-chapter-title="096 - 24 febbraio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_096_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1066,7 +1052,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">097 - 25 febbraio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_097_vamba_64kb.mp3', '097 - 25 febbraio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_097_vamba_64kb.mp3" data-chapter-title="097 - 25 febbraio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_097_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1075,7 +1061,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">098 - 26 febbraio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_098_vamba_64kb.mp3', '098 - 26 febbraio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_098_vamba_64kb.mp3" data-chapter-title="098 - 26 febbraio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_098_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1084,7 +1070,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">099 - 27 febbraio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_099_vamba_64kb.mp3', '099 - 27 febbraio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_099_vamba_64kb.mp3" data-chapter-title="099 - 27 febbraio">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_099_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1093,7 +1079,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">100 - 1 marzo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_100_vamba_64kb.mp3', '100 - 1 marzo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_100_vamba_64kb.mp3" data-chapter-title="100 - 1 marzo">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_100_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1102,7 +1088,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">101 - 2 marzo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_101_vamba_64kb.mp3', '101 - 2 marzo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_101_vamba_64kb.mp3" data-chapter-title="101 - 2 marzo">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_101_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1111,7 +1097,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">102 - epilogo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_102_vamba_64kb.mp3', '102 - epilogo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_102_vamba_64kb.mp3" data-chapter-title="102 - epilogo">Ascolta</button>
                         <a href="https://archive.org/download/il_giornalino_di_gian_burrasca_0910_librivox1/gianburrasca_102_vamba_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

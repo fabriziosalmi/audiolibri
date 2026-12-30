@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/001_nerucci_60_novel_sil_coper.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/001_nerucci_60_novel_sil_coper.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/001_nerucci_60_novel_sil_coper.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/001_nerucci_60_novel_sil_coper.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Prefazione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/002_nerucci_60_novel_sil_prefa.mp3', 'Prefazione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/002_nerucci_60_novel_sil_prefa.mp3" data-chapter-title="Prefazione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/002_nerucci_60_novel_sil_prefa.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Zelinda e il mostro</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/003_nerucci_60_novel_sil_nov01.mp3', 'Zelinda e il mostro')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/003_nerucci_60_novel_sil_nov01.mp3" data-chapter-title="Zelinda e il mostro">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/003_nerucci_60_novel_sil_nov01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Le cento sporte</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/004_nerucci_60_novel_sil_nov02.mp3', 'Le cento sporte')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/004_nerucci_60_novel_sil_nov02.mp3" data-chapter-title="Le cento sporte">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/004_nerucci_60_novel_sil_nov02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il mortajo d&#x27;oro</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/005_nerucci_60_novel_sil_nov03.mp3', 'Il mortajo d&#x27;oro')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/005_nerucci_60_novel_sil_nov03.mp3" data-chapter-title="Il mortajo d&#x27;oro">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/005_nerucci_60_novel_sil_nov03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La bella Giovanna</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">30 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/006_nerucci_60_novel_sil_nov04.mp3', 'La bella Giovanna')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/006_nerucci_60_novel_sil_nov04.mp3" data-chapter-title="La bella Giovanna">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/006_nerucci_60_novel_sil_nov04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La bella Caterina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/007_nerucci_60_novel_sil_nov05.mp3', 'La bella Caterina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/007_nerucci_60_novel_sil_nov05.mp3" data-chapter-title="La bella Caterina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/007_nerucci_60_novel_sil_nov05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La bella Ostessina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">26 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/008_nerucci_60_novel_sil_nov06.mp3', 'La bella Ostessina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/008_nerucci_60_novel_sil_nov06.mp3" data-chapter-title="La bella Ostessina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/008_nerucci_60_novel_sil_nov06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il figliolo del pecorajo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/009_nerucci_60_novel_sil_nov07.mp3', 'Il figliolo del pecorajo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/009_nerucci_60_novel_sil_nov07.mp3" data-chapter-title="Il figliolo del pecorajo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/009_nerucci_60_novel_sil_nov07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il mago dalle sette teste</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">26 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/010_nerucci_60_novel_sil_nov08.mp3', 'Il mago dalle sette teste')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/010_nerucci_60_novel_sil_nov08.mp3" data-chapter-title="Il mago dalle sette teste">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/010_nerucci_60_novel_sil_nov08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il figliolo del Re di Francia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/011_nerucci_60_novel_sil_nov09.mp3', 'Il figliolo del Re di Francia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/011_nerucci_60_novel_sil_nov09.mp3" data-chapter-title="Il figliolo del Re di Francia">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/011_nerucci_60_novel_sil_nov09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La novella delle scimmie</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/012_nerucci_60_novel_sil_nov10.mp3', 'La novella delle scimmie')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/012_nerucci_60_novel_sil_nov10.mp3" data-chapter-title="La novella delle scimmie">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/012_nerucci_60_novel_sil_nov10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Zuccaccia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/013_nerucci_60_novel_sil_nov11.mp3', 'Zuccaccia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/013_nerucci_60_novel_sil_nov11.mp3" data-chapter-title="Zuccaccia">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/013_nerucci_60_novel_sil_nov11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Bell&#x27;e fatta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/014_nerucci_60_novel_sil_nov12.mp3', 'Bell&#x27;e fatta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/014_nerucci_60_novel_sil_nov12.mp3" data-chapter-title="Bell&#x27;e fatta">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/014_nerucci_60_novel_sil_nov12.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Occhi-marci</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/015_nerucci_60_novel_sil_nov13.mp3', 'Occhi-marci')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/015_nerucci_60_novel_sil_nov13.mp3" data-chapter-title="Occhi-marci">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/015_nerucci_60_novel_sil_nov13.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Le tre melangole d&#x27;amore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/016_nerucci_60_novel_sil_nov14.mp3', 'Le tre melangole d&#x27;amore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/016_nerucci_60_novel_sil_nov14.mp3" data-chapter-title="Le tre melangole d&#x27;amore">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/016_nerucci_60_novel_sil_nov14.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Griselda</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/017_nerucci_60_novel_sil_nov15.mp3', 'Griselda')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/017_nerucci_60_novel_sil_nov15.mp3" data-chapter-title="Griselda">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/017_nerucci_60_novel_sil_nov15.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Bellindia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/018_nerucci_60_novel_sil_nov16.mp3', 'Bellindia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/018_nerucci_60_novel_sil_nov16.mp3" data-chapter-title="Bellindia">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/018_nerucci_60_novel_sil_nov16.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La bella Giuditta e la su&#x27; figliola Maria</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 h 15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/019_nerucci_60_novel_sil_nov17.mp3', 'La bella Giuditta e la su&#x27; figliola Maria')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/019_nerucci_60_novel_sil_nov17.mp3" data-chapter-title="La bella Giuditta e la su&#x27; figliola Maria">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/019_nerucci_60_novel_sil_nov17.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La Prezzemolina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/020_nerucci_60_novel_sil_nov18.mp3', 'La Prezzemolina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/020_nerucci_60_novel_sil_nov18.mp3" data-chapter-title="La Prezzemolina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/020_nerucci_60_novel_sil_nov18.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il figliuolo del mercante di Milano</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">41 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/021_nerucci_60_novel_sil_nov19.mp3', 'Il figliuolo del mercante di Milano')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/021_nerucci_60_novel_sil_nov19.mp3" data-chapter-title="Il figliuolo del mercante di Milano">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/021_nerucci_60_novel_sil_nov19.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il canto e&#x27;l sono della Sara Sibilla</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/022_nerucci_60_novel_sil_nov20.mp3', 'Il canto e&#x27;l sono della Sara Sibilla')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/022_nerucci_60_novel_sil_nov20.mp3" data-chapter-title="Il canto e&#x27;l sono della Sara Sibilla">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/022_nerucci_60_novel_sil_nov20.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Manfane, Tanfane e Zufilo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/023_nerucci_60_novel_sil_nov21.mp3', 'Manfane, Tanfane e Zufilo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/023_nerucci_60_novel_sil_nov21.mp3" data-chapter-title="Manfane, Tanfane e Zufilo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/023_nerucci_60_novel_sil_nov21.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il magnano o Pelo torto in barba</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/024_nerucci_60_novel_sil_nov22.mp3', 'Il magnano o Pelo torto in barba')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/024_nerucci_60_novel_sil_nov22.mp3" data-chapter-title="Il magnano o Pelo torto in barba">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/024_nerucci_60_novel_sil_nov22.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Fidati e Nun-ti-fidare</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/025_nerucci_60_novel_sil_nov23.mp3', 'Fidati e Nun-ti-fidare')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/025_nerucci_60_novel_sil_nov23.mp3" data-chapter-title="Fidati e Nun-ti-fidare">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/025_nerucci_60_novel_sil_nov23.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Contento nimo nel mondo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/026_nerucci_60_novel_sil_nov24.mp3', 'Contento nimo nel mondo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/026_nerucci_60_novel_sil_nov24.mp3" data-chapter-title="Contento nimo nel mondo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/026_nerucci_60_novel_sil_nov24.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il figliolo del re di Portogallo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/027_nerucci_60_novel_sil_nov25.mp3', 'Il figliolo del re di Portogallo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/027_nerucci_60_novel_sil_nov25.mp3" data-chapter-title="Il figliolo del re di Portogallo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/027_nerucci_60_novel_sil_nov25.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La novella del sonno</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/028_nerucci_60_novel_sil_nov26.mp3', 'La novella del sonno')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/028_nerucci_60_novel_sil_nov26.mp3" data-chapter-title="La novella del sonno">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/028_nerucci_60_novel_sil_nov26.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I figlioli della campagnola</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/029_nerucci_60_novel_sil_nov27.mp3', 'I figlioli della campagnola')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/029_nerucci_60_novel_sil_nov27.mp3" data-chapter-title="I figlioli della campagnola">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/029_nerucci_60_novel_sil_nov27.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Fanta-Ghirò, persona bella</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/030_nerucci_60_novel_sil_nov28.mp3', 'Fanta-Ghirò, persona bella')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/030_nerucci_60_novel_sil_nov28.mp3" data-chapter-title="Fanta-Ghirò, persona bella">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/030_nerucci_60_novel_sil_nov28.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Adelame e Adelasia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">28 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/031_nerucci_60_novel_sil_nov29.mp3', 'Adelame e Adelasia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/031_nerucci_60_novel_sil_nov29.mp3" data-chapter-title="Adelame e Adelasia">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/031_nerucci_60_novel_sil_nov29.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Collo di pecora</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/032_nerucci_60_novel_sil_nov30.mp3', 'Collo di pecora')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/032_nerucci_60_novel_sil_nov30.mp3" data-chapter-title="Collo di pecora">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/032_nerucci_60_novel_sil_nov30.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Pipetta bugiardo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/033_nerucci_60_novel_sil_nov31.mp3', 'Pipetta bugiardo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/033_nerucci_60_novel_sil_nov31.mp3" data-chapter-title="Pipetta bugiardo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/033_nerucci_60_novel_sil_nov31.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -499,7 +485,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La ragazza serpe</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/034_nerucci_60_novel_sil_nov32.mp3', 'La ragazza serpe')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/034_nerucci_60_novel_sil_nov32.mp3" data-chapter-title="La ragazza serpe">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/034_nerucci_60_novel_sil_nov32.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -508,7 +494,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il paradiso terrestre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/035_nerucci_60_novel_sil_nov33.mp3', 'Il paradiso terrestre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/035_nerucci_60_novel_sil_nov33.mp3" data-chapter-title="Il paradiso terrestre">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/035_nerucci_60_novel_sil_nov33.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -517,7 +503,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La scatola che bastona</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/036_nerucci_60_novel_sil_nov34.mp3', 'La scatola che bastona')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/036_nerucci_60_novel_sil_nov34.mp3" data-chapter-title="La scatola che bastona">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/036_nerucci_60_novel_sil_nov34.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -526,7 +512,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il mattarugiolo e il savio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/037_nerucci_60_novel_sil_nov35.mp3', 'Il mattarugiolo e il savio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/037_nerucci_60_novel_sil_nov35.mp3" data-chapter-title="Il mattarugiolo e il savio">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/037_nerucci_60_novel_sil_nov35.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -535,7 +521,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Fiorindo e Chiara Stella</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/038_nerucci_60_novel_sil_nov36.mp3', 'Fiorindo e Chiara Stella')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/038_nerucci_60_novel_sil_nov36.mp3" data-chapter-title="Fiorindo e Chiara Stella">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/038_nerucci_60_novel_sil_nov36.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -544,7 +530,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Testa di bufala</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/039_nerucci_60_novel_sil_nov37.mp3', 'Testa di bufala')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/039_nerucci_60_novel_sil_nov37.mp3" data-chapter-title="Testa di bufala">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/039_nerucci_60_novel_sil_nov37.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -553,7 +539,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il pesciolino</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/040_nerucci_60_novel_sil_nov38.mp3', 'Il pesciolino')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/040_nerucci_60_novel_sil_nov38.mp3" data-chapter-title="Il pesciolino">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/040_nerucci_60_novel_sil_nov38.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -562,7 +548,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Uliva</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">25 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/041_nerucci_60_novel_sil_nov39.mp3', 'Uliva')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/041_nerucci_60_novel_sil_nov39.mp3" data-chapter-title="Uliva">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/041_nerucci_60_novel_sil_nov39.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -571,7 +557,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I tre regali o la novella de&#x27; tappeti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/042_nerucci_60_novel_sil_nov40.mp3', 'I tre regali o la novella de&#x27; tappeti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/042_nerucci_60_novel_sil_nov40.mp3" data-chapter-title="I tre regali o la novella de&#x27; tappeti">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/042_nerucci_60_novel_sil_nov40.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -580,7 +566,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Orlandino</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/043_nerucci_60_novel_sil_nov41.mp3', 'Orlandino')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/043_nerucci_60_novel_sil_nov41.mp3" data-chapter-title="Orlandino">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/043_nerucci_60_novel_sil_nov41.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -589,7 +575,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La Rosina per il mare</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/044_nerucci_60_novel_sil_nov42.mp3', 'La Rosina per il mare')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/044_nerucci_60_novel_sil_nov42.mp3" data-chapter-title="La Rosina per il mare">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/044_nerucci_60_novel_sil_nov42.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -598,7 +584,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il ciuchino caca-zecchini</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/045_nerucci_60_novel_sil_nov43.mp3', 'Il ciuchino caca-zecchini')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/045_nerucci_60_novel_sil_nov43.mp3" data-chapter-title="Il ciuchino caca-zecchini">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/045_nerucci_60_novel_sil_nov43.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -607,7 +593,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Giovannino insenza paura</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/046_nerucci_60_novel_sil_nov44.mp3', 'Giovannino insenza paura')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/046_nerucci_60_novel_sil_nov44.mp3" data-chapter-title="Giovannino insenza paura">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/046_nerucci_60_novel_sil_nov44.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -616,7 +602,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paolino da Perugia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/047_nerucci_60_novel_sil_nov45.mp3', 'Paolino da Perugia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/047_nerucci_60_novel_sil_nov45.mp3" data-chapter-title="Paolino da Perugia">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/047_nerucci_60_novel_sil_nov45.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -625,7 +611,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La regina Marmotta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">34 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/048_nerucci_60_novel_sil_nov46.mp3', 'La regina Marmotta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/048_nerucci_60_novel_sil_nov46.mp3" data-chapter-title="La regina Marmotta">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/048_nerucci_60_novel_sil_nov46.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -634,7 +620,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I cinque ladri</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/049_nerucci_60_novel_sil_nov47.mp3', 'I cinque ladri')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/049_nerucci_60_novel_sil_nov47.mp3" data-chapter-title="I cinque ladri">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/049_nerucci_60_novel_sil_nov47.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -643,7 +629,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il viaggiatore turinese</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/050_nerucci_60_novel_sil_nov48.mp3', 'Il viaggiatore turinese')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/050_nerucci_60_novel_sil_nov48.mp3" data-chapter-title="Il viaggiatore turinese">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/050_nerucci_60_novel_sil_nov48.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -652,7 +638,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La manetta di morto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/051_nerucci_60_novel_sil_nov49.mp3', 'La manetta di morto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/051_nerucci_60_novel_sil_nov49.mp3" data-chapter-title="La manetta di morto">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/051_nerucci_60_novel_sil_nov49.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -661,7 +647,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il mercante di sale</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/052_nerucci_60_novel_sil_nov50.mp3', 'Il mercante di sale')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/052_nerucci_60_novel_sil_nov50.mp3" data-chapter-title="Il mercante di sale">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/052_nerucci_60_novel_sil_nov50.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -670,7 +656,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Caterina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/053_nerucci_60_novel_sil_nov51.mp3', 'Caterina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/053_nerucci_60_novel_sil_nov51.mp3" data-chapter-title="Caterina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/053_nerucci_60_novel_sil_nov51.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -679,7 +665,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La lieprina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/054_nerucci_60_novel_sil_nov52.mp3', 'La lieprina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/054_nerucci_60_novel_sil_nov52.mp3" data-chapter-title="La lieprina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/054_nerucci_60_novel_sil_nov52.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -688,7 +674,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I tre consigli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/055_nerucci_60_novel_sil_nov53.mp3', 'I tre consigli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/055_nerucci_60_novel_sil_nov53.mp3" data-chapter-title="I tre consigli">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/055_nerucci_60_novel_sil_nov53.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -697,7 +683,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Cicerchia o i ventidua ladri</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/056_nerucci_60_novel_sil_nov54.mp3', 'Cicerchia o i ventidua ladri')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/056_nerucci_60_novel_sil_nov54.mp3" data-chapter-title="Cicerchia o i ventidua ladri">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/056_nerucci_60_novel_sil_nov54.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -706,7 +692,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La crepantosa</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">28 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/057_nerucci_60_novel_sil_nov55.mp3', 'La crepantosa')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/057_nerucci_60_novel_sil_nov55.mp3" data-chapter-title="La crepantosa">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/057_nerucci_60_novel_sil_nov55.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -715,7 +701,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Caterina furba</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/058_nerucci_60_novel_sil_nov56.mp3', 'Caterina furba')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/058_nerucci_60_novel_sil_nov56.mp3" data-chapter-title="Caterina furba">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/058_nerucci_60_novel_sil_nov56.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -724,7 +710,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I fichi brogiotti</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/059_nerucci_60_novel_sil_nov57.mp3', 'I fichi brogiotti')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/059_nerucci_60_novel_sil_nov57.mp3" data-chapter-title="I fichi brogiotti">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/059_nerucci_60_novel_sil_nov57.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -733,7 +719,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il figliolo dell&#x27;Imperatore di Roma</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/060_nerucci_60_novel_sil_nov58.mp3', 'Il figliolo dell&#x27;Imperatore di Roma')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/060_nerucci_60_novel_sil_nov58.mp3" data-chapter-title="Il figliolo dell&#x27;Imperatore di Roma">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/060_nerucci_60_novel_sil_nov58.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -742,7 +728,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Fiordinando</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/061_nerucci_60_novel_sil_nov59.mp3', 'Fiordinando')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/061_nerucci_60_novel_sil_nov59.mp3" data-chapter-title="Fiordinando">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/061_nerucci_60_novel_sil_nov59.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -751,7 +737,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Argia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/062_nerucci_60_novel_sil_nov60.mp3', 'Argia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/062_nerucci_60_novel_sil_nov60.mp3" data-chapter-title="Argia">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/n/nerucci/sessanta_novelle_popolari_montalesi/mp3/062_nerucci_60_novel_sil_nov60.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

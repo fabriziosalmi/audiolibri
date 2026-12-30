@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/001_le_mille_sil_copertina.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/001_le_mille_sil_copertina.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/001_le_mille_sil_copertina.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/001_le_mille_sil_copertina.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Introduzione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">48 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/002_le_mille_vit_introd.mp3', 'Introduzione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/002_le_mille_vit_introd.mp3" data-chapter-title="Introduzione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/002_le_mille_vit_introd.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il mercante e il genio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">50 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/003_le_mille_sil_mercante.mp3', 'Il mercante e il genio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/003_le_mille_sil_mercante.mp3" data-chapter-title="Il mercante e il genio">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/003_le_mille_sil_mercante.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Storia d&#x27;un pescatore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">48 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/004_le_mille_sil_pescatore.mp3', 'Storia d&#x27;un pescatore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/004_le_mille_sil_pescatore.mp3" data-chapter-title="Storia d&#x27;un pescatore">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/004_le_mille_sil_pescatore.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Storia del facchino di Bagdad</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 h 53 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/005_le_mille_sil_facchino.mp3', 'Storia del facchino di Bagdad')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/005_le_mille_sil_facchino.mp3" data-chapter-title="Storia del facchino di Bagdad">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/005_le_mille_sil_facchino.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Storia di Sindbad il marinaio e dei suoi viaggi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 h 6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/006_le_mille_sil_sindbad.mp3', 'Storia di Sindbad il marinaio e dei suoi viaggi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/006_le_mille_sil_sindbad.mp3" data-chapter-title="Storia di Sindbad il marinaio e dei suoi viaggi">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/006_le_mille_sil_sindbad.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Storia dei tre pomi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 h 13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/007_le_mille_sil_tre_pomi.mp3', 'Storia dei tre pomi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/007_le_mille_sil_tre_pomi.mp3" data-chapter-title="Storia dei tre pomi">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/007_le_mille_sil_tre_pomi.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Storia del piccolo gobbo - I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 h 4 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/008_le_mille_sil_gobbo_1.mp3', 'Storia del piccolo gobbo - I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/008_le_mille_sil_gobbo_1.mp3" data-chapter-title="Storia del piccolo gobbo - I">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/008_le_mille_sil_gobbo_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Storia del piccolo gobbo - II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">58 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/009_le_mille_sil_gobbo_2.mp3', 'Storia del piccolo gobbo - II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/009_le_mille_sil_gobbo_2.mp3" data-chapter-title="Storia del piccolo gobbo - II">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/009_le_mille_sil_gobbo_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Storia del principe di Camaralzaman - I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 h 12 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/010_le_mille_sil_camaral_1.mp3', 'Storia del principe di Camaralzaman - I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/010_le_mille_sil_camaral_1.mp3" data-chapter-title="Storia del principe di Camaralzaman - I">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/010_le_mille_sil_camaral_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Storia del principe di Camaralzaman - II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 h 6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/011_le_mille_sil_camaral_2.mp3', 'Storia del principe di Camaralzaman - II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/011_le_mille_sil_camaral_2.mp3" data-chapter-title="Storia del principe di Camaralzaman - II">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/011_le_mille_sil_camaral_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Storia di Noureddin e della bella persiana</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 h 3 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/012_le_mille_sil_noureddin.mp3', 'Storia di Noureddin e della bella persiana')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/012_le_mille_sil_noureddin.mp3" data-chapter-title="Storia di Noureddin e della bella persiana">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/012_le_mille_sil_noureddin.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Storia di Beder principe di Persia e di Giahuare principessa di Samandal</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 h 11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/013_le_mille_sil_beder.mp3', 'Storia di Beder principe di Persia e di Giahuare principessa di Samandal')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/013_le_mille_sil_beder.mp3" data-chapter-title="Storia di Beder principe di Persia e di Giahuare principessa di Samandal">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/013_le_mille_sil_beder.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Storia di Ganem detto lo schiavo d&#x27;amore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">43 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/014_le_mille_sil_ganem.mp3', 'Storia di Ganem detto lo schiavo d&#x27;amore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/014_le_mille_sil_ganem.mp3" data-chapter-title="Storia di Ganem detto lo schiavo d&#x27;amore">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/014_le_mille_sil_ganem.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Storia del principe Zeyn Alasnam e del re dei geni</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/015_le_mille_sil_zeyn.mp3', 'Storia del principe Zeyn Alasnam e del re dei geni')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/015_le_mille_sil_zeyn.mp3" data-chapter-title="Storia del principe Zeyn Alasnam e del re dei geni">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/015_le_mille_sil_zeyn.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Storia di Codadad e dei suoi fratelli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">33 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/016_le_mille_sil_codadad.mp3', 'Storia di Codadad e dei suoi fratelli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/016_le_mille_sil_codadad.mp3" data-chapter-title="Storia di Codadad e dei suoi fratelli">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/016_le_mille_sil_codadad.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Storia del dormiglione risvegliato</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 h 10 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/017_le_mille_sil_dormiglione.mp3', 'Storia del dormiglione risvegliato')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/017_le_mille_sil_dormiglione.mp3" data-chapter-title="Storia del dormiglione risvegliato">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/017_le_mille_sil_dormiglione.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Storia di Aladino e della lucerna maravigliosa - I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 h 2 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/018_le_mille_sil_aladino_1.mp3', 'Storia di Aladino e della lucerna maravigliosa - I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/018_le_mille_sil_aladino_1.mp3" data-chapter-title="Storia di Aladino e della lucerna maravigliosa - I">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/018_le_mille_sil_aladino_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Storia di Aladino e della lucerna maravigliosa - II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">30 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/019_le_mille_sil_aladino_2.mp3', 'Storia di Aladino e della lucerna maravigliosa - II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/019_le_mille_sil_aladino_2.mp3" data-chapter-title="Storia di Aladino e della lucerna maravigliosa - II">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/019_le_mille_sil_aladino_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Storia di Aladino e della lucerna maravigliosa - III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">49 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/020_le_mille_sil_aladino_3.mp3', 'Storia di Aladino e della lucerna maravigliosa - III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/020_le_mille_sil_aladino_3.mp3" data-chapter-title="Storia di Aladino e della lucerna maravigliosa - III">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/020_le_mille_sil_aladino_3.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Storia del califfo Haroun - al - Raschid</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 h 7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/021_le_mille_sil_califfo.mp3', 'Storia del califfo Haroun - al - Raschid')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/021_le_mille_sil_califfo.mp3" data-chapter-title="Storia del califfo Haroun - al - Raschid">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/021_le_mille_sil_califfo.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Storia del cavallo incantato</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">37 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/022_le_mille_sil_cavallo.mp3', 'Storia del cavallo incantato')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/022_le_mille_sil_cavallo.mp3" data-chapter-title="Storia del cavallo incantato">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/022_le_mille_sil_cavallo.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Storia del principe Ahmed e della fata Pari-Banou</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 h 8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/023_le_mille_sil_pari-banou.mp3', 'Storia del principe Ahmed e della fata Pari-Banou')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/023_le_mille_sil_pari-banou.mp3" data-chapter-title="Storia del principe Ahmed e della fata Pari-Banou">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/023_le_mille_sil_pari-banou.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Conclusione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/024_le_mille_vit_conclusione.mp3', 'Conclusione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/024_le_mille_vit_conclusione.mp3" data-chapter-title="Conclusione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/mille_e_una_notte/le_mille_e_una_notte_novelle_arabe/mp3/024_le_mille_vit_conclusione.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

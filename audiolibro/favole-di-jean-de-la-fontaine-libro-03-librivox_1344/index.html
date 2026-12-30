@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_01_libro03_lafontaine_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">01 - Il Mugnaio, suo Figlio e l&#x27;Asino</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_01_libro03_lafontaine_64kb.mp3', '01 - Il Mugnaio, suo Figlio e l&#x27;Asino')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_01_libro03_lafontaine_64kb.mp3" data-chapter-title="01 - Il Mugnaio, suo Figlio e l&#x27;Asino">Ascolta</button>
                         <a href="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_01_libro03_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">02 - Le Membra e lo Stomaco</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_02_libro03_lafontaine_64kb.mp3', '02 - Le Membra e lo Stomaco')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_02_libro03_lafontaine_64kb.mp3" data-chapter-title="02 - Le Membra e lo Stomaco">Ascolta</button>
                         <a href="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_02_libro03_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">03 - Il Lupo pastore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_03_libro03_lafontaine_64kb.mp3', '03 - Il Lupo pastore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_03_libro03_lafontaine_64kb.mp3" data-chapter-title="03 - Il Lupo pastore">Ascolta</button>
                         <a href="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_03_libro03_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">04 - Le Rane vogliono un re</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_04_libro03_lafontaine_64kb.mp3', '04 - Le Rane vogliono un re')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_04_libro03_lafontaine_64kb.mp3" data-chapter-title="04 - Le Rane vogliono un re">Ascolta</button>
                         <a href="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_04_libro03_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">05 - La Volpe e il Becco</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_05_libro03_lafontaine_64kb.mp3', '05 - La Volpe e il Becco')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_05_libro03_lafontaine_64kb.mp3" data-chapter-title="05 - La Volpe e il Becco">Ascolta</button>
                         <a href="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_05_libro03_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">06 - L&#x27;Aquila la Scrofa e la Gatta</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_06_libro03_lafontaine_64kb.mp3', '06 - L&#x27;Aquila la Scrofa e la Gatta')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_06_libro03_lafontaine_64kb.mp3" data-chapter-title="06 - L&#x27;Aquila la Scrofa e la Gatta">Ascolta</button>
                         <a href="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_06_libro03_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">07 - l&#x27;Ubriacone e la sua donna</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_07_libro03_lafontaine_64kb.mp3', '07 - l&#x27;Ubriacone e la sua donna')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_07_libro03_lafontaine_64kb.mp3" data-chapter-title="07 - l&#x27;Ubriacone e la sua donna">Ascolta</button>
                         <a href="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_07_libro03_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">08 - La Gotta e il Ragno</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_08_libro03_lafontaine_64kb.mp3', '08 - La Gotta e il Ragno')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_08_libro03_lafontaine_64kb.mp3" data-chapter-title="08 - La Gotta e il Ragno">Ascolta</button>
                         <a href="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_08_libro03_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">09 - Il Lupo e la Cicogna</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_09_libro03_lafontaine_64kb.mp3', '09 - Il Lupo e la Cicogna')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_09_libro03_lafontaine_64kb.mp3" data-chapter-title="09 - Il Lupo e la Cicogna">Ascolta</button>
                         <a href="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_09_libro03_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">10 - Il Leone e il Pittore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_10_libro03_lafontaine_64kb.mp3', '10 - Il Leone e il Pittore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_10_libro03_lafontaine_64kb.mp3" data-chapter-title="10 - Il Leone e il Pittore">Ascolta</button>
                         <a href="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_10_libro03_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">11 - La Volpe e l&#x27;Uva</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_11_libro03_lafontaine_64kb.mp3', '11 - La Volpe e l&#x27;Uva')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_11_libro03_lafontaine_64kb.mp3" data-chapter-title="11 - La Volpe e l&#x27;Uva">Ascolta</button>
                         <a href="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_11_libro03_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">12 - Il Cigno e il Cuoco</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_12_libro03_lafontaine_64kb.mp3', '12 - Il Cigno e il Cuoco')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_12_libro03_lafontaine_64kb.mp3" data-chapter-title="12 - Il Cigno e il Cuoco">Ascolta</button>
                         <a href="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_12_libro03_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">13 - I Lupi e le Pecore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_13_libro03_lafontaine_64kb.mp3', '13 - I Lupi e le Pecore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_13_libro03_lafontaine_64kb.mp3" data-chapter-title="13 - I Lupi e le Pecore">Ascolta</button>
                         <a href="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_13_libro03_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">14 - Il Leone fatto vecchio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_14_libro03_lafontaine_64kb.mp3', '14 - Il Leone fatto vecchio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_14_libro03_lafontaine_64kb.mp3" data-chapter-title="14 - Il Leone fatto vecchio">Ascolta</button>
                         <a href="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_14_libro03_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">15 - Filomena e Progna</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_15_libro03_lafontaine_64kb.mp3', '15 - Filomena e Progna')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_15_libro03_lafontaine_64kb.mp3" data-chapter-title="15 - Filomena e Progna">Ascolta</button>
                         <a href="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_15_libro03_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">16 - La Donna annegata</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_16_libro03_lafontaine_64kb.mp3', '16 - La Donna annegata')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_16_libro03_lafontaine_64kb.mp3" data-chapter-title="16 - La Donna annegata">Ascolta</button>
                         <a href="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_16_libro03_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">17 - La donnola nel granaio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_17_libro03_lafontaine_64kb.mp3', '17 - La donnola nel granaio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_17_libro03_lafontaine_64kb.mp3" data-chapter-title="17 - La donnola nel granaio">Ascolta</button>
                         <a href="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_17_libro03_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">18 - Il Gatto e il vecchio Topo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_18_libro03_lafontaine_64kb.mp3', '18 - Il Gatto e il vecchio Topo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_18_libro03_lafontaine_64kb.mp3" data-chapter-title="18 - Il Gatto e il vecchio Topo">Ascolta</button>
                         <a href="https://archive.org/download/favole_di_la_fontaine_03_pf_librivox/favole_18_libro03_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

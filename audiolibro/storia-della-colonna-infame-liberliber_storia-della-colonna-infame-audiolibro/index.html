@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/storia_della_colonna_infame/mp3/001_manzoni_storia_della_ar_cope.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/storia_della_colonna_infame/mp3/001_manzoni_storia_della_ar_cope.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/storia_della_colonna_infame/mp3/001_manzoni_storia_della_ar_cope.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/storia_della_colonna_infame/mp3/001_manzoni_storia_della_ar_cope.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Introduzione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/storia_della_colonna_infame/mp3/002_manzoni_storia_della_ar_intr.mp3', 'Introduzione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/storia_della_colonna_infame/mp3/002_manzoni_storia_della_ar_intr.mp3" data-chapter-title="Introduzione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/storia_della_colonna_infame/mp3/002_manzoni_storia_della_ar_intr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo 1</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/storia_della_colonna_infame/mp3/003_manzoni_storia_della_ar_c_01.mp3', 'Capitolo 1')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/storia_della_colonna_infame/mp3/003_manzoni_storia_della_ar_c_01.mp3" data-chapter-title="Capitolo 1">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/storia_della_colonna_infame/mp3/003_manzoni_storia_della_ar_c_01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo 2</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">29 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/storia_della_colonna_infame/mp3/004_manzoni_storia_della_ar_c_02.mp3', 'Capitolo 2')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/storia_della_colonna_infame/mp3/004_manzoni_storia_della_ar_c_02.mp3" data-chapter-title="Capitolo 2">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/storia_della_colonna_infame/mp3/004_manzoni_storia_della_ar_c_02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo 3</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">39 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/storia_della_colonna_infame/mp3/005_manzoni_storia_della_ar_c_03.mp3', 'Capitolo 3')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/storia_della_colonna_infame/mp3/005_manzoni_storia_della_ar_c_03.mp3" data-chapter-title="Capitolo 3">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/storia_della_colonna_infame/mp3/005_manzoni_storia_della_ar_c_03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo 4</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">53 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/storia_della_colonna_infame/mp3/006_manzoni_storia_della_ar_c_04.mp3', 'Capitolo 4')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/storia_della_colonna_infame/mp3/006_manzoni_storia_della_ar_c_04.mp3" data-chapter-title="Capitolo 4">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/storia_della_colonna_infame/mp3/006_manzoni_storia_della_ar_c_04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo 5</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/storia_della_colonna_infame/mp3/007_manzoni_storia_della_ar_c_05.mp3', 'Capitolo 5')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/storia_della_colonna_infame/mp3/007_manzoni_storia_della_ar_c_05.mp3" data-chapter-title="Capitolo 5">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/storia_della_colonna_infame/mp3/007_manzoni_storia_della_ar_c_05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo 6</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/storia_della_colonna_infame/mp3/008_manzoni_storia_della_ar_c_06.mp3', 'Capitolo 6')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/storia_della_colonna_infame/mp3/008_manzoni_storia_della_ar_c_06.mp3" data-chapter-title="Capitolo 6">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/storia_della_colonna_infame/mp3/008_manzoni_storia_della_ar_c_06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Capitolo 7</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/storia_della_colonna_infame/mp3/009_manzoni_storia_della_ar_c_07.mp3', 'Capitolo 7')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/storia_della_colonna_infame/mp3/009_manzoni_storia_della_ar_c_07.mp3" data-chapter-title="Capitolo 7">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/m/manzoni/storia_della_colonna_infame/mp3/009_manzoni_storia_della_ar_c_07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

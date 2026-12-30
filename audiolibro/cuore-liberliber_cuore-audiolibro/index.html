@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/001_de_amic_cuore_sil_coper.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/001_de_amic_cuore_sil_coper.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/001_de_amic_cuore_sil_coper.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/001_de_amic_cuore_sil_coper.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Introduzione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/002_de_amic_cuore_sil_introd.mp3', 'Introduzione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/002_de_amic_cuore_sil_introd.mp3" data-chapter-title="Introduzione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/002_de_amic_cuore_sil_introd.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Ottobre</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">30 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/003_de_amic_cuore_sil_ottobre.mp3', 'Ottobre')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/003_de_amic_cuore_sil_ottobre.mp3" data-chapter-title="Ottobre">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/003_de_amic_cuore_sil_ottobre.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il piccolo patriotta padovano</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/004_de_amic_cuore_sil_patriotta.mp3', 'Il piccolo patriotta padovano')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/004_de_amic_cuore_sil_patriotta.mp3" data-chapter-title="Il piccolo patriotta padovano">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/004_de_amic_cuore_sil_patriotta.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Novembre - I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">42 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/005_de_amic_cuore_sil_novembre_1.mp3', 'Novembre - I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/005_de_amic_cuore_sil_novembre_1.mp3" data-chapter-title="Novembre - I">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/005_de_amic_cuore_sil_novembre_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">La piccola vedetta lombarda</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">10 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/006_de_amic_cuore_sil_vedetta.mp3', 'La piccola vedetta lombarda')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/006_de_amic_cuore_sil_vedetta.mp3" data-chapter-title="La piccola vedetta lombarda">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/006_de_amic_cuore_sil_vedetta.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Novembre - II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">3 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/007_de_amic_cuore_sil_novembre_2.mp3', 'Novembre - II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/007_de_amic_cuore_sil_novembre_2.mp3" data-chapter-title="Novembre - II">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/007_de_amic_cuore_sil_novembre_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Dicembre - I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">23 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/008_de_amic_cuore_sil_dicembre_1.mp3', 'Dicembre - I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/008_de_amic_cuore_sil_dicembre_1.mp3" data-chapter-title="Dicembre - I">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/008_de_amic_cuore_sil_dicembre_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il piccolo scrivano fiorentino</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/009_de_amic_cuore_sil_scrivano.mp3', 'Il piccolo scrivano fiorentino')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/009_de_amic_cuore_sil_scrivano.mp3" data-chapter-title="Il piccolo scrivano fiorentino">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/009_de_amic_cuore_sil_scrivano.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Dicembre - II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/010_de_amic_cuore_sil_dicembre_2.mp3', 'Dicembre - II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/010_de_amic_cuore_sil_dicembre_2.mp3" data-chapter-title="Dicembre - II">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/010_de_amic_cuore_sil_dicembre_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Gennaio - I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/011_de_amic_cuore_sil_gennaio_1.mp3', 'Gennaio - I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/011_de_amic_cuore_sil_gennaio_1.mp3" data-chapter-title="Gennaio - I">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/011_de_amic_cuore_sil_gennaio_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Il tamburino sardo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/012_de_amic_cuore_sil_tamburino.mp3', 'Il tamburino sardo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/012_de_amic_cuore_sil_tamburino.mp3" data-chapter-title="Il tamburino sardo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/012_de_amic_cuore_sil_tamburino.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Gennaio - II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/013_de_amic_cuore_sil_gennaio_2.mp3', 'Gennaio - II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/013_de_amic_cuore_sil_gennaio_2.mp3" data-chapter-title="Gennaio - II">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/013_de_amic_cuore_sil_gennaio_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Febbraio - I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/014_de_amic_cuore_sil_febbraio_1.mp3', 'Febbraio - I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/014_de_amic_cuore_sil_febbraio_1.mp3" data-chapter-title="Febbraio - I">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/014_de_amic_cuore_sil_febbraio_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">L&#x27;infermiere di Tata</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/015_de_amic_cuore_sil_infermiere.mp3', 'L&#x27;infermiere di Tata')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/015_de_amic_cuore_sil_infermiere.mp3" data-chapter-title="L&#x27;infermiere di Tata">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/015_de_amic_cuore_sil_infermiere.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Febbraio - II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">35 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/016_de_amic_cuore_sil_febbraio_2.mp3', 'Febbraio - II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/016_de_amic_cuore_sil_febbraio_2.mp3" data-chapter-title="Febbraio - II">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/016_de_amic_cuore_sil_febbraio_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Marzo - I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">36 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/017_de_amic_cuore_sil_marzo_1.mp3', 'Marzo - I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/017_de_amic_cuore_sil_marzo_1.mp3" data-chapter-title="Marzo - I">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/017_de_amic_cuore_sil_marzo_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Sangue romagnolo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/018_de_amic_cuore_sil_sangue.mp3', 'Sangue romagnolo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/018_de_amic_cuore_sil_sangue.mp3" data-chapter-title="Sangue romagnolo">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/018_de_amic_cuore_sil_sangue.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Marzo - II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/019_de_amic_cuore_sil_marzo_2.mp3', 'Marzo - II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/019_de_amic_cuore_sil_marzo_2.mp3" data-chapter-title="Marzo - II">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/019_de_amic_cuore_sil_marzo_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Aprile</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">56 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/020_de_amic_cuore_sil_aprile.mp3', 'Aprile')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/020_de_amic_cuore_sil_aprile.mp3" data-chapter-title="Aprile">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/020_de_amic_cuore_sil_aprile.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Valor civile</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/021_de_amic_cuore_sil_valor.mp3', 'Valor civile')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/021_de_amic_cuore_sil_valor.mp3" data-chapter-title="Valor civile">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/021_de_amic_cuore_sil_valor.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Maggio - I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">14 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/022_de_amic_cuore_sil_maggio_1.mp3', 'Maggio - I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/022_de_amic_cuore_sil_maggio_1.mp3" data-chapter-title="Maggio - I">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/022_de_amic_cuore_sil_maggio_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Dagli Appennini alle Ande</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 h 5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/023_de_amic_cuore_sil_appennini.mp3', 'Dagli Appennini alle Ande')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/023_de_amic_cuore_sil_appennini.mp3" data-chapter-title="Dagli Appennini alle Ande">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/023_de_amic_cuore_sil_appennini.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Maggio - II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/024_de_amic_cuore_sil_maggio_2.mp3', 'Maggio - II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/024_de_amic_cuore_sil_maggio_2.mp3" data-chapter-title="Maggio - II">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/024_de_amic_cuore_sil_maggio_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Giugno</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">35 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/025_de_amic_cuore_sil_giugno.mp3', 'Giugno')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/025_de_amic_cuore_sil_giugno.mp3" data-chapter-title="Giugno">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/025_de_amic_cuore_sil_giugno.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Naufragio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/026_de_amic_cuore_sil_naufragio.mp3', 'Naufragio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/026_de_amic_cuore_sil_naufragio.mp3" data-chapter-title="Naufragio">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/026_de_amic_cuore_sil_naufragio.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Luglio</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/027_de_amic_cuore_sil_luglio.mp3', 'Luglio')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/027_de_amic_cuore_sil_luglio.mp3" data-chapter-title="Luglio">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/d/de_amicis/cuore/mp3/027_de_amic_cuore_sil_luglio.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

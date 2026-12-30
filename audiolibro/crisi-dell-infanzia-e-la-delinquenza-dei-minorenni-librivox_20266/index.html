@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://archive.org/download/lacrisidellinfanzi_2405_librivox/crisidellinfanzia_01_sighele_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">01 - Il suicidio dei fanciulli</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://archive.org/download/lacrisidellinfanzi_2405_librivox/crisidellinfanzia_01_sighele_64kb.mp3', '01 - Il suicidio dei fanciulli')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/lacrisidellinfanzi_2405_librivox/crisidellinfanzia_01_sighele_64kb.mp3" data-chapter-title="01 - Il suicidio dei fanciulli">Ascolta</button>
                         <a href="https://archive.org/download/lacrisidellinfanzi_2405_librivox/crisidellinfanzia_01_sighele_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">02 - La delinquenza dei minorenni</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://archive.org/download/lacrisidellinfanzi_2405_librivox/crisidellinfanzia_02_sighele_64kb.mp3', '02 - La delinquenza dei minorenni')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/lacrisidellinfanzi_2405_librivox/crisidellinfanzia_02_sighele_64kb.mp3" data-chapter-title="02 - La delinquenza dei minorenni">Ascolta</button>
                         <a href="https://archive.org/download/lacrisidellinfanzi_2405_librivox/crisidellinfanzia_02_sighele_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">03 - I delitti contro l&#x27;infanzia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">12 min</span>
-                        <button onclick="playChapter('https://archive.org/download/lacrisidellinfanzi_2405_librivox/crisidellinfanzia_03_sighele_64kb.mp3', '03 - I delitti contro l&#x27;infanzia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/lacrisidellinfanzi_2405_librivox/crisidellinfanzia_03_sighele_64kb.mp3" data-chapter-title="03 - I delitti contro l&#x27;infanzia">Ascolta</button>
                         <a href="https://archive.org/download/lacrisidellinfanzi_2405_librivox/crisidellinfanzia_03_sighele_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">04 - Il dissolvimento della famiglia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://archive.org/download/lacrisidellinfanzi_2405_librivox/crisidellinfanzia_04_sighele_64kb.mp3', '04 - Il dissolvimento della famiglia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/lacrisidellinfanzi_2405_librivox/crisidellinfanzia_04_sighele_64kb.mp3" data-chapter-title="04 - Il dissolvimento della famiglia">Ascolta</button>
                         <a href="https://archive.org/download/lacrisidellinfanzi_2405_librivox/crisidellinfanzia_04_sighele_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">05 - Il codice per l&#x27;infanzia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://archive.org/download/lacrisidellinfanzi_2405_librivox/crisidellinfanzia_05_sighele_64kb.mp3', '05 - Il codice per l&#x27;infanzia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/lacrisidellinfanzi_2405_librivox/crisidellinfanzia_05_sighele_64kb.mp3" data-chapter-title="05 - Il codice per l&#x27;infanzia">Ascolta</button>
                         <a href="https://archive.org/download/lacrisidellinfanzi_2405_librivox/crisidellinfanzia_05_sighele_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">06 - Le donne italiane e la delinquenza dei minorenni</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">16 min</span>
-                        <button onclick="playChapter('https://archive.org/download/lacrisidellinfanzi_2405_librivox/crisidellinfanzia_06_sighele_64kb.mp3', '06 - Le donne italiane e la delinquenza dei minorenni')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/lacrisidellinfanzi_2405_librivox/crisidellinfanzia_06_sighele_64kb.mp3" data-chapter-title="06 - Le donne italiane e la delinquenza dei minorenni">Ascolta</button>
                         <a href="https://archive.org/download/lacrisidellinfanzi_2405_librivox/crisidellinfanzia_06_sighele_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">07 - Provvedimenti di profilassi sociale per la delinquenza dei minorenni</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">46 min</span>
-                        <button onclick="playChapter('https://archive.org/download/lacrisidellinfanzi_2405_librivox/crisidellinfanzia_07_sighele_64kb.mp3', '07 - Provvedimenti di profilassi sociale per la delinquenza dei minorenni')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/lacrisidellinfanzi_2405_librivox/crisidellinfanzia_07_sighele_64kb.mp3" data-chapter-title="07 - Provvedimenti di profilassi sociale per la delinquenza dei minorenni">Ascolta</button>
                         <a href="https://archive.org/download/lacrisidellinfanzi_2405_librivox/crisidellinfanzia_07_sighele_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

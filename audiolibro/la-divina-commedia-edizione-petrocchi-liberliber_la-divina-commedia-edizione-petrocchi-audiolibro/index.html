@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/001_alighieri_commedia_coper.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/001_alighieri_commedia_coper.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/001_alighieri_commedia_coper.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/001_alighieri_commedia_coper.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/002_alighieri_commedia_inf_01.mp3', 'Inferno canto I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/002_alighieri_commedia_inf_01.mp3" data-chapter-title="Inferno canto I">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/002_alighieri_commedia_inf_01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/003_alighieri_commedia_inf_02.mp3', 'Inferno canto II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/003_alighieri_commedia_inf_02.mp3" data-chapter-title="Inferno canto II">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/003_alighieri_commedia_inf_02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/004_alighieri_commedia_inf_03.mp3', 'Inferno canto III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/004_alighieri_commedia_inf_03.mp3" data-chapter-title="Inferno canto III">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/004_alighieri_commedia_inf_03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto IV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/005_alighieri_commedia_inf_04.mp3', 'Inferno canto IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/005_alighieri_commedia_inf_04.mp3" data-chapter-title="Inferno canto IV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/005_alighieri_commedia_inf_04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto V</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/006_alighieri_commedia_inf_05.mp3', 'Inferno canto V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/006_alighieri_commedia_inf_05.mp3" data-chapter-title="Inferno canto V">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/006_alighieri_commedia_inf_05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto VI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/007_alighieri_commedia_inf_06.mp3', 'Inferno canto VI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/007_alighieri_commedia_inf_06.mp3" data-chapter-title="Inferno canto VI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/007_alighieri_commedia_inf_06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto VII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/008_alighieri_commedia_inf_07.mp3', 'Inferno canto VII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/008_alighieri_commedia_inf_07.mp3" data-chapter-title="Inferno canto VII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/008_alighieri_commedia_inf_07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto VIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/009_alighieri_commedia_inf_08.mp3', 'Inferno canto VIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/009_alighieri_commedia_inf_08.mp3" data-chapter-title="Inferno canto VIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/009_alighieri_commedia_inf_08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto IX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/010_alighieri_commedia_inf_09.mp3', 'Inferno canto IX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/010_alighieri_commedia_inf_09.mp3" data-chapter-title="Inferno canto IX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/010_alighieri_commedia_inf_09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto X</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/011_alighieri_commedia_inf_10.mp3', 'Inferno canto X')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/011_alighieri_commedia_inf_10.mp3" data-chapter-title="Inferno canto X">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/011_alighieri_commedia_inf_10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto XI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/012_alighieri_commedia_inf_11.mp3', 'Inferno canto XI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/012_alighieri_commedia_inf_11.mp3" data-chapter-title="Inferno canto XI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/012_alighieri_commedia_inf_11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto XII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/013_alighieri_commedia_inf_12.mp3', 'Inferno canto XII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/013_alighieri_commedia_inf_12.mp3" data-chapter-title="Inferno canto XII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/013_alighieri_commedia_inf_12.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto XIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/014_alighieri_commedia_inf_13.mp3', 'Inferno canto XIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/014_alighieri_commedia_inf_13.mp3" data-chapter-title="Inferno canto XIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/014_alighieri_commedia_inf_13.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto XIV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/015_alighieri_commedia_inf_14.mp3', 'Inferno canto XIV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/015_alighieri_commedia_inf_14.mp3" data-chapter-title="Inferno canto XIV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/015_alighieri_commedia_inf_14.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto XV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/016_alighieri_commedia_inf_15.mp3', 'Inferno canto XV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/016_alighieri_commedia_inf_15.mp3" data-chapter-title="Inferno canto XV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/016_alighieri_commedia_inf_15.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto XVI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/017_alighieri_commedia_inf_16.mp3', 'Inferno canto XVI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/017_alighieri_commedia_inf_16.mp3" data-chapter-title="Inferno canto XVI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/017_alighieri_commedia_inf_16.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto XVII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/018_alighieri_commedia_inf_17.mp3', 'Inferno canto XVII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/018_alighieri_commedia_inf_17.mp3" data-chapter-title="Inferno canto XVII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/018_alighieri_commedia_inf_17.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto XVIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/019_alighieri_commedia_inf_18.mp3', 'Inferno canto XVIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/019_alighieri_commedia_inf_18.mp3" data-chapter-title="Inferno canto XVIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/019_alighieri_commedia_inf_18.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto XIX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/020_alighieri_commedia_inf_19.mp3', 'Inferno canto XIX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/020_alighieri_commedia_inf_19.mp3" data-chapter-title="Inferno canto XIX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/020_alighieri_commedia_inf_19.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto XX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/021_alighieri_commedia_inf_20.mp3', 'Inferno canto XX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/021_alighieri_commedia_inf_20.mp3" data-chapter-title="Inferno canto XX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/021_alighieri_commedia_inf_20.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto XXI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/022_alighieri_commedia_inf_21.mp3', 'Inferno canto XXI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/022_alighieri_commedia_inf_21.mp3" data-chapter-title="Inferno canto XXI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/022_alighieri_commedia_inf_21.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto XXII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/023_alighieri_commedia_inf_22.mp3', 'Inferno canto XXII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/023_alighieri_commedia_inf_22.mp3" data-chapter-title="Inferno canto XXII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/023_alighieri_commedia_inf_22.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto XXIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/024_alighieri_commedia_inf_23.mp3', 'Inferno canto XXIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/024_alighieri_commedia_inf_23.mp3" data-chapter-title="Inferno canto XXIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/024_alighieri_commedia_inf_23.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto XXIV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/025_alighieri_commedia_inf_24.mp3', 'Inferno canto XXIV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/025_alighieri_commedia_inf_24.mp3" data-chapter-title="Inferno canto XXIV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/025_alighieri_commedia_inf_24.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto XXV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/026_alighieri_commedia_inf_25.mp3', 'Inferno canto XXV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/026_alighieri_commedia_inf_25.mp3" data-chapter-title="Inferno canto XXV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/026_alighieri_commedia_inf_25.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto XXVI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/027_alighieri_commedia_inf_26.mp3', 'Inferno canto XXVI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/027_alighieri_commedia_inf_26.mp3" data-chapter-title="Inferno canto XXVI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/027_alighieri_commedia_inf_26.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto XXVII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/028_alighieri_commedia_inf_27.mp3', 'Inferno canto XXVII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/028_alighieri_commedia_inf_27.mp3" data-chapter-title="Inferno canto XXVII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/028_alighieri_commedia_inf_27.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto XXVIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/029_alighieri_commedia_inf_28.mp3', 'Inferno canto XXVIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/029_alighieri_commedia_inf_28.mp3" data-chapter-title="Inferno canto XXVIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/029_alighieri_commedia_inf_28.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto XXIX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/030_alighieri_commedia_inf_29.mp3', 'Inferno canto XXIX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/030_alighieri_commedia_inf_29.mp3" data-chapter-title="Inferno canto XXIX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/030_alighieri_commedia_inf_29.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto XXX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/031_alighieri_commedia_inf_30.mp3', 'Inferno canto XXX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/031_alighieri_commedia_inf_30.mp3" data-chapter-title="Inferno canto XXX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/031_alighieri_commedia_inf_30.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto XXXI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/032_alighieri_commedia_inf_31.mp3', 'Inferno canto XXXI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/032_alighieri_commedia_inf_31.mp3" data-chapter-title="Inferno canto XXXI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/032_alighieri_commedia_inf_31.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto XXXII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/033_alighieri_commedia_inf_32.mp3', 'Inferno canto XXXII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/033_alighieri_commedia_inf_32.mp3" data-chapter-title="Inferno canto XXXII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/033_alighieri_commedia_inf_32.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -499,7 +485,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto XXXIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/034_alighieri_commedia_inf_33.mp3', 'Inferno canto XXXIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/034_alighieri_commedia_inf_33.mp3" data-chapter-title="Inferno canto XXXIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/034_alighieri_commedia_inf_33.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -508,7 +494,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Inferno canto XXXIV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/035_alighieri_commedia_inf_34.mp3', 'Inferno canto XXXIV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/035_alighieri_commedia_inf_34.mp3" data-chapter-title="Inferno canto XXXIV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/035_alighieri_commedia_inf_34.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -517,7 +503,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/036_alighieri_commedia_pur_01.mp3', 'Purgatorio canto I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/036_alighieri_commedia_pur_01.mp3" data-chapter-title="Purgatorio canto I">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/036_alighieri_commedia_pur_01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -526,7 +512,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/037_alighieri_commedia_pur_02.mp3', 'Purgatorio canto II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/037_alighieri_commedia_pur_02.mp3" data-chapter-title="Purgatorio canto II">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/037_alighieri_commedia_pur_02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -535,7 +521,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/038_alighieri_commedia_pur_03.mp3', 'Purgatorio canto III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/038_alighieri_commedia_pur_03.mp3" data-chapter-title="Purgatorio canto III">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/038_alighieri_commedia_pur_03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -544,7 +530,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto IV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/039_alighieri_commedia_pur_04.mp3', 'Purgatorio canto IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/039_alighieri_commedia_pur_04.mp3" data-chapter-title="Purgatorio canto IV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/039_alighieri_commedia_pur_04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -553,7 +539,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto V</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/040_alighieri_commedia_pur_05.mp3', 'Purgatorio canto V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/040_alighieri_commedia_pur_05.mp3" data-chapter-title="Purgatorio canto V">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/040_alighieri_commedia_pur_05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -562,7 +548,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto VI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/041_alighieri_commedia_pur_06.mp3', 'Purgatorio canto VI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/041_alighieri_commedia_pur_06.mp3" data-chapter-title="Purgatorio canto VI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/041_alighieri_commedia_pur_06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -571,7 +557,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto VII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/042_alighieri_commedia_pur_07.mp3', 'Purgatorio canto VII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/042_alighieri_commedia_pur_07.mp3" data-chapter-title="Purgatorio canto VII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/042_alighieri_commedia_pur_07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -580,7 +566,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto VIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/043_alighieri_commedia_pur_08.mp3', 'Purgatorio canto VIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/043_alighieri_commedia_pur_08.mp3" data-chapter-title="Purgatorio canto VIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/043_alighieri_commedia_pur_08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -589,7 +575,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto IX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/044_alighieri_commedia_pur_09.mp3', 'Purgatorio canto IX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/044_alighieri_commedia_pur_09.mp3" data-chapter-title="Purgatorio canto IX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/044_alighieri_commedia_pur_09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -598,7 +584,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto X</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/045_alighieri_commedia_pur_10.mp3', 'Purgatorio canto X')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/045_alighieri_commedia_pur_10.mp3" data-chapter-title="Purgatorio canto X">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/045_alighieri_commedia_pur_10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -607,7 +593,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto XI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/046_alighieri_commedia_pur_11.mp3', 'Purgatorio canto XI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/046_alighieri_commedia_pur_11.mp3" data-chapter-title="Purgatorio canto XI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/046_alighieri_commedia_pur_11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -616,7 +602,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto XII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/047_alighieri_commedia_pur_12.mp3', 'Purgatorio canto XII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/047_alighieri_commedia_pur_12.mp3" data-chapter-title="Purgatorio canto XII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/047_alighieri_commedia_pur_12.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -625,7 +611,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto XIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/048_alighieri_commedia_pur_13.mp3', 'Purgatorio canto XIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/048_alighieri_commedia_pur_13.mp3" data-chapter-title="Purgatorio canto XIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/048_alighieri_commedia_pur_13.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -634,7 +620,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto XIV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/049_alighieri_commedia_pur_14.mp3', 'Purgatorio canto XIV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/049_alighieri_commedia_pur_14.mp3" data-chapter-title="Purgatorio canto XIV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/049_alighieri_commedia_pur_14.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -643,7 +629,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto XV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/050_alighieri_commedia_pur_15.mp3', 'Purgatorio canto XV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/050_alighieri_commedia_pur_15.mp3" data-chapter-title="Purgatorio canto XV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/050_alighieri_commedia_pur_15.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -652,7 +638,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto XVI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/051_alighieri_commedia_pur_16.mp3', 'Purgatorio canto XVI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/051_alighieri_commedia_pur_16.mp3" data-chapter-title="Purgatorio canto XVI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/051_alighieri_commedia_pur_16.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -661,7 +647,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto XVII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/052_alighieri_commedia_pur_17.mp3', 'Purgatorio canto XVII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/052_alighieri_commedia_pur_17.mp3" data-chapter-title="Purgatorio canto XVII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/052_alighieri_commedia_pur_17.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -670,7 +656,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto XVIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/053_alighieri_commedia_pur_18.mp3', 'Purgatorio canto XVIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/053_alighieri_commedia_pur_18.mp3" data-chapter-title="Purgatorio canto XVIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/053_alighieri_commedia_pur_18.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -679,7 +665,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto XIX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/054_alighieri_commedia_pur_19.mp3', 'Purgatorio canto XIX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/054_alighieri_commedia_pur_19.mp3" data-chapter-title="Purgatorio canto XIX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/054_alighieri_commedia_pur_19.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -688,7 +674,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto XX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/055_alighieri_commedia_pur_20.mp3', 'Purgatorio canto XX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/055_alighieri_commedia_pur_20.mp3" data-chapter-title="Purgatorio canto XX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/055_alighieri_commedia_pur_20.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -697,7 +683,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto XXI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/056_alighieri_commedia_pur_21.mp3', 'Purgatorio canto XXI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/056_alighieri_commedia_pur_21.mp3" data-chapter-title="Purgatorio canto XXI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/056_alighieri_commedia_pur_21.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -706,7 +692,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto XXII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/057_alighieri_commedia_pur_22.mp3', 'Purgatorio canto XXII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/057_alighieri_commedia_pur_22.mp3" data-chapter-title="Purgatorio canto XXII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/057_alighieri_commedia_pur_22.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -715,7 +701,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto XXIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/058_alighieri_commedia_pur_23.mp3', 'Purgatorio canto XXIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/058_alighieri_commedia_pur_23.mp3" data-chapter-title="Purgatorio canto XXIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/058_alighieri_commedia_pur_23.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -724,7 +710,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto XXIV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/059_alighieri_commedia_pur_24.mp3', 'Purgatorio canto XXIV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/059_alighieri_commedia_pur_24.mp3" data-chapter-title="Purgatorio canto XXIV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/059_alighieri_commedia_pur_24.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -733,7 +719,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto XXV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/060_alighieri_commedia_pur_25.mp3', 'Purgatorio canto XXV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/060_alighieri_commedia_pur_25.mp3" data-chapter-title="Purgatorio canto XXV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/060_alighieri_commedia_pur_25.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -742,7 +728,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto XXVI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/061_alighieri_commedia_pur_26.mp3', 'Purgatorio canto XXVI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/061_alighieri_commedia_pur_26.mp3" data-chapter-title="Purgatorio canto XXVI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/061_alighieri_commedia_pur_26.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -751,7 +737,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto XXVII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/062_alighieri_commedia_pur_27.mp3', 'Purgatorio canto XXVII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/062_alighieri_commedia_pur_27.mp3" data-chapter-title="Purgatorio canto XXVII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/062_alighieri_commedia_pur_27.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -760,7 +746,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto XXVIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/063_alighieri_commedia_pur_28.mp3', 'Purgatorio canto XXVIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/063_alighieri_commedia_pur_28.mp3" data-chapter-title="Purgatorio canto XXVIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/063_alighieri_commedia_pur_28.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -769,7 +755,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto XXIX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/064_alighieri_commedia_pur_29.mp3', 'Purgatorio canto XXIX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/064_alighieri_commedia_pur_29.mp3" data-chapter-title="Purgatorio canto XXIX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/064_alighieri_commedia_pur_29.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -778,7 +764,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto XXX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/065_alighieri_commedia_pur_30.mp3', 'Purgatorio canto XXX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/065_alighieri_commedia_pur_30.mp3" data-chapter-title="Purgatorio canto XXX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/065_alighieri_commedia_pur_30.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -787,7 +773,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto XXXI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/066_alighieri_commedia_pur_31.mp3', 'Purgatorio canto XXXI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/066_alighieri_commedia_pur_31.mp3" data-chapter-title="Purgatorio canto XXXI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/066_alighieri_commedia_pur_31.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -796,7 +782,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto XXXII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/067_alighieri_commedia_pur_32.mp3', 'Purgatorio canto XXXII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/067_alighieri_commedia_pur_32.mp3" data-chapter-title="Purgatorio canto XXXII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/067_alighieri_commedia_pur_32.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -805,7 +791,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Purgatorio canto XXXIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/068_alighieri_commedia_pur_33.mp3', 'Purgatorio canto XXXIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/068_alighieri_commedia_pur_33.mp3" data-chapter-title="Purgatorio canto XXXIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/068_alighieri_commedia_pur_33.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -814,7 +800,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/069_alighieri_commedia_par_01.mp3', 'Paradiso canto I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/069_alighieri_commedia_par_01.mp3" data-chapter-title="Paradiso canto I">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/069_alighieri_commedia_par_01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -823,7 +809,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/070_alighieri_commedia_par_02.mp3', 'Paradiso canto II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/070_alighieri_commedia_par_02.mp3" data-chapter-title="Paradiso canto II">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/070_alighieri_commedia_par_02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -832,7 +818,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/071_alighieri_commedia_par_03.mp3', 'Paradiso canto III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/071_alighieri_commedia_par_03.mp3" data-chapter-title="Paradiso canto III">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/071_alighieri_commedia_par_03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -841,7 +827,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto IV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/072_alighieri_commedia_par_04.mp3', 'Paradiso canto IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/072_alighieri_commedia_par_04.mp3" data-chapter-title="Paradiso canto IV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/072_alighieri_commedia_par_04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -850,7 +836,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto V</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/073_alighieri_commedia_par_05.mp3', 'Paradiso canto V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/073_alighieri_commedia_par_05.mp3" data-chapter-title="Paradiso canto V">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/073_alighieri_commedia_par_05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -859,7 +845,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto VI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/074_alighieri_commedia_par_06.mp3', 'Paradiso canto VI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/074_alighieri_commedia_par_06.mp3" data-chapter-title="Paradiso canto VI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/074_alighieri_commedia_par_06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -868,7 +854,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto VII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/075_alighieri_commedia_par_07.mp3', 'Paradiso canto VII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/075_alighieri_commedia_par_07.mp3" data-chapter-title="Paradiso canto VII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/075_alighieri_commedia_par_07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -877,7 +863,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto VIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/076_alighieri_commedia_par_08.mp3', 'Paradiso canto VIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/076_alighieri_commedia_par_08.mp3" data-chapter-title="Paradiso canto VIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/076_alighieri_commedia_par_08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -886,7 +872,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto IX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/077_alighieri_commedia_par_09.mp3', 'Paradiso canto IX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/077_alighieri_commedia_par_09.mp3" data-chapter-title="Paradiso canto IX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/077_alighieri_commedia_par_09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -895,7 +881,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto X</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/078_alighieri_commedia_par_10.mp3', 'Paradiso canto X')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/078_alighieri_commedia_par_10.mp3" data-chapter-title="Paradiso canto X">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/078_alighieri_commedia_par_10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -904,7 +890,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto XI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/079_alighieri_commedia_par_11.mp3', 'Paradiso canto XI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/079_alighieri_commedia_par_11.mp3" data-chapter-title="Paradiso canto XI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/079_alighieri_commedia_par_11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -913,7 +899,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto XII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/080_alighieri_commedia_par_12.mp3', 'Paradiso canto XII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/080_alighieri_commedia_par_12.mp3" data-chapter-title="Paradiso canto XII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/080_alighieri_commedia_par_12.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -922,7 +908,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto XIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/081_alighieri_commedia_par_13.mp3', 'Paradiso canto XIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/081_alighieri_commedia_par_13.mp3" data-chapter-title="Paradiso canto XIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/081_alighieri_commedia_par_13.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -931,7 +917,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto XIV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/082_alighieri_commedia_par_14.mp3', 'Paradiso canto XIV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/082_alighieri_commedia_par_14.mp3" data-chapter-title="Paradiso canto XIV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/082_alighieri_commedia_par_14.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -940,7 +926,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto XV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/083_alighieri_commedia_par_15.mp3', 'Paradiso canto XV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/083_alighieri_commedia_par_15.mp3" data-chapter-title="Paradiso canto XV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/083_alighieri_commedia_par_15.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -949,7 +935,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto XVI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/084_alighieri_commedia_par_16.mp3', 'Paradiso canto XVI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/084_alighieri_commedia_par_16.mp3" data-chapter-title="Paradiso canto XVI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/084_alighieri_commedia_par_16.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -958,7 +944,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto XVII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/085_alighieri_commedia_par_17.mp3', 'Paradiso canto XVII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/085_alighieri_commedia_par_17.mp3" data-chapter-title="Paradiso canto XVII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/085_alighieri_commedia_par_17.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -967,7 +953,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto XVIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/086_alighieri_commedia_par_18.mp3', 'Paradiso canto XVIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/086_alighieri_commedia_par_18.mp3" data-chapter-title="Paradiso canto XVIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/086_alighieri_commedia_par_18.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -976,7 +962,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto XIX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/087_alighieri_commedia_par_19.mp3', 'Paradiso canto XIX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/087_alighieri_commedia_par_19.mp3" data-chapter-title="Paradiso canto XIX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/087_alighieri_commedia_par_19.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -985,7 +971,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto XX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/088_alighieri_commedia_par_20.mp3', 'Paradiso canto XX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/088_alighieri_commedia_par_20.mp3" data-chapter-title="Paradiso canto XX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/088_alighieri_commedia_par_20.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -994,7 +980,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto XXI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/089_alighieri_commedia_par_21.mp3', 'Paradiso canto XXI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/089_alighieri_commedia_par_21.mp3" data-chapter-title="Paradiso canto XXI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/089_alighieri_commedia_par_21.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1003,7 +989,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto XXII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/090_alighieri_commedia_par_22.mp3', 'Paradiso canto XXII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/090_alighieri_commedia_par_22.mp3" data-chapter-title="Paradiso canto XXII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/090_alighieri_commedia_par_22.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1012,7 +998,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto XXIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/091_alighieri_commedia_par_23.mp3', 'Paradiso canto XXIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/091_alighieri_commedia_par_23.mp3" data-chapter-title="Paradiso canto XXIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/091_alighieri_commedia_par_23.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1021,7 +1007,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto XXIV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/092_alighieri_commedia_par_24.mp3', 'Paradiso canto XXIV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/092_alighieri_commedia_par_24.mp3" data-chapter-title="Paradiso canto XXIV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/092_alighieri_commedia_par_24.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1030,7 +1016,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto XXV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/093_alighieri_commedia_par_25.mp3', 'Paradiso canto XXV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/093_alighieri_commedia_par_25.mp3" data-chapter-title="Paradiso canto XXV">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/093_alighieri_commedia_par_25.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1039,7 +1025,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto XXVI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/094_alighieri_commedia_par_26.mp3', 'Paradiso canto XXVI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/094_alighieri_commedia_par_26.mp3" data-chapter-title="Paradiso canto XXVI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/094_alighieri_commedia_par_26.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1048,7 +1034,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto XXVII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/095_alighieri_commedia_par_27.mp3', 'Paradiso canto XXVII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/095_alighieri_commedia_par_27.mp3" data-chapter-title="Paradiso canto XXVII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/095_alighieri_commedia_par_27.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1057,7 +1043,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto XXVIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/096_alighieri_commedia_par_28.mp3', 'Paradiso canto XXVIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/096_alighieri_commedia_par_28.mp3" data-chapter-title="Paradiso canto XXVIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/096_alighieri_commedia_par_28.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1066,7 +1052,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto XXIX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/097_alighieri_commedia_par_29.mp3', 'Paradiso canto XXIX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/097_alighieri_commedia_par_29.mp3" data-chapter-title="Paradiso canto XXIX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/097_alighieri_commedia_par_29.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1075,7 +1061,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto XXX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/098_alighieri_commedia_par_30.mp3', 'Paradiso canto XXX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/098_alighieri_commedia_par_30.mp3" data-chapter-title="Paradiso canto XXX">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/098_alighieri_commedia_par_30.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1084,7 +1070,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto XXXI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/099_alighieri_commedia_par_31.mp3', 'Paradiso canto XXXI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/099_alighieri_commedia_par_31.mp3" data-chapter-title="Paradiso canto XXXI">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/099_alighieri_commedia_par_31.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1093,7 +1079,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto XXXII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/100_alighieri_commedia_par_32.mp3', 'Paradiso canto XXXII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/100_alighieri_commedia_par_32.mp3" data-chapter-title="Paradiso canto XXXII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/100_alighieri_commedia_par_32.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -1102,7 +1088,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Paradiso canto XXXIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">6 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/101_alighieri_commedia_par_33.mp3', 'Paradiso canto XXXIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/101_alighieri_commedia_par_33.mp3" data-chapter-title="Paradiso canto XXXIII">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/a/alighieri/la_divina_commedia/mp3/101_alighieri_commedia_par_33.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

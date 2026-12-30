@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_01_verga_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">01 - Cavalleria Rusticana</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_01_verga_64kb.mp3', '01 - Cavalleria Rusticana')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_01_verga_64kb.mp3" data-chapter-title="01 - Cavalleria Rusticana">Ascolta</button>
                         <a href="https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_01_verga_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">02 - La lupa</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">11 min</span>
-                        <button onclick="playChapter('https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_02_verga_64kb.mp3', '02 - La lupa')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_02_verga_64kb.mp3" data-chapter-title="02 - La lupa">Ascolta</button>
                         <a href="https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_02_verga_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">03 - Nedda</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">53 min</span>
-                        <button onclick="playChapter('https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_03_verga_64kb.mp3', '03 - Nedda')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_03_verga_64kb.mp3" data-chapter-title="03 - Nedda">Ascolta</button>
                         <a href="https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_03_verga_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">04 - Fantasticheria</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_04_verga_64kb.mp3', '04 - Fantasticheria')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_04_verga_64kb.mp3" data-chapter-title="04 - Fantasticheria">Ascolta</button>
                         <a href="https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_04_verga_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">05 - Jeli il pastore</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">1 h 16 min</span>
-                        <button onclick="playChapter('https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_05_verga_64kb.mp3', '05 - Jeli il pastore')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_05_verga_64kb.mp3" data-chapter-title="05 - Jeli il pastore">Ascolta</button>
                         <a href="https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_05_verga_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">06 - Rosso Malpelo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">35 min</span>
-                        <button onclick="playChapter('https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_06_verga_64kb.mp3', '06 - Rosso Malpelo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_06_verga_64kb.mp3" data-chapter-title="06 - Rosso Malpelo">Ascolta</button>
                         <a href="https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_06_verga_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">07 - L&#x27;amante di Gramigna</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">15 min</span>
-                        <button onclick="playChapter('https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_07_verga_64kb.mp3', '07 - L&#x27;amante di Gramigna')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_07_verga_64kb.mp3" data-chapter-title="07 - L&#x27;amante di Gramigna">Ascolta</button>
                         <a href="https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_07_verga_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">08 - Guerra di santi</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_08_verga_64kb.mp3', '08 - Guerra di santi')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_08_verga_64kb.mp3" data-chapter-title="08 - Guerra di santi">Ascolta</button>
                         <a href="https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_08_verga_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">09 - Pentolaccia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_09_verga_64kb.mp3', '09 - Pentolaccia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_09_verga_64kb.mp3" data-chapter-title="09 - Pentolaccia">Ascolta</button>
                         <a href="https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_09_verga_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">10 - Il come, il quando, ed il perche</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">58 min</span>
-                        <button onclick="playChapter('https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_10_verga_64kb.mp3', '10 - Il come, il quando, ed il perche')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_10_verga_64kb.mp3" data-chapter-title="10 - Il come, il quando, ed il perche">Ascolta</button>
                         <a href="https://archive.org/download/vita_dei_campi_s_librivox/vitadeicampi_10_verga_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

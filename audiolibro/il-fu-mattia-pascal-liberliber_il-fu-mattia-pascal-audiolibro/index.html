@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/001_pirandello_pascal_lm_copert.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Copertina</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">—</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/001_pirandello_pascal_lm_copert.mp3', 'Copertina')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/001_pirandello_pascal_lm_copert.mp3" data-chapter-title="Copertina">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/001_pirandello_pascal_lm_copert.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">I: Premessa</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">4 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/002_pirandello_pascal_lm_cap_01.mp3', 'I: Premessa')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/002_pirandello_pascal_lm_cap_01.mp3" data-chapter-title="I: Premessa">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/002_pirandello_pascal_lm_cap_01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">II: Premessa seconda a mo&#x27; di scusa</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/003_pirandello_pascal_lm_cap_02.mp3', 'II: Premessa seconda a mo&#x27; di scusa')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/003_pirandello_pascal_lm_cap_02.mp3" data-chapter-title="II: Premessa seconda a mo&#x27; di scusa">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/003_pirandello_pascal_lm_cap_02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">III: La casa e la talpa</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/004_pirandello_pascal_lm_cap_03.mp3', 'III: La casa e la talpa')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/004_pirandello_pascal_lm_cap_03.mp3" data-chapter-title="III: La casa e la talpa">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/004_pirandello_pascal_lm_cap_03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IV: Fu così</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">41 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/005_pirandello_pascal_lm_cap_04.mp3', 'IV: Fu così')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/005_pirandello_pascal_lm_cap_04.mp3" data-chapter-title="IV: Fu così">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/005_pirandello_pascal_lm_cap_04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">V: Maturazione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">42 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/006_pirandello_pascal_lm_cap_05.mp3', 'V: Maturazione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/006_pirandello_pascal_lm_cap_05.mp3" data-chapter-title="V: Maturazione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/006_pirandello_pascal_lm_cap_05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VI: Tac tac tac...</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">41 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/007_pirandello_pascal_lm_cap_06.mp3', 'VI: Tac tac tac...')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/007_pirandello_pascal_lm_cap_06.mp3" data-chapter-title="VI: Tac tac tac...">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/007_pirandello_pascal_lm_cap_06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VII: Cambio treno</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">29 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/008_pirandello_pascal_lm_cap_07.mp3', 'VII: Cambio treno')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/008_pirandello_pascal_lm_cap_07.mp3" data-chapter-title="VII: Cambio treno">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/008_pirandello_pascal_lm_cap_07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">VIII: Adriano Meis</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">35 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/009_pirandello_pascal_lm_cap_08.mp3', 'VIII: Adriano Meis')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/009_pirandello_pascal_lm_cap_08.mp3" data-chapter-title="VIII: Adriano Meis">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/009_pirandello_pascal_lm_cap_08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">IX: Un po&#x27; di nebbia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">25 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/010_pirandello_pascal_lm_cap_09.mp3', 'IX: Un po&#x27; di nebbia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/010_pirandello_pascal_lm_cap_09.mp3" data-chapter-title="IX: Un po&#x27; di nebbia">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/010_pirandello_pascal_lm_cap_09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">X: Acquasantiera e portacenere</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">31 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/011_pirandello_pascal_lm_cap_10.mp3', 'X: Acquasantiera e portacenere')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/011_pirandello_pascal_lm_cap_10.mp3" data-chapter-title="X: Acquasantiera e portacenere">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/011_pirandello_pascal_lm_cap_10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XI: Di sera, guardando il fiume</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">44 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/012_pirandello_pascal_lm_cap_11.mp3', 'XI: Di sera, guardando il fiume')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/012_pirandello_pascal_lm_cap_11.mp3" data-chapter-title="XI: Di sera, guardando il fiume">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/012_pirandello_pascal_lm_cap_11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XII: L&#x27;occhio e Papiano</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">32 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/013_pirandello_pascal_lm_cap_12.mp3', 'XII: L&#x27;occhio e Papiano')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/013_pirandello_pascal_lm_cap_12.mp3" data-chapter-title="XII: L&#x27;occhio e Papiano">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/013_pirandello_pascal_lm_cap_12.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XIII: Il lanternino</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">31 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/014_pirandello_pascal_lm_cap_13.mp3', 'XIII: Il lanternino')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/014_pirandello_pascal_lm_cap_13.mp3" data-chapter-title="XIII: Il lanternino">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/014_pirandello_pascal_lm_cap_13.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XIV: Le prodezze di Max</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/015_pirandello_pascal_lm_cap_14.mp3', 'XIV: Le prodezze di Max')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/015_pirandello_pascal_lm_cap_14.mp3" data-chapter-title="XIV: Le prodezze di Max">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/015_pirandello_pascal_lm_cap_14.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XV: Io e l&#x27;ombra mia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">33 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/016_pirandello_pascal_lm_cap_15.mp3', 'XV: Io e l&#x27;ombra mia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/016_pirandello_pascal_lm_cap_15.mp3" data-chapter-title="XV: Io e l&#x27;ombra mia">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/016_pirandello_pascal_lm_cap_15.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XVI: Il ritratto di Minerva</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">51 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/017_pirandello_pascal_lm_cap_16.mp3', 'XVI: Il ritratto di Minerva')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/017_pirandello_pascal_lm_cap_16.mp3" data-chapter-title="XVI: Il ritratto di Minerva">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/017_pirandello_pascal_lm_cap_16.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XVII: Rincarnazione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">26 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/018_pirandello_pascal_lm_cap_17.mp3', 'XVII: Rincarnazione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/018_pirandello_pascal_lm_cap_17.mp3" data-chapter-title="XVII: Rincarnazione">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/018_pirandello_pascal_lm_cap_17.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">XVIII: Il fu Mattia Pascal</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">35 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/019_pirandello_pascal_lm_cap_18.mp3', 'XVIII: Il fu Mattia Pascal')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/019_pirandello_pascal_lm_cap_18.mp3" data-chapter-title="XVIII: Il fu Mattia Pascal">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/019_pirandello_pascal_lm_cap_18.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">Avvertenza sugli scrupoli della fantasia</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/020_pirandello_pascal_lm_cap_19.mp3', 'Avvertenza sugli scrupoli della fantasia')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/020_pirandello_pascal_lm_cap_19.mp3" data-chapter-title="Avvertenza sugli scrupoli della fantasia">Ascolta</button>
                         <a href="https://www.liberliber.eu/mediateca/audiolibri/p/pirandello/il_fu_mattia_pascal/mp3/020_pirandello_pascal_lm_cap_19.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_01_alighieri_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">01 - Canto I</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_01_alighieri_64kb.mp3', '01 - Canto I')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_01_alighieri_64kb.mp3" data-chapter-title="01 - Canto I">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_01_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">02 - Canto II</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_02_alighieri_64kb.mp3', '02 - Canto II')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_02_alighieri_64kb.mp3" data-chapter-title="02 - Canto II">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_02_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">03 - Canto III</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">7 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_03_alighieri_64kb.mp3', '03 - Canto III')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_03_alighieri_64kb.mp3" data-chapter-title="03 - Canto III">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_03_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">04 - Canto IV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_04_alighieri_64kb.mp3', '04 - Canto IV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_04_alighieri_64kb.mp3" data-chapter-title="04 - Canto IV">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_04_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">05 - Canto V</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_05_alighieri_64kb.mp3', '05 - Canto V')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_05_alighieri_64kb.mp3" data-chapter-title="05 - Canto V">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_05_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">06 - Canto VI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_06_alighieri_64kb.mp3', '06 - Canto VI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_06_alighieri_64kb.mp3" data-chapter-title="06 - Canto VI">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_06_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">07 - Canto VII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_07_alighieri_64kb.mp3', '07 - Canto VII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_07_alighieri_64kb.mp3" data-chapter-title="07 - Canto VII">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_07_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">08 - Canto VIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_08_alighieri_64kb.mp3', '08 - Canto VIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_08_alighieri_64kb.mp3" data-chapter-title="08 - Canto VIII">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_08_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">09 - Canto IX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_09_alighieri_64kb.mp3', '09 - Canto IX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_09_alighieri_64kb.mp3" data-chapter-title="09 - Canto IX">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_09_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">10 - Canto X</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_10_alighieri_64kb.mp3', '10 - Canto X')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_10_alighieri_64kb.mp3" data-chapter-title="10 - Canto X">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_10_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">11 - Canto XI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_11_alighieri_64kb.mp3', '11 - Canto XI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_11_alighieri_64kb.mp3" data-chapter-title="11 - Canto XI">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_11_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">12 - Canto XII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_12_alighieri_64kb.mp3', '12 - Canto XII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_12_alighieri_64kb.mp3" data-chapter-title="12 - Canto XII">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_12_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">13 - Canto XIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_13_alighieri_64kb.mp3', '13 - Canto XIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_13_alighieri_64kb.mp3" data-chapter-title="13 - Canto XIII">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_13_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">14 - Canto XIV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_14_alighieri_64kb.mp3', '14 - Canto XIV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_14_alighieri_64kb.mp3" data-chapter-title="14 - Canto XIV">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_14_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">15 - Canto XV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_15_alighieri_64kb.mp3', '15 - Canto XV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_15_alighieri_64kb.mp3" data-chapter-title="15 - Canto XV">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_15_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">16 - Canto XVI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_16_alighieri_64kb.mp3', '16 - Canto XVI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_16_alighieri_64kb.mp3" data-chapter-title="16 - Canto XVI">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_16_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -346,7 +332,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">17 - Canto XVII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_17_alighieri_64kb.mp3', '17 - Canto XVII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_17_alighieri_64kb.mp3" data-chapter-title="17 - Canto XVII">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_17_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -355,7 +341,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">18 - Canto XVIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_18_alighieri_64kb.mp3', '18 - Canto XVIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_18_alighieri_64kb.mp3" data-chapter-title="18 - Canto XVIII">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_18_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -364,7 +350,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">19 - Canto XIX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_19_alighieri_64kb.mp3', '19 - Canto XIX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_19_alighieri_64kb.mp3" data-chapter-title="19 - Canto XIX">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_19_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -373,7 +359,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">20 - Canto XX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_20_alighieri_64kb.mp3', '20 - Canto XX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_20_alighieri_64kb.mp3" data-chapter-title="20 - Canto XX">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_20_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -382,7 +368,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">21 - Canto XXI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_21_alighieri_64kb.mp3', '21 - Canto XXI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_21_alighieri_64kb.mp3" data-chapter-title="21 - Canto XXI">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_21_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -391,7 +377,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">22 - Canto XXII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_22_alighieri_64kb.mp3', '22 - Canto XXII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_22_alighieri_64kb.mp3" data-chapter-title="22 - Canto XXII">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_22_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -400,7 +386,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">23 - Canto XXIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_23_alighieri_64kb.mp3', '23 - Canto XXIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_23_alighieri_64kb.mp3" data-chapter-title="23 - Canto XXIII">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_23_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -409,7 +395,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">24 - Canto XXIV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_24_alighieri_64kb.mp3', '24 - Canto XXIV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_24_alighieri_64kb.mp3" data-chapter-title="24 - Canto XXIV">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_24_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -418,7 +404,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">25 - Canto XXV</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_25_alighieri_64kb.mp3', '25 - Canto XXV')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_25_alighieri_64kb.mp3" data-chapter-title="25 - Canto XXV">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_25_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -427,7 +413,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">26 - Canto XXVI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_26_alighieri_64kb.mp3', '26 - Canto XXVI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_26_alighieri_64kb.mp3" data-chapter-title="26 - Canto XXVI">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_26_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -436,7 +422,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">27 - Canto XXVII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_27_alighieri_64kb.mp3', '27 - Canto XXVII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_27_alighieri_64kb.mp3" data-chapter-title="27 - Canto XXVII">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_27_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -445,7 +431,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">28 - Canto XXVIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_28_alighieri_64kb.mp3', '28 - Canto XXVIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_28_alighieri_64kb.mp3" data-chapter-title="28 - Canto XXVIII">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_28_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -454,7 +440,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">29 - Canto XXIX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">8 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_29_alighieri_64kb.mp3', '29 - Canto XXIX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_29_alighieri_64kb.mp3" data-chapter-title="29 - Canto XXIX">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_29_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -463,7 +449,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">30 - Canto XXX</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_30_alighieri_64kb.mp3', '30 - Canto XXX')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_30_alighieri_64kb.mp3" data-chapter-title="30 - Canto XXX">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_30_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -472,7 +458,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">31 - Canto XXXI</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_31_alighieri_64kb.mp3', '31 - Canto XXXI')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_31_alighieri_64kb.mp3" data-chapter-title="31 - Canto XXXI">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_31_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -481,7 +467,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">32 - Canto XXXII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_32_alighieri_64kb.mp3', '32 - Canto XXXII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_32_alighieri_64kb.mp3" data-chapter-title="32 - Canto XXXII">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_32_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -490,7 +476,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">33 - Canto XXXIII</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">9 min</span>
-                        <button onclick="playChapter('https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_33_alighieri_64kb.mp3', '33 - Canto XXXIII')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_33_alighieri_64kb.mp3" data-chapter-title="33 - Canto XXXIII">Ascolta</button>
                         <a href="https://archive.org/download/il_paradiso_2107_librivox/divinacommediailparadiso_33_alighieri_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>

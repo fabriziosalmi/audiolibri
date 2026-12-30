@@ -178,21 +178,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
             <source src="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_00_verga_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
-        
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
+        <script src="/chapters.js" defer></script>
         
             <div class="bp-chapters">
                 <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
@@ -202,7 +188,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">00 - Prefazione</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">5 min</span>
-                        <button onclick="playChapter('https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_00_verga_64kb.mp3', '00 - Prefazione')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_00_verga_64kb.mp3" data-chapter-title="00 - Prefazione">Ascolta</button>
                         <a href="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_00_verga_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -211,7 +197,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">01 - Capitolo Primo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">18 min</span>
-                        <button onclick="playChapter('https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_01_verga_64kb.mp3', '01 - Capitolo Primo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_01_verga_64kb.mp3" data-chapter-title="01 - Capitolo Primo">Ascolta</button>
                         <a href="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_01_verga_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -220,7 +206,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">02 - Capitolo Secondo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">29 min</span>
-                        <button onclick="playChapter('https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_02_verga_64kb.mp3', '02 - Capitolo Secondo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_02_verga_64kb.mp3" data-chapter-title="02 - Capitolo Secondo">Ascolta</button>
                         <a href="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_02_verga_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -229,7 +215,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">03 - Capitolo Terzo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">13 min</span>
-                        <button onclick="playChapter('https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_03_verga_64kb.mp3', '03 - Capitolo Terzo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_03_verga_64kb.mp3" data-chapter-title="03 - Capitolo Terzo">Ascolta</button>
                         <a href="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_03_verga_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -238,7 +224,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">04 - Capitolo Quarto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">22 min</span>
-                        <button onclick="playChapter('https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_04_verga_64kb.mp3', '04 - Capitolo Quarto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_04_verga_64kb.mp3" data-chapter-title="04 - Capitolo Quarto">Ascolta</button>
                         <a href="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_04_verga_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -247,7 +233,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">05 - Capitolo Quinto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">20 min</span>
-                        <button onclick="playChapter('https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_05_verga_64kb.mp3', '05 - Capitolo Quinto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_05_verga_64kb.mp3" data-chapter-title="05 - Capitolo Quinto">Ascolta</button>
                         <a href="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_05_verga_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -256,7 +242,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">06 - Capitolo Sesto</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">30 min</span>
-                        <button onclick="playChapter('https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_06_verga_64kb.mp3', '06 - Capitolo Sesto')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_06_verga_64kb.mp3" data-chapter-title="06 - Capitolo Sesto">Ascolta</button>
                         <a href="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_06_verga_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -265,7 +251,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">07 - Capitolo Settimo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">39 min</span>
-                        <button onclick="playChapter('https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_07_verga_64kb.mp3', '07 - Capitolo Settimo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_07_verga_64kb.mp3" data-chapter-title="07 - Capitolo Settimo">Ascolta</button>
                         <a href="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_07_verga_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -274,7 +260,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">08 - Capitolo Ottavo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">28 min</span>
-                        <button onclick="playChapter('https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_08_verga_64kb.mp3', '08 - Capitolo Ottavo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_08_verga_64kb.mp3" data-chapter-title="08 - Capitolo Ottavo">Ascolta</button>
                         <a href="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_08_verga_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -283,7 +269,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">09 - Capitolo Nono</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">41 min</span>
-                        <button onclick="playChapter('https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_09_verga_64kb.mp3', '09 - Capitolo Nono')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_09_verga_64kb.mp3" data-chapter-title="09 - Capitolo Nono">Ascolta</button>
                         <a href="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_09_verga_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -292,7 +278,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">10 - Capitolo Decimo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">59 min</span>
-                        <button onclick="playChapter('https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_10_verga_64kb.mp3', '10 - Capitolo Decimo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_10_verga_64kb.mp3" data-chapter-title="10 - Capitolo Decimo">Ascolta</button>
                         <a href="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_10_verga_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -301,7 +287,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">11 - Capitolo Undicesimo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">33 min</span>
-                        <button onclick="playChapter('https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_11_verga_64kb.mp3', '11 - Capitolo Undicesimo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_11_verga_64kb.mp3" data-chapter-title="11 - Capitolo Undicesimo">Ascolta</button>
                         <a href="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_11_verga_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -310,7 +296,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">12 - Capitolo Dodicesimo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">28 min</span>
-                        <button onclick="playChapter('https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_12_verga_64kb.mp3', '12 - Capitolo Dodicesimo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_12_verga_64kb.mp3" data-chapter-title="12 - Capitolo Dodicesimo">Ascolta</button>
                         <a href="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_12_verga_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -319,7 +305,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">13 - Capitolo Tredicesimo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">46 min</span>
-                        <button onclick="playChapter('https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_13_verga_64kb.mp3', '13 - Capitolo Tredicesimo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_13_verga_64kb.mp3" data-chapter-title="13 - Capitolo Tredicesimo">Ascolta</button>
                         <a href="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_13_verga_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -328,7 +314,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">14 - Capitolo Quattordicesimo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">35 min</span>
-                        <button onclick="playChapter('https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_14_verga_64kb.mp3', '14 - Capitolo Quattordicesimo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_14_verga_64kb.mp3" data-chapter-title="14 - Capitolo Quattordicesimo">Ascolta</button>
                         <a href="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_14_verga_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
@@ -337,7 +323,7 @@ button.index-item.bp-ch-btn { cursor:pointer; }
                     <span class="bp-ch-title">15 - Capitolo Quindicesimo</span>
                     <div class="bp-ch-actions">
                         <span class="bp-ch-dur">41 min</span>
-                        <button onclick="playChapter('https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_15_verga_64kb.mp3', '15 - Capitolo Quindicesimo')" class="index-item bp-ch-btn">Ascolta</button>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_15_verga_64kb.mp3" data-chapter-title="15 - Capitolo Quindicesimo">Ascolta</button>
                         <a href="https://archive.org/download/i_malavoglia_1303_librivox/imalavoglia_15_verga_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
