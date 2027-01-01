@@ -129,6 +129,24 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
 .bp-fact dt { font-size:var(--text-xs); text-transform:uppercase; letter-spacing:.06em; color:var(--secondary-text); }
 .bp-fact dd { margin:.15rem 0 0; font-weight:600; color:var(--text-color); }
 .bp-fact dd a { color:var(--primary-color); text-decoration:none; }
+/* Player notices and the chapter list: these were inline style attributes on
+   every page; the values are unchanged, and the selectors that meet an
+   .ios-button or .index-item rule carry two classes so they still win, as the
+   inline style did (including :hover and :active). */
+.bp-notice { display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.03); border:1px dashed var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; text-align:center; margin-bottom:2rem; width:100%; }
+.bp-notice-text { margin:0 0 1.25rem; font-size:var(--text-lg); color:var(--secondary-text); }
+.bp-notice-text:last-child { margin:0; }
+.ios-button.bp-notice-cta, .ios-button.bp-notice-cta:active { text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; color:white; font-weight:600; background-color:var(--cta); }
+audio.bp-player { height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem; }
+.bp-chapters { margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem; }
+.bp-chapters-title { font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem; }
+.chapters-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem; }
+.bp-ch { display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem; }
+.bp-ch-title { font-weight:600; font-size:var(--text-sm); }
+.bp-ch-actions { display:flex; gap:0.5rem; align-items:center; }
+.bp-ch-dur { font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem; }
+.index-item.bp-ch-btn, .index-item.bp-ch-btn:hover { padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color); }
+button.index-item.bp-ch-btn { cursor:pointer; }
 .bp-authorbio { font-size:var(--text-lg); line-height:1.7; color:var(--secondary-text); max-width:72ch; margin:.2rem 0 1.8rem; }
 </style>
 </head>
@@ -156,459 +174,445 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
     <p class="bp-author">di <b><a href="/autore/ludovico-ariosto/">Ludovico Ariosto</a></b></p>
     <div class="bp-chips"><a class="bp-chip" href="/genere/romanzo/">Romanzo</a><span class="bp-chip">40 h</span></div>
     
-        <audio id="audio-player-static" class="bp-player" style="height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem;" controls preload="none">
+        <audio id="audio-player-static" class="bp-player" controls preload="none">
             <source src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/001_ariosto_orlando_b_copert.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
+        <script src="/chapters.js" defer></script>
         
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
-        
-            <div class="bp-chapters" style="margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem;">
-                <h2 style="font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem;" id="active-chapter-title">Capitoli</h2>
-                <ul class="chapters-list" style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem;">
+            <div class="bp-chapters">
+                <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
+                <ul class="chapters-list">
                     
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Copertina</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/001_ariosto_orlando_b_copert.mp3', 'Copertina')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/001_ariosto_orlando_b_copert.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Copertina</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/001_ariosto_orlando_b_copert.mp3" data-chapter-title="Copertina">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/001_ariosto_orlando_b_copert.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Nota per l&#x27;ascoltatore</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/002_ariosto_orlando_b_nota.mp3', 'Nota per l&#x27;ascoltatore')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/002_ariosto_orlando_b_nota.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Nota per l&#x27;ascoltatore</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">18 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/002_ariosto_orlando_b_nota.mp3" data-chapter-title="Nota per l&#x27;ascoltatore">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/002_ariosto_orlando_b_nota.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto I</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">37 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/003_ariosto_orlando_b_01.mp3', 'Canto I')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/003_ariosto_orlando_b_01.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto I</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">37 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/003_ariosto_orlando_b_01.mp3" data-chapter-title="Canto I">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/003_ariosto_orlando_b_01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto II</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">34 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/004_ariosto_orlando_b_02.mp3', 'Canto II')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/004_ariosto_orlando_b_02.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto II</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">34 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/004_ariosto_orlando_b_02.mp3" data-chapter-title="Canto II">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/004_ariosto_orlando_b_02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto III</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">36 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/005_ariosto_orlando_b_03.mp3', 'Canto III')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/005_ariosto_orlando_b_03.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto III</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">36 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/005_ariosto_orlando_b_03.mp3" data-chapter-title="Canto III">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/005_ariosto_orlando_b_03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto IV</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">35 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/006_ariosto_orlando_b_04.mp3', 'Canto IV')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/006_ariosto_orlando_b_04.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto IV</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">35 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/006_ariosto_orlando_b_04.mp3" data-chapter-title="Canto IV">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/006_ariosto_orlando_b_04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto V</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">40 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/007_ariosto_orlando_b_05.mp3', 'Canto V')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/007_ariosto_orlando_b_05.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto V</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">40 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/007_ariosto_orlando_b_05.mp3" data-chapter-title="Canto V">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/007_ariosto_orlando_b_05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto VI</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">36 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/008_ariosto_orlando_b_06.mp3', 'Canto VI')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/008_ariosto_orlando_b_06.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto VI</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">36 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/008_ariosto_orlando_b_06.mp3" data-chapter-title="Canto VI">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/008_ariosto_orlando_b_06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto VII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">37 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/009_ariosto_orlando_b_07.mp3', 'Canto VII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/009_ariosto_orlando_b_07.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto VII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">37 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/009_ariosto_orlando_b_07.mp3" data-chapter-title="Canto VII">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/009_ariosto_orlando_b_07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto VIII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">42 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/010_ariosto_orlando_b_08.mp3', 'Canto VIII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/010_ariosto_orlando_b_08.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto VIII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">42 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/010_ariosto_orlando_b_08.mp3" data-chapter-title="Canto VIII">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/010_ariosto_orlando_b_08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto IX</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">43 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/011_ariosto_orlando_b_09.mp3', 'Canto IX')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/011_ariosto_orlando_b_09.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto IX</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">43 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/011_ariosto_orlando_b_09.mp3" data-chapter-title="Canto IX">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/011_ariosto_orlando_b_09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto X</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">56 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/012_ariosto_orlando_b_10.mp3', 'Canto X')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/012_ariosto_orlando_b_10.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto X</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">56 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/012_ariosto_orlando_b_10.mp3" data-chapter-title="Canto X">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/012_ariosto_orlando_b_10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XI</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">39 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/013_ariosto_orlando_b_11.mp3', 'Canto XI')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/013_ariosto_orlando_b_11.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XI</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">39 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/013_ariosto_orlando_b_11.mp3" data-chapter-title="Canto XI">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/013_ariosto_orlando_b_11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">45 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/014_ariosto_orlando_b_12.mp3', 'Canto XII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/014_ariosto_orlando_b_12.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">45 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/014_ariosto_orlando_b_12.mp3" data-chapter-title="Canto XII">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/014_ariosto_orlando_b_12.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XIII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">42 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/015_ariosto_orlando_b_13.mp3', 'Canto XIII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/015_ariosto_orlando_b_13.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XIII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">42 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/015_ariosto_orlando_b_13.mp3" data-chapter-title="Canto XIII">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/015_ariosto_orlando_b_13.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XIV</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 h 3 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/016_ariosto_orlando_b_14.mp3', 'Canto XIV')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/016_ariosto_orlando_b_14.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XIV</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 h 3 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/016_ariosto_orlando_b_14.mp3" data-chapter-title="Canto XIV">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/016_ariosto_orlando_b_14.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XV</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">49 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/017_ariosto_orlando_b_15.mp3', 'Canto XV')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/017_ariosto_orlando_b_15.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XV</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">49 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/017_ariosto_orlando_b_15.mp3" data-chapter-title="Canto XV">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/017_ariosto_orlando_b_15.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XVI</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">41 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/018_ariosto_orlando_b_16.mp3', 'Canto XVI')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/018_ariosto_orlando_b_16.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XVI</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">41 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/018_ariosto_orlando_b_16.mp3" data-chapter-title="Canto XVI">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/018_ariosto_orlando_b_16.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XVII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 h 4 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/019_ariosto_orlando_b_17.mp3', 'Canto XVII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/019_ariosto_orlando_b_17.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XVII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 h 4 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/019_ariosto_orlando_b_17.mp3" data-chapter-title="Canto XVII">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/019_ariosto_orlando_b_17.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XVIII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 h 28 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/020_ariosto_orlando_b_18.mp3', 'Canto XVIII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/020_ariosto_orlando_b_18.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XVIII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 h 28 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/020_ariosto_orlando_b_18.mp3" data-chapter-title="Canto XVIII">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/020_ariosto_orlando_b_18.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XIX</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">51 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/021_ariosto_orlando_b_19.mp3', 'Canto XIX')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/021_ariosto_orlando_b_19.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XIX</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">51 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/021_ariosto_orlando_b_19.mp3" data-chapter-title="Canto XIX">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/021_ariosto_orlando_b_19.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XX</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 h 8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/022_ariosto_orlando_b_20.mp3', 'Canto XX')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/022_ariosto_orlando_b_20.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XX</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 h 8 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/022_ariosto_orlando_b_20.mp3" data-chapter-title="Canto XX">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/022_ariosto_orlando_b_20.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XXI</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">34 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/023_ariosto_orlando_b_21.mp3', 'Canto XXI')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/023_ariosto_orlando_b_21.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XXI</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">34 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/023_ariosto_orlando_b_21.mp3" data-chapter-title="Canto XXI">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/023_ariosto_orlando_b_21.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XXII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">48 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/024_ariosto_orlando_b_22.mp3', 'Canto XXII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/024_ariosto_orlando_b_22.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XXII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">48 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/024_ariosto_orlando_b_22.mp3" data-chapter-title="Canto XXII">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/024_ariosto_orlando_b_22.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XXIII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 h 5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/025_ariosto_orlando_b_23.mp3', 'Canto XXIII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/025_ariosto_orlando_b_23.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XXIII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 h 5 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/025_ariosto_orlando_b_23.mp3" data-chapter-title="Canto XXIII">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/025_ariosto_orlando_b_23.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XXIV</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">56 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/026_ariosto_orlando_b_24.mp3', 'Canto XXIV')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/026_ariosto_orlando_b_24.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XXIV</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">56 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/026_ariosto_orlando_b_24.mp3" data-chapter-title="Canto XXIV">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/026_ariosto_orlando_b_24.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XXV</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">49 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/027_ariosto_orlando_b_25.mp3', 'Canto XXV')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/027_ariosto_orlando_b_25.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XXV</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">49 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/027_ariosto_orlando_b_25.mp3" data-chapter-title="Canto XXV">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/027_ariosto_orlando_b_25.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XXVI</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 h 5 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/028_ariosto_orlando_b_26.mp3', 'Canto XXVI')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/028_ariosto_orlando_b_26.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XXVI</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 h 5 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/028_ariosto_orlando_b_26.mp3" data-chapter-title="Canto XXVI">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/028_ariosto_orlando_b_26.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XXVII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 h 8 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/029_ariosto_orlando_b_27.mp3', 'Canto XXVII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/029_ariosto_orlando_b_27.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XXVII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 h 8 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/029_ariosto_orlando_b_27.mp3" data-chapter-title="Canto XXVII">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/029_ariosto_orlando_b_27.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XXVIII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">49 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/030_ariosto_orlando_b_28.mp3', 'Canto XXVIII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/030_ariosto_orlando_b_28.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XXVIII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">49 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/030_ariosto_orlando_b_28.mp3" data-chapter-title="Canto XXVIII">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/030_ariosto_orlando_b_28.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XXIX</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">36 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/031_ariosto_orlando_b_29.mp3', 'Canto XXIX')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/031_ariosto_orlando_b_29.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XXIX</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">36 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/031_ariosto_orlando_b_29.mp3" data-chapter-title="Canto XXIX">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/031_ariosto_orlando_b_29.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XXX</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">47 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/032_ariosto_orlando_b_30.mp3', 'Canto XXX')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/032_ariosto_orlando_b_30.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XXX</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">47 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/032_ariosto_orlando_b_30.mp3" data-chapter-title="Canto XXX">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/032_ariosto_orlando_b_30.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XXXI</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">51 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/033_ariosto_orlando_b_31.mp3', 'Canto XXXI')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/033_ariosto_orlando_b_31.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XXXI</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">51 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/033_ariosto_orlando_b_31.mp3" data-chapter-title="Canto XXXI">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/033_ariosto_orlando_b_31.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XXXII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">55 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/034_ariosto_orlando_b_32.mp3', 'Canto XXXII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/034_ariosto_orlando_b_32.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XXXII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">55 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/034_ariosto_orlando_b_32.mp3" data-chapter-title="Canto XXXII">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/034_ariosto_orlando_b_32.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XXXIII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 h 3 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/035_ariosto_orlando_b_33.mp3', 'Canto XXXIII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/035_ariosto_orlando_b_33.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XXXIII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 h 3 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/035_ariosto_orlando_b_33.mp3" data-chapter-title="Canto XXXIII">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/035_ariosto_orlando_b_33.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XXXIV</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">47 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/036_ariosto_orlando_b_34.mp3', 'Canto XXXIV')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/036_ariosto_orlando_b_34.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XXXIV</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">47 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/036_ariosto_orlando_b_34.mp3" data-chapter-title="Canto XXXIV">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/036_ariosto_orlando_b_34.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XXXV</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">42 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/037_ariosto_orlando_b_35.mp3', 'Canto XXXV')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/037_ariosto_orlando_b_35.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XXXV</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">42 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/037_ariosto_orlando_b_35.mp3" data-chapter-title="Canto XXXV">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/037_ariosto_orlando_b_35.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XXXVI</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">42 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/038_ariosto_orlando_b_36.mp3', 'Canto XXXVI')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/038_ariosto_orlando_b_36.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XXXVI</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">42 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/038_ariosto_orlando_b_36.mp3" data-chapter-title="Canto XXXVI">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/038_ariosto_orlando_b_36.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XXXVII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 h 1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/039_ariosto_orlando_b_37.mp3', 'Canto XXXVII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/039_ariosto_orlando_b_37.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XXXVII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 h 1 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/039_ariosto_orlando_b_37.mp3" data-chapter-title="Canto XXXVII">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/039_ariosto_orlando_b_37.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XXXVIII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">45 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/040_ariosto_orlando_b_38.mp3', 'Canto XXXVIII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/040_ariosto_orlando_b_38.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XXXVIII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">45 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/040_ariosto_orlando_b_38.mp3" data-chapter-title="Canto XXXVIII">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/040_ariosto_orlando_b_38.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XXXIX</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">44 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/041_ariosto_orlando_b_39.mp3', 'Canto XXXIX')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/041_ariosto_orlando_b_39.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XXXIX</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">44 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/041_ariosto_orlando_b_39.mp3" data-chapter-title="Canto XXXIX">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/041_ariosto_orlando_b_39.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XL</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">45 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/042_ariosto_orlando_b_40.mp3', 'Canto XL')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/042_ariosto_orlando_b_40.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XL</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">45 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/042_ariosto_orlando_b_40.mp3" data-chapter-title="Canto XL">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/042_ariosto_orlando_b_40.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XLI</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">53 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/043_ariosto_orlando_b_41.mp3', 'Canto XLI')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/043_ariosto_orlando_b_41.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XLI</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">53 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/043_ariosto_orlando_b_41.mp3" data-chapter-title="Canto XLI">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/043_ariosto_orlando_b_41.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XLII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">54 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/044_ariosto_orlando_b_42.mp3', 'Canto XLII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/044_ariosto_orlando_b_42.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XLII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">54 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/044_ariosto_orlando_b_42.mp3" data-chapter-title="Canto XLII">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/044_ariosto_orlando_b_42.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XLIII</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 h 39 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/045_ariosto_orlando_b_43.mp3', 'Canto XLIII')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/045_ariosto_orlando_b_43.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XLIII</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 h 39 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/045_ariosto_orlando_b_43.mp3" data-chapter-title="Canto XLIII">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/045_ariosto_orlando_b_43.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XLIV</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">55 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/046_ariosto_orlando_b_44.mp3', 'Canto XLIV')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/046_ariosto_orlando_b_44.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XLIV</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">55 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/046_ariosto_orlando_b_44.mp3" data-chapter-title="Canto XLIV">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/046_ariosto_orlando_b_44.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XLV</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">59 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/047_ariosto_orlando_b_45.mp3', 'Canto XLV')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/047_ariosto_orlando_b_45.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XLV</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">59 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/047_ariosto_orlando_b_45.mp3" data-chapter-title="Canto XLV">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/047_ariosto_orlando_b_45.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canto XLVI</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 h 18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/048_ariosto_orlando_b_46.mp3', 'Canto XLVI')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/048_ariosto_orlando_b_46.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canto XLVI</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 h 18 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/048_ariosto_orlando_b_46.mp3" data-chapter-title="Canto XLVI">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/a/ariosto/orlando_furioso/mp3/048_ariosto_orlando_b_46.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 

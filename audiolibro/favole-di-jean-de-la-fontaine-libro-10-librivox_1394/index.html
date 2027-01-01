@@ -129,6 +129,24 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
 .bp-fact dt { font-size:var(--text-xs); text-transform:uppercase; letter-spacing:.06em; color:var(--secondary-text); }
 .bp-fact dd { margin:.15rem 0 0; font-weight:600; color:var(--text-color); }
 .bp-fact dd a { color:var(--primary-color); text-decoration:none; }
+/* Player notices and the chapter list: these were inline style attributes on
+   every page; the values are unchanged, and the selectors that meet an
+   .ios-button or .index-item rule carry two classes so they still win, as the
+   inline style did (including :hover and :active). */
+.bp-notice { display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.03); border:1px dashed var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; text-align:center; margin-bottom:2rem; width:100%; }
+.bp-notice-text { margin:0 0 1.25rem; font-size:var(--text-lg); color:var(--secondary-text); }
+.bp-notice-text:last-child { margin:0; }
+.ios-button.bp-notice-cta, .ios-button.bp-notice-cta:active { text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; color:white; font-weight:600; background-color:var(--cta); }
+audio.bp-player { height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem; }
+.bp-chapters { margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem; }
+.bp-chapters-title { font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem; }
+.chapters-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem; }
+.bp-ch { display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem; }
+.bp-ch-title { font-weight:600; font-size:var(--text-sm); }
+.bp-ch-actions { display:flex; gap:0.5rem; align-items:center; }
+.bp-ch-dur { font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem; }
+.index-item.bp-ch-btn, .index-item.bp-ch-btn:hover { padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color); }
+button.index-item.bp-ch-btn { cursor:pointer; }
 .bp-authorbio { font-size:var(--text-lg); line-height:1.7; color:var(--secondary-text); max-width:72ch; margin:.2rem 0 1.8rem; }
 </style>
 </head>
@@ -156,171 +174,157 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
     <p class="bp-author">di <b><a href="/autore/jean-de-la-fontaine/">Jean de La Fontaine</a></b></p>
     <div class="bp-chips"><a class="bp-chip" href="/genere/fiaba/">Fiaba</a><span class="bp-chip">47 min</span></div>
     
-        <audio id="audio-player-static" class="bp-player" style="height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem;" controls preload="none">
+        <audio id="audio-player-static" class="bp-player" controls preload="none">
             <source src="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_01_libro10_lafontaine_64kb.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
+        <script src="/chapters.js" defer></script>
         
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
-        
-            <div class="bp-chapters" style="margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem;">
-                <h2 style="font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem;" id="active-chapter-title">Capitoli</h2>
-                <ul class="chapters-list" style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem;">
+            <div class="bp-chapters">
+                <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
+                <ul class="chapters-list">
                     
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">01 - I due Topi, la Volpe e l&#x27;Uovo</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">10 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_01_libro10_lafontaine_64kb.mp3', '01 - I due Topi, la Volpe e l&#x27;Uovo')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_01_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">01 - I due Topi, la Volpe e l&#x27;Uovo</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">10 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_01_libro10_lafontaine_64kb.mp3" data-chapter-title="01 - I due Topi, la Volpe e l&#x27;Uovo">Ascolta</button>
+                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_01_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">02 - L&#x27;Uomo e la Biscia</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_02_libro10_lafontaine_64kb.mp3', '02 - L&#x27;Uomo e la Biscia')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_02_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">02 - L&#x27;Uomo e la Biscia</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">4 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_02_libro10_lafontaine_64kb.mp3" data-chapter-title="02 - L&#x27;Uomo e la Biscia">Ascolta</button>
+                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_02_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">03 - La Testuggine e le Anatre</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_03_libro10_lafontaine_64kb.mp3', '03 - La Testuggine e le Anatre')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_03_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">03 - La Testuggine e le Anatre</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_03_libro10_lafontaine_64kb.mp3" data-chapter-title="03 - La Testuggine e le Anatre">Ascolta</button>
+                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_03_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">04 - I Pesci e lo Smergo</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_04_libro10_lafontaine_64kb.mp3', '04 - I Pesci e lo Smergo')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_04_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">04 - I Pesci e lo Smergo</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">2 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_04_libro10_lafontaine_64kb.mp3" data-chapter-title="04 - I Pesci e lo Smergo">Ascolta</button>
+                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_04_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">05 - L&#x27;Avaro e il suo Comapre</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_05_libro10_lafontaine_64kb.mp3', '05 - L&#x27;Avaro e il suo Comapre')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_05_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">05 - L&#x27;Avaro e il suo Comapre</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">2 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_05_libro10_lafontaine_64kb.mp3" data-chapter-title="05 - L&#x27;Avaro e il suo Comapre">Ascolta</button>
+                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_05_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">06 - Il Lupo e i Pastori</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_06_libro10_lafontaine_64kb.mp3', '06 - Il Lupo e i Pastori')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_06_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">06 - Il Lupo e i Pastori</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">2 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_06_libro10_lafontaine_64kb.mp3" data-chapter-title="06 - Il Lupo e i Pastori">Ascolta</button>
+                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_06_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">07 - Il Ragno e la Rondine</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_07_libro10_lafontaine_64kb.mp3', '07 - Il Ragno e la Rondine')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_07_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">07 - Il Ragno e la Rondine</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_07_libro10_lafontaine_64kb.mp3" data-chapter-title="07 - Il Ragno e la Rondine">Ascolta</button>
+                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_07_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">08 - La Perince e i Galli</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_08_libro10_lafontaine_64kb.mp3', '08 - La Perince e i Galli')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_08_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">08 - La Perince e i Galli</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_08_libro10_lafontaine_64kb.mp3" data-chapter-title="08 - La Perince e i Galli">Ascolta</button>
+                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_08_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">09 - Il Cane dalle orecchi mozze</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_09_libro10_lafontaine_64kb.mp3', '09 - Il Cane dalle orecchi mozze')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_09_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">09 - Il Cane dalle orecchi mozze</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_09_libro10_lafontaine_64kb.mp3" data-chapter-title="09 - Il Cane dalle orecchi mozze">Ascolta</button>
+                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_09_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">10 - Il Pastore e il Re</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">4 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_10_libro10_lafontaine_64kb.mp3', '10 - Il Pastore e il Re')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_10_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">10 - Il Pastore e il Re</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">4 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_10_libro10_lafontaine_64kb.mp3" data-chapter-title="10 - Il Pastore e il Re">Ascolta</button>
+                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_10_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">11 - I Pesci e il Pastore</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_11_libro10_lafontaine_64kb.mp3', '11 - I Pesci e il Pastore')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_11_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">11 - I Pesci e il Pastore</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_11_libro10_lafontaine_64kb.mp3" data-chapter-title="11 - I Pesci e il Pastore">Ascolta</button>
+                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_11_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">12 - I due Pappagalli, il Re e suo Figlio</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_12_libro10_lafontaine_64kb.mp3', '12 - I due Pappagalli, il Re e suo Figlio')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_12_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">12 - I due Pappagalli, il Re e suo Figlio</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">3 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_12_libro10_lafontaine_64kb.mp3" data-chapter-title="12 - I due Pappagalli, il Re e suo Figlio">Ascolta</button>
+                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_12_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">13 - La Leonessa e l&#x27;Orsa</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_13_libro10_lafontaine_64kb.mp3', '13 - La Leonessa e l&#x27;Orsa')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_13_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">13 - La Leonessa e l&#x27;Orsa</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_13_libro10_lafontaine_64kb.mp3" data-chapter-title="13 - La Leonessa e l&#x27;Orsa">Ascolta</button>
+                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_13_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">14 - I due Avventurieri e il Talismano</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_14_libro10_lafontaine_64kb.mp3', '14 - I due Avventurieri e il Talismano')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_14_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">14 - I due Avventurieri e il Talismano</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">2 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_14_libro10_lafontaine_64kb.mp3" data-chapter-title="14 - I due Avventurieri e il Talismano">Ascolta</button>
+                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_14_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">15 - I Conigli</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">3 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_15_libro10_lafontaine_64kb.mp3', '15 - I Conigli')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_15_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">15 - I Conigli</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">3 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_15_libro10_lafontaine_64kb.mp3" data-chapter-title="15 - I Conigli">Ascolta</button>
+                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_15_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">16 - Il Mercante, il Nobile, il Pastore e il Principe</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">2 min</span>
-                        <button onclick="playChapter('https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_16_libro10_lafontaine_64kb.mp3', '16 - Il Mercante, il Nobile, il Pastore e il Principe')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_16_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">16 - Il Mercante, il Nobile, il Pastore e il Principe</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">2 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_16_libro10_lafontaine_64kb.mp3" data-chapter-title="16 - Il Mercante, il Nobile, il Pastore e il Principe">Ascolta</button>
+                        <a href="https://archive.org/download/favole_di_la_fontaine_10_pf_librivox/favole_16_libro10_lafontaine_64kb.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 

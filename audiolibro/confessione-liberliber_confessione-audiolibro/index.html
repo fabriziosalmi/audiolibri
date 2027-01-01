@@ -129,6 +129,24 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
 .bp-fact dt { font-size:var(--text-xs); text-transform:uppercase; letter-spacing:.06em; color:var(--secondary-text); }
 .bp-fact dd { margin:.15rem 0 0; font-weight:600; color:var(--text-color); }
 .bp-fact dd a { color:var(--primary-color); text-decoration:none; }
+/* Player notices and the chapter list: these were inline style attributes on
+   every page; the values are unchanged, and the selectors that meet an
+   .ios-button or .index-item rule carry two classes so they still win, as the
+   inline style did (including :hover and :active). */
+.bp-notice { display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.03); border:1px dashed var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; text-align:center; margin-bottom:2rem; width:100%; }
+.bp-notice-text { margin:0 0 1.25rem; font-size:var(--text-lg); color:var(--secondary-text); }
+.bp-notice-text:last-child { margin:0; }
+.ios-button.bp-notice-cta, .ios-button.bp-notice-cta:active { text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; color:white; font-weight:600; background-color:var(--cta); }
+audio.bp-player { height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem; }
+.bp-chapters { margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem; }
+.bp-chapters-title { font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem; }
+.chapters-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem; }
+.bp-ch { display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem; }
+.bp-ch-title { font-weight:600; font-size:var(--text-sm); }
+.bp-ch-actions { display:flex; gap:0.5rem; align-items:center; }
+.bp-ch-dur { font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem; }
+.index-item.bp-ch-btn, .index-item.bp-ch-btn:hover { padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color); }
+button.index-item.bp-ch-btn { cursor:pointer; }
 .bp-authorbio { font-size:var(--text-lg); line-height:1.7; color:var(--secondary-text); max-width:72ch; margin:.2rem 0 1.8rem; }
 </style>
 </head>
@@ -156,180 +174,166 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
     <p class="bp-author">di <b><a href="/autore/lev-nikolaevic-tolstoj/">Lev Nikolaevič Tolstoj</a></b></p>
     <div class="bp-chips"><a class="bp-chip" href="/genere/romanzo/">Romanzo</a><span class="bp-chip">3 h 30 min</span></div>
     
-        <audio id="audio-player-static" class="bp-player" style="height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem;" controls preload="none">
+        <audio id="audio-player-static" class="bp-player" controls preload="none">
             <source src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/001_tolstoj_confes_lgr_copertina.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
+        <script src="/chapters.js" defer></script>
         
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
-        
-            <div class="bp-chapters" style="margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem;">
-                <h2 style="font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem;" id="active-chapter-title">Capitoli</h2>
-                <ul class="chapters-list" style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem;">
+            <div class="bp-chapters">
+                <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
+                <ul class="chapters-list">
                     
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Copertina</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">2 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/001_tolstoj_confes_lgr_copertina.mp3', 'Copertina')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/001_tolstoj_confes_lgr_copertina.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Copertina</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">2 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/001_tolstoj_confes_lgr_copertina.mp3" data-chapter-title="Copertina">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/001_tolstoj_confes_lgr_copertina.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">CAPITOLO 1</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">12 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/002_tolstoj_confes_lgr_capitolo_1.mp3', 'CAPITOLO 1')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/002_tolstoj_confes_lgr_capitolo_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">CAPITOLO 1</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">12 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/002_tolstoj_confes_lgr_capitolo_1.mp3" data-chapter-title="CAPITOLO 1">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/002_tolstoj_confes_lgr_capitolo_1.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">CAPITOLO 2</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">12 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/003_tolstoj_confes_lgr_capitolo_2.mp3', 'CAPITOLO 2')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/003_tolstoj_confes_lgr_capitolo_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">CAPITOLO 2</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">12 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/003_tolstoj_confes_lgr_capitolo_2.mp3" data-chapter-title="CAPITOLO 2">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/003_tolstoj_confes_lgr_capitolo_2.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">CAPITOLO 3</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">13 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/004_tolstoj_confes_lgr_capitolo_3.mp3', 'CAPITOLO 3')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/004_tolstoj_confes_lgr_capitolo_3.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">CAPITOLO 3</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">13 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/004_tolstoj_confes_lgr_capitolo_3.mp3" data-chapter-title="CAPITOLO 3">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/004_tolstoj_confes_lgr_capitolo_3.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">CAPITOLO 4</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/005_tolstoj_confes_lgr_capitolo_4.mp3', 'CAPITOLO 4')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/005_tolstoj_confes_lgr_capitolo_4.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">CAPITOLO 4</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/005_tolstoj_confes_lgr_capitolo_4.mp3" data-chapter-title="CAPITOLO 4">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/005_tolstoj_confes_lgr_capitolo_4.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">CAPITOLO 5</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">18 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/006_tolstoj_confes_lgr_capitolo_5.mp3', 'CAPITOLO 5')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/006_tolstoj_confes_lgr_capitolo_5.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">CAPITOLO 5</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">18 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/006_tolstoj_confes_lgr_capitolo_5.mp3" data-chapter-title="CAPITOLO 5">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/006_tolstoj_confes_lgr_capitolo_5.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">CAPITOLO 6</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">21 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/007_tolstoj_confes_lgr_capitolo_6.mp3', 'CAPITOLO 6')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/007_tolstoj_confes_lgr_capitolo_6.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">CAPITOLO 6</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">21 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/007_tolstoj_confes_lgr_capitolo_6.mp3" data-chapter-title="CAPITOLO 6">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/007_tolstoj_confes_lgr_capitolo_6.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">CAPITOLO 7</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">14 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/008_tolstoj_confes_lgr_capitolo_7.mp3', 'CAPITOLO 7')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/008_tolstoj_confes_lgr_capitolo_7.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">CAPITOLO 7</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">14 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/008_tolstoj_confes_lgr_capitolo_7.mp3" data-chapter-title="CAPITOLO 7">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/008_tolstoj_confes_lgr_capitolo_7.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">CAPITOLO 8</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/009_tolstoj_confes_lgr_capitolo_8.mp3', 'CAPITOLO 8')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/009_tolstoj_confes_lgr_capitolo_8.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">CAPITOLO 8</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">8 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/009_tolstoj_confes_lgr_capitolo_8.mp3" data-chapter-title="CAPITOLO 8">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/009_tolstoj_confes_lgr_capitolo_8.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">CAPITOLO 9</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/010_tolstoj_confes_lgr_capitolo_9.mp3', 'CAPITOLO 9')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/010_tolstoj_confes_lgr_capitolo_9.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">CAPITOLO 9</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/010_tolstoj_confes_lgr_capitolo_9.mp3" data-chapter-title="CAPITOLO 9">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/010_tolstoj_confes_lgr_capitolo_9.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">CAPITOLO 10</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">12 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/011_tolstoj_confes_lgr_capitolo_10.mp3', 'CAPITOLO 10')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/011_tolstoj_confes_lgr_capitolo_10.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">CAPITOLO 10</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">12 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/011_tolstoj_confes_lgr_capitolo_10.mp3" data-chapter-title="CAPITOLO 10">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/011_tolstoj_confes_lgr_capitolo_10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">CAPITOLO 11</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/012_tolstoj_confes_lgr_capitolo_11.mp3', 'CAPITOLO 11')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/012_tolstoj_confes_lgr_capitolo_11.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">CAPITOLO 11</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">8 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/012_tolstoj_confes_lgr_capitolo_11.mp3" data-chapter-title="CAPITOLO 11">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/012_tolstoj_confes_lgr_capitolo_11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">CAPITOLO 12</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">14 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/013_tolstoj_confes_lgr_capitolo_12.mp3', 'CAPITOLO 12')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/013_tolstoj_confes_lgr_capitolo_12.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">CAPITOLO 12</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">14 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/013_tolstoj_confes_lgr_capitolo_12.mp3" data-chapter-title="CAPITOLO 12">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/013_tolstoj_confes_lgr_capitolo_12.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">CAPITOLO 13</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">11 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/014_tolstoj_confes_lgr_capitolo_13.mp3', 'CAPITOLO 13')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/014_tolstoj_confes_lgr_capitolo_13.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">CAPITOLO 13</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">11 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/014_tolstoj_confes_lgr_capitolo_13.mp3" data-chapter-title="CAPITOLO 13">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/014_tolstoj_confes_lgr_capitolo_13.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">CAPITOLO 14</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/015_tolstoj_confes_lgr_capitolo_14.mp3', 'CAPITOLO 14')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/015_tolstoj_confes_lgr_capitolo_14.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">CAPITOLO 14</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">8 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/015_tolstoj_confes_lgr_capitolo_14.mp3" data-chapter-title="CAPITOLO 14">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/015_tolstoj_confes_lgr_capitolo_14.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">CAPITOLO 15</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">12 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/016_tolstoj_confes_lgr_capitolo_15.mp3', 'CAPITOLO 15')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/016_tolstoj_confes_lgr_capitolo_15.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">CAPITOLO 15</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">12 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/016_tolstoj_confes_lgr_capitolo_15.mp3" data-chapter-title="CAPITOLO 15">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/016_tolstoj_confes_lgr_capitolo_15.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">CAPITOLO 16</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">11 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/017_tolstoj_confes_lgr_capitolo_16.mp3', 'CAPITOLO 16')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/017_tolstoj_confes_lgr_capitolo_16.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">CAPITOLO 16</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">11 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/017_tolstoj_confes_lgr_capitolo_16.mp3" data-chapter-title="CAPITOLO 16">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/t/tolstoj/confessione/mp3/017_tolstoj_confes_lgr_capitolo_16.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 

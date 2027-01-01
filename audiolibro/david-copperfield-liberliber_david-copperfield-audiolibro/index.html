@@ -129,6 +129,24 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
 .bp-fact dt { font-size:var(--text-xs); text-transform:uppercase; letter-spacing:.06em; color:var(--secondary-text); }
 .bp-fact dd { margin:.15rem 0 0; font-weight:600; color:var(--text-color); }
 .bp-fact dd a { color:var(--primary-color); text-decoration:none; }
+/* Player notices and the chapter list: these were inline style attributes on
+   every page; the values are unchanged, and the selectors that meet an
+   .ios-button or .index-item rule carry two classes so they still win, as the
+   inline style did (including :hover and :active). */
+.bp-notice { display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.03); border:1px dashed var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; text-align:center; margin-bottom:2rem; width:100%; }
+.bp-notice-text { margin:0 0 1.25rem; font-size:var(--text-lg); color:var(--secondary-text); }
+.bp-notice-text:last-child { margin:0; }
+.ios-button.bp-notice-cta, .ios-button.bp-notice-cta:active { text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; color:white; font-weight:600; background-color:var(--cta); }
+audio.bp-player { height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem; }
+.bp-chapters { margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem; }
+.bp-chapters-title { font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem; }
+.chapters-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem; }
+.bp-ch { display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem; }
+.bp-ch-title { font-weight:600; font-size:var(--text-sm); }
+.bp-ch-actions { display:flex; gap:0.5rem; align-items:center; }
+.bp-ch-dur { font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem; }
+.index-item.bp-ch-btn, .index-item.bp-ch-btn:hover { padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color); }
+button.index-item.bp-ch-btn { cursor:pointer; }
 .bp-authorbio { font-size:var(--text-lg); line-height:1.7; color:var(--secondary-text); max-width:72ch; margin:.2rem 0 1.8rem; }
 </style>
 </head>
@@ -156,612 +174,598 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
     <p class="bp-author">di <b><a href="/autore/charles-dickens/">Charles Dickens</a></b></p>
     <div class="bp-chips"><a class="bp-chip" href="/genere/horror/">Horror</a><span class="bp-chip">36 h 35 min</span></div>
     
-        <audio id="audio-player-static" class="bp-player" style="height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem;" controls preload="none">
+        <audio id="audio-player-static" class="bp-player" controls preload="none">
             <source src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/001_dickens_david_co_sil_coper.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
+        <script src="/chapters.js" defer></script>
         
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
-        
-            <div class="bp-chapters" style="margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem;">
-                <h2 style="font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem;" id="active-chapter-title">Capitoli</h2>
-                <ul class="chapters-list" style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem;">
+            <div class="bp-chapters">
+                <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
+                <ul class="chapters-list">
                     
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Copertina</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/001_dickens_david_co_sil_coper.mp3', 'Copertina')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/001_dickens_david_co_sil_coper.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Copertina</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/001_dickens_david_co_sil_coper.mp3" data-chapter-title="Copertina">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/001_dickens_david_co_sil_coper.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 01: La mia nascita</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">29 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/002_dickens_david_co_sil_cap01.mp3', 'Capitolo 01: La mia nascita')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/002_dickens_david_co_sil_cap01.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 01: La mia nascita</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">29 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/002_dickens_david_co_sil_cap01.mp3" data-chapter-title="Capitolo 01: La mia nascita">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/002_dickens_david_co_sil_cap01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 02: Osservo</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">36 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/003_dickens_david_co_sil_cap02.mp3', 'Capitolo 02: Osservo')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/003_dickens_david_co_sil_cap02.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 02: Osservo</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">36 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/003_dickens_david_co_sil_cap02.mp3" data-chapter-title="Capitolo 02: Osservo">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/003_dickens_david_co_sil_cap02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 03: La casa sul mare</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">38 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/004_dickens_david_co_sil_cap03.mp3', 'Capitolo 03: La casa sul mare')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/004_dickens_david_co_sil_cap03.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 03: La casa sul mare</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">38 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/004_dickens_david_co_sil_cap03.mp3" data-chapter-title="Capitolo 03: La casa sul mare">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/004_dickens_david_co_sil_cap03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 04: Cado in disgrazia</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">49 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/005_dickens_david_co_sil_cap04.mp3', 'Capitolo 04: Cado in disgrazia')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/005_dickens_david_co_sil_cap04.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 04: Cado in disgrazia</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">49 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/005_dickens_david_co_sil_cap04.mp3" data-chapter-title="Capitolo 04: Cado in disgrazia">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/005_dickens_david_co_sil_cap04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 05: Lontano da casa</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">44 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/006_dickens_david_co_sil_cap05.mp3', 'Capitolo 05: Lontano da casa')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/006_dickens_david_co_sil_cap05.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 05: Lontano da casa</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">44 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/006_dickens_david_co_sil_cap05.mp3" data-chapter-title="Capitolo 05: Lontano da casa">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/006_dickens_david_co_sil_cap05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 06: Allargo il cerchio dei miei conoscenti</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/007_dickens_david_co_sil_cap06.mp3', 'Capitolo 06: Allargo il cerchio dei miei conoscenti')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/007_dickens_david_co_sil_cap06.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 06: Allargo il cerchio dei miei conoscenti</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">18 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/007_dickens_david_co_sil_cap06.mp3" data-chapter-title="Capitolo 06: Allargo il cerchio dei miei conoscenti">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/007_dickens_david_co_sil_cap06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 07: Il mio primo semestre a Salem House</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">46 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/008_dickens_david_co_sil_cap07.mp3', 'Capitolo 07: Il mio primo semestre a Salem House')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/008_dickens_david_co_sil_cap07.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 07: Il mio primo semestre a Salem House</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">46 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/008_dickens_david_co_sil_cap07.mp3" data-chapter-title="Capitolo 07: Il mio primo semestre a Salem House">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/008_dickens_david_co_sil_cap07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 08: Le mie vacanze. Un pomeriggio particolarmente beato</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">36 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/009_dickens_david_co_sil_cap08.mp3', 'Capitolo 08: Le mie vacanze. Un pomeriggio particolarmente beato')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/009_dickens_david_co_sil_cap08.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 08: Le mie vacanze. Un pomeriggio particolarmente beato</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">36 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/009_dickens_david_co_sil_cap08.mp3" data-chapter-title="Capitolo 08: Le mie vacanze. Un pomeriggio particolarmente beato">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/009_dickens_david_co_sil_cap08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 09: Genetliaco memorabile</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">30 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/010_dickens_david_co_sil_cap09.mp3', 'Capitolo 09: Genetliaco memorabile')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/010_dickens_david_co_sil_cap09.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 09: Genetliaco memorabile</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">30 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/010_dickens_david_co_sil_cap09.mp3" data-chapter-title="Capitolo 09: Genetliaco memorabile">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/010_dickens_david_co_sil_cap09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 10: Prima negletto e poi ben provveduto</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">48 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/011_dickens_david_co_sil_cap10.mp3', 'Capitolo 10: Prima negletto e poi ben provveduto')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/011_dickens_david_co_sil_cap10.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 10: Prima negletto e poi ben provveduto</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">48 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/011_dickens_david_co_sil_cap10.mp3" data-chapter-title="Capitolo 10: Prima negletto e poi ben provveduto">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/011_dickens_david_co_sil_cap10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 11: Comincio la vita per conto mio e non mi diverto</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">40 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/012_dickens_david_co_sil_cap11.mp3', 'Capitolo 11: Comincio la vita per conto mio e non mi diverto')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/012_dickens_david_co_sil_cap11.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 11: Comincio la vita per conto mio e non mi diverto</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">40 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/012_dickens_david_co_sil_cap11.mp3" data-chapter-title="Capitolo 11: Comincio la vita per conto mio e non mi diverto">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/012_dickens_david_co_sil_cap11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 12: Una gran risoluzione</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/013_dickens_david_co_sil_cap12.mp3', 'Capitolo 12: Una gran risoluzione')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/013_dickens_david_co_sil_cap12.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 12: Una gran risoluzione</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">24 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/013_dickens_david_co_sil_cap12.mp3" data-chapter-title="Capitolo 12: Una gran risoluzione">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/013_dickens_david_co_sil_cap12.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 13: La vita per conto mio</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">51 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/014_dickens_david_co_sil_cap13.mp3', 'Capitolo 13: La vita per conto mio')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/014_dickens_david_co_sil_cap13.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 13: La vita per conto mio</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">51 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/014_dickens_david_co_sil_cap13.mp3" data-chapter-title="Capitolo 13: La vita per conto mio">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/014_dickens_david_co_sil_cap13.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 14: Mia zia si risolve</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">41 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/015_dickens_david_co_sil_cap14.mp3', 'Capitolo 14: Mia zia si risolve')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/015_dickens_david_co_sil_cap14.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 14: Mia zia si risolve</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">41 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/015_dickens_david_co_sil_cap14.mp3" data-chapter-title="Capitolo 14: Mia zia si risolve">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/015_dickens_david_co_sil_cap14.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 15: Un altro inizio</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/016_dickens_david_co_sil_cap15.mp3', 'Capitolo 15: Un altro inizio')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/016_dickens_david_co_sil_cap15.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 15: Un altro inizio</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">24 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/016_dickens_david_co_sil_cap15.mp3" data-chapter-title="Capitolo 15: Un altro inizio">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/016_dickens_david_co_sil_cap15.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 16: Trasformato</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">53 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/017_dickens_david_co_sil_cap16.mp3', 'Capitolo 16: Trasformato')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/017_dickens_david_co_sil_cap16.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 16: Trasformato</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">53 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/017_dickens_david_co_sil_cap16.mp3" data-chapter-title="Capitolo 16: Trasformato">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/017_dickens_david_co_sil_cap16.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 17: Un incontro</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">45 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/018_dickens_david_co_sil_cap17.mp3', 'Capitolo 17: Un incontro')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/018_dickens_david_co_sil_cap17.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 17: Un incontro</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">45 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/018_dickens_david_co_sil_cap17.mp3" data-chapter-title="Capitolo 17: Un incontro">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/018_dickens_david_co_sil_cap17.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 18: Uno sguardo al passato</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/019_dickens_david_co_sil_cap18.mp3', 'Capitolo 18: Uno sguardo al passato')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/019_dickens_david_co_sil_cap18.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 18: Uno sguardo al passato</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">21 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/019_dickens_david_co_sil_cap18.mp3" data-chapter-title="Capitolo 18: Uno sguardo al passato">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/019_dickens_david_co_sil_cap18.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 19: Guardo in giro e faccio una scoperta</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">41 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/020_dickens_david_co_sil_cap19.mp3', 'Capitolo 19: Guardo in giro e faccio una scoperta')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/020_dickens_david_co_sil_cap19.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 19: Guardo in giro e faccio una scoperta</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">41 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/020_dickens_david_co_sil_cap19.mp3" data-chapter-title="Capitolo 19: Guardo in giro e faccio una scoperta">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/020_dickens_david_co_sil_cap19.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 20: La casa di Steerforth</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">22 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/021_dickens_david_co_sil_cap20.mp3', 'Capitolo 20: La casa di Steerforth')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/021_dickens_david_co_sil_cap20.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 20: La casa di Steerforth</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">22 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/021_dickens_david_co_sil_cap20.mp3" data-chapter-title="Capitolo 20: La casa di Steerforth">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/021_dickens_david_co_sil_cap20.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 21: L&#x27;Emilietta</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">50 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/022_dickens_david_co_sil_cap21.mp3', 'Capitolo 21: L&#x27;Emilietta')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/022_dickens_david_co_sil_cap21.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 21: L&#x27;Emilietta</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">50 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/022_dickens_david_co_sil_cap21.mp3" data-chapter-title="Capitolo 21: L&#x27;Emilietta">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/022_dickens_david_co_sil_cap21.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 22: Scene vecchie e persone nuove</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">51 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/023_dickens_david_co_sil_cap22.mp3', 'Capitolo 22: Scene vecchie e persone nuove')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/023_dickens_david_co_sil_cap22.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 22: Scene vecchie e persone nuove</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">51 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/023_dickens_david_co_sil_cap22.mp3" data-chapter-title="Capitolo 22: Scene vecchie e persone nuove">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/023_dickens_david_co_sil_cap22.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 23: La scelta d&#x27;una professione</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">38 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/024_dickens_david_co_sil_cap23.mp3', 'Capitolo 23: La scelta d&#x27;una professione')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/024_dickens_david_co_sil_cap23.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 23: La scelta d&#x27;una professione</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">38 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/024_dickens_david_co_sil_cap23.mp3" data-chapter-title="Capitolo 23: La scelta d&#x27;una professione">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/024_dickens_david_co_sil_cap23.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 24: Il mio primo bagordo</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">22 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/025_dickens_david_co_sil_cap24.mp3', 'Capitolo 24: Il mio primo bagordo')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/025_dickens_david_co_sil_cap24.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 24: Il mio primo bagordo</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">22 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/025_dickens_david_co_sil_cap24.mp3" data-chapter-title="Capitolo 24: Il mio primo bagordo">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/025_dickens_david_co_sil_cap24.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 25: Buoni e cattivi angeli</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">50 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/026_dickens_david_co_sil_cap25.mp3', 'Capitolo 25: Buoni e cattivi angeli')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/026_dickens_david_co_sil_cap25.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 25: Buoni e cattivi angeli</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">50 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/026_dickens_david_co_sil_cap25.mp3" data-chapter-title="Capitolo 25: Buoni e cattivi angeli">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/026_dickens_david_co_sil_cap25.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 26: Caduto in ischiavitù</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">42 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/027_dickens_david_co_sil_cap26.mp3', 'Capitolo 26: Caduto in ischiavitù')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/027_dickens_david_co_sil_cap26.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 26: Caduto in ischiavitù</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">42 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/027_dickens_david_co_sil_cap26.mp3" data-chapter-title="Capitolo 26: Caduto in ischiavitù">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/027_dickens_david_co_sil_cap26.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 27: Tommaso Traddles</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/028_dickens_david_co_sil_cap27.mp3', 'Capitolo 27: Tommaso Traddles')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/028_dickens_david_co_sil_cap27.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 27: Tommaso Traddles</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">24 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/028_dickens_david_co_sil_cap27.mp3" data-chapter-title="Capitolo 27: Tommaso Traddles">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/028_dickens_david_co_sil_cap27.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 28: La sfida del Signor Micawber</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">48 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/029_dickens_david_co_sil_cap28.mp3', 'Capitolo 28: La sfida del Signor Micawber')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/029_dickens_david_co_sil_cap28.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 28: La sfida del Signor Micawber</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">48 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/029_dickens_david_co_sil_cap28.mp3" data-chapter-title="Capitolo 28: La sfida del Signor Micawber">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/029_dickens_david_co_sil_cap28.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 29: Di nuovo in casa di Steerforth</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">18 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/030_dickens_david_co_sil_cap29.mp3', 'Capitolo 29: Di nuovo in casa di Steerforth')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/030_dickens_david_co_sil_cap29.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 29: Di nuovo in casa di Steerforth</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">18 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/030_dickens_david_co_sil_cap29.mp3" data-chapter-title="Capitolo 29: Di nuovo in casa di Steerforth">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/030_dickens_david_co_sil_cap29.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 30: Una perdita</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/031_dickens_david_co_sil_cap30.mp3', 'Capitolo 30: Una perdita')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/031_dickens_david_co_sil_cap30.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 30: Una perdita</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">20 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/031_dickens_david_co_sil_cap30.mp3" data-chapter-title="Capitolo 30: Una perdita">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/031_dickens_david_co_sil_cap30.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 31: Una perdita più grave</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">23 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/032_dickens_david_co_sil_cap31.mp3', 'Capitolo 31: Una perdita più grave')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/032_dickens_david_co_sil_cap31.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 31: Una perdita più grave</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">23 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/032_dickens_david_co_sil_cap31.mp3" data-chapter-title="Capitolo 31: Una perdita più grave">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/032_dickens_david_co_sil_cap31.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 32: L&#x27;inizio d&#x27;un lungo viaggio</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">45 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/033_dickens_david_co_sil_cap32.mp3', 'Capitolo 32: L&#x27;inizio d&#x27;un lungo viaggio')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/033_dickens_david_co_sil_cap32.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 32: L&#x27;inizio d&#x27;un lungo viaggio</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">45 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/033_dickens_david_co_sil_cap32.mp3" data-chapter-title="Capitolo 32: L&#x27;inizio d&#x27;un lungo viaggio">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/033_dickens_david_co_sil_cap32.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 33: Beato</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">40 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/034_dickens_david_co_sil_cap33.mp3', 'Capitolo 33: Beato')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/034_dickens_david_co_sil_cap33.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 33: Beato</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">40 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/034_dickens_david_co_sil_cap33.mp3" data-chapter-title="Capitolo 33: Beato">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/034_dickens_david_co_sil_cap33.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 34: Una sorpresa di mia zia</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/035_dickens_david_co_sil_cap34.mp3', 'Capitolo 34: Una sorpresa di mia zia')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/035_dickens_david_co_sil_cap34.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 34: Una sorpresa di mia zia</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">21 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/035_dickens_david_co_sil_cap34.mp3" data-chapter-title="Capitolo 34: Una sorpresa di mia zia">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/035_dickens_david_co_sil_cap34.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 35: Abbattimento</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">51 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/036_dickens_david_co_sil_cap35.mp3', 'Capitolo 35: Abbattimento')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/036_dickens_david_co_sil_cap35.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 35: Abbattimento</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">51 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/036_dickens_david_co_sil_cap35.mp3" data-chapter-title="Capitolo 35: Abbattimento">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/036_dickens_david_co_sil_cap35.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 36: Entusiasmo</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">41 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/037_dickens_david_co_sil_cap36.mp3', 'Capitolo 36: Entusiasmo')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/037_dickens_david_co_sil_cap36.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 36: Entusiasmo</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">41 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/037_dickens_david_co_sil_cap36.mp3" data-chapter-title="Capitolo 36: Entusiasmo">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/037_dickens_david_co_sil_cap36.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 37: Una doccia d&#x27;acqua fredda</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/038_dickens_david_co_sil_cap37.mp3', 'Capitolo 37: Una doccia d&#x27;acqua fredda')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/038_dickens_david_co_sil_cap37.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 37: Una doccia d&#x27;acqua fredda</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">19 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/038_dickens_david_co_sil_cap37.mp3" data-chapter-title="Capitolo 37: Una doccia d&#x27;acqua fredda">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/038_dickens_david_co_sil_cap37.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 38: Scioglimento di società</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">43 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/039_dickens_david_co_sil_cap38.mp3', 'Capitolo 38: Scioglimento di società')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/039_dickens_david_co_sil_cap38.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 38: Scioglimento di società</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">43 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/039_dickens_david_co_sil_cap38.mp3" data-chapter-title="Capitolo 38: Scioglimento di società">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/039_dickens_david_co_sil_cap38.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 39: Wickfield e Heep</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">48 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/040_dickens_david_co_sil_cap39.mp3', 'Capitolo 39: Wickfield e Heep')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/040_dickens_david_co_sil_cap39.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 39: Wickfield e Heep</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">48 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/040_dickens_david_co_sil_cap39.mp3" data-chapter-title="Capitolo 39: Wickfield e Heep">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/040_dickens_david_co_sil_cap39.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 40: Il pellegrino</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/041_dickens_david_co_sil_cap40.mp3', 'Capitolo 40: Il pellegrino')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/041_dickens_david_co_sil_cap40.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 40: Il pellegrino</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">21 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/041_dickens_david_co_sil_cap40.mp3" data-chapter-title="Capitolo 40: Il pellegrino">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/041_dickens_david_co_sil_cap40.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 41: Le zie</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">42 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/042_dickens_david_co_sil_cap41.mp3', 'Capitolo 41: Le zie')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/042_dickens_david_co_sil_cap41.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 41: Le zie</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">42 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/042_dickens_david_co_sil_cap41.mp3" data-chapter-title="Capitolo 41: Le zie">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/042_dickens_david_co_sil_cap41.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 42: Malvagità</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">50 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/043_dickens_david_co_sil_cap42.mp3', 'Capitolo 42: Malvagità')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/043_dickens_david_co_sil_cap42.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 42: Malvagità</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">50 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/043_dickens_david_co_sil_cap42.mp3" data-chapter-title="Capitolo 42: Malvagità">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/043_dickens_david_co_sil_cap42.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 43: Un altro sguardo al passato</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">20 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/044_dickens_david_co_sil_cap43.mp3', 'Capitolo 43: Un altro sguardo al passato')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/044_dickens_david_co_sil_cap43.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 43: Un altro sguardo al passato</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">20 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/044_dickens_david_co_sil_cap43.mp3" data-chapter-title="Capitolo 43: Un altro sguardo al passato">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/044_dickens_david_co_sil_cap43.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 44: In casa nostra</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">37 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/045_dickens_david_co_sil_cap44.mp3', 'Capitolo 44: In casa nostra')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/045_dickens_david_co_sil_cap44.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 44: In casa nostra</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">37 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/045_dickens_david_co_sil_cap44.mp3" data-chapter-title="Capitolo 44: In casa nostra">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/045_dickens_david_co_sil_cap44.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 45: Il signor Dick giustifica le predizioni di mia zia</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">37 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/046_dickens_david_co_sil_cap45.mp3', 'Capitolo 45: Il signor Dick giustifica le predizioni di mia zia')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/046_dickens_david_co_sil_cap45.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 45: Il signor Dick giustifica le predizioni di mia zia</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">37 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/046_dickens_david_co_sil_cap45.mp3" data-chapter-title="Capitolo 45: Il signor Dick giustifica le predizioni di mia zia">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/046_dickens_david_co_sil_cap45.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 46: Notizie</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">31 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/047_dickens_david_co_sil_cap46.mp3', 'Capitolo 46: Notizie')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/047_dickens_david_co_sil_cap46.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 46: Notizie</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">31 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/047_dickens_david_co_sil_cap46.mp3" data-chapter-title="Capitolo 46: Notizie">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/047_dickens_david_co_sil_cap46.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 47: Marta</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">26 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/048_dickens_david_co_sil_cap47.mp3', 'Capitolo 47: Marta')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/048_dickens_david_co_sil_cap47.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 47: Marta</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">26 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/048_dickens_david_co_sil_cap47.mp3" data-chapter-title="Capitolo 47: Marta">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/048_dickens_david_co_sil_cap47.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 48: Avvenimenti domestici</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">29 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/049_dickens_david_co_sil_cap48.mp3', 'Capitolo 48: Avvenimenti domestici')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/049_dickens_david_co_sil_cap48.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 48: Avvenimenti domestici</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">29 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/049_dickens_david_co_sil_cap48.mp3" data-chapter-title="Capitolo 48: Avvenimenti domestici">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/049_dickens_david_co_sil_cap48.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 49: Un mistero</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">31 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/050_dickens_david_co_sil_cap49.mp3', 'Capitolo 49: Un mistero')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/050_dickens_david_co_sil_cap49.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 49: Un mistero</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">31 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/050_dickens_david_co_sil_cap49.mp3" data-chapter-title="Capitolo 49: Un mistero">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/050_dickens_david_co_sil_cap49.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 50: Il sogno del pescatore Peggotty s&#x27;avvera</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">24 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/051_dickens_david_co_sil_cap50.mp3', 'Capitolo 50: Il sogno del pescatore Peggotty s&#x27;avvera')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/051_dickens_david_co_sil_cap50.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 50: Il sogno del pescatore Peggotty s&#x27;avvera</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">24 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/051_dickens_david_co_sil_cap50.mp3" data-chapter-title="Capitolo 50: Il sogno del pescatore Peggotty s&#x27;avvera">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/051_dickens_david_co_sil_cap50.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 51: L&#x27;inizio di un viaggio ancora più lungo</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">42 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/052_dickens_david_co_sil_cap51.mp3', 'Capitolo 51: L&#x27;inizio di un viaggio ancora più lungo')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/052_dickens_david_co_sil_cap51.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 51: L&#x27;inizio di un viaggio ancora più lungo</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">42 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/052_dickens_david_co_sil_cap51.mp3" data-chapter-title="Capitolo 51: L&#x27;inizio di un viaggio ancora più lungo">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/052_dickens_david_co_sil_cap51.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 52: Assisto ad uno scoppio</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">57 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/053_dickens_david_co_sil_cap52.mp3', 'Capitolo 52: Assisto ad uno scoppio')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/053_dickens_david_co_sil_cap52.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 52: Assisto ad uno scoppio</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">57 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/053_dickens_david_co_sil_cap52.mp3" data-chapter-title="Capitolo 52: Assisto ad uno scoppio">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/053_dickens_david_co_sil_cap52.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 53: Un altro sguardo al passato</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">12 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/054_dickens_david_co_sil_cap53.mp3', 'Capitolo 53: Un altro sguardo al passato')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/054_dickens_david_co_sil_cap53.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 53: Un altro sguardo al passato</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">12 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/054_dickens_david_co_sil_cap53.mp3" data-chapter-title="Capitolo 53: Un altro sguardo al passato">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/054_dickens_david_co_sil_cap53.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 54: La transazione del Signor Micawber</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">37 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/055_dickens_david_co_sil_cap54.mp3', 'Capitolo 54: La transazione del Signor Micawber')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/055_dickens_david_co_sil_cap54.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 54: La transazione del Signor Micawber</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">37 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/055_dickens_david_co_sil_cap54.mp3" data-chapter-title="Capitolo 54: La transazione del Signor Micawber">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/055_dickens_david_co_sil_cap54.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 55: La tempesta</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">31 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/056_dickens_david_co_sil_cap55.mp3', 'Capitolo 55: La tempesta')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/056_dickens_david_co_sil_cap55.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 55: La tempesta</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">31 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/056_dickens_david_co_sil_cap55.mp3" data-chapter-title="Capitolo 55: La tempesta">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/056_dickens_david_co_sil_cap55.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 56: La nuova ferita e l&#x27;antica</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">16 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/057_dickens_david_co_sil_cap56.mp3', 'Capitolo 56: La nuova ferita e l&#x27;antica')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/057_dickens_david_co_sil_cap56.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 56: La nuova ferita e l&#x27;antica</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">16 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/057_dickens_david_co_sil_cap56.mp3" data-chapter-title="Capitolo 56: La nuova ferita e l&#x27;antica">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/057_dickens_david_co_sil_cap56.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 57: Gli emigranti</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">26 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/058_dickens_david_co_sil_cap57.mp3', 'Capitolo 57: Gli emigranti')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/058_dickens_david_co_sil_cap57.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 57: Gli emigranti</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">26 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/058_dickens_david_co_sil_cap57.mp3" data-chapter-title="Capitolo 57: Gli emigranti">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/058_dickens_david_co_sil_cap57.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 58: Assenza</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">17 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/059_dickens_david_co_sil_cap58.mp3', 'Capitolo 58: Assenza')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/059_dickens_david_co_sil_cap58.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 58: Assenza</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">17 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/059_dickens_david_co_sil_cap58.mp3" data-chapter-title="Capitolo 58: Assenza">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/059_dickens_david_co_sil_cap58.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 59: Ritorno</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">41 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/060_dickens_david_co_sil_cap59.mp3', 'Capitolo 59: Ritorno')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/060_dickens_david_co_sil_cap59.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 59: Ritorno</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">41 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/060_dickens_david_co_sil_cap59.mp3" data-chapter-title="Capitolo 59: Ritorno">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/060_dickens_david_co_sil_cap59.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 60: Agnese</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">23 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/061_dickens_david_co_sil_cap60.mp3', 'Capitolo 60: Agnese')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/061_dickens_david_co_sil_cap60.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 60: Agnese</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">23 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/061_dickens_david_co_sil_cap60.mp3" data-chapter-title="Capitolo 60: Agnese">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/061_dickens_david_co_sil_cap60.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 61: Mi si mostrano due interessanti penitenti</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">31 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/062_dickens_david_co_sil_cap61.mp3', 'Capitolo 61: Mi si mostrano due interessanti penitenti')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/062_dickens_david_co_sil_cap61.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 61: Mi si mostrano due interessanti penitenti</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">31 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/062_dickens_david_co_sil_cap61.mp3" data-chapter-title="Capitolo 61: Mi si mostrano due interessanti penitenti">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/062_dickens_david_co_sil_cap61.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 62: Un astro sul mio cammino</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">21 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/063_dickens_david_co_sil_cap62.mp3', 'Capitolo 62: Un astro sul mio cammino')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/063_dickens_david_co_sil_cap62.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 62: Un astro sul mio cammino</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">21 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/063_dickens_david_co_sil_cap62.mp3" data-chapter-title="Capitolo 62: Un astro sul mio cammino">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/063_dickens_david_co_sil_cap62.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 63: Un visitatore</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">19 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/064_dickens_david_co_sil_cap63.mp3', 'Capitolo 63: Un visitatore')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/064_dickens_david_co_sil_cap63.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 63: Un visitatore</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">19 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/064_dickens_david_co_sil_cap63.mp3" data-chapter-title="Capitolo 63: Un visitatore">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/064_dickens_david_co_sil_cap63.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo 64: Un ultimo sguardo al passato</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">11 min</span>
-                        <button onclick="playChapter('https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/065_dickens_david_co_sil_cap64.mp3', 'Capitolo 64: Un ultimo sguardo al passato')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/065_dickens_david_co_sil_cap64.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo 64: Un ultimo sguardo al passato</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">11 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/065_dickens_david_co_sil_cap64.mp3" data-chapter-title="Capitolo 64: Un ultimo sguardo al passato">Ascolta</button>
+                        <a href="https://www.liberliber.eu/mediateca/audiolibri/d/dickens/david_copperfield/mp3/065_dickens_david_co_sil_cap64.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 

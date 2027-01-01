@@ -129,6 +129,24 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
 .bp-fact dt { font-size:var(--text-xs); text-transform:uppercase; letter-spacing:.06em; color:var(--secondary-text); }
 .bp-fact dd { margin:.15rem 0 0; font-weight:600; color:var(--text-color); }
 .bp-fact dd a { color:var(--primary-color); text-decoration:none; }
+/* Player notices and the chapter list: these were inline style attributes on
+   every page; the values are unchanged, and the selectors that meet an
+   .ios-button or .index-item rule carry two classes so they still win, as the
+   inline style did (including :hover and :active). */
+.bp-notice { display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.03); border:1px dashed var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; text-align:center; margin-bottom:2rem; width:100%; }
+.bp-notice-text { margin:0 0 1.25rem; font-size:var(--text-lg); color:var(--secondary-text); }
+.bp-notice-text:last-child { margin:0; }
+.ios-button.bp-notice-cta, .ios-button.bp-notice-cta:active { text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; color:white; font-weight:600; background-color:var(--cta); }
+audio.bp-player { height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem; }
+.bp-chapters { margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem; }
+.bp-chapters-title { font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem; }
+.chapters-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem; }
+.bp-ch { display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem; }
+.bp-ch-title { font-weight:600; font-size:var(--text-sm); }
+.bp-ch-actions { display:flex; gap:0.5rem; align-items:center; }
+.bp-ch-dur { font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem; }
+.index-item.bp-ch-btn, .index-item.bp-ch-btn:hover { padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color); }
+button.index-item.bp-ch-btn { cursor:pointer; }
 .bp-authorbio { font-size:var(--text-lg); line-height:1.7; color:var(--secondary-text); max-width:72ch; margin:.2rem 0 1.8rem; }
 </style>
 </head>
@@ -156,414 +174,400 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
     <p class="bp-author">di <b><a href="/autore/jonathan-swift/">Jonathan Swift</a></b></p>
     <div class="bp-chips"><a class="bp-chip" href="/genere/saggio/">Saggio</a><span class="bp-chip">13 h 42 min</span></div>
     
-        <audio id="audio-player-static" class="bp-player" style="height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem;" controls preload="none">
+        <audio id="audio-player-static" class="bp-player" controls preload="none">
             <source src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/001_swift_i_viaggi_ser_coper.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
+        <script src="/chapters.js" defer></script>
         
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
-        
-            <div class="bp-chapters" style="margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem;">
-                <h2 style="font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem;" id="active-chapter-title">Capitoli</h2>
-                <ul class="chapters-list" style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem;">
+            <div class="bp-chapters">
+                <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
+                <ul class="chapters-list">
                     
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Copertina</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">2 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/001_swift_i_viaggi_ser_coper.mp3', 'Copertina')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/001_swift_i_viaggi_ser_coper.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Copertina</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">2 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/001_swift_i_viaggi_ser_coper.mp3" data-chapter-title="Copertina">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/001_swift_i_viaggi_ser_coper.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Introduzione</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 h 2 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/002_swift_i_viaggi_ser_intro.mp3', 'Introduzione')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/002_swift_i_viaggi_ser_intro.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Introduzione</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 h 2 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/002_swift_i_viaggi_ser_intro.mp3" data-chapter-title="Introduzione">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/002_swift_i_viaggi_ser_intro.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Lettera al lettore</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/003_swift_i_viaggi_ser_lette.mp3', 'Lettera al lettore')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/003_swift_i_viaggi_ser_lette.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Lettera al lettore</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">3 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/003_swift_i_viaggi_ser_lette.mp3" data-chapter-title="Lettera al lettore">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/003_swift_i_viaggi_ser_lette.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Lilliput: capitolo 1</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">26 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/004_swift_i_viaggi_ser_lil01.mp3', 'Lilliput: capitolo 1')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/004_swift_i_viaggi_ser_lil01.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Lilliput: capitolo 1</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">26 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/004_swift_i_viaggi_ser_lil01.mp3" data-chapter-title="Lilliput: capitolo 1">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/004_swift_i_viaggi_ser_lil01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Lilliput: capitolo 2</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">25 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/005_swift_i_viaggi_ser_lil02.mp3', 'Lilliput: capitolo 2')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/005_swift_i_viaggi_ser_lil02.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Lilliput: capitolo 2</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">25 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/005_swift_i_viaggi_ser_lil02.mp3" data-chapter-title="Lilliput: capitolo 2">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/005_swift_i_viaggi_ser_lil02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Lilliput: capitolo 3</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">19 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/006_swift_i_viaggi_ser_lil03.mp3', 'Lilliput: capitolo 3')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/006_swift_i_viaggi_ser_lil03.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Lilliput: capitolo 3</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">19 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/006_swift_i_viaggi_ser_lil03.mp3" data-chapter-title="Lilliput: capitolo 3">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/006_swift_i_viaggi_ser_lil03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Lilliput: capitolo 4</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/007_swift_i_viaggi_ser_lil04.mp3', 'Lilliput: capitolo 4')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/007_swift_i_viaggi_ser_lil04.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Lilliput: capitolo 4</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/007_swift_i_viaggi_ser_lil04.mp3" data-chapter-title="Lilliput: capitolo 4">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/007_swift_i_viaggi_ser_lil04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Lilliput: capitolo 5</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/008_swift_i_viaggi_ser_lil05.mp3', 'Lilliput: capitolo 5')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/008_swift_i_viaggi_ser_lil05.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Lilliput: capitolo 5</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">16 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/008_swift_i_viaggi_ser_lil05.mp3" data-chapter-title="Lilliput: capitolo 5">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/008_swift_i_viaggi_ser_lil05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Lilliput: capitolo 6</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">24 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/009_swift_i_viaggi_ser_lil06.mp3', 'Lilliput: capitolo 6')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/009_swift_i_viaggi_ser_lil06.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Lilliput: capitolo 6</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">24 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/009_swift_i_viaggi_ser_lil06.mp3" data-chapter-title="Lilliput: capitolo 6">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/009_swift_i_viaggi_ser_lil06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Lilliput: capitolo 7</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">20 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/010_swift_i_viaggi_ser_lil07.mp3', 'Lilliput: capitolo 7')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/010_swift_i_viaggi_ser_lil07.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Lilliput: capitolo 7</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">20 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/010_swift_i_viaggi_ser_lil07.mp3" data-chapter-title="Lilliput: capitolo 7">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/010_swift_i_viaggi_ser_lil07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Lilliput: capitolo 8</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/011_swift_i_viaggi_ser_lil08.mp3', 'Lilliput: capitolo 8')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/011_swift_i_viaggi_ser_lil08.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Lilliput: capitolo 8</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/011_swift_i_viaggi_ser_lil08.mp3" data-chapter-title="Lilliput: capitolo 8">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/011_swift_i_viaggi_ser_lil08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Brobdingnag: capitolo 1</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">32 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/012_swift_i_viaggi_ser_bro01.mp3', 'Brobdingnag: capitolo 1')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/012_swift_i_viaggi_ser_bro01.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Brobdingnag: capitolo 1</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">32 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/012_swift_i_viaggi_ser_bro01.mp3" data-chapter-title="Brobdingnag: capitolo 1">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/012_swift_i_viaggi_ser_bro01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Brobdingnag: capitolo 2</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/013_swift_i_viaggi_ser_bro02.mp3', 'Brobdingnag: capitolo 2')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/013_swift_i_viaggi_ser_bro02.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Brobdingnag: capitolo 2</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/013_swift_i_viaggi_ser_bro02.mp3" data-chapter-title="Brobdingnag: capitolo 2">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/013_swift_i_viaggi_ser_bro02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Brodbingnag: capitolo 3</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">25 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/014_swift_i_viaggi_ser_bro03.mp3', 'Brodbingnag: capitolo 3')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/014_swift_i_viaggi_ser_bro03.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Brodbingnag: capitolo 3</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">25 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/014_swift_i_viaggi_ser_bro03.mp3" data-chapter-title="Brodbingnag: capitolo 3">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/014_swift_i_viaggi_ser_bro03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Brobdingnag: capitolo 4</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">12 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/015_swift_i_viaggi_ser_bro04.mp3', 'Brobdingnag: capitolo 4')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/015_swift_i_viaggi_ser_bro04.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Brobdingnag: capitolo 4</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">12 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/015_swift_i_viaggi_ser_bro04.mp3" data-chapter-title="Brobdingnag: capitolo 4">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/015_swift_i_viaggi_ser_bro04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Brobdingnag: capitolo 5</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">23 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/016_swift_i_viaggi_ser_bro05.mp3', 'Brobdingnag: capitolo 5')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/016_swift_i_viaggi_ser_bro05.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Brobdingnag: capitolo 5</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">23 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/016_swift_i_viaggi_ser_bro05.mp3" data-chapter-title="Brobdingnag: capitolo 5">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/016_swift_i_viaggi_ser_bro05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Brobdingnag: capitolo 6</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">22 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/017_swift_i_viaggi_ser_bro06.mp3', 'Brobdingnag: capitolo 6')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/017_swift_i_viaggi_ser_bro06.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Brobdingnag: capitolo 6</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">22 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/017_swift_i_viaggi_ser_bro06.mp3" data-chapter-title="Brobdingnag: capitolo 6">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/017_swift_i_viaggi_ser_bro06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Brobdingnag: capitolo 7</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/018_swift_i_viaggi_ser_bro07.mp3', 'Brobdingnag: capitolo 7')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/018_swift_i_viaggi_ser_bro07.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Brobdingnag: capitolo 7</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">16 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/018_swift_i_viaggi_ser_bro07.mp3" data-chapter-title="Brobdingnag: capitolo 7">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/018_swift_i_viaggi_ser_bro07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Brodbingnag: capitolo 8</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">30 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/019_swift_i_viaggi_ser_bro08.mp3', 'Brodbingnag: capitolo 8')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/019_swift_i_viaggi_ser_bro08.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Brodbingnag: capitolo 8</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">30 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/019_swift_i_viaggi_ser_bro08.mp3" data-chapter-title="Brodbingnag: capitolo 8">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/019_swift_i_viaggi_ser_bro08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Laputa: capitolo 1</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/020_swift_i_viaggi_ser_lap01.mp3', 'Laputa: capitolo 1')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/020_swift_i_viaggi_ser_lap01.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Laputa: capitolo 1</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/020_swift_i_viaggi_ser_lap01.mp3" data-chapter-title="Laputa: capitolo 1">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/020_swift_i_viaggi_ser_lap01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Laputa: capitolo 2</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">21 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/021_swift_i_viaggi_ser_lap02.mp3', 'Laputa: capitolo 2')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/021_swift_i_viaggi_ser_lap02.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Laputa: capitolo 2</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">21 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/021_swift_i_viaggi_ser_lap02.mp3" data-chapter-title="Laputa: capitolo 2">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/021_swift_i_viaggi_ser_lap02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Laputa: capitolo 3</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/022_swift_i_viaggi_ser_lap03.mp3', 'Laputa: capitolo 3')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/022_swift_i_viaggi_ser_lap03.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Laputa: capitolo 3</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/022_swift_i_viaggi_ser_lap03.mp3" data-chapter-title="Laputa: capitolo 3">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/022_swift_i_viaggi_ser_lap03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Laputa: capitolo 4</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/023_swift_i_viaggi_ser_lap04.mp3', 'Laputa: capitolo 4')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/023_swift_i_viaggi_ser_lap04.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Laputa: capitolo 4</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">16 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/023_swift_i_viaggi_ser_lap04.mp3" data-chapter-title="Laputa: capitolo 4">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/023_swift_i_viaggi_ser_lap04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Laputa: capitolo 5</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">22 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/024_swift_i_viaggi_ser_lap05.mp3', 'Laputa: capitolo 5')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/024_swift_i_viaggi_ser_lap05.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Laputa: capitolo 5</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">22 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/024_swift_i_viaggi_ser_lap05.mp3" data-chapter-title="Laputa: capitolo 5">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/024_swift_i_viaggi_ser_lap05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Laputa: capitolo 6</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">17 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/025_swift_i_viaggi_ser_lap06.mp3', 'Laputa: capitolo 6')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/025_swift_i_viaggi_ser_lap06.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Laputa: capitolo 6</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">17 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/025_swift_i_viaggi_ser_lap06.mp3" data-chapter-title="Laputa: capitolo 6">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/025_swift_i_viaggi_ser_lap06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Laputa: capitolo 7</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">11 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/026_swift_i_viaggi_ser_lap07.mp3', 'Laputa: capitolo 7')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/026_swift_i_viaggi_ser_lap07.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Laputa: capitolo 7</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">11 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/026_swift_i_viaggi_ser_lap07.mp3" data-chapter-title="Laputa: capitolo 7">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/026_swift_i_viaggi_ser_lap07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Laputa: capitolo 8</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/027_swift_i_viaggi_ser_lap08.mp3', 'Laputa: capitolo 8')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/027_swift_i_viaggi_ser_lap08.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Laputa: capitolo 8</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">16 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/027_swift_i_viaggi_ser_lap08.mp3" data-chapter-title="Laputa: capitolo 8">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/027_swift_i_viaggi_ser_lap08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Laputa: capitolo 9</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/028_swift_i_viaggi_ser_lap09.mp3', 'Laputa: capitolo 9')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/028_swift_i_viaggi_ser_lap09.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Laputa: capitolo 9</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">9 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/028_swift_i_viaggi_ser_lap09.mp3" data-chapter-title="Laputa: capitolo 9">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/028_swift_i_viaggi_ser_lap09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Laputa: capitolo 10</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">22 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/029_swift_i_viaggi_ser_lap10.mp3', 'Laputa: capitolo 10')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/029_swift_i_viaggi_ser_lap10.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Laputa: capitolo 10</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">22 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/029_swift_i_viaggi_ser_lap10.mp3" data-chapter-title="Laputa: capitolo 10">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/029_swift_i_viaggi_ser_lap10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Laputa: capitolo 11</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/030_swift_i_viaggi_ser_lap11.mp3', 'Laputa: capitolo 11')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/030_swift_i_viaggi_ser_lap11.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Laputa: capitolo 11</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">9 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/030_swift_i_viaggi_ser_lap11.mp3" data-chapter-title="Laputa: capitolo 11">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/030_swift_i_viaggi_ser_lap11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Houyhnhnms: capitolo 1</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">19 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/031_swift_i_viaggi_ser_hou01.mp3', 'Houyhnhnms: capitolo 1')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/031_swift_i_viaggi_ser_hou01.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Houyhnhnms: capitolo 1</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">19 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/031_swift_i_viaggi_ser_hou01.mp3" data-chapter-title="Houyhnhnms: capitolo 1">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/031_swift_i_viaggi_ser_hou01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Houyhnhnms: capitolo 2</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/032_swift_i_viaggi_ser_hou02.mp3', 'Houyhnhnms: capitolo 2')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/032_swift_i_viaggi_ser_hou02.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Houyhnhnms: capitolo 2</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/032_swift_i_viaggi_ser_hou02.mp3" data-chapter-title="Houyhnhnms: capitolo 2">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/032_swift_i_viaggi_ser_hou02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Houyhnhnms: capitolo 3</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/033_swift_i_viaggi_ser_hou03.mp3', 'Houyhnhnms: capitolo 3')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/033_swift_i_viaggi_ser_hou03.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Houyhnhnms: capitolo 3</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">16 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/033_swift_i_viaggi_ser_hou03.mp3" data-chapter-title="Houyhnhnms: capitolo 3">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/033_swift_i_viaggi_ser_hou03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Houyhnhnms: capitolo 4</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/034_swift_i_viaggi_ser_hou04.mp3', 'Houyhnhnms: capitolo 4')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/034_swift_i_viaggi_ser_hou04.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Houyhnhnms: capitolo 4</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/034_swift_i_viaggi_ser_hou04.mp3" data-chapter-title="Houyhnhnms: capitolo 4">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/034_swift_i_viaggi_ser_hou04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Houyhnhnms: capitolo 5</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">20 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/035_swift_i_viaggi_ser_hou05.mp3', 'Houyhnhnms: capitolo 5')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/035_swift_i_viaggi_ser_hou05.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Houyhnhnms: capitolo 5</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">20 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/035_swift_i_viaggi_ser_hou05.mp3" data-chapter-title="Houyhnhnms: capitolo 5">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/035_swift_i_viaggi_ser_hou05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Houyhnhnms: capitolo 6</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">20 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/036_swift_i_viaggi_ser_hou06.mp3', 'Houyhnhnms: capitolo 6')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/036_swift_i_viaggi_ser_hou06.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Houyhnhnms: capitolo 6</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">20 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/036_swift_i_viaggi_ser_hou06.mp3" data-chapter-title="Houyhnhnms: capitolo 6">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/036_swift_i_viaggi_ser_hou06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Houyhnhnms, capitolo 7</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">20 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/037_swift_i_viaggi_ser_hou07.mp3', 'Houyhnhnms, capitolo 7')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/037_swift_i_viaggi_ser_hou07.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Houyhnhnms, capitolo 7</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">20 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/037_swift_i_viaggi_ser_hou07.mp3" data-chapter-title="Houyhnhnms, capitolo 7">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/037_swift_i_viaggi_ser_hou07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Houyhnhnms: capitolo 8</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">17 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/038_swift_i_viaggi_ser_hou08.mp3', 'Houyhnhnms: capitolo 8')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/038_swift_i_viaggi_ser_hou08.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Houyhnhnms: capitolo 8</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">17 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/038_swift_i_viaggi_ser_hou08.mp3" data-chapter-title="Houyhnhnms: capitolo 8">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/038_swift_i_viaggi_ser_hou08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Houyhnhnms: capitolo 9</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/039_swift_i_viaggi_ser_hou09.mp3', 'Houyhnhnms: capitolo 9')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/039_swift_i_viaggi_ser_hou09.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Houyhnhnms: capitolo 9</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/039_swift_i_viaggi_ser_hou09.mp3" data-chapter-title="Houyhnhnms: capitolo 9">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/039_swift_i_viaggi_ser_hou09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Houyhnhnms: capitolo 10</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">20 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/040_swift_i_viaggi_ser_hou10.mp3', 'Houyhnhnms: capitolo 10')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/040_swift_i_viaggi_ser_hou10.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Houyhnhnms: capitolo 10</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">20 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/040_swift_i_viaggi_ser_hou10.mp3" data-chapter-title="Houyhnhnms: capitolo 10">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/040_swift_i_viaggi_ser_hou10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Houyhnhnms: capitolo 11</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">22 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/041_swift_i_viaggi_ser_hou11.mp3', 'Houyhnhnms: capitolo 11')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/041_swift_i_viaggi_ser_hou11.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Houyhnhnms: capitolo 11</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">22 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/041_swift_i_viaggi_ser_hou11.mp3" data-chapter-title="Houyhnhnms: capitolo 11">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/041_swift_i_viaggi_ser_hou11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Houyhnhnms: capitolo 12</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">19 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/042_swift_i_viaggi_ser_hou12.mp3', 'Houyhnhnms: capitolo 12')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/042_swift_i_viaggi_ser_hou12.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Houyhnhnms: capitolo 12</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">19 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/042_swift_i_viaggi_ser_hou12.mp3" data-chapter-title="Houyhnhnms: capitolo 12">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/042_swift_i_viaggi_ser_hou12.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Lettera del capitano Gulliver</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">10 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/043_swift_i_viaggi_ser_lette.mp3', 'Lettera del capitano Gulliver')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/043_swift_i_viaggi_ser_lette.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Lettera del capitano Gulliver</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">10 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/043_swift_i_viaggi_ser_lette.mp3" data-chapter-title="Lettera del capitano Gulliver">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/swift/i_viaggi_di_gulliver/mp3/043_swift_i_viaggi_ser_lette.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 

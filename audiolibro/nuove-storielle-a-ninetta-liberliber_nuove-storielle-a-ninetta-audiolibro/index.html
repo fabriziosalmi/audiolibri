@@ -129,6 +129,24 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
 .bp-fact dt { font-size:var(--text-xs); text-transform:uppercase; letter-spacing:.06em; color:var(--secondary-text); }
 .bp-fact dd { margin:.15rem 0 0; font-weight:600; color:var(--text-color); }
 .bp-fact dd a { color:var(--primary-color); text-decoration:none; }
+/* Player notices and the chapter list: these were inline style attributes on
+   every page; the values are unchanged, and the selectors that meet an
+   .ios-button or .index-item rule carry two classes so they still win, as the
+   inline style did (including :hover and :active). */
+.bp-notice { display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.03); border:1px dashed var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; text-align:center; margin-bottom:2rem; width:100%; }
+.bp-notice-text { margin:0 0 1.25rem; font-size:var(--text-lg); color:var(--secondary-text); }
+.bp-notice-text:last-child { margin:0; }
+.ios-button.bp-notice-cta, .ios-button.bp-notice-cta:active { text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; color:white; font-weight:600; background-color:var(--cta); }
+audio.bp-player { height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem; }
+.bp-chapters { margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem; }
+.bp-chapters-title { font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem; }
+.chapters-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem; }
+.bp-ch { display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem; }
+.bp-ch-title { font-weight:600; font-size:var(--text-sm); }
+.bp-ch-actions { display:flex; gap:0.5rem; align-items:center; }
+.bp-ch-dur { font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem; }
+.index-item.bp-ch-btn, .index-item.bp-ch-btn:hover { padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color); }
+button.index-item.bp-ch-btn { cursor:pointer; }
 .bp-authorbio { font-size:var(--text-lg); line-height:1.7; color:var(--secondary-text); max-width:72ch; margin:.2rem 0 1.8rem; }
 </style>
 </head>
@@ -156,261 +174,247 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
     <p class="bp-author">di <b><a href="/autore/emile-zola/">Émile Zola</a></b></p>
     <div class="bp-chips"><a class="bp-chip" href="/genere/romanzo/">Romanzo</a><span class="bp-chip">5 h 25 min</span></div>
     
-        <audio id="audio-player-static" class="bp-player" style="height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem;" controls preload="none">
+        <audio id="audio-player-static" class="bp-player" controls preload="none">
             <source src="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/001_zola_ns_ninetta_ar_copertina.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
+        <script src="/chapters.js" defer></script>
         
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
-        
-            <div class="bp-chapters" style="margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem;">
-                <h2 style="font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem;" id="active-chapter-title">Capitoli</h2>
-                <ul class="chapters-list" style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem;">
+            <div class="bp-chapters">
+                <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
+                <ul class="chapters-list">
                     
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Copertina</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">—</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/001_zola_ns_ninetta_ar_copertina.mp3', 'Copertina')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/001_zola_ns_ninetta_ar_copertina.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Copertina</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">—</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/001_zola_ns_ninetta_ar_copertina.mp3" data-chapter-title="Copertina">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/001_zola_ns_ninetta_ar_copertina.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">A Ninetta</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">13 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/002_zola_ns_ninetta_ar_a_ninetta.mp3', 'A Ninetta')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/002_zola_ns_ninetta_ar_a_ninetta.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">A Ninetta</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">13 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/002_zola_ns_ninetta_ar_a_ninetta.mp3" data-chapter-title="A Ninetta">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/002_zola_ns_ninetta_ar_a_ninetta.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Un bagno</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">19 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/003_zola_ns_ninetta_ar_un_bagno_.mp3', 'Un bagno')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/003_zola_ns_ninetta_ar_un_bagno_.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Un bagno</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">19 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/003_zola_ns_ninetta_ar_un_bagno_.mp3" data-chapter-title="Un bagno">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/003_zola_ns_ninetta_ar_un_bagno_.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Le fragole</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">6 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/004_zola_ns_ninetta_ar_le_fragol.mp3', 'Le fragole')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/004_zola_ns_ninetta_ar_le_fragol.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Le fragole</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">6 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/004_zola_ns_ninetta_ar_le_fragol.mp3" data-chapter-title="Le fragole">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/004_zola_ns_ninetta_ar_le_fragol.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Il gran Michu</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">11 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/005_zola_ns_ninetta_ar_il_gran_m.mp3', 'Il gran Michu')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/005_zola_ns_ninetta_ar_il_gran_m.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Il gran Michu</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">11 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/005_zola_ns_ninetta_ar_il_gran_m.mp3" data-chapter-title="Il gran Michu">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/005_zola_ns_ninetta_ar_il_gran_m.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Il digiuno</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">11 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/006_zola_ns_ninetta_ar_il_digiun.mp3', 'Il digiuno')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/006_zola_ns_ninetta_ar_il_digiun.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Il digiuno</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">11 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/006_zola_ns_ninetta_ar_il_digiun.mp3" data-chapter-title="Il digiuno">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/006_zola_ns_ninetta_ar_il_digiun.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Le spalle della marchesa</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">6 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/007_zola_ns_ninetta_ar_le_spalle.mp3', 'Le spalle della marchesa')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/007_zola_ns_ninetta_ar_le_spalle.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Le spalle della marchesa</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">6 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/007_zola_ns_ninetta_ar_le_spalle.mp3" data-chapter-title="Le spalle della marchesa">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/007_zola_ns_ninetta_ar_le_spalle.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Il mio vicino Giacomo</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/008_zola_ns_ninetta_ar_il_mio_vi.mp3', 'Il mio vicino Giacomo')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/008_zola_ns_ninetta_ar_il_mio_vi.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Il mio vicino Giacomo</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">8 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/008_zola_ns_ninetta_ar_il_mio_vi.mp3" data-chapter-title="Il mio vicino Giacomo">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/008_zola_ns_ninetta_ar_il_mio_vi.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Il paradiso dei gatti</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/009_zola_ns_ninetta_ar_il_paradi.mp3', 'Il paradiso dei gatti')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/009_zola_ns_ninetta_ar_il_paradi.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Il paradiso dei gatti</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">8 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/009_zola_ns_ninetta_ar_il_paradi.mp3" data-chapter-title="Il paradiso dei gatti">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/009_zola_ns_ninetta_ar_il_paradi.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Lilì</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">10 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/010_zola_ns_ninetta_ar_lili.mp3', 'Lilì')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/010_zola_ns_ninetta_ar_lili.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Lilì</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">10 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/010_zola_ns_ninetta_ar_lili.mp3" data-chapter-title="Lilì">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/010_zola_ns_ninetta_ar_lili.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La leggenda della &quot;Fata dell&#x27;amore&quot;</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/011_zola_ns_ninetta_ar_la_leggen.mp3', 'La leggenda della &quot;Fata dell&#x27;amore&quot;')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/011_zola_ns_ninetta_ar_la_leggen.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La leggenda della &quot;Fata dell&#x27;amore&quot;</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">5 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/011_zola_ns_ninetta_ar_la_leggen.mp3" data-chapter-title="La leggenda della &quot;Fata dell&#x27;amore&quot;">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/011_zola_ns_ninetta_ar_la_leggen.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Il fabbro-ferraio</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">10 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/012_zola_ns_ninetta_ar_il_fabbro.mp3', 'Il fabbro-ferraio')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/012_zola_ns_ninetta_ar_il_fabbro.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Il fabbro-ferraio</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">10 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/012_zola_ns_ninetta_ar_il_fabbro.mp3" data-chapter-title="Il fabbro-ferraio">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/012_zola_ns_ninetta_ar_il_fabbro.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Lo sciopero</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">11 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/013_zola_ns_ninetta_ar_lo_sciope.mp3', 'Lo sciopero')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/013_zola_ns_ninetta_ar_lo_sciope.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Lo sciopero</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">11 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/013_zola_ns_ninetta_ar_lo_sciope.mp3" data-chapter-title="Lo sciopero">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/013_zola_ns_ninetta_ar_lo_sciope.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Il piccolo villaggio</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">6 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/014_zola_ns_ninetta_ar_il_piccol.mp3', 'Il piccolo villaggio')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/014_zola_ns_ninetta_ar_il_piccol.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Il piccolo villaggio</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">6 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/014_zola_ns_ninetta_ar_il_piccol.mp3" data-chapter-title="Il piccolo villaggio">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/014_zola_ns_ninetta_ar_il_piccol.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Rimembranze. Parte 1</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">17 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/015_zola_ns_ninetta_ar_rimemb_01.mp3', 'Rimembranze. Parte 1')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/015_zola_ns_ninetta_ar_rimemb_01.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Rimembranze. Parte 1</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">17 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/015_zola_ns_ninetta_ar_rimemb_01.mp3" data-chapter-title="Rimembranze. Parte 1">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/015_zola_ns_ninetta_ar_rimemb_01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Rimembranze. Parte 2</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">11 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/016_zola_ns_ninetta_ar_rimemb_02.mp3', 'Rimembranze. Parte 2')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/016_zola_ns_ninetta_ar_rimemb_02.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Rimembranze. Parte 2</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">11 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/016_zola_ns_ninetta_ar_rimemb_02.mp3" data-chapter-title="Rimembranze. Parte 2">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/016_zola_ns_ninetta_ar_rimemb_02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Rimembranze. Parte 3</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">12 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/017_zola_ns_ninetta_ar_rimemb_03.mp3', 'Rimembranze. Parte 3')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/017_zola_ns_ninetta_ar_rimemb_03.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Rimembranze. Parte 3</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">12 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/017_zola_ns_ninetta_ar_rimemb_03.mp3" data-chapter-title="Rimembranze. Parte 3">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/017_zola_ns_ninetta_ar_rimemb_03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Rimembranze. Parte 4</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/018_zola_ns_ninetta_ar_rimemb_04.mp3', 'Rimembranze. Parte 4')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/018_zola_ns_ninetta_ar_rimemb_04.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Rimembranze. Parte 4</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">16 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/018_zola_ns_ninetta_ar_rimemb_04.mp3" data-chapter-title="Rimembranze. Parte 4">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/018_zola_ns_ninetta_ar_rimemb_04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Rimembranze. Parte 5</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">9 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/019_zola_ns_ninetta_ar_rimemb_05.mp3', 'Rimembranze. Parte 5')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/019_zola_ns_ninetta_ar_rimemb_05.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Rimembranze. Parte 5</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">9 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/019_zola_ns_ninetta_ar_rimemb_05.mp3" data-chapter-title="Rimembranze. Parte 5">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/019_zola_ns_ninetta_ar_rimemb_05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Rimembranze. Parte 6</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">12 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/020_zola_ns_ninetta_ar_rimemb_06.mp3', 'Rimembranze. Parte 6')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/020_zola_ns_ninetta_ar_rimemb_06.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Rimembranze. Parte 6</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">12 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/020_zola_ns_ninetta_ar_rimemb_06.mp3" data-chapter-title="Rimembranze. Parte 6">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/020_zola_ns_ninetta_ar_rimemb_06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Rimembranze. Parte 7</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">11 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/021_zola_ns_ninetta_ar_rimemb_07.mp3', 'Rimembranze. Parte 7')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/021_zola_ns_ninetta_ar_rimemb_07.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Rimembranze. Parte 7</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">11 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/021_zola_ns_ninetta_ar_rimemb_07.mp3" data-chapter-title="Rimembranze. Parte 7">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/021_zola_ns_ninetta_ar_rimemb_07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Rimembranze. Parte 8</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/022_zola_ns_ninetta_ar_rimemb_08.mp3', 'Rimembranze. Parte 8')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/022_zola_ns_ninetta_ar_rimemb_08.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Rimembranze. Parte 8</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">7 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/022_zola_ns_ninetta_ar_rimemb_08.mp3" data-chapter-title="Rimembranze. Parte 8">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/022_zola_ns_ninetta_ar_rimemb_08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Le quattro stagioni di Giovanni Gourdon. Primavera</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">23 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/023_zola_ns_ninetta_ar_quattro_p.mp3', 'Le quattro stagioni di Giovanni Gourdon. Primavera')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/023_zola_ns_ninetta_ar_quattro_p.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Le quattro stagioni di Giovanni Gourdon. Primavera</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">23 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/023_zola_ns_ninetta_ar_quattro_p.mp3" data-chapter-title="Le quattro stagioni di Giovanni Gourdon. Primavera">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/023_zola_ns_ninetta_ar_quattro_p.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Le quattro stagioni di Giovanni Gourdon. Estate</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">22 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/024_zola_ns_ninetta_ar_quattro_e.mp3', 'Le quattro stagioni di Giovanni Gourdon. Estate')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/024_zola_ns_ninetta_ar_quattro_e.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Le quattro stagioni di Giovanni Gourdon. Estate</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">22 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/024_zola_ns_ninetta_ar_quattro_e.mp3" data-chapter-title="Le quattro stagioni di Giovanni Gourdon. Estate">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/024_zola_ns_ninetta_ar_quattro_e.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Le quattro stagioni di Giovanni Gourdon. Autunno</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">24 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/025_zola_ns_ninetta_ar_quattro_a.mp3', 'Le quattro stagioni di Giovanni Gourdon. Autunno')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/025_zola_ns_ninetta_ar_quattro_a.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Le quattro stagioni di Giovanni Gourdon. Autunno</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">24 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/025_zola_ns_ninetta_ar_quattro_a.mp3" data-chapter-title="Le quattro stagioni di Giovanni Gourdon. Autunno">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/025_zola_ns_ninetta_ar_quattro_a.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Le quattro stagioni di Giovanni Gourdon. Inverno</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">23 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/026_zola_ns_ninetta_ar_quattro_i.mp3', 'Le quattro stagioni di Giovanni Gourdon. Inverno')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/026_zola_ns_ninetta_ar_quattro_i.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Le quattro stagioni di Giovanni Gourdon. Inverno</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">23 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/026_zola_ns_ninetta_ar_quattro_i.mp3" data-chapter-title="Le quattro stagioni di Giovanni Gourdon. Inverno">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/z/zola/nuove_storielle_a_ninetta/mp3/026_zola_ns_ninetta_ar_quattro_i.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 

@@ -129,6 +129,24 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
 .bp-fact dt { font-size:var(--text-xs); text-transform:uppercase; letter-spacing:.06em; color:var(--secondary-text); }
 .bp-fact dd { margin:.15rem 0 0; font-weight:600; color:var(--text-color); }
 .bp-fact dd a { color:var(--primary-color); text-decoration:none; }
+/* Player notices and the chapter list: these were inline style attributes on
+   every page; the values are unchanged, and the selectors that meet an
+   .ios-button or .index-item rule carry two classes so they still win, as the
+   inline style did (including :hover and :active). */
+.bp-notice { display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.03); border:1px dashed var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; text-align:center; margin-bottom:2rem; width:100%; }
+.bp-notice-text { margin:0 0 1.25rem; font-size:var(--text-lg); color:var(--secondary-text); }
+.bp-notice-text:last-child { margin:0; }
+.ios-button.bp-notice-cta, .ios-button.bp-notice-cta:active { text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; color:white; font-weight:600; background-color:var(--cta); }
+audio.bp-player { height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem; }
+.bp-chapters { margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem; }
+.bp-chapters-title { font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem; }
+.chapters-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem; }
+.bp-ch { display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem; }
+.bp-ch-title { font-weight:600; font-size:var(--text-sm); }
+.bp-ch-actions { display:flex; gap:0.5rem; align-items:center; }
+.bp-ch-dur { font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem; }
+.index-item.bp-ch-btn, .index-item.bp-ch-btn:hover { padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color); }
+button.index-item.bp-ch-btn { cursor:pointer; }
 .bp-authorbio { font-size:var(--text-lg); line-height:1.7; color:var(--secondary-text); max-width:72ch; margin:.2rem 0 1.8rem; }
 </style>
 </head>
@@ -156,441 +174,427 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
     <p class="bp-author">di <b>Harriet Beecher Stowe</b></p>
     <div class="bp-chips"><a class="bp-chip" href="/genere/saggio/">Saggio</a><span class="bp-chip">19 h 43 min</span></div>
     
-        <audio id="audio-player-static" class="bp-player" style="height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem;" controls preload="none">
+        <audio id="audio-player-static" class="bp-player" controls preload="none">
             <source src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/001_stowe_la_capanna_sil_coper.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
+        <script src="/chapters.js" defer></script>
         
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
-        
-            <div class="bp-chapters" style="margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem;">
-                <h2 style="font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem;" id="active-chapter-title">Capitoli</h2>
-                <ul class="chapters-list" style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem;">
+            <div class="bp-chapters">
+                <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
+                <ul class="chapters-list">
                     
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Copertina</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">2 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/001_stowe_la_capanna_sil_coper.mp3', 'Copertina')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/001_stowe_la_capanna_sil_coper.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Copertina</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">2 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/001_stowe_la_capanna_sil_coper.mp3" data-chapter-title="Copertina">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/001_stowe_la_capanna_sil_coper.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">I. In cui il lettore fa conoscenza con un uomo che ha molta umanità</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">23 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/002_stowe_la_capanna_sil_cap01.mp3', 'I. In cui il lettore fa conoscenza con un uomo che ha molta umanità')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/002_stowe_la_capanna_sil_cap01.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">I. In cui il lettore fa conoscenza con un uomo che ha molta umanità</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">23 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/002_stowe_la_capanna_sil_cap01.mp3" data-chapter-title="I. In cui il lettore fa conoscenza con un uomo che ha molta umanità">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/002_stowe_la_capanna_sil_cap01.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">II. La madre</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/003_stowe_la_capanna_sil_cap02.mp3', 'II. La madre')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/003_stowe_la_capanna_sil_cap02.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">II. La madre</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">8 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/003_stowe_la_capanna_sil_cap02.mp3" data-chapter-title="II. La madre">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/003_stowe_la_capanna_sil_cap02.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">III. Marito e padre</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/004_stowe_la_capanna_sil_cap03.mp3', 'III. Marito e padre')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/004_stowe_la_capanna_sil_cap03.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">III. Marito e padre</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/004_stowe_la_capanna_sil_cap03.mp3" data-chapter-title="III. Marito e padre">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/004_stowe_la_capanna_sil_cap03.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">IV. Una serata nella capanna dello Zio Tom</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">29 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/005_stowe_la_capanna_sil_cap04.mp3', 'IV. Una serata nella capanna dello Zio Tom')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/005_stowe_la_capanna_sil_cap04.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">IV. Una serata nella capanna dello Zio Tom</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">29 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/005_stowe_la_capanna_sil_cap04.mp3" data-chapter-title="IV. Una serata nella capanna dello Zio Tom">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/005_stowe_la_capanna_sil_cap04.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">V. I sentimenti che prova la merce umana cambiando padrone</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">23 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/006_stowe_la_capanna_sil_cap05.mp3', 'V. I sentimenti che prova la merce umana cambiando padrone')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/006_stowe_la_capanna_sil_cap05.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">V. I sentimenti che prova la merce umana cambiando padrone</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">23 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/006_stowe_la_capanna_sil_cap05.mp3" data-chapter-title="V. I sentimenti che prova la merce umana cambiando padrone">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/006_stowe_la_capanna_sil_cap05.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">VI. Scoperta della fuga</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">24 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/007_stowe_la_capanna_sil_cap06.mp3', 'VI. Scoperta della fuga')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/007_stowe_la_capanna_sil_cap06.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">VI. Scoperta della fuga</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">24 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/007_stowe_la_capanna_sil_cap06.mp3" data-chapter-title="VI. Scoperta della fuga">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/007_stowe_la_capanna_sil_cap06.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">VII. Le angosce duna madre</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">35 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/008_stowe_la_capanna_sil_cap07.mp3', 'VII. Le angosce duna madre')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/008_stowe_la_capanna_sil_cap07.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">VII. Le angosce duna madre</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">35 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/008_stowe_la_capanna_sil_cap07.mp3" data-chapter-title="VII. Le angosce duna madre">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/008_stowe_la_capanna_sil_cap07.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">VIII. I cacciatori di creature umane</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">41 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/009_stowe_la_capanna_sil_cap08.mp3', 'VIII. I cacciatori di creature umane')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/009_stowe_la_capanna_sil_cap08.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">VIII. I cacciatori di creature umane</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">41 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/009_stowe_la_capanna_sil_cap08.mp3" data-chapter-title="VIII. I cacciatori di creature umane">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/009_stowe_la_capanna_sil_cap08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">IX. Dove viene dimostrato che un senatore non è poi alla fine che un uomo</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">42 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/010_stowe_la_capanna_sil_cap09.mp3', 'IX. Dove viene dimostrato che un senatore non è poi alla fine che un uomo')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/010_stowe_la_capanna_sil_cap09.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">IX. Dove viene dimostrato che un senatore non è poi alla fine che un uomo</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">42 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/010_stowe_la_capanna_sil_cap09.mp3" data-chapter-title="IX. Dove viene dimostrato che un senatore non è poi alla fine che un uomo">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/010_stowe_la_capanna_sil_cap09.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">X. Trasporto della merce</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">27 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/011_stowe_la_capanna_sil_cap10.mp3', 'X. Trasporto della merce')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/011_stowe_la_capanna_sil_cap10.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">X. Trasporto della merce</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">27 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/011_stowe_la_capanna_sil_cap10.mp3" data-chapter-title="X. Trasporto della merce">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/011_stowe_la_capanna_sil_cap10.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XI. Manifestazioni della proprietà contro il proprietarioporto della merce</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">37 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/012_stowe_la_capanna_sil_cap11.mp3', 'XI. Manifestazioni della proprietà contro il proprietarioporto della merce')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/012_stowe_la_capanna_sil_cap11.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XI. Manifestazioni della proprietà contro il proprietarioporto della merce</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">37 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/012_stowe_la_capanna_sil_cap11.mp3" data-chapter-title="XI. Manifestazioni della proprietà contro il proprietarioporto della merce">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/012_stowe_la_capanna_sil_cap11.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XII. Curiosi particolari d&#x27;un commercio legale</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">49 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/013_stowe_la_capanna_sil_cap12.mp3', 'XII. Curiosi particolari d&#x27;un commercio legale')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/013_stowe_la_capanna_sil_cap12.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XII. Curiosi particolari d&#x27;un commercio legale</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">49 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/013_stowe_la_capanna_sil_cap12.mp3" data-chapter-title="XII. Curiosi particolari d&#x27;un commercio legale">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/013_stowe_la_capanna_sil_cap12.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XIII. Una colonia di quacqueri</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">24 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/014_stowe_la_capanna_sil_cap13.mp3', 'XIII. Una colonia di quacqueri')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/014_stowe_la_capanna_sil_cap13.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XIII. Una colonia di quacqueri</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">24 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/014_stowe_la_capanna_sil_cap13.mp3" data-chapter-title="XIII. Una colonia di quacqueri">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/014_stowe_la_capanna_sil_cap13.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XIV. Evangelina</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">24 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/015_stowe_la_capanna_sil_cap14.mp3', 'XIV. Evangelina')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/015_stowe_la_capanna_sil_cap14.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XIV. Evangelina</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">24 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/015_stowe_la_capanna_sil_cap14.mp3" data-chapter-title="XIV. Evangelina">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/015_stowe_la_capanna_sil_cap14.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XV. Del nuovo padrone di Tom e di varie altre cose</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">41 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/016_stowe_la_capanna_sil_cap15.mp3', 'XV. Del nuovo padrone di Tom e di varie altre cose')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/016_stowe_la_capanna_sil_cap15.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XV. Del nuovo padrone di Tom e di varie altre cose</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">41 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/016_stowe_la_capanna_sil_cap15.mp3" data-chapter-title="XV. Del nuovo padrone di Tom e di varie altre cose">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/016_stowe_la_capanna_sil_cap15.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XVI. La padrona di Tom</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">50 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/017_stowe_la_capanna_sil_cap16.mp3', 'XVI. La padrona di Tom')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/017_stowe_la_capanna_sil_cap16.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XVI. La padrona di Tom</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">50 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/017_stowe_la_capanna_sil_cap16.mp3" data-chapter-title="XVI. La padrona di Tom">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/017_stowe_la_capanna_sil_cap16.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XVII. La difesa dell&#x27;uomo libero</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">44 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/018_stowe_la_capanna_sil_cap17.mp3', 'XVII. La difesa dell&#x27;uomo libero')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/018_stowe_la_capanna_sil_cap17.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XVII. La difesa dell&#x27;uomo libero</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">44 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/018_stowe_la_capanna_sil_cap17.mp3" data-chapter-title="XVII. La difesa dell&#x27;uomo libero">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/018_stowe_la_capanna_sil_cap17.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XVIII. Tribolazioni di miss Ofelia</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">39 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/019_stowe_la_capanna_sil_cap18.mp3', 'XVIII. Tribolazioni di miss Ofelia')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/019_stowe_la_capanna_sil_cap18.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XVIII. Tribolazioni di miss Ofelia</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">39 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/019_stowe_la_capanna_sil_cap18.mp3" data-chapter-title="XVIII. Tribolazioni di miss Ofelia">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/019_stowe_la_capanna_sil_cap18.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XIX. Continuazione delle esperienze di miss Ofelia</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">52 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/020_stowe_la_capanna_sil_cap19.mp3', 'XIX. Continuazione delle esperienze di miss Ofelia')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/020_stowe_la_capanna_sil_cap19.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XIX. Continuazione delle esperienze di miss Ofelia</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">52 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/020_stowe_la_capanna_sil_cap19.mp3" data-chapter-title="XIX. Continuazione delle esperienze di miss Ofelia">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/020_stowe_la_capanna_sil_cap19.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XX. Topsy</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">39 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/021_stowe_la_capanna_sil_cap20.mp3', 'XX. Topsy')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/021_stowe_la_capanna_sil_cap20.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XX. Topsy</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">39 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/021_stowe_la_capanna_sil_cap20.mp3" data-chapter-title="XX. Topsy">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/021_stowe_la_capanna_sil_cap20.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XXI. Nel Kentucky</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">11 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/022_stowe_la_capanna_sil_cap21.mp3', 'XXI. Nel Kentucky')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/022_stowe_la_capanna_sil_cap21.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XXI. Nel Kentucky</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">11 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/022_stowe_la_capanna_sil_cap21.mp3" data-chapter-title="XXI. Nel Kentucky">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/022_stowe_la_capanna_sil_cap21.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XXII. L&#x27;erba inaridisce, il fiore appassisce</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/023_stowe_la_capanna_sil_cap22.mp3', 'XXII. L&#x27;erba inaridisce, il fiore appassisce')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/023_stowe_la_capanna_sil_cap22.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XXII. L&#x27;erba inaridisce, il fiore appassisce</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/023_stowe_la_capanna_sil_cap22.mp3" data-chapter-title="XXII. L&#x27;erba inaridisce, il fiore appassisce">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/023_stowe_la_capanna_sil_cap22.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XXIII. Enrico</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">20 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/024_stowe_la_capanna_sil_cap23.mp3', 'XXIII. Enrico')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/024_stowe_la_capanna_sil_cap23.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XXIII. Enrico</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">20 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/024_stowe_la_capanna_sil_cap23.mp3" data-chapter-title="XXIII. Enrico">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/024_stowe_la_capanna_sil_cap23.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XXIV. Tristi Presagi</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/025_stowe_la_capanna_sil_cap24.mp3', 'XXIV. Tristi Presagi')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/025_stowe_la_capanna_sil_cap24.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XXIV. Tristi Presagi</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">16 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/025_stowe_la_capanna_sil_cap24.mp3" data-chapter-title="XXIV. Tristi Presagi">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/025_stowe_la_capanna_sil_cap24.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XXV. La lezione</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">11 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/026_stowe_la_capanna_sil_cap25.mp3', 'XXV. La lezione')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/026_stowe_la_capanna_sil_cap25.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XXV. La lezione</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">11 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/026_stowe_la_capanna_sil_cap25.mp3" data-chapter-title="XXV. La lezione">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/026_stowe_la_capanna_sil_cap25.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XXVI. La morte</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">31 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/027_stowe_la_capanna_sil_cap26.mp3', 'XXVI. La morte')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/027_stowe_la_capanna_sil_cap26.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XXVI. La morte</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">31 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/027_stowe_la_capanna_sil_cap26.mp3" data-chapter-title="XXVI. La morte">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/027_stowe_la_capanna_sil_cap26.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XXVII. Tristi memorie</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">19 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/028_stowe_la_capanna_sil_cap27.mp3', 'XXVII. Tristi memorie')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/028_stowe_la_capanna_sil_cap27.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XXVII. Tristi memorie</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">19 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/028_stowe_la_capanna_sil_cap27.mp3" data-chapter-title="XXVII. Tristi memorie">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/028_stowe_la_capanna_sil_cap27.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XXVIII. Riunione</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">39 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/029_stowe_la_capanna_sil_cap28.mp3', 'XXVIII. Riunione')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/029_stowe_la_capanna_sil_cap28.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XXVIII. Riunione</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">39 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/029_stowe_la_capanna_sil_cap28.mp3" data-chapter-title="XXVIII. Riunione">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/029_stowe_la_capanna_sil_cap28.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XXIX. La debolezza senza appoggio</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">18 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/030_stowe_la_capanna_sil_cap29.mp3', 'XXIX. La debolezza senza appoggio')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/030_stowe_la_capanna_sil_cap29.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XXIX. La debolezza senza appoggio</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">18 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/030_stowe_la_capanna_sil_cap29.mp3" data-chapter-title="XXIX. La debolezza senza appoggio">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/030_stowe_la_capanna_sil_cap29.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XXX. Il magazzino degli schiavi</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">26 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/031_stowe_la_capanna_sil_cap30.mp3', 'XXX. Il magazzino degli schiavi')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/031_stowe_la_capanna_sil_cap30.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XXX. Il magazzino degli schiavi</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">26 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/031_stowe_la_capanna_sil_cap30.mp3" data-chapter-title="XXX. Il magazzino degli schiavi">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/031_stowe_la_capanna_sil_cap30.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XXXI. Il Passaggio</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/032_stowe_la_capanna_sil_cap31.mp3', 'XXXI. Il Passaggio')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/032_stowe_la_capanna_sil_cap31.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XXXI. Il Passaggio</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/032_stowe_la_capanna_sil_cap31.mp3" data-chapter-title="XXXI. Il Passaggio">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/032_stowe_la_capanna_sil_cap31.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XXXII. Luoghi tenebrosi</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">21 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/033_stowe_la_capanna_sil_cap32.mp3', 'XXXII. Luoghi tenebrosi')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/033_stowe_la_capanna_sil_cap32.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XXXII. Luoghi tenebrosi</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">21 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/033_stowe_la_capanna_sil_cap32.mp3" data-chapter-title="XXXII. Luoghi tenebrosi">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/033_stowe_la_capanna_sil_cap32.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XXXIII. Cassy</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">17 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/034_stowe_la_capanna_sil_cap33.mp3', 'XXXIII. Cassy')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/034_stowe_la_capanna_sil_cap33.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XXXIII. Cassy</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">17 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/034_stowe_la_capanna_sil_cap33.mp3" data-chapter-title="XXXIII. Cassy">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/034_stowe_la_capanna_sil_cap33.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XXXIV. Storia di Cassy</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">28 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/035_stowe_la_capanna_sil_cap34.mp3', 'XXXIV. Storia di Cassy')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/035_stowe_la_capanna_sil_cap34.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XXXIV. Storia di Cassy</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">28 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/035_stowe_la_capanna_sil_cap34.mp3" data-chapter-title="XXXIV. Storia di Cassy">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/035_stowe_la_capanna_sil_cap34.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XXXV. I pegni d&#x27;amore</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">14 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/036_stowe_la_capanna_sil_cap35.mp3', 'XXXV. I pegni d&#x27;amore')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/036_stowe_la_capanna_sil_cap35.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XXXV. I pegni d&#x27;amore</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">14 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/036_stowe_la_capanna_sil_cap35.mp3" data-chapter-title="XXXV. I pegni d&#x27;amore">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/036_stowe_la_capanna_sil_cap35.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XXXVI. Emmelina e Cassy</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/037_stowe_la_capanna_sil_cap36.mp3', 'XXXVI. Emmelina e Cassy')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/037_stowe_la_capanna_sil_cap36.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XXXVI. Emmelina e Cassy</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">16 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/037_stowe_la_capanna_sil_cap36.mp3" data-chapter-title="XXXVI. Emmelina e Cassy">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/037_stowe_la_capanna_sil_cap36.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XXXVII. Libertà</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/038_stowe_la_capanna_sil_cap37.mp3', 'XXXVII. Libertà')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/038_stowe_la_capanna_sil_cap37.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XXXVII. Libertà</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">16 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/038_stowe_la_capanna_sil_cap37.mp3" data-chapter-title="XXXVII. Libertà">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/038_stowe_la_capanna_sil_cap37.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XXXVIII. La vittoria</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">27 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/039_stowe_la_capanna_sil_cap38.mp3', 'XXXVIII. La vittoria')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/039_stowe_la_capanna_sil_cap38.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XXXVIII. La vittoria</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">27 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/039_stowe_la_capanna_sil_cap38.mp3" data-chapter-title="XXXVIII. La vittoria">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/039_stowe_la_capanna_sil_cap38.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XXXIX. Lo stratagemma</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">24 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/040_stowe_la_capanna_sil_cap39.mp3', 'XXXIX. Lo stratagemma')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/040_stowe_la_capanna_sil_cap39.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XXXIX. Lo stratagemma</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">24 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/040_stowe_la_capanna_sil_cap39.mp3" data-chapter-title="XXXIX. Lo stratagemma">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/040_stowe_la_capanna_sil_cap39.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XL. Il martire</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">17 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/041_stowe_la_capanna_sil_cap40.mp3', 'XL. Il martire')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/041_stowe_la_capanna_sil_cap40.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XL. Il martire</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">17 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/041_stowe_la_capanna_sil_cap40.mp3" data-chapter-title="XL. Il martire">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/041_stowe_la_capanna_sil_cap40.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XLI. IL padroncino</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">17 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/042_stowe_la_capanna_sil_cap41.mp3', 'XLI. IL padroncino')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/042_stowe_la_capanna_sil_cap41.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XLI. IL padroncino</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">17 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/042_stowe_la_capanna_sil_cap41.mp3" data-chapter-title="XLI. IL padroncino">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/042_stowe_la_capanna_sil_cap41.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XLII. Storia autentica d&#x27;un fantasma</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">16 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/043_stowe_la_capanna_sil_cap42.mp3', 'XLII. Storia autentica d&#x27;un fantasma')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/043_stowe_la_capanna_sil_cap42.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XLII. Storia autentica d&#x27;un fantasma</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">16 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/043_stowe_la_capanna_sil_cap42.mp3" data-chapter-title="XLII. Storia autentica d&#x27;un fantasma">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/043_stowe_la_capanna_sil_cap42.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XLIII. Epilogo</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">21 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/044_stowe_la_capanna_sil_cap43.mp3', 'XLIII. Epilogo')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/044_stowe_la_capanna_sil_cap43.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XLIII. Epilogo</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">21 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/044_stowe_la_capanna_sil_cap43.mp3" data-chapter-title="XLIII. Epilogo">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/044_stowe_la_capanna_sil_cap43.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XLIV. Il liberatore</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">10 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/045_stowe_la_capanna_sil_cap44.mp3', 'XLIV. Il liberatore')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/045_stowe_la_capanna_sil_cap44.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XLIV. Il liberatore</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">10 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/045_stowe_la_capanna_sil_cap44.mp3" data-chapter-title="XLIV. Il liberatore">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/045_stowe_la_capanna_sil_cap44.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">XLV. Conclusione</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">30 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/046_stowe_la_capanna_sil_cap45.mp3', 'XLV. Conclusione')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/046_stowe_la_capanna_sil_cap45.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">XLV. Conclusione</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">30 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/046_stowe_la_capanna_sil_cap45.mp3" data-chapter-title="XLV. Conclusione">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/stowe/la_capanna_dello_zio_tom/mp3/046_stowe_la_capanna_sil_cap45.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 

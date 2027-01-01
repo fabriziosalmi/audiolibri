@@ -129,6 +129,24 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
 .bp-fact dt { font-size:var(--text-xs); text-transform:uppercase; letter-spacing:.06em; color:var(--secondary-text); }
 .bp-fact dd { margin:.15rem 0 0; font-weight:600; color:var(--text-color); }
 .bp-fact dd a { color:var(--primary-color); text-decoration:none; }
+/* Player notices and the chapter list: these were inline style attributes on
+   every page; the values are unchanged, and the selectors that meet an
+   .ios-button or .index-item rule carry two classes so they still win, as the
+   inline style did (including :hover and :active). */
+.bp-notice { display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.03); border:1px dashed var(--border-color); border-radius:var(--radius-lg); padding:2.5rem; text-align:center; margin-bottom:2rem; width:100%; }
+.bp-notice-text { margin:0 0 1.25rem; font-size:var(--text-lg); color:var(--secondary-text); }
+.bp-notice-text:last-child { margin:0; }
+.ios-button.bp-notice-cta, .ios-button.bp-notice-cta:active { text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; color:white; font-weight:600; background-color:var(--cta); }
+audio.bp-player { height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem; }
+.bp-chapters { margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem; }
+.bp-chapters-title { font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem; }
+.chapters-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem; }
+.bp-ch { display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem; }
+.bp-ch-title { font-weight:600; font-size:var(--text-sm); }
+.bp-ch-actions { display:flex; gap:0.5rem; align-items:center; }
+.bp-ch-dur { font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem; }
+.index-item.bp-ch-btn, .index-item.bp-ch-btn:hover { padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color); }
+button.index-item.bp-ch-btn { cursor:pointer; }
 .bp-authorbio { font-size:var(--text-lg); line-height:1.7; color:var(--secondary-text); max-width:72ch; margin:.2rem 0 1.8rem; }
 </style>
 </head>
@@ -156,261 +174,247 @@ a.bp-chip:hover { background:rgba(var(--primary-rgb),.2); }
     <p class="bp-author">di <b>Strenna di ascolti per il Natale</b></p>
     <div class="bp-chips"><a class="bp-chip" href="/genere/romanzo/">Romanzo</a><span class="bp-chip">4 h</span></div>
     
-        <audio id="audio-player-static" class="bp-player" style="height:54px; width:100%; border-radius:var(--radius-md); margin-bottom:1rem;" controls preload="none">
+        <audio id="audio-player-static" class="bp-player" controls preload="none">
             <source src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/001_lauda_cantiam_vit.mp3" type="audio/mpeg">
             Il tuo browser non supporta l'elemento audio.
         </audio>
+        <script src="/chapters.js" defer></script>
         
-            <script>
-            function playChapter(url, title) {
-                var player = document.getElementById('audio-player-static');
-                if (player) {
-                    player.src = url;
-                    player.play().catch(function(err) { console.log('Autoplay blocked:', err); });
-                }
-                var titleEl = document.getElementById('active-chapter-title');
-                if (titleEl) {
-                    titleEl.textContent = 'Ora in riproduzione: ' + title;
-                }
-            }
-            </script>
-            
-        
-            <div class="bp-chapters" style="margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.5rem;">
-                <h2 style="font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:1rem;" id="active-chapter-title">Capitoli</h2>
-                <ul class="chapters-list" style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem;">
+            <div class="bp-chapters">
+                <h2 class="bp-chapters-title" id="active-chapter-title">Capitoli</h2>
+                <ul class="chapters-list">
                     
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Lauda del Natale</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/001_lauda_cantiam_vit.mp3', 'Lauda del Natale')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/001_lauda_cantiam_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Lauda del Natale</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">3 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/001_lauda_cantiam_vit.mp3" data-chapter-title="Lauda del Natale">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/001_lauda_cantiam_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Sermone per il Natale</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">40 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/002_antonio_sermone_vit.mp3', 'Sermone per il Natale')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/002_antonio_sermone_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Sermone per il Natale</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">40 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/002_antonio_sermone_vit.mp3" data-chapter-title="Sermone per il Natale">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/002_antonio_sermone_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Natale 1833</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">2 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/003_manzoni_natale_ric.mp3', 'Natale 1833')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/003_manzoni_natale_ric.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Natale 1833</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">2 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/003_manzoni_natale_ric.mp3" data-chapter-title="Natale 1833">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/003_manzoni_natale_ric.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La Vigilia di Natale</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">27 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/004_dickens_la_vigil_sil.mp3', 'La Vigilia di Natale')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/004_dickens_la_vigil_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La Vigilia di Natale</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">27 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/004_dickens_la_vigil_sil.mp3" data-chapter-title="La Vigilia di Natale">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/004_dickens_la_vigil_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Il Natale di Greccio</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">8 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/005_tommaso_vita_vit.mp3', 'Il Natale di Greccio')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/005_tommaso_vita_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Il Natale di Greccio</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">8 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/005_tommaso_vita_vit.mp3" data-chapter-title="Il Natale di Greccio">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/005_tommaso_vita_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Canzone anonima &quot;Per lo vostro gran valore&quot;</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">2 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/006_canzone_anonima_vit.mp3', 'Canzone anonima &quot;Per lo vostro gran valore&quot;')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/006_canzone_anonima_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Canzone anonima &quot;Per lo vostro gran valore&quot;</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">2 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/006_canzone_anonima_vit.mp3" data-chapter-title="Canzone anonima &quot;Per lo vostro gran valore&quot;">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/006_canzone_anonima_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Le ciaramelle</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/007_pascoli_le_ciara_manu.mp3', 'Le ciaramelle')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/007_pascoli_le_ciara_manu.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Le ciaramelle</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">3 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/007_pascoli_le_ciara_manu.mp3" data-chapter-title="Le ciaramelle">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/007_pascoli_le_ciara_manu.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Fioretti, 35</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">2 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/008_francesc_fioretti_ric_08.mp3', 'Fioretti, 35')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/008_francesc_fioretti_ric_08.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Fioretti, 35</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">2 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/008_francesc_fioretti_ric_08.mp3" data-chapter-title="Fioretti, 35">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/008_francesc_fioretti_ric_08.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Sonetti: 288 - 673 - 2029</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/009_belli_tre_sone_enr.mp3', 'Sonetti: 288 - 673 - 2029')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/009_belli_tre_sone_enr.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Sonetti: 288 - 673 - 2029</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">3 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/009_belli_tre_sone_enr.mp3" data-chapter-title="Sonetti: 288 - 673 - 2029">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/009_belli_tre_sone_enr.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La festa di Natale</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">17 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/010_collodi_ festa_di_sil.mp3', 'La festa di Natale')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/010_collodi_ festa_di_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La festa di Natale</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">17 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/010_collodi_ festa_di_sil.mp3" data-chapter-title="La festa di Natale">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/010_collodi_ festa_di_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Le messe di Natale</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/011_passavan_specchio_vit.mp3', 'Le messe di Natale')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/011_passavan_specchio_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Le messe di Natale</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">4 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/011_passavan_specchio_vit.mp3" data-chapter-title="Le messe di Natale">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/011_passavan_specchio_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Il Natale</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/012_manzoni_il_natal_vit.mp3', 'Il Natale')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/012_manzoni_il_natal_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Il Natale</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">4 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/012_manzoni_il_natal_vit.mp3" data-chapter-title="Il Natale">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/012_manzoni_il_natal_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Natale</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">1 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/013_gozzano_natale_dan.mp3', 'Natale')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/013_gozzano_natale_dan.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Natale</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">1 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/013_gozzano_natale_dan.mp3" data-chapter-title="Natale">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/013_gozzano_natale_dan.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Capitolo a laude della Natività</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/014_serdini_rime_vit.mp3', 'Capitolo a laude della Natività')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/014_serdini_rime_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Capitolo a laude della Natività</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">4 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/014_serdini_rime_vit.mp3" data-chapter-title="Capitolo a laude della Natività">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/014_serdini_rime_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Sermone di Natale</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/015_guerrini_sermone_vit.mp3', 'Sermone di Natale')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/015_guerrini_sermone_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Sermone di Natale</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">3 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/015_guerrini_sermone_vit.mp3" data-chapter-title="Sermone di Natale">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/015_guerrini_sermone_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Il Natale di Granfialunga</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">13 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/016_paolieri_novelle_sil.mp3', 'Il Natale di Granfialunga')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/016_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Il Natale di Granfialunga</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">13 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/016_paolieri_novelle_sil.mp3" data-chapter-title="Il Natale di Granfialunga">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/016_paolieri_novelle_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Il dono dei Magi</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">17 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/017_henry_dono_dei_sil.mp3', 'Il dono dei Magi')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/017_henry_dono_dei_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Il dono dei Magi</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">17 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/017_henry_dono_dei_sil.mp3" data-chapter-title="Il dono dei Magi">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/017_henry_dono_dei_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Cantilene di Natale</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/018_de_march_cantilen_vit.mp3', 'Cantilene di Natale')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/018_de_march_cantilen_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Cantilene di Natale</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">4 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/018_de_march_cantilen_vit.mp3" data-chapter-title="Cantilene di Natale">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/018_de_march_cantilen_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Per il Santo Natale</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/019_fontana_per_il_s_vit.mp3', 'Per il Santo Natale')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/019_fontana_per_il_s_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Per il Santo Natale</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">4 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/019_fontana_per_il_s_vit.mp3" data-chapter-title="Per il Santo Natale">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/019_fontana_per_il_s_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Vespro di Natale - Il Natale di Lazzaro</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">7 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/020_satta_vespro_vit.mp3', 'Vespro di Natale - Il Natale di Lazzaro')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/020_satta_vespro_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Vespro di Natale - Il Natale di Lazzaro</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">7 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/020_satta_vespro_vit.mp3" data-chapter-title="Vespro di Natale - Il Natale di Lazzaro">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/020_satta_vespro_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Natale</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">3 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/021_zena_natale_vit.mp3', 'Natale')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/021_zena_natale_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Natale</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">3 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/021_zena_natale_vit.mp3" data-chapter-title="Natale">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/021_zena_natale_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Febbre - Natale... 1894 - Natale 1895!</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">4 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/022_aganoor_tre_poes_vit.mp3', 'Febbre - Natale... 1894 - Natale 1895!')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/022_aganoor_tre_poes_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Febbre - Natale... 1894 - Natale 1895!</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">4 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/022_aganoor_tre_poes_vit.mp3" data-chapter-title="Febbre - Natale... 1894 - Natale 1895!">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/022_aganoor_tre_poes_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Piccole donne. II. Un Natale felice</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">26 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/023_alcott_piccole_sil.mp3', 'Piccole donne. II. Un Natale felice')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/023_alcott_piccole_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Piccole donne. II. Un Natale felice</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">26 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/023_alcott_piccole_sil.mp3" data-chapter-title="Piccole donne. II. Un Natale felice">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/023_alcott_piccole_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Quel Dio che è nato fuori le mura</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">5 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/024_zanotell_quel_dio_vit.mp3', 'Quel Dio che è nato fuori le mura')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/024_zanotell_quel_dio_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Quel Dio che è nato fuori le mura</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">5 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/024_zanotell_quel_dio_vit.mp3" data-chapter-title="Quel Dio che è nato fuori le mura">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/024_zanotell_quel_dio_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">La tristezza del Natale</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">15 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/025_valera_la_trist_vit.mp3', 'La tristezza del Natale')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/025_valera_la_trist_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">La tristezza del Natale</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">15 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/025_valera_la_trist_vit.mp3" data-chapter-title="La tristezza del Natale">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/025_valera_la_trist_vit.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
-                <li style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--hover-overlay); gap:1rem;">
-                    <span style="font-weight:600; font-size:var(--text-sm);">Notte Santa</span>
-                    <div style="display:flex; gap:0.5rem; align-items:center;">
-                        <span style="font-size:var(--text-xs); color:var(--secondary-text); margin-right:0.5rem;">6 min</span>
-                        <button onclick="playChapter('https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/026_gozzano_notte_san_sil.mp3', 'Notte Santa')" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; cursor:pointer; background:var(--background-color);">Ascolta</button>
-                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/026_gozzano_notte_san_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item" style="padding:0.25rem 0.7rem; font-size:var(--text-xs); margin:0; text-decoration:none; background:var(--background-color);">Apri</a>
+                <li class="bp-ch">
+                    <span class="bp-ch-title">Notte Santa</span>
+                    <div class="bp-ch-actions">
+                        <span class="bp-ch-dur">6 min</span>
+                        <button type="button" class="index-item bp-ch-btn" data-chapter-src="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/026_gozzano_notte_san_sil.mp3" data-chapter-title="Notte Santa">Ascolta</button>
+                        <a href="https://liberliber.eu/mediateca/audiolibri/s/strenna_di_ascolti_per_il_natale/strenna_di_ascolti_per_il_natale/mp3/026_gozzano_notte_san_sil.mp3" target="_blank" rel="noopener noreferrer" class="index-item bp-ch-btn">Apri</a>
                     </div>
                 </li>
                 
